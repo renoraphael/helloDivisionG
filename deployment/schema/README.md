@@ -44,6 +44,8 @@ python3 deployment/tests/club_import_check.py    # club CSV import on synthetic 
 | 021_bulk_division_roles.sql | Maintainer-only preview and atomic Director, Area Director and council assignments by imported member ID | synthetic test; **Singapore production, applied 28 November 2026** |
 | 022_leader_records.sql | Scoped events and visits, multi-area event coverage, session and round attendance, supplemental club figures, private tasks, and an official DCP projection from 009 | synthetic test; **Singapore production, applied 28 November 2026** |
 | 023_leader_cutover.sql | Timed save pause, event compatibility writes and one-step route reset | synthetic draft, rollout gated by end-to-end app rehearsal |
+| 024_safe_error_reports.sql | Fixed error categories, aggregate old counts, and reject free text at storage | synthetic only |
+| 025_preserve_late_leader_edits.sql | Preserve conflicts for existing attendance and tasks, merge independent task fields, and include retained edits in self-export | synthetic only |
 
 The setup script writes the synthetic test passwords and the test project's publishable key to `local-data/test-project.json` (git-ignored). The test scripts default to the synthetic Singapore project. An optional `HDG_TEST_REF` override must name a separate synthetic project. Both production refs are rejected.
 
