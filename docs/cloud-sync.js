@@ -303,23 +303,19 @@ async function openDivisionApp(){
  mountPrivacy();
  return true;
 }
-/* Error reports to the maintainer (rule 32): at most 5 per page, each different, sent without the sign-in token.
-   Emails and long numbers are removed here and again on the server; the page address is sent without ? or #. */
+/* Rule 32: send only fixed categories. The database also discards old client text. */
 (function(){
- let sent=0,off=false;const seen=new Set();
- const clean=t=>String(t||'').replace(/[^\s@]+@[^\s@]+\.[A-Za-z]{2,}/g,'[email]').replace(/\+?[0-9][0-9 .-]{5,}[0-9]/g,'[number]');
- function send(message,stack){
-  const m=clean(message).slice(0,500);
-  if(off||sent>=5||!m||seen.has(m))return;
-  seen.add(m);sent++;
+ let off=false;const seen=new Set();
+ function send(category){
+  if(off||seen.has(category))return;
+  seen.add(category);
   try{fetch(CONFIG.url+'/rest/v1/rpc/hdg_report_error',{method:'POST',keepalive:true,headers:{apikey:CONFIG.key,'Content-Type':'application/json'},
-   body:JSON.stringify({p_release:String(global.__HDG_APP_RELEASE__||'launcher').slice(0,40),p_page:location.pathname.slice(0,200),
-    p_message:m,p_stack:clean(stack).slice(0,2000),p_browser:String(navigator.userAgent).slice(0,200)})})
+   body:JSON.stringify({p_release:null,p_page:null,p_message:category,p_stack:null,p_browser:null})})
    .then(r=>{if(r.status===404)off=true;}).catch(()=>{});}catch(_){}
  }
- global.addEventListener('error',e=>send(e.message,e.error&&e.error.stack));
- global.addEventListener('unhandledrejection',e=>{const r=e.reason;send(r&&r.message||String(r),r&&r.stack);});
- cloud.reportError=send;
+ global.addEventListener('error',()=>send('runtime_error'));
+ global.addEventListener('unhandledrejection',()=>send('unhandled_rejection'));
+ cloud.reportError=()=>send('runtime_error');
 })();
 cloud.openBallot=token=>request('/rest/v1/rpc/hdg_open_ballot',{p_token:token},false);
 cloud.castBallot=(token,browserId,choices)=>request('/rest/v1/rpc/hdg_cast_ballot',{p_token:token,p_browser_id:browserId,p_choices:choices},false);
