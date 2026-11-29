@@ -18,6 +18,7 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 
 - Migrations 024 and 025 are installed in synthetic Singapore only. 024 accepts fixed error categories from current clients and replaces older report text with counts. The existing launcher sends no exception messages, stack traces, page addresses or browser strings.
 - 025 preserves conflicting edits to existing session attendance and personal tasks in private tables. Tasks merge fields that have not changed since the caller's version. Retained edits follow the underlying record's deletion and are included in the relevant self-export. The regression checks replay, ownership and deletion.
+- On the combined synthetic schema, 442/442 access checks passed. The late-edit and existing cutover fallback regressions also passed in rolled-back transactions.
 - Keep the dashboard switch on hold while the remaining editor workflows and full fallback are rehearsed. Use fictional Area Director logins for testing, with each account limited to its own area. The G3/G4 calendar arrangement does not grant general leader access. Production role assignments still require a verified list.
 
 ## Division G cutover rehearsal (28 November 2026)
