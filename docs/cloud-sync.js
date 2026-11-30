@@ -321,6 +321,7 @@ async function openDivisionApp(){
  cloud.reportError=send;
 })();
 cloud.openBallot=token=>request('/rest/v1/rpc/hdg_open_ballot',{p_token:token},false);
+cloud.openBallotByCode=code=>request('/rest/v1/rpc/hdg_open_ballot_by_code',{p_code:code},false);
 cloud.castBallot=(token,browserId,choices)=>request('/rest/v1/rpc/hdg_cast_ballot',{p_token:token,p_browser_id:browserId,p_choices:choices},false);
 cloud.manageBallot=(meetingId,action,title,choices)=>request('/rest/v1/rpc/hdg_manage_ballot',{
  p_meeting_id:meetingId,p_action:action,p_title:title??null,p_choices:choices??null

@@ -59,7 +59,7 @@
   if(!host)return;
   if(!record){host.textContent='Select a meeting to publish its ballot.';return;}
   const state=drafts.get(record.id);
-  const instructions='Publish the candidate names to a voting link. Anyone with the link can vote while it’s open.';
+  const instructions='Publish the candidate names to a voting link. Anyone with the link or code can vote while it’s open.';
   const status=element('p',messages.get(record.id)||instructions);
   status.setAttribute('role','status');
   const refresh=element('button','Refresh link & tally');
@@ -69,7 +69,7 @@
   refresh.onclick=()=>manage(record,'status');
   host.replaceChildren(status,refresh);
   if(!state)return;
-  const count=element('p',(state.open?'Voting open':'Voting closed')+' · '+state.responses+' link votes');
+  const count=element('p',(state.open?'Voting open':'Voting closed')+' · '+state.responses+' online votes');
   host.append(count);
   if(state.open){
    const url=shareURL(state.token);
@@ -87,9 +87,25 @@
    const actions=document.createElement('div');
    actions.append(link,' ',copy);
    host.append(actions);
+   const qr=document.createElement('div');
+   qr.setAttribute('role','img');
+   qr.setAttribute('aria-label','Scan to open the voting ballot');
+   qr.style.cssText='width:max-content;background:white;padding:12px;margin-top:12px';
+   try{
+    if(window.QRCode){
+     new window.QRCode(qr,{text:url,width:144,height:144,correctLevel:window.QRCode.CorrectLevel.M});
+     qr.removeAttribute('title');
+     host.append(qr);
+    }
+   }catch(_){/* Link and code remain available if the bundled QR generator fails. */}
+   if(state.code){
+    const code=element('strong',state.code);
+    code.style.cssText='display:block;font:700 2rem ui-monospace,monospace;letter-spacing:.12em';
+    host.append(element('p','Voting code'),code);
+   }
   }
   const tally=document.createElement('details');
-  tally.append(element('summary','Private link tally'));
+  tally.append(element('summary','Private online tally'));
   for(const [category,label] of Object.entries(categories)){
    tally.append(element('h4',label));
    const list=document.createElement('ul');
@@ -141,7 +157,7 @@
    if(!state||!state.responses)return html;
    const here=agendaMeetingToolData(record)?.ballots?.length||0;
    return html.replace(/<strong>\d+ ballots entered<\/strong>/,
-    '<strong>'+(here+state.responses)+' ballots entered</strong><small>'+here+' on this device · '+state.responses+' by voting link</small>');
+    '<strong>'+(here+state.responses)+' ballots entered</strong><small>'+here+' on this device · '+state.responses+' online</small>');
   };
  }
  let refreshing=false,rerendering=false;
