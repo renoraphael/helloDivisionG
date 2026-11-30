@@ -6,7 +6,8 @@ which blocks a release (project/DISTRICT_PLAN.md rule 29).
 Usage: python3 deployment/tests/setup_test_project.py   (once, or after a reset)
        python3 deployment/tests/access_matrix.py
 """
-import sys, uuid
+import re, sys, time, uuid
+from concurrent.futures import ThreadPoolExecutor
 from test_env import request, load_local
 
 cfg = load_local()
@@ -601,14 +602,28 @@ check('a role taker from another club no longer reads a past meeting', lst == []
 # Phone votes: one ballot per meeting, whoever publishes.
 CH = {'prepared': [{'id': 'p0', 'name': 'Speaker One'}], 'evaluation': [], 'topics': []}
 s, pub = rpc('hdg_manage_ballot', T['officer'], {'p_meeting_id': MID, 'p_action': 'publish', 'p_title': 'Test ballot', 'p_choices': CH})
-check('a leader publishes the meeting\'s voting link', s == 200 and isinstance(pub, dict) and pub.get('token'), str(pub)[:120])
+check('a leader publishes the meeting\'s voting link', s == 200 and isinstance(pub, dict) and pub.get('token'), str(s))
 s, pub2 = rpc('hdg_manage_ballot', T['dd_g'], {'p_meeting_id': MID, 'p_action': 'publish', 'p_title': 'Test ballot', 'p_choices': CH})
-check('publishing again from another account keeps the same link', isinstance(pub2, dict) and pub2.get('token') == pub.get('token'), str(pub2)[:120])
+check('publishing again from another account keeps the same link', isinstance(pub2, dict) and pub2.get('token') == pub.get('token'), str(s))
 token_id = pub.get('token') if isinstance(pub, dict) else None
-s, _ = rpc('hdg_cast_ballot', None, {'p_token': token_id, 'p_browser_id': str(uuid.uuid4()), 'p_choices': {'prepared': 'p0', 'evaluation': '', 'topics': ''}})
+code = (pub or {}).get('code') or ''
+check('026 publish assigns a five-character code and republish keeps it',
+      bool(re.fullmatch(r'[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{5}',code)) and (pub2 or {}).get('code') == code)
+s, by_code = rpc('hdg_open_ballot_by_code', None, {'p_code': code.lower()})
+check('026 signed-out lowercase lookup returns only the token and voter fields',
+      s == 200 and by_code == {'token':token_id,'title':'Test ballot','choices':CH})
+s, member_code = rpc('hdg_open_ballot_by_code', T['outsider'], {'p_code': code})
+check('026 signed-in voters receive the same public shape',s == 200 and bool(by_code) and member_code == by_code)
+s, _ = rpc('hdg_manage_ballot', None, {'p_meeting_id':MID,'p_action':'status'})
+check('026 opening by code grants no anonymous counter access',s != 200)
+vote = {'p_token':(by_code or {}).get('token'), 'p_browser_id':str(uuid.uuid4()),
+        'p_choices':{'prepared':'p0','evaluation':'','topics':''}}
+first_vote = rpc('hdg_cast_ballot', None, vote)
+retry_vote = rpc('hdg_cast_ballot', None, vote)
+check('026 a code can feed the existing anonymous vote and retry path',first_vote == retry_vote == (200,True))
 for r in ('cross', 'past_member', 'dd_g'):
     s, st = rpc('hdg_manage_ballot', T[r], {'p_meeting_id': MID, 'p_action': 'status'})
-    check(f'{r} sees the phone votes of the meeting', isinstance(st, dict) and st.get('responses') == 1, f'{s} {str(st)[:100]}')
+    check(f'{r} sees the phone votes of the meeting', isinstance(st, dict) and st.get('responses') == 1, str(s))
 for r in ('past_ad', 'outsider', 'member_k'):
     s, st = rpc('hdg_manage_ballot', T[r], {'p_meeting_id': MID, 'p_action': 'status'})
     check(f'{r} cannot see the phone votes', s != 200, str(s))
@@ -617,7 +632,45 @@ check('the Toastmaster of the Meeting cannot close voting', s != 200, str(s))
 s, op = rpc('hdg_open_ballot', None, {'p_token': token_id})
 check('the voting link opens for phones without sign-in', isinstance(op, dict) and op.get('title'), str(op)[:80])
 s, cl = rpc('hdg_manage_ballot', T['cross'], {'p_meeting_id': MID, 'p_action': 'close'})
-check('the Ballot Counter can close voting', isinstance(cl, dict) and cl.get('open') is False, str(cl)[:100])
+check('the Ballot Counter can close voting', isinstance(cl, dict) and cl.get('open') is False, str(s))
+check('026 a closed code returns null',rpc('hdg_open_ballot_by_code', None, {'p_code':code}) == (200,None))
+updated_choices = {**CH,'prepared':[*CH['prepared'],{'id':'p1','name':'Fictional second speaker'}]}
+publish = {'p_meeting_id':MID,'p_action':'publish','p_title':'Updated fictional ballot','p_choices':updated_choices}
+s, reopened = rpc('hdg_manage_ballot', T['officer'], publish)
+check('026 reopening or updating candidates retains code, token and votes',
+      s == 200 and reopened.get('code')==code and reopened.get('token')==token_id
+      and reopened.get('responses')==1 and reopened.get('choices')==updated_choices)
+sql(f"update hdg_community_private.ballots set expires_at=now()-interval '1 minute' where id='{uuid.UUID(str(token_id))}'")
+check('026 an expired code returns null',rpc('hdg_open_ballot_by_code', None, {'p_code':code}) == (200,None))
+s, reopened = rpc('hdg_manage_ballot', T['officer'], publish)
+check('026 reopening an expired ballot keeps its reserved code',s == 200 and reopened.get('code')==code)
+s, other = rpc('hdg_manage_ballot', T['officer'], dict(publish,p_meeting_id=MID2))
+check('026 separate open ballots use different codes',s == 200 and bool(other.get('code')) and other.get('code')!=code)
+
+# Use a quick burst on the real anonymous API. Retry only if a fixed window
+# rolls over during the exercise. Clearing private counters is test-only.
+reset_code_budget = ("delete from hdg_community_private.ballot_code_requesters; "
+                     "update hdg_community_private.ballot_code_budget set window_start='-infinity',attempts=0")
+wrong = ['AAAAA','BBBBB','CCCCC','DDDDD']
+wrong_code = next(candidate for candidate in wrong if candidate not in (code,(other or {}).get('code')))
+try:
+    for attempt in range(2):
+        sql(reset_code_budget)
+        before = int(time.time() // 60)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            misses = list(pool.map(lambda _: rpc('hdg_open_ballot_by_code', None, {'p_code':wrong_code}),range(30)))
+        throttled = rpc('hdg_open_ballot_by_code', None, {'p_code':code})
+        if int(time.time() // 60) == before:
+            break
+    check('026 thirty wrong lookups throttle a valid code with the same null response',
+          all(result == (200,None) for result in misses) and throttled == (200,None))
+    # An expired window permits a valid lookup again without sleeping a minute.
+    sql("update hdg_community_private.ballot_code_budget set window_start=window_start-interval '1 minute'")
+    s, recovery = rpc('hdg_open_ballot_by_code', None, {'p_code':code})
+    check('026 a new window permits lookup again',s == 200 and (recovery or {}).get('token')==token_id)
+finally:
+    sql(reset_code_budget)
+
 sql("delete from public.hdg_meetings where club_number = '9000001'; "
     "delete from hdg_community_private.votes where ballot_id in (select id from hdg_community_private.ballots where meeting_id like 'agenda-9000001-%'); "
     "delete from hdg_community_private.ballots where meeting_id like 'agenda-9000001-%'")

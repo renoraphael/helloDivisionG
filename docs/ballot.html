@@ -7,14 +7,19 @@
 <title>Meeting ballot · Hello Division G</title>
 <script>/* Sign-in and ballot pages use only the official Toastmasters themes; Division G blue is for Division G leaders inside the app. */var t=null;try{t=localStorage.getItem('hdg_theme_v622');}catch(e){}document.documentElement.classList.add(t==='maroon'?'theme-maroon':'theme-ti');</script>
 <link rel="stylesheet" href="cloud-sync.css?v=offline-v632-design">
-<script src="cloud-sync.js?v=v666-singapore" defer></script>
-<script src="ballot.js" defer></script>
+<script src="cloud-sync.js?v=ballot-code-1" defer></script>
+<script src="ballot.js?v=ballot-code-1" defer></script>
 </head>
 <body class="hdg-authorized hdg-ballot-page">
 <main class="hdg-auth-card hdg-ballot-card">
 <small>HELLO DIVISION G</small>
 <h1 id="ballot-title">Meeting ballot</h1>
 <p id="ballot-status" role="status" aria-live="polite">Opening the ballot…</p>
+<form id="ballot-code-form">
+<label for="ballot-code">Enter code</label>
+<input id="ballot-code" type="text" maxlength="5" required inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false">
+<button id="ballot-code-open" type="submit">Open ballot</button>
+</form>
 <form id="ballot-form" hidden></form>
 </main>
 </body>
