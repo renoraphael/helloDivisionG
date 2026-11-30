@@ -19,7 +19,8 @@
      "title": "Finding My Voice",
      "pathway": "Persuasive Influence",
      "projectName": "Inspire Your Audience",
-     "time": "5 - 7 minutes"
+     "time": "5 - 7 minutes",
+     "projectNum": "~^L3E"
     },
     {
      "name": "Bayu (Bali T&C)",
@@ -36,14 +37,6 @@
     "time": "20-30 mins",
     "club": "Tung Chung Toastmasters Club"
    }
-  },
-  "want": {
-   "speakers": [
-    {
-     "projectNum": "~^L3E"
-    },
-    {}
-   ]
   }
  },
  {
@@ -141,7 +134,7 @@
  },
  {
   "file": "04-style-a-speaker-hash.txt",
-  "note": "Style A: 'Speaker #1 : Name' with detail lines. Gap: a plain club name is saved as \"Toastmasters Club\".",
+  "note": "Style A: 'Speaker #1 : Name' with detail lines. Fixed in v670: a plain club name is saved as \"Toastmasters Club\".",
   "expect": {
    "clubNumber": "",
    "meetingDate": "2026-12-04",
@@ -177,15 +170,13 @@
      "projectName": "Effective Body Language",
      "time": "5 - 7 minutes"
     }
-   ]
-  },
-  "want": {
+   ],
    "clubName": "Contoh Club"
   }
  },
  {
   "file": "05-style-b-speaker-then-name.txt",
-  "note": "Style B: 'Speaker 1' then 'Name:' lines; long role names. Gap: a plain club name is saved as \"Toastmasters Club\".",
+  "note": "Style B: 'Speaker 1' then 'Name:' lines; long role names. Fixed in v670: a plain club name is saved as \"Toastmasters Club\".",
   "expect": {
    "clubNumber": "",
    "meetingDate": "2026-12-04",
@@ -212,15 +203,13 @@
      "evaluator": "Joko Contoh",
      "title": "Moving Words"
     }
-   ]
-  },
-  "want": {
+   ],
    "clubName": "Contoh Club"
   }
  },
  {
   "file": "06-mtc-numbered-speaker-colon.txt",
-  "note": "MTC style: '1. Speaker: Name' / '2) Speaker: Name', with WhatsApp's invisible word joiner. Gap: a plain club name is saved as \"Toastmasters Club\".",
+  "note": "MTC style: '1. Speaker: Name' / '2) Speaker: Name', with WhatsApp's invisible word joiner. Fixed in v670: a plain club name is saved as \"Toastmasters Club\".",
   "expect": {
    "clubNumber": "",
    "meetingDate": "2026-12-04",
@@ -241,9 +230,7 @@
      "evaluator": "Joko Contoh",
      "title": "Moving Words"
     }
-   ]
-  },
-  "want": {
+   ],
    "clubName": "Contoh Club"
   }
  },
@@ -283,9 +270,7 @@
     "title": "Creating the Best Club Climate",
     "time": "10-15 mins",
     "evaluator": "Maya Contoh"
-   }
-  },
-  "want": {
+   },
    "clubName": "Contoh Club"
   }
  },
@@ -428,21 +413,15 @@
      "evaluator": "Sari (MBTC)",
      "title": "Paths Not Taken",
      "pathway": "Presentation Mastery",
-     "time": "5 - 7 minutes"
-    }
-   ]
-  },
-  "want": {
-   "education": {
-    "speaker": "Rina",
-    "title": "~^Gratitude"
-   },
-   "speakers": [
-    {
+     "time": "5 - 7 minutes",
      "projectNum": "L1P4b",
      "projectName": "~^Evaluation and Feedback"
     }
-   ]
+   ],
+   "education": {
+    "speaker": "Rina",
+    "title": "~^Gratitude"
+   }
   }
  },
  {
@@ -466,7 +445,8 @@
      "title": "Finding My Voice",
      "pathway": "Persuasive Influence",
      "projectName": "Inspire Your Audience",
-     "time": "5 - 7 minutes"
+     "time": "5 - 7 minutes",
+     "projectNum": "~^L3E"
     },
     {
      "name": "Bayu (Bali T&C)",
@@ -482,14 +462,6 @@
     "time": "20-30 mins",
     "club": "Tung Chung Toastmasters Club"
    }
-  },
-  "want": {
-   "speakers": [
-    {
-     "projectNum": "~^L3E"
-    },
-    {}
-   ]
   }
  },
  {
@@ -630,15 +602,7 @@
     {
      "name": "Bimo",
      "title": "Hold On",
-     "time": "5 - 7 minutes"
-    }
-   ]
-  },
-  "want": {
-   "speakers": [
-    {},
-    {},
-    {
+     "time": "5 - 7 minutes",
      "projectNum": "~^L5E",
      "projectName": "High Performance Leadership"
     }
@@ -765,41 +729,29 @@
     {
      "name": "Lutfi, TM",
      "evaluator": "Erwin Wijaya, TM",
-     "title": "Never Prepared"
-    },
-    {
-     "name": "Nur Ikhwan, TM",
-     "evaluator": "Dian Nafisa, TM",
-     "title": "I Still Recall"
-    },
-    {
-     "name": "Rani Mahdi, TM",
-     "evaluator": "Bima Yudha, TM",
-     "title": "Surprise Talent"
-    },
-    {
-     "name": "Rara, TM",
-     "evaluator": "Mustafa Hadi, TM",
-     "title": "A Small Bother"
-    }
-   ]
-  },
-  "want": {
-   "speakers": [
-    {
+     "title": "Never Prepared",
      "projectNum": "L1P2",
      "projectName": "Writing a Speech with Purpose",
      "time": "5 - 7 minutes"
     },
     {
+     "name": "Nur Ikhwan, TM",
+     "evaluator": "Dian Nafisa, TM",
+     "title": "I Still Recall",
      "projectNum": "L1P3",
      "time": "5 - 7 minutes"
     },
     {
+     "name": "Rani Mahdi, TM",
+     "evaluator": "Bima Yudha, TM",
+     "title": "Surprise Talent",
      "projectNum": "L1P3",
      "time": "5 - 7 minutes"
     },
     {
+     "name": "Rara, TM",
+     "evaluator": "Mustafa Hadi, TM",
+     "title": "A Small Bother",
      "projectNum": "L1P4a",
      "time": "5 - 7 minutes"
     }
@@ -830,7 +782,8 @@
      "title": "Finding My Voice",
      "pathway": "Persuasive Influence",
      "projectName": "Inspire Your Audience",
-     "time": "5 - 7 minutes"
+     "time": "5 - 7 minutes",
+     "projectNum": "~^L3E"
     },
     {
      "name": "Bayu (Bali T&C)",
@@ -848,19 +801,11 @@
     "time": "20-30 mins",
     "club": "Tung Chung Toastmasters Club"
    }
-  },
-  "want": {
-   "speakers": [
-    {
-     "projectNum": "~^L3E"
-    },
-    {}
-   ]
   }
  },
  {
   "file": "90-gap-emoji-header-dash-speakers.txt",
-  "note": "Gap: 📅 ⏰ 📍 lines without labels, and '1. Name - project - \"title\"' speakers with a separate Evaluators list.",
+  "note": "Fixed in v670: 📅 ⏰ 📍 lines without labels, and '1. Name - project - \"title\"' speakers with a separate Evaluators list.",
   "expect": {
    "clubNumber": "",
    "meetingDate": "2026-12-04",
@@ -868,9 +813,7 @@
    "roles": {
     "tom": "Andi Contoh",
     "ge": "Budi Contoh"
-   }
-  },
-  "want": {
+   },
    "startTime": "7:00 PM",
    "venue": "Cafe Contoh, Denpasar",
    "theme": "Brave New Steps",
@@ -890,15 +833,13 @@
  },
  {
   "file": "91-gap-indonesian-labels.txt",
-  "note": "Gap: Indonesian labels (Tanggal, Waktu, Tempat, Tema, Pembicara).",
+  "note": "Fixed in v670: Indonesian labels (Tanggal, Waktu, Tempat, Tema, Pembicara).",
   "expect": {
    "clubNumber": "",
    "roles": {
     "tom": "Andi Contoh",
     "ge": "Budi Contoh"
-   }
-  },
-  "want": {
+   },
    "meetingDate": "2026-12-04",
    "startTime": "7:00 PM",
    "venue": "Cafe Contoh",
@@ -913,31 +854,27 @@
  },
  {
   "file": "92-gap-numeric-date-7pm.txt",
-  "note": "Gap: day-first numeric date (04/12/2026 = 4 December).",
+  "note": "Fixed in v670: day-first numeric date (04/12/2026 = 4 December).",
   "expect": {
    "clubNumber": "",
    "startTime": "7:00 PM",
    "theme": "Brave New Steps",
    "roles": {
     "tom": "Andi Contoh"
-   }
-  },
-  "want": {
+   },
    "meetingDate": "2026-12-04"
   }
  },
  {
   "file": "93-gap-open-speaker-placeholder.txt",
-  "note": "Gap: '(open)' must leave the speaker slot empty, not become a name. TBA, '-' and blank roles stay empty.",
+  "note": "Fixed in v670: '(open)' must leave the speaker slot empty, not become a name. TBA, '-' and blank roles stay empty.",
   "expect": {
    "clubNumber": "",
    "meetingDate": "2026-12-04",
    "startTime": "7:00 PM",
    "roles": {
     "tom": "Andi Contoh"
-   }
-  },
-  "want": {
+   },
    "speakers": [
     {
      "name": "Gita Contoh"
@@ -947,7 +884,7 @@
  },
  {
   "file": "94-gap-dotted-pm-time.txt",
-  "note": "Gap: 'Time: 7.00 PM' (dot) read as 0:00 PM.",
+  "note": "Fixed in v670: 'Time: 7.00 PM' (dot) read as 0:00 PM.",
   "expect": {
    "clubNumber": "",
    "meetingDate": "2026-12-04",
@@ -959,23 +896,19 @@
     {
      "name": "Gita Contoh"
     }
-   ]
-  },
-  "want": {
+   ],
    "startTime": "7:00 PM"
   }
  },
  {
   "file": "95-gap-unknown-club-matched.txt",
-  "note": "Gap: an unknown club must not be matched to a real one (was matched to Empire Toastmasters Club because both end in 'Toastmasters Club').",
+  "note": "Fixed in v670: an unknown club must not be matched to a real one (was matched to Empire Toastmasters Club because both end in 'Toastmasters Club').",
   "expect": {
    "meetingDate": "2026-12-04",
    "startTime": "7:00 PM",
    "roles": {
     "tom": "Andi Contoh"
-   }
-  },
-  "want": {
+   },
    "clubName": "Kenari Toastmasters Club",
    "clubNumber": ""
   }
