@@ -807,6 +807,58 @@
   }
  },
  {
+  "file": "19-btc-theme-explanation-tentative.txt",
+  "note": "Owner's Bali TM roster (13 Nov 2026, filled version), names replaced: theme explanation on its own line, Timer and Registration & Ballot Counter filled, 'Time:' lines per speaker, evaluator marked '(tentative)'.",
+  "expect": {
+   "clubName": "Bali Toastmasters Club",
+   "clubNumber": "00763437",
+   "meetingDate": "2026-11-13",
+   "theme": "~^Surprise Ending",
+   "word": "Unforeseen",
+   "roles": {
+    "tom": "Rina",
+    "ttm": "Bayu (Bali T&C)",
+    "ge": "Sari (MBTC)",
+    "timer": "Maya (MBTC)",
+    "ballotCounter": "Rina",
+    "registration": "Rina"
+   },
+   "speakers": [
+    {
+     "name": "Leo",
+     "evaluator": "Maya (MBTC)",
+     "title": "Finding My Voice",
+     "pathway": "Persuasive Influence",
+     "projectName": "Inspire Your Audience",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Bayu (Bali T&C)",
+     "evaluator": "Rina (tentative)",
+     "title": "It Was Worth Trying",
+     "pathway": "Motivational Strategies",
+     "projectNum": "L1P3",
+     "projectName": "Introduction to Vocal Variety and Body Language",
+     "time": "5 - 7 minutes"
+    }
+   ],
+   "education": {
+    "speaker": "DTM Arjun",
+    "title": "Where Does It Lead?",
+    "time": "20-30 mins",
+    "club": "Tung Chung Toastmasters Club"
+   }
+  },
+  "want": {
+   "speakers": [
+    {
+     "projectNum": "~^L3E"
+    },
+    {}
+   ]
+  }
+ },
+ {
   "file": "90-gap-emoji-header-dash-speakers.txt",
   "note": "Gap: 📅 ⏰ 📍 lines without labels, and '1. Name - project - \"title\"' speakers with a separate Evaluators list.",
   "expect": {
