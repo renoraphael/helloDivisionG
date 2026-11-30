@@ -1,0 +1,9 @@
+Contoh Club
+Date: 4 December 2026
+Time: 7:00 PM
+TOM: Andi Contoh
+GE: TBA
+TTM: -
+Timer:
+Speaker #1 : Gita Contoh
+Speaker #2 : (open)
