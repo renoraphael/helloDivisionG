@@ -1,0 +1,22 @@
+Contoh Club
+Date: 4 December 2026
+Time: 7:00 PM
+Venue: Cafe Contoh
+Theme: Brave New Steps
+
+Roles:
+Toastmaster of the Day: Andi Contoh
+General Evaluator: Budi Contoh
+Table Topics Master: Citra Contoh
+Timer: Dewi Contoh
+
+Speaker 1
+Name: Gita Contoh
+Title: My First Mentor
+Project: Presentation Mastery L2P1 Evaluation and Feedback (5-7 min)
+Evaluator: Indah Contoh
+
+Speaker 2
+Name: Hadi Contoh
+Title: Moving Words
+Evaluator: Joko Contoh

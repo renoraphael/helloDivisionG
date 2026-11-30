@@ -23,6 +23,10 @@ Use project/AI_START_PROMPT.md as the initial message in Claude, Grok, Antigravi
 ## Working locally
 The owner has a separate shared checkout with private-app/v632.html supplied locally and excluded from Git. Local coding tools can use that same folder sequentially. Simultaneous work needs separate working copies and task branches. Do not assume browser-only assistants can edit local files or push commits: connect their own GitHub access or have them return a patch.
 
+## WhatsApp parser tests
+
+Every WhatsApp roster format the owner has given is saved, with made-up names, in deployment/tests/whatsapp/. Run `python3 deployment/tests/whatsapp_parser.py ~/Downloads/HelloDivisionG_vNNN.html` and open the printed page. It runs each roster through the app's real parser. Before releasing a change that touches the Agenda, the parser or project names, it must show 0 failed. Known gaps are listed separately. See deployment/tests/whatsapp/README.md to add a format.
+
 ## Production backup and restore
 
 - Singapore production is **Hello Division G** (`ovmdhkrkogivlvjnbqpj`). The synthetic test project is `oenawxeckerazwhvlpse`. **Hello Division G (Seoul, retired)** (`bhbgusdxqbjwsdlzhurb`) remains paused.

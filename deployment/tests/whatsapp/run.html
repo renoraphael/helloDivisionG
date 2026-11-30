@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp parser tests</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--mut:#5b6474;--line:#d9dee6;--ok:#13743f;--bad:#b3261e;--gap:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e8ebf0;--mut:#9aa3b2;--line:#2c323c;--ok:#5fd394;--bad:#ff8a80;--gap:#f0c060}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 4px}
+#summary{font-weight:700;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.gap{color:var(--gap)}
+pre{white-space:pre-wrap;margin:4px 0;font-size:12px;color:var(--mut)}
+iframe{position:absolute;width:1px;height:1px;opacity:0;border:0}
+</style>
+</head>
+<body>
+<h1>WhatsApp parser tests</h1>
+<div class="small" id="which"></div>
+<div id="summary">Loading the app…</div>
+<table><thead><tr><th>Roster</th><th>Result</th><th>Differences</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+/* Runs every saved roster (rosters/*.txt, all with made-up names) through the real app's
+   agendaMeetingFromWhatsApp (with every layer the app adds) and compares the fields in cases.json.
+   ?app=<file> chooses the app (default app.html). ?snapshot=1 prints current results for writing cases.json.
+   Results: window.__parserResults = {passed, failed, gaps, fixedGaps, done}. */
+const q=new URLSearchParams(location.search);
+const APP=q.get('app')||'app.html';
+document.getElementById('which').textContent='App file: '+APP;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function pick(r){
+ const roles={};for(const [k,v] of Object.entries(r.roles||{}))if(v)roles[k]=v;
+ const sp=(r.speakers||[]).map(s=>{const o={};for(const k of ['name','evaluator','title','pathway','projectNum','projectName','time'])if(s[k])o[k]=s[k];return o;});
+ const ed=r.education?Object.fromEntries(['speaker','title','time','evaluator','club'].filter(k=>r.education[k]).map(k=>[k,r.education[k]])):null;
+ return {clubName:r.clubName||'',clubNumber:r.clubNumber||'',meetingDate:r.meetingDate||'',startTime:r.startTime||'',endTime:r.endTime||'',timezone:r.timezone||'',
+  theme:r.theme||'',word:(r.wordOfDay&&r.wordOfDay.word)||'',venue:r.venue||'',meetingNumber:r.meetingNumber||'',roles,speakers:sp,education:ed};
+}
+function diff(want,got,path='',strict=true){
+ const out=[];
+ if(Array.isArray(want)){
+  if(!Array.isArray(got))return [`${path}: want a list, got ${JSON.stringify(got)}`];
+  if(want.length!==got.length)out.push(`${path}: want ${want.length} items, got ${got.length}`);
+  want.forEach((w,i)=>out.push(...diff(w,got[i],`${path}[${i}]`,strict)));return out;
+ }
+ if(want&&typeof want==='object'){
+  if(!got||typeof got!=='object')return [`${path}: want ${JSON.stringify(want)}, got ${JSON.stringify(got)}`];
+  for(const k of Object.keys(want))out.push(...diff(want[k],got[k],path?path+'.'+k:k,strict));
+  /* roles: an extra filled role is a difference too */
+  if(strict&&path==='roles')for(const k of Object.keys(got))if(!(k in want))out.push(`roles.${k}: not expected, got ${JSON.stringify(got[k])}`);
+  return out;
+ }
+ /* "~pattern" means: matches this regular expression */
+ if(typeof want==='string'&&want.startsWith('~'))return new RegExp(want.slice(1)).test(String(got??''))?[]:[`${path}: want ${want.slice(1)}, got ${JSON.stringify(got)}`];
+ return want===(got??'')?[]:[`${path}: want ${JSON.stringify(want)}, got ${JSON.stringify(got)}`];
+}
+async function run(){
+ const frame=document.createElement('iframe');frame.src=APP;document.body.appendChild(frame);
+ await new Promise((ok,bad)=>{frame.onload=ok;setTimeout(()=>bad(new Error('App did not load')),60000);});
+ const w=frame.contentWindow;
+ for(let i=0;i<120&&typeof w.agendaMeetingFromWhatsApp!=='function';i++)await new Promise(r=>setTimeout(r,250));
+ await new Promise(r=>setTimeout(r,1500)); /* late script layers */
+ /* Test what the parser reads from the roster, not what the app fills in from its club records
+    (officer names, usual venue): those change with club data and would put real names in results. */
+ w.agendaEnrichWithClubDefaults=function(){};
+ const cases=await (await fetch('cases.json',{cache:'no-store'})).json();
+ const res={passed:0,failed:0,gaps:0,fixedGaps:0,failures:[],fixed:[],snapshot:{},done:false};
+ const rows=document.getElementById('rows');
+ for(const c of cases){
+  const text=await (await fetch('rosters/'+c.file,{cache:'no-store'})).text();
+  /* Each roster starts with no club chosen, so one case cannot leak into the next. */
+  const sel=w.document.getElementById('agendaImportClub');if(sel)sel.value='';
+  let got,err='';try{got=pick(w.agendaMeetingFromWhatsApp(text));}catch(e){err=String(e&&e.stack||e);got={};}
+  res.snapshot[c.file]=got;
+  /* expect: must keep working (a difference blocks the release). want: should work but does not yet (known gap). */
+  const d=err?[err]:diff(c.expect||{},got);
+  const g=c.want?diff(c.want,got,'',false):[];
+  let cls,label,shown=d;
+  if(d.length){res.failed++;res.failures.push({file:c.file,differences:d});cls='bad';label='FAILED';}
+  else if(g.length){res.gaps++;cls='gap';label='known gap';shown=g;}
+  else if(c.want){res.fixedGaps++;res.fixed.push(c.file);cls='ok';label='gap now fixed: move "want" into "expect"';}
+  else{res.passed++;cls='ok';label='pass';}
+  rows.insertAdjacentHTML('beforeend',`<tr><td>${esc(c.file)}${c.note?`<pre>${esc(c.note)}</pre>`:''}</td><td class="${cls}">${label}</td><td>${shown.length?`<pre>${esc(shown.join('\n'))}</pre>`:''}</td></tr>`);
+ }
+ res.done=true;window.__parserResults=res;
+ document.getElementById('summary').innerHTML=`<span class="${res.failed?'bad':'ok'}">${res.failed?'FAILED':'All saved formats pass'}</span> · ${res.passed} pass · ${res.failed} failed · ${res.gaps} known gaps${res.fixedGaps?` · ${res.fixedGaps} gaps now fixed`:''}`;
+ if(q.get('snapshot'))document.body.insertAdjacentHTML('beforeend',`<h1>Snapshot</h1><pre>${esc(JSON.stringify(res.snapshot,null,1))}</pre>`);
+}
+run().catch(e=>{document.getElementById('summary').innerHTML=`<span class="bad">${esc(e.message)}</span>`;window.__parserResults={done:true,error:String(e)};});
+</script>
+</body>
+</html>

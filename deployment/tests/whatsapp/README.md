@@ -1,0 +1,32 @@
+# WhatsApp parser tests
+
+The Agenda's WhatsApp parser is the original `agendaMeetingFromWhatsApp` plus about ten layers added in later versions (education sessions, series, projects and electives, the Surabaya roster, theme descriptions). A change for one roster format can break another. These tests keep every format the owner has given working.
+
+## Run
+
+```bash
+python3 deployment/tests/whatsapp_parser.py ~/Downloads/HelloDivisionG_vNNN.html
+```
+
+Open the printed address. Each roster shows one of these results:
+- **pass:** it reads as expected.
+- **known gap:** something it should read but doesn't yet. That's listed, not a failure.
+- **FAILED:** something that used to work broke. Don't release until it's fixed.
+- **gap now fixed:** move that case's `want` fields into `expect`.
+
+The page tests what the parser reads from the roster. It turns off the app's fill-in from club records (officer names, usual venue), and starts each roster with no club selected.
+
+## Before every app release that touches the Agenda, the parser or project names
+
+Run it on the new offline file. It must show "All saved formats pass" (0 failed).
+
+## Adding a format
+
+1. Save the roster as `rosters/NN-short-name.txt`, exactly as pasted (keep emoji, `*`, `_` and WhatsApp's invisible characters), with **every person's name replaced by a made-up one**. Also replace speech titles and theme text. Club names are public and stay, because some layers only run for a named club.
+2. Add a case to `cases.json`:
+   - `expect`: the fields that must stay correct;
+   - `want`: fields that should work but don't yet;
+   - `note`: where the format came from.
+3. Fields: `clubName`, `clubNumber`, `meetingDate`, `startTime`, `endTime`, `timezone`, `theme`, `word`, `venue`, `meetingNumber`, `roles` (the filled roles; under `expect` an extra filled role is a difference), `speakers` (`name`, `evaluator`, `title`, `pathway`, `projectNum`, `projectName`, `time`), `education` (`speaker`, `title`, `time`, `evaluator`, `club`). A value starting with `~` is a regular expression.
+
+Never save a real roster in the repository (project/DISTRICT_PLAN.md rule 8).
