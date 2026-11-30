@@ -2,6 +2,10 @@
 
 The Agenda's WhatsApp parser is the original `agendaMeetingFromWhatsApp` plus about ten layers added in later versions (education sessions, series, projects and electives, the Surabaya roster, theme descriptions). A change for one roster format can break another. These tests keep every format the owner has given working.
 
+## Release history
+
+- v670 (30 November 2026, live in Singapore, owner approved): parser fixes in deployment/app-patches/v670/parser-fixes.js. All 25 saved rosters pass; v669 fails 16 of them. Rollback: make v669 current again (its files and policies remain).
+
 ## Run
 
 ```bash
