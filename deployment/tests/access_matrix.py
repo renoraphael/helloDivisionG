@@ -299,7 +299,7 @@ check('the Alignment Chair can approve next year\'s alignment', s == 200 and n =
 
 # ---------------------------------------------------------------- 006 error reports
 report = {'p_release': 'v645-community', 'p_page': '/ballot.html#vote=11111111-2222-4333-8444-555555555555',
-          'p_message': 'TypeError: cannot read name of hdg-member@example.com, member 12345678, +62 812 3456 7890',
+          'p_message': 'TypeError: fictional name Ada Test, address 42 Fictional Lane, hdg-member@example.com',
           'p_stack': 'at render (app.html:120:7)', 'p_browser': 'Test browser'}
 s1, _ = rpc('hdg_report_error', None, report)
 s2, _ = rpc('hdg_report_error', T['member'], dict(report, p_stack='at render (app.html:121:9)'))
@@ -307,15 +307,19 @@ check('anyone, even signed out, can send an error report', s1 in (200, 204) and 
 s, reps = rpc('hdg_error_reports', T['admin'], {})
 rep = reps[0] if isinstance(reps, list) and len(reps) == 1 else {}
 check('the same error is grouped into one report with a count', rep.get('times') == 2, str(reps)[:160])
-text = ' '.join(str(rep.get(k)) for k in ('page', 'message', 'stack'))
-check('error reports carry no emails, member IDs, phone numbers or ballot links',
-      '@' not in text and '12345678' not in text and '3456' not in text and 'vote=' not in text and '1111' not in text, text[:200])
+check('legacy diagnostics keep only a fixed category and no free text',
+      rep.get('fingerprint') == 'legacy_error' and rep.get('message') == 'Legacy client error'
+      and all(rep.get(k) is None for k in ('release','page','stack','browser','resolved_in'))
+      and rep.get('signed_in') is False)
 for r in ('officer', 'member', 'am', 'signed_out'):
     s, body = rpc('hdg_error_reports', T[r], {})
     check(f'{r} cannot read error reports', s != 200, str(s))
-s, _ = rpc('hdg_resolve_error', T['admin'], {'p_fingerprint': rep.get('fingerprint'), 'p_release': 'v646'})
+s, _ = rpc('hdg_resolve_error', T['admin'], {'p_fingerprint': rep.get('fingerprint'), 'p_release': 'Fictional private resolution note'})
 s, reps = rpc('hdg_error_reports', T['admin'], {})
 check('a resolved error leaves the open list', s == 200 and reps == [], str(reps)[:80])
+s, closed_reports = rpc('hdg_error_reports', T['admin'], {'p_include_resolved': True})
+check('resolve keeps no caller-supplied text', s == 200 and bool(closed_reports)
+      and closed_reports[0]['resolved_in'] is None)
 rpc('hdg_report_error', None, report)
 s, reps = rpc('hdg_error_reports', T['admin'], {})
 check('a resolved error that happens again reopens', isinstance(reps, list) and len(reps) == 1 and reps[0]['times'] == 3, str(reps)[:80])
