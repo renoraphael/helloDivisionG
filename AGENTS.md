@@ -32,4 +32,5 @@ Save District 87 club exports in `local-data/imports/clubs/` as `district87-club
 - Use synthetic records for tests. Never put live member data into test fixtures or public logs.
 - A GitHub commit does not update the protected v632 asset. Follow project/DEPLOYMENT.md and keep source and deployed versions identifiable.
 - Database changes require an appropriate test and access review. Do not weaken approval policies to make a failing client work.
+- **WhatsApp parser:** before releasing any app change that touches the Agenda, the WhatsApp parser or project names, run `python3 deployment/tests/whatsapp_parser.py <offline app file>` and open the printed page. It must show 0 failed. Every roster format the owner has given is saved in deployment/tests/whatsapp/ with made-up names; never drop or rewrite one to make a change pass. Add each new format the owner gives (names replaced) before changing the parser for it.
 - Confirm the public bundle contains no private data before publishing. Never put server/secret keys in client code.
