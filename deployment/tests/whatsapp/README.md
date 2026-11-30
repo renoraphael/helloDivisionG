@@ -14,7 +14,7 @@ Open the printed address. Each roster shows one of these results:
 - **FAILED:** something that used to work broke. Don't release until it's fixed.
 - **gap now fixed:** move that case's `want` fields into `expect`.
 
-The page tests what the parser reads from the roster. It turns off the app's fill-in from club records (officer names, usual venue), and starts each roster with no club selected.
+The page tests what the parser reads from the roster. It turns off two lookups that depend on the app's data, so results don't change when that data does, and contain no real names: the fill-in from club records (officer names, usual venue), and member-list matching, which swaps a name for the matched member's preferred name. Each roster also starts with no club selected.
 
 ## Before every app release that touches the Agenda, the parser or project names
 

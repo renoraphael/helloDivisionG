@@ -10,7 +10,7 @@
    "roles": {
     "tom": "Rina",
     "ttm": "Bayu (Bali T&C)",
-    "ge": "Sari"
+    "ge": "Sari (MBTC)"
    },
    "speakers": [
     {
@@ -92,7 +92,7 @@
  },
  {
   "file": "03-magical-bali-tm-pairs.txt",
-  "note": "Owner's roster format (20 Nov 2026), names replaced. Emoji header, TM-prefixed roles, 'TM …' placeholders, 'TM X / TM Y' pairs with WhatsApp's invisible characters, typos (Tittle, Motivation Strategies).",
+  "note": "Owner's roster format (20 Nov 2026, first version), names replaced. Emoji header, TM-prefixed roles, 'TM …' placeholders, 'TM X / TM Y' pairs with WhatsApp's invisible characters, typos (Tittle, Motivation Strategies).",
   "expect": {
    "clubName": "Magical-Bali",
    "meetingDate": "2026-11-20",
@@ -103,7 +103,7 @@
    "word": "Laugh",
    "roles": {
     "saa": "Edo, TM",
-    "tom": "~^Hendra",
+    "tom": "Hendra, TM",
     "ttm": "Doni, TM",
     "ge": "Erna Susanti, TM",
     "ahCounter": "Sinta, TM",
@@ -137,11 +137,6 @@
      "time": "5 - 7 minutes"
     }
    ]
-  },
-  "want": {
-   "roles": {
-    "tom": "Hendra, TM"
-   }
   }
  },
  {
@@ -313,6 +308,500 @@
     {
      "name": "Gita Contoh",
      "evaluator": "Indah Contoh"
+    }
+   ]
+  }
+ },
+ {
+  "file": "09-stc-roster-with-split-details.txt",
+  "note": "Owner's Surabaya roster (4 Nov 2026) plus the three separate speaker-detail messages pasted after it ('Speaker 1: Name, TM' / 'Pathway:' / 'Level / Project:  1 / 1 - Ice Breaker' / 'Duration:' / 'Evaluator 1 :'), names replaced.",
+  "expect": {
+   "clubName": "Surabaya Toastmasters Club",
+   "clubNumber": "00692744",
+   "meetingDate": "2026-11-04",
+   "startTime": "7:00 PM",
+   "endTime": "9:00 PM",
+   "timezone": "WIB",
+   "theme": "~^OUTSIDE THE BUBBLE",
+   "word": "Open-minded",
+   "venue": "Mahameru Restaurant",
+   "roles": {
+    "tom": "Aldi Rahman Hidayat, TM",
+    "ttm": "Clara Ayu Siregar",
+    "ge": "Ari Wibisono, TM (Malang TMC)",
+    "grammarian": "Felix Yohan Kusuma, TM",
+    "ahCounter": "Yosef Hendra Halim, TM",
+    "timer": "Kelvin Hartono, TM",
+    "tableTopicsEvaluator": "Nia Kartika, TM",
+    "zoomMaster": "Citra"
+   },
+   "speakers": [
+    {
+     "name": "Alya Nur Hakim, TM",
+     "evaluator": "Bagas Adi, TM (Magical Bali TMC)",
+     "title": "Back On My Feet",
+     "pathway": "Visionary Communication",
+     "projectNum": "L1P1",
+     "projectName": "Ice Breaker",
+     "time": "4 - 6 minutes"
+    },
+    {
+     "name": "Tasya Putri Wijaya, TM",
+     "evaluator": "Nadia",
+     "title": "Another View",
+     "pathway": "Visionary Communication",
+     "projectNum": "L2P1",
+     "projectName": "Understanding Your Leadership Style",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Dina Lestari Putri, TM",
+     "evaluator": "Monica Tan, DTM (Jakarta TMC)",
+     "title": "\"Plan for the Worst\"",
+     "pathway": "Presentation Mastery",
+     "projectNum": "L2P2",
+     "projectName": "Effective Body Language",
+     "time": "5 - 7 minutes"
+    }
+   ]
+  }
+ },
+ {
+  "file": "10-stc-roster-only.txt",
+  "note": "Owner's Surabaya roster (4 Nov 2026) on its own, before the detail messages; three speaker/evaluator pairs, a guest GE with '@TM' mention, a TTM without TM.",
+  "expect": {
+   "clubName": "Surabaya Toastmasters Club",
+   "clubNumber": "00692744",
+   "meetingDate": "2026-11-04",
+   "startTime": "7:00 PM",
+   "endTime": "9:00 PM",
+   "timezone": "WIB",
+   "theme": "~^OUTSIDE THE BUBBLE",
+   "word": "Open-minded",
+   "venue": "Mahameru Restaurant",
+   "roles": {
+    "tom": "Aldi Rahman Hidayat, TM",
+    "ttm": "Clara Ayu Siregar",
+    "ge": "Ari Wibisono, TM (Malang TMC)",
+    "grammarian": "Felix Yohan Kusuma, TM",
+    "ahCounter": "Yosef Hendra Halim, TM",
+    "timer": "Kelvin Hartono, TM",
+    "tableTopicsEvaluator": "Nia Kartika, TM",
+    "zoomMaster": "Citra"
+   },
+   "speakers": [
+    {
+     "name": "Alya Nur Hakim, TM",
+     "evaluator": "Bagas Adi, TM (Magical Bali TMC)"
+    },
+    {
+     "name": "Tasya Putri Wijaya, TM",
+     "evaluator": "Nadia"
+    },
+    {
+     "name": "Dina Lestari Putri, TM",
+     "evaluator": "Monica Tan, DTM (Jakarta TMC)"
+    }
+   ]
+  }
+ },
+ {
+  "file": "11-btc-workshop-session.txt",
+  "note": "Owner's Bali TM roster (27 Nov 2026), names replaced: 'Workshop Session: Name - Title' line, project written as 'Path | Project | L1P4 part 2', combined Registration & Ballot Counter.",
+  "expect": {
+   "clubName": "Bali Toastmasters Club",
+   "clubNumber": "00763437",
+   "meetingDate": "2026-11-27",
+   "theme": "Kind Words",
+   "word": "Affection",
+   "roles": {
+    "tom": "Dodi",
+    "ttm": "Yanti",
+    "ge": "Bimo (BSC)",
+    "timer": "Hesti",
+    "ballotCounter": "Dodi",
+    "registration": "Dodi"
+   },
+   "speakers": [
+    {
+     "name": "Aldo",
+     "evaluator": "Sari (MBTC)",
+     "title": "Paths Not Taken",
+     "pathway": "Presentation Mastery",
+     "time": "5 - 7 minutes"
+    }
+   ]
+  },
+  "want": {
+   "education": {
+    "speaker": "Rina",
+    "title": "~^Gratitude"
+   },
+   "speakers": [
+    {
+     "projectNum": "L1P4b",
+     "projectName": "~^Evaluation and Feedback"
+    }
+   ]
+  }
+ },
+ {
+  "file": "12-btc-edu-session-empty-title.txt",
+  "note": "Owner's Bali TM roster (13 Nov 2026) as sent later: the education session has an empty Title line.",
+  "expect": {
+   "clubName": "Bali Toastmasters Club",
+   "clubNumber": "00763437",
+   "meetingDate": "2026-11-13",
+   "theme": "Surprise Ending",
+   "word": "Unforeseen",
+   "roles": {
+    "tom": "Rina",
+    "ttm": "Bayu (Bali T&C)",
+    "ge": "Sari (MBTC)"
+   },
+   "speakers": [
+    {
+     "name": "Leo",
+     "evaluator": "Maya (MBTC)",
+     "title": "Finding My Voice",
+     "pathway": "Persuasive Influence",
+     "projectName": "Inspire Your Audience",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Bayu (Bali T&C)",
+     "title": "It Was Worth Trying",
+     "pathway": "Motivational Strategies",
+     "projectNum": "L1P3",
+     "projectName": "Introduction to Vocal Variety and Body Language",
+     "time": "5 - 7 minutes"
+    }
+   ],
+   "education": {
+    "speaker": "DTM Arjun",
+    "time": "20-30 mins",
+    "club": "Tung Chung Toastmasters Club"
+   }
+  },
+  "want": {
+   "speakers": [
+    {
+     "projectNum": "~^L3E"
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "file": "13-magical-bali-l3-elective-dash.txt",
+  "note": "Owner's Magical-Bali roster with 'Level/Project: L3 elective - Effective Body Language' (should be a Level 3 elective), names replaced.",
+  "expect": {
+   "clubName": "Magical-Bali",
+   "clubNumber": "01505268",
+   "meetingDate": "2026-11-20",
+   "startTime": "7:00 PM",
+   "endTime": "9:00 PM",
+   "timezone": "WITA",
+   "theme": "Spontanious Energy",
+   "word": "Laugh",
+   "venue": "Senjadibali Sanur",
+   "roles": {
+    "saa": "Edo, TM",
+    "tom": "Hendra, TM",
+    "ttm": "Doni, TM",
+    "ge": "Erna Susanti, TM",
+    "ahCounter": "Sinta, TM",
+    "timer": "Bayu, TM"
+   },
+   "speakers": [
+    {
+     "name": "Johan, TM",
+     "evaluator": "Mona, TM (Metropolitan)",
+     "title": "Rising Together",
+     "pathway": "Motivational Strategies",
+     "projectNum": "L3E",
+     "projectName": "Effective Body Language",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Desi, TM",
+     "evaluator": "Putu Yogi, TM",
+     "title": "A Small Daily Light",
+     "pathway": "Motivational Strategies",
+     "projectNum": "L2P1",
+     "projectName": "Understanding Your Communication Style",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Mika, TM",
+     "evaluator": "Agus, TM (Btnc)",
+     "title": "My Aunt Was Right: Growing Up Is Hard",
+     "pathway": "Visionary Communication",
+     "projectNum": "L4P2",
+     "time": "5 - 7 minutes"
+    }
+   ]
+  }
+ },
+ {
+  "file": "14-magical-bali-reordered-tm-placeholder.txt",
+  "note": "Owner's Magical-Bali roster, second version: speakers reordered, 'TM Name / TM..' (evaluator still open), no chat text before the header.",
+  "expect": {
+   "clubName": "Magical-Bali",
+   "clubNumber": "01505268",
+   "meetingDate": "2026-11-20",
+   "startTime": "7:00 PM",
+   "endTime": "9:00 PM",
+   "timezone": "WITA",
+   "theme": "Spontanious Energy",
+   "word": "Laugh",
+   "venue": "Senjadibali Sanur",
+   "roles": {
+    "saa": "Edo, TM",
+    "tom": "Hendra, TM",
+    "ttm": "Doni, TM",
+    "ge": "Marisa Rusdi, TM",
+    "ahCounter": "Sinta, TM",
+    "timer": "Bayu, TM"
+   },
+   "speakers": [
+    {
+     "name": "Johan, TM",
+     "evaluator": "Mona, TM (Metropolitan)",
+     "title": "Rising Together",
+     "pathway": "Motivational Strategies",
+     "projectNum": "L3E",
+     "projectName": "Effective Body Language",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Mika, TM",
+     "evaluator": "Agus, TM (Btnc)",
+     "title": "My Aunt Was Right: Growing Up Is Hard",
+     "pathway": "Visionary Communication",
+     "projectNum": "L4P2",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Desi, TM",
+     "title": "A Small Daily Light",
+     "pathway": "Motivational Strategies",
+     "projectNum": "L2P1",
+     "projectName": "Understanding Your Communication Style",
+     "time": "5 - 7 minutes"
+    }
+   ]
+  }
+ },
+ {
+  "file": "15-bali-speakers-roster-filled.txt",
+  "note": "Owner's Bali Speakers Club roster (24 Nov 2026), names replaced: 'Toastmaster (TOM):', 'Topicsmaster :', 'Ballot + Operator :', empty roles, 'Speaker 1 : Name', projects 'L1P3 Body Language & VOCAL Variety', 'L1P4 ... (2nd speech)', 'L5PE High Performance Leadership'.",
+  "expect": {
+   "clubName": "Bali Speakers Club",
+   "clubNumber": "28680376",
+   "meetingDate": "2026-11-24",
+   "theme": "WHEN COFFEE MEETS DEADLINES",
+   "word": "ALERT",
+   "roles": {
+    "president": "Nadine",
+    "tom": "BIMO",
+    "ttm": "Santi",
+    "ge": "Rina",
+    "ahCounter": "OKTA",
+    "ballotCounter": "Bima"
+   },
+   "speakers": [
+    {
+     "name": "Sandi",
+     "evaluator": "Nadine",
+     "title": "Someday i will see it",
+     "projectNum": "L1P3",
+     "projectName": "Introduction to Vocal Variety and Body Language",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Elsa",
+     "evaluator": "Bima",
+     "title": "The Joy of Wondering",
+     "projectNum": "L1P4b",
+     "projectName": "Evaluation and Feedback (2nd speech)",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Bimo",
+     "title": "Hold On",
+     "time": "5 - 7 minutes"
+    }
+   ]
+  },
+  "want": {
+   "speakers": [
+    {},
+    {},
+    {
+     "projectNum": "~^L5E",
+     "projectName": "High Performance Leadership"
+    }
+   ]
+  }
+ },
+ {
+  "file": "16-bali-speakers-roster-empty-details.txt",
+  "note": "Owner's Bali Speakers Club roster (10 Nov 2026), names replaced: four speakers with empty Title/Project/Time, evaluators like 'Kelvin MBTC' and 'Dodi (BTC)', italic question under the theme.",
+  "expect": {
+   "clubName": "Bali Speakers Club",
+   "clubNumber": "28680376",
+   "meetingDate": "2026-11-10",
+   "theme": "~^ONE DAY AS A MAYOR",
+   "word": "Authority",
+   "roles": {
+    "president": "Nadine",
+    "tom": "Momo",
+    "ttm": "Bimo (L3PE Active Listening)",
+    "ge": "Beni (Bhinneka Online)",
+    "timer": "Fina",
+    "ballotCounter": "Bima"
+   },
+   "speakers": [
+    {
+     "name": "Sheila"
+    },
+    {
+     "name": "Evi",
+     "evaluator": "Dodi (BTC)"
+    },
+    {
+     "name": "Okta",
+     "evaluator": "Bimo"
+    },
+    {
+     "name": "Nadine",
+     "evaluator": "Kelvin MBTC"
+    }
+   ]
+  }
+ },
+ {
+  "file": "17-makassar-official-bullets.txt",
+  "note": "Owner's Makassar roster (14 Oct 2026), names replaced: '12th Official Meeting', Day/Date, 19.00 - 21.00, Venue, Gmeet Link, bulleted '•⁠ Project: 01 - Ice Breaking (4 - 6 Minutes)' lines with WhatsApp's invisible characters, Grace Period.",
+  "expect": {
+   "clubName": "Makassar Toastmasters Club",
+   "clubNumber": "28680580",
+   "meetingDate": "2026-10-14",
+   "startTime": "7:00 PM",
+   "endTime": "9:00 PM",
+   "timezone": "WITA",
+   "theme": "The Improvisation Garden",
+   "word": "Spur",
+   "venue": "Catur Cafe Toddopuli",
+   "meetingNumber": "12",
+   "roles": {
+    "tom": "Lutfi, TM",
+    "ttm": "Rizal Saputra, TM",
+    "ge": "Mustafa Hadi, DTM",
+    "grammarian": "Anna, TM",
+    "ahCounter": "Ikhwan, TM",
+    "timer": "Astri, TM"
+   },
+   "speakers": [
+    {
+     "name": "Wulan Sari Dewanti",
+     "evaluator": "Arif Baskara, TM",
+     "title": "Stream of Days",
+     "projectNum": "L1P1",
+     "projectName": "Ice Breaker",
+     "time": "4 - 6 minutes"
+    },
+    {
+     "name": "Selvi Rombe, TM",
+     "evaluator": "Marvin Tjoa, TM",
+     "title": "Lessons of the Field",
+     "projectNum": "L1P2",
+     "projectName": "Writing a Speech with Purpose",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Jefri Kusnadi, TM",
+     "evaluator": "Adrian, TM",
+     "title": "TUTORIAL 'SABAR'",
+     "projectNum": "L1P3",
+     "projectName": "Introduction to Vocal Variety and Body Language",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "name": "Ahmad Fauzan, TM",
+     "evaluator": "Bima Yudha, TM",
+     "title": "The Quiet Fear",
+     "projectNum": "L1P4a",
+     "projectName": "Evaluation and Feedback (1st speech)",
+     "time": "5 - 7 minutes"
+    }
+   ]
+  }
+ },
+ {
+  "file": "18-makassar-greeting-meet-link.txt",
+  "note": "Owner's Makassar roster (16 Sep 2026), names and Meet link replaced: greeting line first, '*Meeting Theme:*' with the label in bold, projects written '02 - Speech with Purpose (5-7 Min.)'.",
+  "expect": {
+   "clubName": "Makassar Toastmasters Club",
+   "clubNumber": "28680580",
+   "meetingDate": "2026-09-16",
+   "startTime": "7:00 PM",
+   "endTime": "9:00 PM",
+   "timezone": "WITA",
+   "theme": "Until We Meet Again",
+   "word": "Treasure",
+   "venue": "Catur Cafe Toddopuli",
+   "meetingNumber": "9",
+   "roles": {
+    "tom": "Anna, TM",
+    "ttm": "Selvi, TM",
+    "ge": "Ridwan Malik, TM",
+    "grammarian": "Ahmad, TM",
+    "ahCounter": "Astri, TM",
+    "timer": "Prita, TM"
+   },
+   "speakers": [
+    {
+     "name": "Lutfi, TM",
+     "evaluator": "Erwin Wijaya, TM",
+     "title": "Never Prepared"
+    },
+    {
+     "name": "Nur Ikhwan, TM",
+     "evaluator": "Dian Nafisa, TM",
+     "title": "I Still Recall"
+    },
+    {
+     "name": "Rani Mahdi, TM",
+     "evaluator": "Bima Yudha, TM",
+     "title": "Surprise Talent"
+    },
+    {
+     "name": "Rara, TM",
+     "evaluator": "Mustafa Hadi, TM",
+     "title": "A Small Bother"
+    }
+   ]
+  },
+  "want": {
+   "speakers": [
+    {
+     "projectNum": "L1P2",
+     "projectName": "Writing a Speech with Purpose",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "projectNum": "L1P3",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "projectNum": "L1P3",
+     "time": "5 - 7 minutes"
+    },
+    {
+     "projectNum": "L1P4a",
+     "time": "5 - 7 minutes"
     }
    ]
   }

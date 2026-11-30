@@ -65,6 +65,9 @@ async function run(){
  /* Test what the parser reads from the roster, not what the app fills in from its club records
     (officer names, usual venue): those change with club data and would put real names in results. */
  w.agendaEnrichWithClubDefaults=function(){};
+ /* Likewise no member-list matching: a name that matches a real member is replaced by that member's preferred name,
+    so results would depend on the member list. */
+ w.resolveMemberIdentity=function(){return null;};
  const cases=await (await fetch('cases.json',{cache:'no-store'})).json();
  const res={passed:0,failed:0,gaps:0,fixedGaps:0,failures:[],fixed:[],snapshot:{},done:false};
  const rows=document.getElementById('rows');
