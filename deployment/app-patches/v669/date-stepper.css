@@ -1,0 +1,28 @@
+#igScheduleDate.v669-hidden{display:none!important}
+.v669-date{display:grid;gap:6px;--v669-bg:rgba(0,0,0,.18);--v669-line:rgba(255,255,255,.25);--v669-fg:inherit;--v669-radius:12px;--v669-acc:#d9a844;--v669-accfg:#092d56}
+.v669-step{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;border:1px solid var(--v669-line);border-radius:var(--v669-radius);background:var(--v669-bg);overflow:hidden}
+.v669-step button{min-height:42px;padding:0;border:0;background:transparent;color:var(--v669-fg);font:inherit;cursor:pointer}
+.v669-arrow{font-size:20px!important;line-height:1;font-weight:700}
+.v669-arrow:hover,.v669-label:hover{background:rgba(255,255,255,.08)!important}
+.v669-label{font-size:15px!important;font-weight:700;border-left:1px solid var(--v669-line)!important;border-right:1px solid var(--v669-line)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.v669-quick{display:flex;flex-wrap:wrap;gap:5px}
+.v669-quick button{flex:none;min-height:28px;padding:0 10px;border:1px solid var(--v669-line);border-radius:999px;background:transparent;color:var(--v669-fg);font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;opacity:.9}
+.v669-quick button.on{background:var(--v669-acc);border-color:var(--v669-acc);color:var(--v669-accfg);opacity:1}
+.v669-grid{border:1px solid var(--v669-line);border-radius:var(--v669-radius);background:var(--v669-bg);padding:10px;backdrop-filter:blur(8px)}
+.v669-gridhead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-bottom:6px;color:var(--v669-fg)}
+.v669-gridhead button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--v669-fg);font-size:22px;cursor:pointer}
+.v669-gridhead button:hover{background:rgba(255,255,255,.08)}
+.v669-gridhead strong{font-size:15px}
+.v669-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.v669-days span{font-size:11px;font-weight:800;text-align:center;opacity:.65;padding:4px 0;color:var(--v669-fg)}
+.v669-days button,.v669-months button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--v669-fg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.v669-days button:hover,.v669-months button:hover{background:rgba(255,255,255,.1)}
+.v669-days button.out{opacity:.4}
+.v669-days button.now,.v669-months button.now{box-shadow:inset 0 0 0 1px var(--v669-line)}
+.v669-days button.on,.v669-months button.on{background:var(--v669-acc);color:var(--v669-accfg);opacity:1}
+.v669-days.weeks button.on{border-radius:0}
+.v669-days.weeks button.on:nth-child(7n+1){border-radius:10px 0 0 10px}
+.v669-days.weeks button.on:nth-child(7n){border-radius:0 10px 10px 0}
+.v669-months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.v669-months button{min-height:46px}
+@media(max-width:700px){.v669-field{grid-column:1/-1!important}.v669-quick button{min-height:32px}}
