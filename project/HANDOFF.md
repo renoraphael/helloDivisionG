@@ -22,9 +22,9 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 
 ## Short ballot codes (30 November 2026)
 
-- Migration 026 is staged in synthetic Singapore `oenawxeckerazwhvlpse`. `hdg_open_ballot_by_code(p_code text)` anonymously returns only `{token, title, choices}` or null. Voters keep using the same token-based cast RPC and anonymous voter ID. Counter state exposes the five-character code as top-level `code`. The code below the QR is only shown for an open ballot.
+- Migration 026 was applied to Singapore production on 30 November 2026 after synthetic verification and owner approval. `hdg_open_ballot_by_code(p_code text)` anonymously returns only `{token, title, choices}` or null. Voters keep using the same token-based cast RPC and anonymous voter ID. Counter state exposes the five-character code as top-level `code`. The code below the QR is only shown for an open ballot.
 - The standalone web link and code form share the offline vote queue. The iPhone source has a Type the code field beside the link field and the QR screen displays the code. The Xcode iOS Simulator build succeeded. 411/411 synthetic access checks passed, and WebKit verified the code form, offline retry and QR display at mobile and desktop widths. The protected Leader build is v671, built from the released v670 parser build (SHA-256 `facc894af7985d157d7660486979bf6d85d824c488ae33dafbef6b6f771e0620`). The Member channel remains on v670.
-- Lookup is capped at 30 well-formed requests per bucket and 600 total per fixed minute. Details, return shape and rollback are in deployment/schema/README.md. The owner approved the web release. Production activation is recorded separately.
+- Lookup is capped at 30 well-formed requests per bucket and 600 total per fixed minute. Details, return shape and rollback are in deployment/schema/README.md. The rolled-back production rehearsal confirmed unchanged existing permissions, with anonymous access added only for lookup. The private v671 HTML and gzip objects passed hash and account-scope checks, and v671 became current for Leaders on 30 November 2026. Roll back the Leader channel to v670 using the existing release control if needed.
 
 ## Verified Supabase environments
 
