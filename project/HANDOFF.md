@@ -14,12 +14,12 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 - An existing draft PR on setup/central-database-plan holds backend/iPhone setup and earlier integration notes. Check actual status before reusing it.
 - The generated private-app/v632.html is ignored by Git.
 
-## v672 official Pathways badges (1 December 2026), BUILT, OWNER APPROVED, WAITING FOR UPLOAD
+## v672 official Pathways badges (1 December 2026), ACTIVE IN SINGAPORE
 - Owner approved the release ("Yes, release v671", 1 Dec 2026; renumbered v672 because the short-ballot Leader build already took v671). Branch feat/pathway-badges-v672, from main 2cbb12d.
 - Owner supplied the 13 official badge SVGs (6 current, 5 legacy, 2 vintage). Canonical copy: docs/pathways/<slug>.svg plus docs/pathways/pathways.json (pathway, category, file), published with Pages; the iPhone app bundles the same files.
 - The desktop held badges in two tables: the frozen PATHWAY_BADGE_URIS and a later layer's CUSTOM_PATH_BADGES (PNG crops), which pathwayBadgeURI checks first. deployment/app-patches/make_v672.py builds offline v672 from v670 (SHA 577720c1…) replacing both with the official SVGs; result be42e540…. build_member_v632.py accepts it; build_connected_app.py treats v672/v672-community like v671-community (hosted-ballot.js with the short codes).
 - Hosted files (private-app/, never commit): v672-community.html 72a03af9…, .gz 7a09a271…; v672-member.html 8b2d6aa2…, .gz afb0c90a…. Build check: a rebuild of v671-community from this branch matches the live v671 (facc894a…), and v672-community equals it except the badge tables and version label. Offline v672: 13/13 badges are the official SVGs, WhatsApp parser 25 pass, 0 failed.
-- Release order (production `ovmdhkrkogivlvjnbqpj`): 1) upload the four private-app/v672-* objects to bucket hdg-private-app and verify by download (hashes above); 2) apply deployment/storage-policy-v672.sql; 3) hdg_add_release + hdg_set_release for community and member (v672-community.html, v672-member.html); 4) check a real leader and a real member each read only their own file, list meetings, and a leader still sees the short ballot code; 5) only then merge this branch to main (docs/cloud-sync.js falls back to v672 files). Rollback: make v671 current for community and v670 for member.
+- Production release: verified all four uploads by download and SHA-256, applied storage-policy-v672.sql, and activated v672 for community and member through the existing release functions. The permission rehearsal added only four scoped storage policies. Real leader and member account scopes each read only their own v672 HTML and gzip and could call the meetings list. Anonymous and unapproved scopes could not read v672. Synthetic access checks passed 411/411. The exact hosted ballot script embedded in v672 showed the short code below the QR and retried offline votes in desktop and mobile WebKit. There was no existing production ballot with a short code to inspect during the release. Rollback: set community to v671 and member to v670.
 
 ## v669 IG Schedule post setup redesign and date control (30 November 2026), LIVE
 - Owner said "You release it" on 30 Nov 2026. Built from the same code as main (build check: a rebuild of v666 from 4ee5313 matched the released v666 exactly). v669 leader/member files and .gz uploaded to Singapore `ovmdhkrkogivlvjnbqpj` and verified by download; storage-policy-v669.sql applied; hdg_releases current = v669 (community e9680234…, member 3eafcbab…). Real leader and member accounts each read only their own file and can list meetings. Rollback: make v666 current again (its files and policies remain).
@@ -35,7 +35,7 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 
 ## Verified Supabase environments
 
-- **Singapore production** `ovmdhkrkogivlvjnbqpj` (`ap-southeast-1`) serves v666 and is named **Hello Division G**. The owner approved the display name change on 28 November 2026.
+- **Singapore production** `ovmdhkrkogivlvjnbqpj` (`ap-southeast-1`) serves v672 on both web channels and is named **Hello Division G**. The owner approved the display name change on 28 November 2026.
 - **Singapore synthetic test** `oenawxeckerazwhvlpse` (`ap-southeast-1`) is **Hello Division G Synthetic Test**.
 - **Paused Seoul fallback** `bhbgusdxqbjwsdlzhurb` (`ap-northeast-2`) is **Hello Division G (Seoul, retired)**. The project remains paused.
 
