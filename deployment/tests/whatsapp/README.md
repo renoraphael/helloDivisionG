@@ -4,6 +4,7 @@ The Agenda's WhatsApp parser is the original `agendaMeetingFromWhatsApp` plus ab
 
 ## Release history
 
+- v672 (1 December 2026, built, waiting for upload): official Pathways badges only; all 25 saved rosters pass.
 - v670 (30 November 2026, live in Singapore, owner approved): parser fixes in deployment/app-patches/v670/parser-fixes.js. All 25 saved rosters pass; v669 fails 16 of them. Rollback: make v669 current again (its files and policies remain).
 
 ## Run

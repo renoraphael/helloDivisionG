@@ -1,0 +1,70 @@
+{
+  "source": "Toastmasters International Pathways badges, supplied by the owner on 1 Dec 2026",
+  "paths": [
+    {
+      "pathway": "Dynamic Leadership",
+      "category": "Current",
+      "file": "pathways/dynamic-leadership.svg"
+    },
+    {
+      "pathway": "Engaging Humor",
+      "category": "Current",
+      "file": "pathways/engaging-humor.svg"
+    },
+    {
+      "pathway": "Motivational Strategies",
+      "category": "Current",
+      "file": "pathways/motivational-strategies.svg"
+    },
+    {
+      "pathway": "Persuasive Influence",
+      "category": "Current",
+      "file": "pathways/persuasive-influence.svg"
+    },
+    {
+      "pathway": "Presentation Mastery",
+      "category": "Current",
+      "file": "pathways/presentation-mastery.svg"
+    },
+    {
+      "pathway": "Visionary Communication",
+      "category": "Current",
+      "file": "pathways/visionary-communication.svg"
+    },
+    {
+      "pathway": "Effective Coaching",
+      "category": "Legacy",
+      "file": "pathways/effective-coaching.svg"
+    },
+    {
+      "pathway": "Innovative Planning",
+      "category": "Legacy",
+      "file": "pathways/innovative-planning.svg"
+    },
+    {
+      "pathway": "Leadership Development",
+      "category": "Legacy",
+      "file": "pathways/leadership-development.svg"
+    },
+    {
+      "pathway": "Strategic Relationships",
+      "category": "Legacy",
+      "file": "pathways/strategic-relationships.svg"
+    },
+    {
+      "pathway": "Team Collaboration",
+      "category": "Legacy",
+      "file": "pathways/team-collaboration.svg"
+    },
+    {
+      "pathway": "Basic Training For Toastmasters",
+      "category": "Vintage",
+      "file": "pathways/basic-training.svg"
+    },
+    {
+      "pathway": "The Communication Series: Entertaining Speaker + Storytelling",
+      "category": "Vintage",
+      "file": "pathways/entertaining-speaker-storytelling.svg"
+    }
+  ]
+}
