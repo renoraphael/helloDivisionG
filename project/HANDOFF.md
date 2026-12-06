@@ -14,6 +14,19 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 - An existing draft PR on setup/central-database-plan holds backend/iPhone setup and earlier integration notes. Check actual status before reusing it.
 - The generated private-app/v632.html is ignored by Git.
 
+## v673 Distinguished progress (6 December 2026), PREPARED FOR REVIEW
+
+- Club recognition now requires official Club Success Plan (CSP) credit. The club names and fixed November 30 exceptions were removed from both recognition and task reminders. Ordinary deadlines use September 30 of the program year. Current-year charters use 90 days from their charter date. A dated negative official report after the applicable deadline blocks every award tier. Missing or stale pre-deadline data stays unverified after the deadline.
+- Area and Division count official awards for clubs without a confirmed missed deadline. Both call out when the current roster cannot meet the award target after CSP exclusions. Club base, paid-club and Area visit counts are independent of the CSP gate.
+- The baseline contains only public club IDs and CSP credit from the [Toastmasters District 87 Club Performance report](https://dashboards.toastmasters.org/Club.aspx?id=87), as of 30 November 2026. The report confirms credit for Makassar and Bali Speakers. A current-program-year CSP result from an equally recent or newer DCP import takes precedence. The bundle does not change the crawler or establish a new scheduled import.
+- Rebuild privately with `deployment/app-patches/make_v673.py` against the approved v672 offline HTML and use the existing Community and Member builders. The local builds are in `work/distinguished-v673/` in the Codex workspace. Never commit the HTML or gzip files. v673 SHA-256:
+  - Offline: `3f7720233e29b91d12c8ac0662712aee6f36cc6799f8743a00141d600e29f783`
+  - Community HTML: `32e99723c3cc22fe24571e74e23400080d7bf1ac29e81b5b2b6134cf6fd088cf`
+  - Community gzip: `ddc87e2cb7dd74996a0067a7ea4965336b1f181b63db291475c34a392fa37327`
+  - Member HTML: `2458012aa3ebc8c8db107bcf1bed335af6f3f4743c94c6e4fbe3c88f3cc860ff`
+  - Member gzip: `d054290851cc0f18305fd312fd5150361097caf1aa3af6317ced625c43536d15`
+- Verification: 26 recognition checks each for Offline, Community, and Member. WebKit synthetic rendering passed 28 checks each at mobile and desktop widths. Existing hosted-ballot, meeting, Exco and roster import scripts match the v672 versions. Production release needs owner approval. Apply the scoped `deployment/storage-policy-v673.sql` only during the authorized release. Rollback is v672 for both channels.
+
 ## v672 official Pathways badges (1 December 2026), ACTIVE IN SINGAPORE
 - Owner approved the release ("Yes, release v671", 1 Dec 2026; renumbered v672 because the short-ballot Leader build already took v671). Branch feat/pathway-badges-v672, from main 2cbb12d.
 - Owner supplied the 13 official badge SVGs (6 current, 5 legacy, 2 vintage). Canonical copy: docs/pathways/<slug>.svg plus docs/pathways/pathways.json (pathway, category, file), published with Pages; the iPhone app bundles the same files.
