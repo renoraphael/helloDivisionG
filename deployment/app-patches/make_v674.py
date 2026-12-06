@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the private v673 offline HTML from the approved v672 offline release."""
+"""Build the private v674 offline HTML from the approved v672 offline release."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -33,9 +33,9 @@ def replace_section(start, end, new):
     html = html[:first] + new + html[last:]
 
 
-baseline = (patches / "v673" / "district87-csp.json").read_text().strip()
-csp = (patches / "v673" / "csp.js").read_text()
-replace("<title>Hello Division G! v672</title>", "<title>Hello Division G! v673</title>")
+baseline = (patches / "v674" / "district87-csp.json").read_text().strip()
+csp = (patches / "v674" / "csp.js").read_text()
+replace("<title>Hello Division G! v672</title>", "<title>Hello Division G! v674</title>")
 replace_section("function clubCspRecognitionStatus(", "function clubOfficialRecognition(",
                 f"const district87CspBaseline = {baseline};\n\n{csp}\n")
 replace("const csp = cspStatus.ok;", "const csp = cspStatus.state === 'credited';")
@@ -103,4 +103,4 @@ replace("""official?'Official recognition recorded':'No official club recognitio
 
 result = html.encode("utf-8")
 args.output.write_bytes(result)
-print(f"v673 written {hashlib.sha256(result).hexdigest()}")
+print(f"v674 written {hashlib.sha256(result).hexdigest()}")

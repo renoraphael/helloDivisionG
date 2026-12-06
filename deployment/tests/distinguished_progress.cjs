@@ -1,4 +1,4 @@
-// Run with one or more private v673 HTML builds. Extract only the code under test.
+// Run with one or more private v674 HTML builds. Extract only the code under test.
 const fs = require('node:fs');
 const vm = require('node:vm');
 
@@ -94,7 +94,7 @@ function section(html, start, stop) {
 }
 
 const inputs = process.argv.slice(2);
-if (!inputs.length) throw new Error('Supply at least one v673 HTML build.');
+if (!inputs.length) throw new Error('Supply at least one v674 HTML build.');
 for (const file of inputs) {
   const html = fs.readFileSync(file, 'utf8');
   if ((html.match(/function cspTaskDeadline\(/g) || []).length !== 1 || html.includes('CSP deadline was')) {
