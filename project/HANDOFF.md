@@ -26,7 +26,7 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
   - Community gzip: `b97c418c53b8ef7dd5c4af706eb363e29fd968a98fa729436d9600845a08590b`
   - Member HTML: `60b840a793bbbe964eaeb044fb81f9664dc9081a6659b091c9b2b326a75cf966`
   - Member gzip: `14be2c2b8c4f9bb9df64d47011c0e8acb376e41ec5af55c57e7173eb8b097c4a`
-- Verification: 26 recognition checks each for Offline, Community, and Member. WebKit synthetic rendering passed 28 checks each at mobile and desktop widths. Existing hosted-ballot, meeting, Exco and roster import scripts match the v672 versions. Production release needs owner approval. Apply the scoped `deployment/storage-policy-v674.sql` only during the authorized release. Rollback is v672 for both channels.
+- Verification: 26 recognition checks each for Offline, Community, and Member. WebKit synthetic rendering passed 28 checks each at mobile and desktop widths. Existing hosted-ballot, meeting, Exco and roster import scripts match the v672 versions. The full synthetic Supabase access matrix timed out twice during network requests and needs a clean pass before release. Production release needs owner approval. Apply the scoped `deployment/storage-policy-v674.sql` only during the authorized release. Rollback is v672 for both channels.
 
 ## v672 official Pathways badges (1 December 2026), ACTIVE IN SINGAPORE
 - Owner approved the release ("Yes, release v671", 1 Dec 2026; renumbered v672 because the short-ballot Leader build already took v671). Branch feat/pathway-badges-v672, from main 2cbb12d.
