@@ -2,6 +2,12 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v676 Recognition Progress cards (7 December 2026), LIVE
+- Owner said "Release v676" on 7 Dec 2026, which also releases the v675 Distinguished readiness logic from PR #70 (CSP credit, out-of-reach tiers; calculations unchanged by v676).
+- deployment/app-patches/v676/ (make_v676.py from the v675 offline file 0987ff06…, result ea34bca3…): recognitionBarHTML redrawn as a card per unit — tier steps (achieved / next target / later / out of reach with the reason once, both numbers), the next target as a checklist (paid clubs, Distinguished clubs, Area visits R1/R2; have / need, bar, Done or "N more by Apr/May/Jun 2027"), "N of M requirements to go · X% ready", missed-CSP count under the name; legend and notes rewritten; presentation mode uses the same cards; PowerPoint export unchanged (v675).
+- The branch merged main first, so v676 keeps v673 speech records and Club Exco (PR #70's branch predates them). Version lists hold v673, v675 and v676.
+- v676 files uploaded and verified by download, storage-policy-v676.sql applied, hdg_releases current = v676 (community e41903b9…, member 68a3fef3…); real leader and member accounts each read only their own file, list meetings and read speech records. Rollback: make v673 current again.
+
 ## v673 speech records per member (7 December 2026), LIVE
 - Owner request: a record of every member's speeches (date, club, project, title), tied to the member ID across clubs, for VPEs and visiting speakers; each club and each meeting series (e.g. Bali Toastmasters in Canggu) keeps its own independent roster. Owner said "Release and merge" on 7 Dec 2026.
 - 027_speech_records.sql applied to Singapore production after a rolled-back dry run (permission diff: only additions; 7 public functions to authenticated, helpers owner-only, hdg_speeches with no direct grants; triggers on hdg_meetings, hdg_people, hdg_speeches). 8 speeches from 3 clubs copied from saved meetings, all linked to members.
