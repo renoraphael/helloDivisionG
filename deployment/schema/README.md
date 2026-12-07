@@ -73,3 +73,9 @@ Production note (21 November 2026): 002 resets all function grants in `public` a
 - The fixed one-minute budget permits 30 well-formed lookups per source bucket and 600 total. The Supabase edge IP identifies the bucket, using a /64 for IPv6 and a shared fallback for missing headers. Only a salted digest and counts are stored for the current window. Throttled, incorrect, closed and expired lookups return the same null.
 - The web and iPhone code forms need a connection to resolve a new code. Existing local vote queues and duplicate prevention are keyed by the returned token. The ballot code is never used as a voter identifier.
 - Synthetic project first. For an approved production rollout, stage the schema before publishing the ballot page and protected v671 Leader build. Keep the previous app artifacts. If rolling back code access, restore the previous clients and revoke execution of the new lookup RPC. Existing UUID links, ballot state and votes stay available.
+
+## Daily DCP refresh (028)
+
+The database fetches the public District 87 Club Performance report from a fixed URL and saves only Division G club numbers and aggregate figures. The reader is `public.hdg_dcp_report()`. It returns the source date, month, year and a club-number map for the existing web display. Only the private scheduler can fetch or replace the snapshot. The previous snapshot survives a failed fetch, an older report or missing clubs.
+
+On an approved rollout apply 028, run `select hdg_dcp_private.refresh()`, verify the source date and coverage, then apply `deployment/dcp-cron.sql` for 18:00 Singapore and Makassar time. Inspect `cron.job_run_details` for the result. To stop the refresh use `select cron.unschedule('hdg-dcp-daily')`. The parser checks the 2026–27 goal structure and requires review for the next program year.

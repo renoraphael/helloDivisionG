@@ -1171,6 +1171,23 @@ check('027 signed out: no speech records', s != 200, str(s))
 sql(f"delete from public.hdg_meetings where meeting_id = '{MSP}'; delete from public.hdg_speeches where club_number = '{C1}'; "
     "delete from public.hdg_speeches where source = 'member' and club_label = 'Online Contoh Club'")
 
+# 028. The scheduler fetches public aggregates. App accounts can only read.
+for role in ('officer', 'member', 'outsider', 'signed_out'):
+    status, report = rpc('hdg_dcp_report', T[role])
+    if role in ('officer', 'member'):
+        ok = status == 200 and isinstance(report, dict) and set(report) == {'year', 'date', 'month', 'clubs'}
+        ok = ok and bool(report['clubs']) and all(set(c) == {'goals', 'members', 'growth', 'progress'}
+                                                  for c in report['clubs'].values())
+    elif role == 'outsider':
+        ok = status == 200 and report is None
+    else:
+        ok = status != 200
+    check('028 public DCP reader scope: ' + role, ok)
+for role in ('anon', 'authenticated'):
+    grants = sql(f"select has_schema_privilege('{role}', 'hdg_dcp_private', 'usage') as visible, "
+                 f"has_function_privilege('{role}', 'hdg_dcp_private.refresh()', 'execute') as executable")
+    check('028 scheduler is private: ' + role, not grants[0]['visible'] and not grants[0]['executable'])
+
 failed =[r for r in results if not r[0]]
 for ok, name, detail in results:
     print(('PASS ' if ok else 'FAIL ') + name + (f'  [{detail}]' if not ok and detail else ''))

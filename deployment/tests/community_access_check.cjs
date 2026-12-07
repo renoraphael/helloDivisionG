@@ -33,10 +33,10 @@ function fixture(mode, path = '') {
     access_token: 'fixture-token', expires_at: Date.now() / 1000 + 3600, user: { id: 'fixture' }
   };
   const context = {
-    HDG_ENTRY_LOADER: true, URLSearchParams, Date, structuredClone,
+    HDG_ENTRY_LOADER: true, TextDecoder, URLSearchParams, Date, structuredClone,
     crypto: { randomUUID: () => 'fixture-request-id' },
     location: { search: path, hash: '', protocol: 'https:' },
-    sessionStorage: { getItem: key => mode && key==='hdg.cloud.session.v1' ? JSON.stringify(confirmed) : null },
+    sessionStorage: { getItem: key => mode && key==='hdg.cloud.session.v1:https://ovmdhkrkogivlvjnbqpj.supabase.co' ? JSON.stringify(confirmed) : null },
     document: {
       body, getElementById: id => nodes.get(id), createElement: () => new Element(),
       open() {}, write(html) { writes.push(html); }, close() {}, addEventListener() {}
@@ -46,17 +46,22 @@ function fixture(mode, path = '') {
       requests.push({ url, headers: options.headers });
       const route = new URL(url).pathname;
       return {
-        ok: true,
+        ok: true, headers: new Headers(),
+        arrayBuffer: async () => new TextEncoder().encode(route.endsWith('/v987-member.html')
+          ? '<script id="hdg-member-context">/* HDG_MEMBER_V632_CONTEXT */</script>'
+          : '<script id="hdg-cloud-adapter">const CONFIG={url:"https://fixture.supabase.co",key:"fixture"};</script><script>window.__HDG_APP_RELEASE__="v987-community";</script>').buffer,
         json: async () => {
+          if (route.endsWith('hdg_current_release')) {
+            const channel = mode === 'leader' ? 'community' : 'member';
+            return {channel, version:'v987', file:'v987-'+channel+'.html'};
+          }
+          if (route.endsWith('hdg_dcp_report')) return {year:'2026-2027', clubs:{}};
           if (route.endsWith('hdg_access_mode')) return mode;
           if (route.endsWith('hdg_member_community')) return { clubs: [{ name: 'Fixture Club' }], meetings: [], memberName:'Fixture Member' };
           if (route.endsWith('hdg_sync_state')) return [{ revision: 1 }];
           if (route.endsWith('hdg_open_ballot')) return { title: 'Fixture ballot', choices: {} };
           throw new Error('Unexpected request ' + route);
-        },
-        text: async () => route.endsWith('/v632-member-poster-roster.html')
-          ? '<script id="hdg-member-context">/* HDG_MEMBER_V632_CONTEXT */</script>'
-          : '<html>hdg-cloud-adapter window.__HDG_APP_RELEASE__="v632-community";</html>'
+        }
       };
     }
   };
@@ -103,19 +108,23 @@ async function main() {
 
   app = fixture('member');
   await app.cloud.boot();
-  assert.equal(app.requests.length, 3);
+  assert.equal(app.requests.length, 4);
   assert.match(app.requests[1].url, /hdg_member_community$/);
-  assert.match(app.requests[2].url, /v632-member-poster-roster\.html$/);
+  assert.match(app.requests[3].url, /v987-member\.html$/);
   assert.equal(app.writes.length, 1);
   assert.match(app.writes[0], /HDG_MEMBER_V632_CONTEXT=.*Fixture Club/);
   assert.match(app.writes[0], /"memberName":"Fixture Member"/);
 
   app = fixture('leader');
   await app.cloud.boot();
-  assert.equal(app.requests.length, 3);
-  assert.match(app.requests[2].url, /v632-community\.html$/);
-  assert.equal(app.requests[2].headers.Authorization, 'Bearer fixture-token');
+  assert.equal(app.requests.length, 4);
+  assert.match(app.requests[3].url, /v987-community\.html$/);
+  assert.equal(app.requests[3].headers.Authorization, 'Bearer fixture-token');
   assert.equal(app.writes.length, 1);
+
+  const report = await app.cloud.dcpReport();
+  assert.equal(report.year, '2026-2027');
+  assert.equal(app.requests.at(-1).headers.Authorization, 'Bearer fixture-token');
 
   app = fixture(null);
   const ballot = await app.cloud.openBallot('fixture-token');
