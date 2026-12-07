@@ -1,0 +1,19 @@
+.dcp-segments{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;width:100%;margin:5px 0}
+.dcp-segments b{height:6px;border-radius:2px;background:#7892a766}
+.dcp-segments b.earned{background:#69cdea}
+#dcpDetailDialog .dcp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 0;border-block:1px solid #aac8db66}
+#dcpDetailDialog .dcp-stats strong{display:block;font-size:clamp(22px,4vw,36px);line-height:1.2}
+#dcpDetailDialog h3{margin:22px 0 6px;font-size:16px;color:inherit}
+#dcpDetailDialog small{font-size:12px}
+#dcpDetailDialog .dcp-goal{padding:9px 0}
+#dcpDetailDialog .dcp-goal>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#dcpDetailDialog .dcp-goal>div+div{margin-top:5px}
+#dcpDetailDialog .dcp-goal small{min-width:84px;text-align:right}
+#dcpDetailDialog progress{appearance:none;flex:1;min-width:0;height:7px;border:none;border-radius:8px;background:#8198ad59;overflow:hidden;color:#58bce4}
+#dcpDetailDialog progress::-webkit-progress-bar{background:#8198ad59}
+#dcpDetailDialog progress::-webkit-progress-value{background:#58bce4}
+#dcpDetailDialog progress.met::-webkit-progress-value{background:#58ce99}
+#dcpDetailDialog progress::-moz-progress-bar{background:#58bce4}
+#dcpDetailDialog progress.met::-moz-progress-bar{background:#58ce99}
+#dcpDetailDialog summary{cursor:pointer;padding:12px 0;font-weight:700}
+#dcpDetailDialog .dcp-rank{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;align-items:center;gap:10px;padding:4px 0}

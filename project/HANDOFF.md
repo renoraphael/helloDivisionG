@@ -2,6 +2,12 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v679 web DCP dashboard (7 December 2026)
+- Community and Member club cards use a ten-segment DCP score. Open a card for reported goals, members, net growth, reporting period and date, twelve criteria and a comparison of clubs in the app's club list.
+- The embedded public District 87 Club Performance report covers 16 Division G clubs as of 6 December (November reporting period). The daily GitHub workflow refreshes the public numeric snapshot on the separate dcp-feed branch at 10:00 UTC. It rejects stale or incomplete coverage and inconsistent goal totals. The web client caches its latest report and uses a newer detailed club import when available. No shared leader records are written.
+- Build each private file from its verified v678 counterpart with deployment/app-patches/make_v679.py. Rollback both release channels to v678. The iPhone native app is outside this web change.
+- WebKit verified the score card, club comparison, official dates, paired goal components, unknown values, feed updates, and sizing at 390 and 1280 pixels. Synthetic download policies passed in a rolled-back transaction.
+
 ## v678 TLI manual editor (7 December 2026), LIVE IN SINGAPORE
 - Builds on v677 supplementary attendance. Starts and Ends accept plain 24-hour or AM/PM input and store normalized HH:MM. Date accepts a typed ISO date or the in-app calendar with month navigation, Today and Clear.
 - City offers matching suggestions as the user types. District 87 localities rank first, followed by other cities already saved in clubs or sessions. Custom cities are accepted. The 35 locality names and optional regions are public place names extracted from the existing District 87 club-directory export dated 21 November 2026. There are no addresses or club contacts in the list. Island / region was removed from the form. Prior values survive edits to existing records.
