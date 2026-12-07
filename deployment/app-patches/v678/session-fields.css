@@ -1,0 +1,62 @@
+.v663-dlg .tli-date-row {
+  display: flex;
+  align-items: stretch;
+  gap: .5rem;
+}
+.v663-dlg .tli-date-row input { flex: 1; min-width: 0; }
+.v663-dlg .tli-calendar-toggle { display: grid; place-items: center; padding-inline: .8rem; }
+.v663-dlg .tli-calendar-toggle svg { width: 1.2rem; height: 1.2rem; }
+.v663-dlg .tli-date-calendar,
+.v663-dlg #tli-city-options {
+  margin-top: .45rem;
+  border: 1px solid rgba(168,207,240,.32);
+  border-radius: .85rem;
+  padding: .6rem;
+  background: #073756;
+  color: #f3f8ff;
+}
+.v663-dlg .tli-date-calendar[hidden],
+.v663-dlg #tli-city-options[hidden] { display: none; }
+.v663-dlg .tli-date-calendar { max-width: 25rem; }
+.v663-dlg .tli-calendar-month,
+.v663-dlg .tli-calendar-actions { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.v663-dlg .tli-calendar-month strong { text-align: center; }
+.v663-dlg .tli-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .2rem;
+  margin: .5rem 0;
+  text-align: center;
+  font-size: .8rem;
+}
+.v663-dlg .tli-calendar-month button,
+.v663-dlg .tli-calendar-days button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  min-height: 2.5rem;
+  min-width: 2.25rem;
+  cursor: pointer;
+  font: inherit;
+}
+.v663-dlg .tli-calendar-days button { min-width: 0; padding: 0; }
+.v663-dlg .tli-calendar-days span { color: #b9d3e8; }
+.v663-dlg .tli-calendar-days button[aria-current="date"] { border-color: #a4c6e1; }
+.v663-dlg .tli-calendar-days button[aria-pressed="true"] { background: #f6d36e; color: #09334e; font-weight: 750; }
+.v663-dlg .tli-calendar-month button:hover,
+.v663-dlg .tli-calendar-days button:not([aria-pressed="true"]):hover,
+.v663-dlg #tli-city-options [role="option"]:hover,
+.v663-dlg #tli-city-options [aria-selected="true"] { background: #1b5277; }
+.v663-dlg #tli-city-options { max-height: 15rem; overflow: auto; padding: .25rem; }
+.v663-dlg #tli-city-options [role="option"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .6rem;
+  padding: .6rem;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.v663-dlg #tli-city-options small { color: #bfd5e8; }

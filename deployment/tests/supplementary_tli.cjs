@@ -70,15 +70,37 @@ function section(html, start, stop) {
   if(first<0||last<0)throw Error('Missing build source: '+start);
   return html.slice(first,last);
 }
+const editorChecks = `
+assert(tliTimeValue('1:30 PM')==='13:30'&&tliTimeValue('12 am')==='00:00','converts 12-hour times');
+assert(tliTimeValue('0900')==='09:00'&&tliTimeValue('9:5')==='09:05','supports compact and normal time entry');
+assert(tliTimeValue('25:00')===''&&tliTimeValue('12:78 PM')==='', 'rejects invalid times');
+assert(tliDateValue('2028-02-29')==='2028-02-29'&&tliDateValue('2027-02-29')==='', 'validates actual calendar date');
+assert(tliCityMatches('mak',['Makassar','Makab Town'])[0].city==='Makassar','District 87 suggestions outrank other matches');
+assert(tliCityMatches('ku',['Kuday','Kuching'])[0].district,'prioritizes district localities across divisions');
+assert(tliCityMatches('ud',['Udon Thani'])[0].city==='Ubud','district match takes priority over non-district prefix');
+assert(tliCityMatches('Paris',['Paris'])[0].city==='Paris','offers previously used cities outside the district');
+event.island='Legacy region';
+db.tlis=[event];
+vals.v663TCity='A custom city';
+vals.v663TStart='11:45 AM';
+vals.v663TEnd='1:30 PM';
+saveTli(dialog({},[]),event);
+assert(db.tlis[0].start==='11:45'&&db.tlis[0].end==='13:30','normalizes entered time on save');
+assert(db.tlis[0].city==='A custom city'&&db.tlis[0].island==='Legacy region','free city entry and legacy region survive save');
+assertions;
+`;
+
 const inputs=process.argv.slice(2);
 if(!inputs.length)throw Error('Supply at least one private HTML build.');
 for(const path of inputs){
   const html=fs.readFileSync(path,'utf8');
+  const newFields=html.includes('const tliDistrictLocalities =');
   const code=fixture+
+    (newFields?section(html,'const tliDistrictLocalities =','function openTli('):'')+
     section(html,'function supplementaryTliRound(', 'function tliCountdownLabel(')+
     section(html,'const TLI_STATUS=', 'function tliPick(')+
     section(html,'function attRound(', 'function renderAttendance(')+
     section(html,'function saveTli(', '/* ---------- Contests ---------- */')+
-    section(html,'function dateBlock(', 'function renderTlisV663(')+checks;
+    section(html,'function dateBlock(', 'function renderTlisV663(')+checks+(newFields?editorChecks:'');
   console.log(require('node:path').basename(path)+': '+vm.runInNewContext(code)+' checks passed');
 }

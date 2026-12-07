@@ -2,6 +2,18 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v678 TLI manual editor (7 December 2026), PREPARED FOR REVIEW
+- Builds on v677 supplementary attendance. Starts and Ends accept plain 24-hour or AM/PM input and store normalized HH:MM. Date accepts a typed ISO date or the in-app calendar with month navigation, Today and Clear.
+- City offers matching suggestions as the user types. District 87 localities rank first, followed by other cities already saved in clubs or sessions. Custom cities are accepted. The 35 locality names and optional regions are public place names extracted from the existing District 87 club-directory export dated 21 November 2026. There are no addresses or club contacts in the list. Island / region was removed from the form. Prior values survive edits to existing records.
+- Build privately using `deployment/app-patches/make_v678.py` on the exact v677 offline build listed below. Local files are in `work/tli-v678/`. This supersedes the v677 release candidate on PR #73. Production release needs a clean synthetic access run and owner approval. Rollback is v676 for both channels.
+- 28 synthetic data and validation checks passed in each build. WebKit passed 12 field-interaction checks at both desktop and mobile widths.
+- Private file hashes:
+  - `HelloDivisionG_v678.html` `e518a516508e2e43fe6e607a768741ec7529493fffbbab96fdc5b9384a11f5f0`
+  - `v678-community.html` `f5b40e70e7d0a3466847aff362953ae851f285c78dab26fda89ab780380b04d5`
+  - `v678-community.html.gz` `1f35eb3e8f273f706d4f4e94a43f3d994330c47dee0720ea44bd1c3542b8a2fe`
+  - `v678-member.html` `41e87e8e3ce796f9468074648fd8ff1db4b4e68452841ee4772f894b75010412`
+  - `v678-member.html.gz` `0c4b0584d44a8cc3836c9a1d907a4e99de1ced6fb1d506e1e3417f5fb98fd6f1`
+
 ## v677 supplementary TLI attendance (7 December 2026), PREPARED FOR REVIEW
 - The TLI card hid Attendance when it could not resolve the training round. Explicitly numbered supplementary TLI, COT and Club Officer Training titles now preselect the corresponding round. Unnumbered sessions have an Attendance shortcut and can select a round there.
 - Supplementary attendance is saved per session. Officer/Exco and TLI rollups accept credit from either main or supplementary training. An absence or cleared selection in one supplementary session does not overwrite main training or credit from another session. Legacy session totals and the separate older Makassar session are preserved.
