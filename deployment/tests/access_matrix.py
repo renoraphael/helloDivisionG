@@ -1054,6 +1054,123 @@ finally:
        delete from hdg_sync_private.privacy_notices where version in ('{v1}','{v2}');""")
 
 
+# 027: speech records per member across clubs, written by meeting saves.
+import json as _json
+MSP = 'agenda-9000001-speech-test'
+SDAY = sql("select (hdg_sync_private.today() - 3)::text d")[0]['d']
+# Start clean (an interrupted earlier run may have left rows). 'cross' is a Test Alpha member without an officer seat.
+sql(f"delete from public.hdg_meetings where meeting_id = '{MSP}'; delete from public.hdg_speeches where club_number = '{C1}' and source <> 'agenda'; "
+    f"delete from public.hdg_speeches where club_number = '{C1}' and speech_date = '{SDAY}'")
+def save_agenda(speakers, education=None):
+    ag = {'meetingDate': SDAY, 'clubNumber': C1, 'speakers': speakers}
+    if education: ag['education'] = education
+    body = _json.dumps(ag).replace("'", "''")
+    sql(f"insert into public.hdg_meetings(meeting_id, club_number, meeting_date, agenda) values ('{MSP}', '{C1}', '{SDAY}', '{body}'::jsonb) "
+        f"on conflict (meeting_id) do update set agenda = excluded.agenda, meeting_date = excluded.meeting_date")
+def speeches(where):
+    return sql(f"select kind, slot, speaker_name n, title, person_id::text p, evaluator_person_id::text e, source from public.hdg_speeches where {where} order by kind, slot")
+save_agenda([{'name': 'Test Member', 'memberId': mid('member'), 'title': 'First Steps', 'projectNum': 'L1P1', 'projectName': 'Ice Breaker',
+              'time': '4 - 6 minutes', 'evaluator': 'Test Officer', 'evaluatorMemberId': mid('officer')},
+             {'name': '(open)'},
+             {'name': 'Test Member K', 'memberId': mid('member_k'), 'title': 'A Visit'}],
+            {'speaker': 'Test Cross', 'title': 'Club Climate', 'time': '10-15 mins'})
+rows = speeches(f"club_number = '{C1}' and speech_date = '{SDAY}'")
+check('027 a meeting save writes its speeches (placeholder skipped, education kept)',
+      [(r['kind'], r['slot']) for r in rows] == [('education', 0), ('speech', 1), ('speech', 3)], str(rows)[:200])
+check('027 speakers and evaluators are linked by member ID',
+      any(r['slot'] == 1 and r['p'] == P['member'] and r['e'] == P['officer'] for r in rows)
+      and any(r['slot'] == 3 and r['p'] == P['member_k'] for r in rows), str(rows)[:200])
+s, mine = rpc('hdg_my_speeches', T['member'])
+check('027 a member sees their own speech, marked delivered', s == 200 and any(x['title'] == 'First Steps' and x['status'] == 'delivered'
+      for x in mine.get('speeches', [])), str(mine)[:160])
+s, mine = rpc('hdg_my_speeches', T['officer'])
+check('027 the evaluator sees the speech they evaluated', s == 200 and any(x['title'] == 'First Steps' for x in mine.get('evaluated', [])), str(mine)[:160])
+s, mine = rpc('hdg_my_speeches', T['member_k'])
+check('027 a speech given while visiting another club is in the visitor\'s own record',
+      s == 200 and any(x['title'] == 'A Visit' and x['club'] == C1 for x in mine.get('speeches', [])), str(mine)[:160])
+s, mine = rpc('hdg_my_speeches', T['outsider'])
+check('027 someone else sees none of these speeches', s == 200 and not (mine or {}).get('speeches') and not (mine or {}).get('evaluated'), str(mine)[:120])
+s, log = rpc('hdg_club_speeches', T['officer'], {'p_club': C1})
+check('027 a club officer sees the club\'s speech log, visitors included', s == 200 and len([x for x in log.get('atClub', []) if x['date'] == SDAY]) == 3, str(log)[:160])
+for r in ('cross', 'member_k', 'outsider'):
+    s, _ = rpc('hdg_club_speeches', T[r], {'p_club': C1})
+    check(f'027 {r} cannot open this club\'s speech log', s != 200, str(s))
+s, log = rpc('hdg_club_speeches', T['dd_k'], {'p_club': '9000003'})
+check('027 the visitor\'s home-club leaders see where their member spoke elsewhere',
+      s == 200 and any(x['title'] == 'A Visit' for x in log.get('membersElsewhere', [])), str(log)[:160])
+s, h = rpc('hdg_speech_history', T['officer'], {'p_member_id': mid('member')})
+check('027 an officer of the member\'s club gets their history for the agenda', s == 200 and any(x['title'] == 'First Steps' for x in h), str(h)[:120])
+s, h = rpc('hdg_speech_history', T['member'], {'p_member_id': mid('member')})
+check('027 a member gets their own history', s == 200 and len(h) >= 1, str(h)[:120])
+s, _ = rpc('hdg_speech_history', T['member_k'], {'p_member_id': mid('member')})
+check('027 another club\'s member cannot read someone\'s history', s != 200, str(s))
+save_agenda([{'name': 'Test Member', 'memberId': mid('member'), 'title': 'First Steps, Again', 'projectNum': 'L1P1', 'projectName': 'Ice Breaker',
+              'evaluator': 'Test Officer', 'evaluatorMemberId': mid('officer')}])
+rows = speeches(f"club_number = '{C1}' and speech_date = '{SDAY}'")
+check('027 saving the meeting again updates titles and drops speakers taken off the agenda',
+      [(r['kind'], r['slot'], r['title']) for r in rows] == [('speech', 1, 'First Steps, Again')], str(rows)[:200])
+sid = sql(f"select id::text i from public.hdg_speeches where club_number = '{C1}' and speech_date = '{SDAY}' and slot = 1")[0]['i']
+s, _ = rpc('hdg_update_speech', T['cross'], {'p_id': sid, 'p_patch': {'cancelled': True}})
+check('027 a club member without a seat cannot cancel an agenda speech', s != 200, str(s))
+s, _ = rpc('hdg_update_speech', T['officer'], {'p_id': sid, 'p_patch': {'title': 'Edited'}})
+check('027 agenda details are corrected in the agenda, not here', s != 200, str(s))
+s, up = rpc('hdg_update_speech', T['officer'], {'p_id': sid, 'p_patch': {'cancelled': True}})
+check('027 a club officer marks a speech cancelled', s == 200 and up.get('status') == 'cancelled', str(up)[:120])
+save_agenda([{'name': 'Test Member', 'memberId': mid('member'), 'title': 'First Steps, Again'}])
+check('027 a later meeting save keeps the cancellation', sql(f"select cancelled from public.hdg_speeches where id = '{sid}'")[0]['cancelled'] is True)
+s, own = rpc('hdg_add_my_speech', T['member'], {'p_speech': {'date': SDAY, 'clubLabel': 'Online Contoh Club', 'title': 'Outside Talk', 'projectCode': 'L2P1'}})
+check('027 a member adds a speech given outside the app', s == 200 and own.get('source') == 'member' and own.get('clubName') == 'Online Contoh Club', str(own)[:160])
+s, _ = rpc('hdg_delete_my_speech', T['officer'], {'p_id': (own or {}).get('id')})
+check('027 nobody else removes a member\'s own entry', s != 200, str(s))
+s, _ = rpc('hdg_delete_my_speech', T['member'], {'p_id': (own or {}).get('id')})
+check('027 the member removes their own entry', s in (200, 204), str(s))
+ROWS = [{'date': SDAY, 'slot': 1, 'speaker': 'Imported Name', 'title': 'From the sheet'},
+        {'date': YDAY, 'slot': 2, 'speaker': 'Test Cross', 'title': 'Sheet Speech', 'projectCode': 'L2P3', 'evaluator': 'Test Officer'}]
+s, _ = rpc('hdg_import_club_speeches', T['cross'], {'p_club': C1, 'p_rows': ROWS})
+check('027 a member without a seat cannot import the club\'s history', s != 200, str(s))
+s, _ = rpc('hdg_import_club_speeches', T['officer'], {'p_club': C1, 'p_rows': [{'date': YDAY, 'slot': 1, 'speaker': 'X', 'phone': '0812'}]})
+check('027 an import row with a phone number is refused', s != 200, str(s))
+s, res = rpc('hdg_import_club_speeches', T['officer'], {'p_club': C1, 'p_rows': ROWS, 'p_note': 'test sheet'})
+check('027 an officer imports history; a speech a meeting wrote is kept', s == 200 and res == {'added': 1, 'updated': 0, 'keptFromMeetings': 1, 'skipped': 0}, str(res))
+imp = speeches(f"club_number = '{C1}' and speech_date = '{YDAY}' and slot = 2")
+check('027 imported speakers are linked to members by name within the club', bool(imp) and imp[0]['p'] == P['cross'] and imp[0]['e'] == P['officer'], str(imp))
+s, res = rpc('hdg_import_club_speeches', T['ad_g1'], {'p_club': C1, 'p_rows': ROWS})
+check('027 re-importing updates the imported rows (the club\'s Area Director)', s == 200 and res.get('updated') == 1 and res.get('added') == 0, str(res))
+tmp = sql("insert into public.hdg_people(ti_member_id, name) values ('T0999901', 'Test Erase Person') returning id::text i")[0]['i']
+sql(f"insert into public.hdg_speeches(kind, club_number, speech_date, slot, person_id, speaker_name, source) values ('speech', '{C1}', '{YDAY}', 9, '{tmp}', 'Test Erase Person', 'import')")
+sql(f"delete from public.hdg_people where id = '{tmp}'")
+er = speeches(f"club_number = '{C1}' and speech_date = '{YDAY}' and slot = 9")
+check('027 an erased person stays in the club history only as "Former member"', bool(er) and er[0]['n'] == 'Former member' and er[0]['p'] is None, str(er))
+# Each club roster and each meeting series roster (e.g. Bali Toastmasters in Canggu) is independent.
+MSP2 = 'agenda-9000001-speech-test-canggu'
+def save_series(mid_, speakers, series):
+    ag = {'meetingDate': SDAY, 'clubNumber': C1, 'speakers': speakers, 'meetingSeriesV500': series}
+    body = _json.dumps(ag).replace("'", "''")
+    sql(f"insert into public.hdg_meetings(meeting_id, club_number, meeting_date, agenda) values ('{mid_}', '{C1}', '{SDAY}', '{body}'::jsonb) "
+        f"on conflict (meeting_id) do update set agenda = excluded.agenda")
+save_series(MSP2, [{'name': 'Test Cross', 'title': 'Canggu Talk'}], 'canggu')
+both = speeches(f"club_number = '{C1}' and speech_date = '{SDAY}' and kind = 'speech' and slot = 1")
+check('027 a series meeting on the same day keeps its own speaker 1 next to the main meeting\'s',
+      sorted(r['title'] for r in both) == ['Canggu Talk', 'First Steps, Again'], str(both))
+s, main = rpc('hdg_club_speeches', T['officer'], {'p_club': C1, 'p_series': ''})
+s2, cg = rpc('hdg_club_speeches', T['officer'], {'p_club': C1, 'p_series': 'canggu'})
+check('027 the main roster and the series roster each show only their own speeches',
+      s == 200 and s2 == 200 and all(x['series'] == '' for x in main['atClub']) and [x['title'] for x in cg['atClub']] == ['Canggu Talk']
+      and 'canggu' in main.get('series', []), str(cg)[:160])
+save_series(MSP2, [{'name': 'Test Cross', 'title': 'Canggu Talk'}], 'tropical-nomad')
+moved = sql(f"select series from public.hdg_speeches where meeting_id = '{MSP2}'")
+check('027 moving an agenda to another series moves its speeches', [r['series'] for r in moved] == ['tropical-nomad'], str(moved))
+s, res = rpc('hdg_import_club_speeches', T['officer'], {'p_club': C1, 'p_series': 'canggu',
+             'p_rows': [{'date': SDAY, 'slot': 1, 'speaker': 'Test Member', 'title': 'Canggu Sheet'}]})
+main_now = speeches(f"club_number = '{C1}' and series = '' and speech_date = '{SDAY}' and slot = 1")
+check('027 importing a series sheet fills that roster only', s == 200 and res.get('added') == 1
+      and bool(main_now) and main_now[0]['title'] == 'First Steps, Again', str(res))
+sql(f"delete from public.hdg_meetings where meeting_id = '{MSP2}'")
+s, _ = rpc('hdg_my_speeches', None)
+check('027 signed out: no speech records', s != 200, str(s))
+sql(f"delete from public.hdg_meetings where meeting_id = '{MSP}'; delete from public.hdg_speeches where club_number = '{C1}'; "
+    "delete from public.hdg_speeches where source = 'member' and club_label = 'Online Contoh Club'")
+
 failed =[r for r in results if not r[0]]
 for ok, name, detail in results:
     print(('PASS ' if ok else 'FAIL ') + name + (f'  [{detail}]' if not ok and detail else ''))
