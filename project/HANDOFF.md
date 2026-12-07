@@ -2,6 +2,12 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v676 Recognition Progress cards (7 December 2026), LIVE
+- Owner said "Release v676" on 7 Dec 2026, which also releases the v675 Distinguished readiness logic from PR #70 (CSP credit, out-of-reach tiers; calculations unchanged by v676).
+- deployment/app-patches/v676/ (make_v676.py from the v675 offline file 0987ff06…, result ea34bca3…): recognitionBarHTML redrawn as a card per unit — tier steps (achieved / next target / later / out of reach with the reason once, both numbers), the next target as a checklist (paid clubs, Distinguished clubs, Area visits R1/R2; have / need, bar, Done or "N more by Apr/May/Jun 2027"), "N of M requirements to go · X% ready", missed-CSP count under the name; legend and notes rewritten; presentation mode uses the same cards; PowerPoint export unchanged (v675).
+- The branch merged main first, so v676 keeps v673 speech records and Club Exco (PR #70's branch predates them). Version lists hold v673, v675 and v676.
+- v676 files uploaded and verified by download, storage-policy-v676.sql applied, hdg_releases current = v676 (community e41903b9…, member 68a3fef3…); real leader and member accounts each read only their own file, list meetings and read speech records. Rollback: make v673 current again.
+
 ## v673 speech records per member (7 December 2026), LIVE
 - Owner request: a record of every member's speeches (date, club, project, title), tied to the member ID across clubs, for VPEs and visiting speakers; each club and each meeting series (e.g. Bali Toastmasters in Canggu) keeps its own independent roster. Owner said "Release and merge" on 7 Dec 2026.
 - 027_speech_records.sql applied to Singapore production after a rolled-back dry run (permission diff: only additions; 7 public functions to authenticated, helpers owner-only, hdg_speeches with no direct grants; triggers on hdg_meetings, hdg_people, hdg_speeches). 8 speeches from 3 clubs copied from saved meetings, all linked to members.
@@ -21,6 +27,21 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 - First-administrator preapproval and the owner's confirmed account exist. The owner can use email-link sign-in or password recovery. Never store their email/password in this handoff.
 - An existing draft PR on setup/central-database-plan holds backend/iPhone setup and earlier integration notes. Check actual status before reusing it.
 - The generated private-app/v632.html is ignored by Git.
+
+## v675 Distinguished progress (7 December 2026), PREPARED FOR REVIEW
+
+- Club recognition now requires official Club Success Plan (CSP) credit. The club names and fixed November 30 exceptions were removed from both recognition and task reminders. Ordinary deadlines use September 30 of the program year. Current-year charters use 90 days from their charter date. A dated negative official report after the applicable deadline blocks every award tier. Missing or stale pre-deadline data stays unverified after the deadline.
+- Area and Division count official awards for clubs without a confirmed missed deadline. Both call out when the current roster cannot meet the award target after CSP exclusions. Club base, paid-club and Area visit counts are independent of the CSP gate.
+- The v675 planner uses the displayed tier for the percentage, bar and denominators. Closest Area uses the Distinguished tier across all Areas and excludes Areas that cannot reach it with their current roster. Equal scores favor official awards, then available award capacity. Trophies are grey with an out-of-reach label when the club roster cannot supply the award, paid-club or visit targets. The app recalculates after a new charter is added to the roster. A charter does not create paid-club or award credit. Web presentation and PowerPoint use the same target and trophy logic.
+- The baseline contains only public club IDs and CSP credit from the [Toastmasters District 87 Club Performance report](https://dashboards.toastmasters.org/Club.aspx?id=87), as of 30 November 2026. The report confirms credit for Makassar and Bali Speakers. A current-program-year CSP result from an equally recent or newer DCP import takes precedence. The bundle does not change the crawler or establish a new scheduled import.
+- v673 is reserved by the separate Speech Records work. This v675 candidate is based on released v672. If Speech Records ships first, combine the changes and rebuild before releasing Distinguished progress.
+- Rebuild privately with `deployment/app-patches/make_v675.py` against the approved v672 offline HTML and use the existing Community and Member builders. The local builds are in `work/distinguished-v675/` in the Codex workspace. Never commit the HTML or gzip files. v675 SHA-256:
+  - Offline: `0987ff06b6710164fad7d95898f5cbf56c66854f2af1e78af0eae4da7dde2308`
+  - Community HTML: `5e7fbcfb32b0773f96e997c2ed682cb72da0c5bf94fe4623ad1fc8d57fcd4080`
+  - Community gzip: `a7488f8960dac2c650da52f1800fc53ec514786c16c3efed5fc022dcc4cae802`
+  - Member HTML: `9541ca65fc86dac99c988ca8a9871a2284e12f441e59793f7d35f09898cc6575`
+  - Member gzip: `da3ad4f135b018f9b7836474c2b0c06d979fe5a1df61ce1e896cb61db4f4c5d2`
+- Verification: 43 recognition and PowerPoint checks each for Offline, Community, and Member. WebKit synthetic rendering passed 45 checks each at mobile and desktop widths. Existing hosted-ballot, meeting, Exco and roster import scripts match the v672 versions. The full synthetic Supabase access matrix timed out twice on the previous candidate and needs a clean pass before release. Production release needs owner approval. Apply the scoped `deployment/storage-policy-v675.sql` only during the authorized release. Rollback is v672 for both channels.
 
 ## v672 official Pathways badges (1 December 2026), ACTIVE IN SINGAPORE
 - Owner approved the release ("Yes, release v671", 1 Dec 2026; renumbered v672 because the short-ballot Leader build already took v671). Branch feat/pathway-badges-v672, from main 2cbb12d.
