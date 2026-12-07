@@ -27,7 +27,7 @@ end = html.index(' function dialog(){', start)
 html = html[:start]+js+html[end:]
 tile = '<strong>${n(c.dcpGoals)}/10</strong><small>${officialAward?'
 assert html.count(tile)==1
-html = html.replace(tile, '${window.hdgDcpTile(c)}<small>${officialAward?')
+html = html.replace(tile, '${window.hdgDcpTile?.(c) ?? `<strong>${esc(c.dcpGoals??"—")}/10</strong>`}<small>${officialAward?')
 html = html.replace('const d=dialog();opener=trigger', 'activeClub=number;const d=dialog();opener=trigger')
 html = html.replace('<style id="dcp-detail-style-v602">','<style id="dcp-detail-style-v679">'+(assets/'dashboard.css').read_text())
 for name in ('Hello Division G! v678','v678-community','v678-member'):

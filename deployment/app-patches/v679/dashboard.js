@@ -11,7 +11,8 @@
  }
  function model(club){
   const number=String(club.number).padStart(8,'0');
-  const local=window.HelloDivisionG?.dcp?.getClub(number,report.year);
+  const local=db?.database && /^\d{8}$/.test(number) && Number(number)>0
+   ? window.HelloDivisionG?.dcp?.getClub(number,report.year) : null;
   const r=report.clubs[number];
   if(local && (!r || local.reportingDate>report.date))return {
    goals:local.totalGoalsMet, members:local.membership.current, growth:local.membership.net,
