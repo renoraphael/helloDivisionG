@@ -48,7 +48,7 @@ assert sha256(original).hexdigest() in (
  "47200ec06dfdacd03c3233b4d58d92bc789aebc3b73a57434da60307217690a0",
  "577720c1446b07203ebbbd83df15fc2dd7018dc986defb6f6fe5add87207b88e",
  "be42e54013771ab2e8a42a9ccbfb874a720c68fedd54a96f35db19fcf7185bb4",
- "75be58cf054f1d58e23e4abd251c96243f99a7c62cd0ae8b78834dc130a7f758")
+ "0987ff06b6710164fad7d95898f5cbf56c66854f2af1e78af0eae4da7dde2308")
 source=original.decode()
 known_rows=[]
 for key in ('memberRecords','officerRecords'):

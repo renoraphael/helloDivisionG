@@ -47,7 +47,7 @@ function clubRecognitionTotals(clubs) {
     if (status.state === 'unverified') totals.cspUnverified++;
     if (clubOfficialRecognition(club, status)) totals.dist++;
   }
-  return { ...totals, possibleDist: clubs.length - totals.cspMissed };
+  return { ...totals, rosterCount: clubs.length, possibleDist: clubs.length - totals.cspMissed };
 }
 
 function recognitionCspForecast(data, target) {

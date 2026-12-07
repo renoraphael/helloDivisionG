@@ -1,0 +1,22 @@
+.recognition-tier-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .85rem;
+  margin-top: .5rem;
+}
+.recognition-tier-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .72rem;
+  line-height: 1.2;
+}
+.recognition-tier-item svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.recognition-target-meter {
+  position: relative;
+  margin: .4rem 0;
+}

@@ -14,19 +14,20 @@ Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hell
 - An existing draft PR on setup/central-database-plan holds backend/iPhone setup and earlier integration notes. Check actual status before reusing it.
 - The generated private-app/v632.html is ignored by Git.
 
-## v674 Distinguished progress (6 December 2026), PREPARED FOR REVIEW
+## v675 Distinguished progress (7 December 2026), PREPARED FOR REVIEW
 
 - Club recognition now requires official Club Success Plan (CSP) credit. The club names and fixed November 30 exceptions were removed from both recognition and task reminders. Ordinary deadlines use September 30 of the program year. Current-year charters use 90 days from their charter date. A dated negative official report after the applicable deadline blocks every award tier. Missing or stale pre-deadline data stays unverified after the deadline.
 - Area and Division count official awards for clubs without a confirmed missed deadline. Both call out when the current roster cannot meet the award target after CSP exclusions. Club base, paid-club and Area visit counts are independent of the CSP gate.
+- The v675 planner uses the displayed tier for the percentage, bar and denominators. Closest Area uses the Distinguished tier across all Areas and excludes Areas that cannot reach it with their current roster. Equal scores favor official awards, then available award capacity. Trophies are grey with an out-of-reach label when the club roster cannot supply the award, paid-club or visit targets. The app recalculates after a new charter is added to the roster. A charter does not create paid-club or award credit. Web presentation and PowerPoint use the same target and trophy logic.
 - The baseline contains only public club IDs and CSP credit from the [Toastmasters District 87 Club Performance report](https://dashboards.toastmasters.org/Club.aspx?id=87), as of 30 November 2026. The report confirms credit for Makassar and Bali Speakers. A current-program-year CSP result from an equally recent or newer DCP import takes precedence. The bundle does not change the crawler or establish a new scheduled import.
-- v673 is reserved by the separate Speech Records work. This v674 candidate is based on released v672. If Speech Records ships first, combine the changes and rebuild before releasing Distinguished progress.
-- Rebuild privately with `deployment/app-patches/make_v674.py` against the approved v672 offline HTML and use the existing Community and Member builders. The local builds are in `work/distinguished-v674/` in the Codex workspace. Never commit the HTML or gzip files. v674 SHA-256:
-  - Offline: `75be58cf054f1d58e23e4abd251c96243f99a7c62cd0ae8b78834dc130a7f758`
-  - Community HTML: `64a311d84030480017454c71821d7e72d78859e8975ea3774a04ab5c26dc905a`
-  - Community gzip: `b97c418c53b8ef7dd5c4af706eb363e29fd968a98fa729436d9600845a08590b`
-  - Member HTML: `60b840a793bbbe964eaeb044fb81f9664dc9081a6659b091c9b2b326a75cf966`
-  - Member gzip: `14be2c2b8c4f9bb9df64d47011c0e8acb376e41ec5af55c57e7173eb8b097c4a`
-- Verification: 26 recognition checks each for Offline, Community, and Member. WebKit synthetic rendering passed 28 checks each at mobile and desktop widths. Existing hosted-ballot, meeting, Exco and roster import scripts match the v672 versions. The full synthetic Supabase access matrix timed out twice during network requests and needs a clean pass before release. Production release needs owner approval. Apply the scoped `deployment/storage-policy-v674.sql` only during the authorized release. Rollback is v672 for both channels.
+- v673 is reserved by the separate Speech Records work. This v675 candidate is based on released v672. If Speech Records ships first, combine the changes and rebuild before releasing Distinguished progress.
+- Rebuild privately with `deployment/app-patches/make_v675.py` against the approved v672 offline HTML and use the existing Community and Member builders. The local builds are in `work/distinguished-v675/` in the Codex workspace. Never commit the HTML or gzip files. v675 SHA-256:
+  - Offline: `0987ff06b6710164fad7d95898f5cbf56c66854f2af1e78af0eae4da7dde2308`
+  - Community HTML: `5e7fbcfb32b0773f96e997c2ed682cb72da0c5bf94fe4623ad1fc8d57fcd4080`
+  - Community gzip: `a7488f8960dac2c650da52f1800fc53ec514786c16c3efed5fc022dcc4cae802`
+  - Member HTML: `9541ca65fc86dac99c988ca8a9871a2284e12f441e59793f7d35f09898cc6575`
+  - Member gzip: `da3ad4f135b018f9b7836474c2b0c06d979fe5a1df61ce1e896cb61db4f4c5d2`
+- Verification: 43 recognition and PowerPoint checks each for Offline, Community, and Member. WebKit synthetic rendering passed 45 checks each at mobile and desktop widths. Existing hosted-ballot, meeting, Exco and roster import scripts match the v672 versions. The full synthetic Supabase access matrix timed out twice on the previous candidate and needs a clean pass before release. Production release needs owner approval. Apply the scoped `deployment/storage-policy-v675.sql` only during the authorized release. Rollback is v672 for both channels.
 
 ## v672 official Pathways badges (1 December 2026), ACTIVE IN SINGAPORE
 - Owner approved the release ("Yes, release v671", 1 Dec 2026; renumbered v672 because the short-ballot Leader build already took v671). Branch feat/pathway-badges-v672, from main 2cbb12d.

@@ -1,4 +1,4 @@
-// Run with one or more private v674 HTML builds. Extract only the code under test.
+// Run with one or more private v675 HTML builds. Extract only the code under test.
 const fs = require('node:fs');
 const vm = require('node:vm');
 
@@ -68,12 +68,43 @@ const corrected = club(no);
 report(corrected, true, '2026-12-02');
 assert(clubCspRecognitionStatus(corrected).state === 'credited', 'newer imported report supersedes baseline');
 assert(clubCspRecognitionStatus(club(yes), '2027-07-01').state === 'pending', 'baseline does not carry into next program year');
+const secondCredited = club(90000007);
+report(secondCredited, true, '2026-11-30');
+db.clubs = [club(onTime.number, {visits:[1]}), late, otherLate, secondCredited].map(c => ({...c, visits:[1]}));
+db.areas = [{code:'G1',baseClubs:4}];
+let g1 = recognitionUnifiedRows().rows[1];
+assert(recognitionNextTier(g1) === 'd', 'G1 targets baseline Distinguished');
+assert(recognitionCurrentReadiness(g1) === 50, 'G1 screenshot case reports 50% toward the correct tier');
+assert(recognitionCurrentMetrics(g1).startsWith('4/4 paid · 0/2 Distinguished'), 'displayed denominators match the target');
+assert(!recognitionRosterLimit(g1, 'd'), 'blue remains reachable');
+assert(!!recognitionRosterLimit(g1, 's') && !!recognitionRosterLimit(g1, 'p'), 'silver and gold are out of reach');
+const rendered = recognitionBarHTML(g1);
+assert((rendered.match(/recognition-tier-item out-of-reach/g)||[]).length === 2, 'only the two impossible trophies are grey');
+assert(rendered.includes('width:50%') && rendered.includes('50%</strong> to Distinguished'), 'bar fill and label use the same target');
+assert(rendered.includes('Out of reach'), 'grey trophies carry a text label');
+const unreachable = {...g1, entity:'Blocked', data:{...g1.data, possibleDist:1, paid:6, round2Count:3}};
+assert(closestDistinguishedArea([unreachable,g1]) === g1, 'ranking excludes unreachable areas despite high readiness');
+assert(closestDistinguishedArea([unreachable]) === undefined, 'no closest area when the whole roster is blocked');
+const g2 = {...g1, entity:'G2', data:{...g1.data,possibleDist:4}};
+assert(closestDistinguishedArea([g1,g2]) === g2, 'on equal readiness and awards, rank the Area with more eligible clubs first');
+
+const newClub = club(90000008, {charterDate:'2026-12-06',renewalOct2026:false,visits:[]});
+db.clubs.push(newClub);
+g1 = recognitionUnifiedRows().rows[1];
+assert(!recognitionRosterLimit(g1, 's') && !recognitionRosterLimit(g1, 'p'), 'a recorded new charter reopens silver and gold');
+assert(g1.data.dist === 0 && g1.data.paid === 4, 'a new charter does not award or pay itself');
+assert(recognitionRosterLimit(recognitionUnifiedRows().rows[0], 'p').includes('paid clubs'), 'Division gold still needs enough potential paid clubs');
+const withAward = c => ({...c, officialAward:'Distinguished', visits:[1,2]});
+db.clubs = [withAward(onTime), withAward(secondCredited), late, otherLate];
+g1 = recognitionUnifiedRows().rows[1];
+assert(recognitionNextTier(g1) === 'd' && recognitionCurrentReadiness(g1) === 100, 'show highest earned tier when higher tiers are blocked');
 checks;
 `;
 
 const setup = `
 const db = { clubs: [], settings: { divisionBaseClubs: 4 }, database: { dcpBackend: { clubs: {} } } };
 const n = Number;
+const esc = String;
 const pct = (current, target) => Math.round(current / target * 100);
 const currentClubMemberCount = c => c.members;
 const publicClubProfile = c => c.publicProfile || {};
@@ -93,8 +124,28 @@ function section(html, start, stop) {
   return html.slice(first, last);
 }
 
+const presentationTest = String.raw`
+db.clubs = [club(onTime.number),late,otherLate,secondCredited].map(c => ({...c,visits:[1]}));
+const slides = [];
+const pptx = {
+  ShapeType: {roundRect:'roundRect',rect:'rect',ellipse:'ellipse'},
+  addSlide() {
+    const slide = {labels:[],shapes:[],addText(text) { this.labels.push(text); },
+      addShape(type, options) { this.shapes.push({type,options}); }};
+    slides.push(slide);
+    return slide;
+  }
+};
+const C = {blue:'76AFFF',green:'30A060'};
+const snap = 'synthetic';
+const addTitle = () => {};
+const rounded = () => {};
+const addPage = () => {};
+let s;
+`;
+
 const inputs = process.argv.slice(2);
-if (!inputs.length) throw new Error('Supply at least one v674 HTML build.');
+if (!inputs.length) throw new Error('Supply at least one v675 HTML build.');
 for (const file of inputs) {
   const html = fs.readFileSync(file, 'utf8');
   if ((html.match(/function cspTaskDeadline\(/g) || []).length !== 1 || html.includes('CSP deadline was')) {
@@ -102,8 +153,13 @@ for (const file of inputs) {
   }
   const code = setup +
     section(html, 'function clubRecognition(c)', 'function iconSVG(') +
-    section(html, 'function recognitionGapText(', 'function recognitionCurrentReadiness(') +
-    scenarios;
+    section(html, 'function recognitionTrophySVG(', 'function presentationDistinguishedCards()') +
+    scenarios + presentationTest +
+    section(html, '  // 4 — Recognition Progress', '  // 4 — Potential new clubs') +
+    `assert(slides[0].labels.includes('50% · Distinguished'), 'PowerPoint shows G1 target progress');
+     assert(slides[0].shapes.filter(shape => shape.type==='ellipse').slice(-3)
+       .map(shape => shape.options.fill.color).join() === '76AFFF,A0ABB8,A0ABB8', 'PowerPoint greys out the same trophies');
+     checks;`;
   const result = vm.runInNewContext(code);
   console.log(`${require('node:path').basename(file)}: ${result} checks passed`);
 }
