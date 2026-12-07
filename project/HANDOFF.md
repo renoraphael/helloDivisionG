@@ -2,11 +2,13 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
-## v679 web DCP dashboard (7 December 2026)
+## v679 web DCP dashboard (7 December 2026), LIVE IN SINGAPORE
 - Community and Member club cards use a ten-segment DCP score. Open a card for reported goals, members, net growth, reporting period and date, twelve criteria and a comparison of clubs in the app's club list.
 - The embedded public District 87 Club Performance report covers 16 Division G clubs as of 6 December (November reporting period). The daily GitHub workflow refreshes the public numeric snapshot on the separate dcp-feed branch at 10:00 UTC. It rejects stale or incomplete coverage and inconsistent goal totals. The web client caches its latest report and uses a newer detailed club import when available. No shared leader records are written.
 - Build each private file from its verified v678 counterpart with deployment/app-patches/make_v679.py. Rollback both release channels to v678. The iPhone native app is outside this web change.
 - WebKit verified the score card, club comparison, official dates, paired goal components, unknown values, feed updates, and sizing at 390 and 1280 pixels. Synthetic download policies passed in a rolled-back transaction.
+
+- Release verification passed all 444 synthetic access checks. Production readback verified all four files. A rolled-back rehearsal and the activation checked that each approved role sees its own files, and that signed-out and unapproved accounts see none. Only the four version-specific storage policies were added.
 
 Private build SHA-256:
 
