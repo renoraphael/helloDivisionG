@@ -3,7 +3,7 @@
 The test project is a separate Supabase project. These helpers refuse the
 production project so a test can never touch real member data.
 """
-import json, os, subprocess, urllib.request, urllib.error
+import json, os, subprocess, time, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,9 +18,15 @@ CLI = os.environ.get('SUPABASE_CLI', 'supabase')
 
 
 def cli_json(*args):
-    run = subprocess.run([CLI, *args], capture_output=True, text=True)
-    if run.returncode:
-        raise SystemExit('Supabase CLI failed: ' + (run.stderr or run.stdout)[-1500:])
+    for attempt in range(3):
+        run = subprocess.run([CLI, *args], capture_output=True, text=True)
+        if not run.returncode:
+            break
+        detail = (run.stdout + '\n' + run.stderr)[-1500:]
+        # A dropped connection is retried; an SQL error is reported at once.
+        if attempt == 2 or not any(w in detail.lower() for w in ('timeout', 'timed out', 'connection', 'eof', 'reset', 'transport', '502', '503', '504')):
+            raise SystemExit('Supabase CLI failed: ' + detail)
+        time.sleep(3 * (attempt + 1))
     out = run.stdout
     start = min(i for i in (out.find('['), out.find('{')) if i >= 0)
     return json.loads(out[start:])
@@ -47,6 +53,17 @@ def request(method, path, key, token=None, body=None, headers=None):
     h.update(headers or {})
     data = body if isinstance(body, bytes) else (json.dumps(body).encode() if body is not None else None)
     req = urllib.request.Request(URL + path, data=data, method=method, headers=h)
+    # A dropped connection (timeout or reset) is retried twice; an HTTP answer never is.
+    for attempt in range(3):
+        try:
+            return _send(req)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            if isinstance(e, urllib.error.HTTPError) or attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
+def _send(req):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             raw = r.read()

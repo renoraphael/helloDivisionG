@@ -2,6 +2,14 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v673 speech records per member (7 December 2026), LIVE
+- Owner request: a record of every member's speeches (date, club, project, title), tied to the member ID across clubs, for VPEs and visiting speakers; each club and each meeting series (e.g. Bali Toastmasters in Canggu) keeps its own independent roster. Owner said "Release and merge" on 7 Dec 2026.
+- 027_speech_records.sql applied to Singapore production after a rolled-back dry run (permission diff: only additions; 7 public functions to authenticated, helpers owner-only, hdg_speeches with no direct grants; triggers on hdg_meetings, hdg_people, hdg_speeches). 8 speeches from 3 clubs copied from saved meetings, all linked to members.
+- deployment/speech-records.js (hosted Leader and Member builds from v673; build_connected_app.py includes it for every version >= 673, so later releases such as v675 keep it): Community tab "Speeches" (member sidebar "My speeches"): My speeches (progress per pathway, coming up, given, evaluated, add a speech the app missed), Club speech log (officers and leaders; roster picker per club and series; members grid with 8-week flag on the main roster; members at other clubs), Import roster sheet (CSV of a column-per-meeting roster tab; dropdown placeholders such as "choose speaker..." skipped; "L1P4 part 2" -> L1P4b). Agenda: a linked speaker's last speeches, a repeated-project warning and recent evaluators under their row (not browser-verified with real members).
+- Tests: access_matrix.py 444/444 on the synthetic project (37 new 027 checks). test_env.py retries dropped connections and shows the real CLI error.
+- v673 files uploaded and verified by download, storage-policy-v673.sql applied, hdg_releases current = v673 (community bb1e5098…, member 569023a0…); real leader and member accounts each read only their own file, list meetings and read their speech records. Rollback: make v672 current again.
+- BTC's roster sheet (2025/26: 46 speeches + 21 education sessions; 2026/27: 14 + 2, counted on the owner's sheet) is imported by a BTC officer from the app, choosing the roster.
+
 ## Owner's objective
 Let Claude, Grok, Antigravity, Codex, and other assistants work on the same Hello Division G project without losing changes, leaking member data, or relying on one chat's memory.
 
