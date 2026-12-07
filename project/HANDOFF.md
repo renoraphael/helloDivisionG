@@ -2,9 +2,9 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
-## v680 server-side DCP refresh, tested in Singapore; production approval pending
+## v680 server-side DCP refresh, live in Singapore (7 December 2026)
 
-Migration 028 fetches public Division G club figures directly from District 87. The private database scheduler is the only writer. The web builds read the report through the existing signed-in session and retain their offline cache. The synthetic backend returned the official 6 December report for 16 clubs, and rollback tests rejected stale and incomplete reports. Both WebKit widths and isolated storage rules passed. Install the migration, verify a first refresh, enable the 10:00 UTC job, release both clients and retire the Mac automation after live verification. Roll back both clients to v679 and unschedule the server job if needed.
+Migration 028 fetches public Division G club figures directly from District 87. The private database scheduler is the only writer. The web builds read the report through the existing signed-in session and retain their offline cache. The synthetic backend returned the official 6 December report for 16 clubs, and rollback tests rejected stale and incomplete reports. Both WebKit widths and isolated storage rules passed. The owner approved the switch. All 450 synthetic access checks passed. A scheduled synthetic fetch succeeded, matching all 192 criterion counts. Production 028 was rehearsed and applied, the first report matched, and the active 10:00 GMT daily job was verified. Both protected v680 releases passed download hash and role checks. The private HTTP extension helpers are managed by Supabase and isolated in a schema inaccessible to app roles. Roll back both clients to v679 and unschedule the server job if needed.
 
 Private files in work/dcp-server, built with deployment/app-patches/make_v680.py:
 
@@ -14,7 +14,7 @@ Private files in work/dcp-server, built with deployment/app-patches/make_v680.py
 - v680-community.html.gz `d2ae939efe3df79ac6c3647b846c3d27ef2fabd3c0d0e2e02d5f21754fc82e5c`
 - HelloDivisionG_v680.html `da89d4d1bc2857fb38b7270ec06d0f838c14c22ef2aefdf8fecc15b53c17a97b`
 
-## v679 web DCP dashboard (7 December 2026), LIVE IN SINGAPORE
+## v679 web DCP dashboard (7 December 2026), ROLLBACK FOR v680
 - Community and Member club cards use a ten-segment DCP score. Open a card for reported goals, members, net growth, reporting period and date, twelve criteria and a comparison of clubs in the app's club list.
 - The embedded public District 87 Club Performance report covers 16 Division G clubs as of 6 December (November reporting period). The web client reads the numeric snapshot from the separate dcp-feed branch. The official site returned HTTP 403 to the GitHub runner. The verified Mac refresh command is `python3 -B deployment/imports/publish_dcp.py`. Automatic Mac publication at 18:00 Asia/Makassar awaits explicit owner approval. It rejects stale or incomplete coverage and inconsistent goal totals. The web client caches its latest report and uses a newer detailed club import when available. No shared leader records are written.
 - Build each private file from its verified v678 counterpart with deployment/app-patches/make_v679.py. Rollback both release channels to v678. The iPhone native app is outside this web change.
