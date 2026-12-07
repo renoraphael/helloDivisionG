@@ -2,6 +2,18 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v677 supplementary TLI attendance (7 December 2026), PREPARED FOR REVIEW
+- The TLI card hid Attendance when it could not resolve the training round. Explicitly numbered supplementary TLI, COT and Club Officer Training titles now preselect the corresponding round. Unnumbered sessions have an Attendance shortcut and can select a round there.
+- Supplementary attendance is saved per session. Officer/Exco and TLI rollups accept credit from either main or supplementary training. An absence or cleared selection in one supplementary session does not overwrite main training or credit from another session. Legacy session totals and the separate older Makassar session are preserved.
+- Build with `deployment/app-patches/make_v677.py` from released v676. The protected local builds are in `work/tli-v677/`. Production approval and a clean synthetic access run are required before release. Rollback is v676 for both channels.
+- Private file hashes:
+  - `HelloDivisionG_v677.html` `5e747131d99068e409206248819932e8612637fe3c4ae1a74d106540d6c1f0de`
+  - `v677-community.html` `f59add9c4764b1a822e319a07059948a796a9289873a4832ff65886cbf7ed30d`
+  - `v677-community.html.gz` `f9a01dfa311e3a50e63f4186b9cdf523f69bf7beeb51a7b8dd410fc069c0a762`
+  - `v677-member.html` `923efb4b344d430a5ed918a9a376b0b11d166d80b0d966645e56c832396bc883`
+  - `v677-member.html.gz` `0cef9afe6e693b8eb811dbd768fbae0de13403983a3580f1cf21afbfa975ae86`
+- Verification: 18 synthetic recognition-round, attendance-save, scope and rollup checks in each build. WebKit passed 19 synthetic checks at both mobile and desktop widths.
+
 ## v676 Recognition Progress cards (7 December 2026), LIVE
 - Owner said "Release v676" on 7 Dec 2026, which also releases the v675 Distinguished readiness logic from PR #70 (CSP credit, out-of-reach tiers; calculations unchanged by v676).
 - deployment/app-patches/v676/ (make_v676.py from the v675 offline file 0987ff06…, result ea34bca3…): recognitionBarHTML redrawn as a card per unit — tier steps (achieved / next target / later / out of reach with the reason once, both numbers), the next target as a checklist (paid clubs, Distinguished clubs, Area visits R1/R2; have / need, bar, Done or "N more by Apr/May/Jun 2027"), "N of M requirements to go · X% ready", missed-CSP count under the name; legend and notes rewritten; presentation mode uses the same cards; PowerPoint export unchanged (v675).
