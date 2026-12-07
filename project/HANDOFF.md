@@ -2,11 +2,12 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
-## v678 TLI manual editor (7 December 2026), PREPARED FOR REVIEW
+## v678 TLI manual editor (7 December 2026), LIVE IN SINGAPORE
 - Builds on v677 supplementary attendance. Starts and Ends accept plain 24-hour or AM/PM input and store normalized HH:MM. Date accepts a typed ISO date or the in-app calendar with month navigation, Today and Clear.
 - City offers matching suggestions as the user types. District 87 localities rank first, followed by other cities already saved in clubs or sessions. Custom cities are accepted. The 35 locality names and optional regions are public place names extracted from the existing District 87 club-directory export dated 21 November 2026. There are no addresses or club contacts in the list. Island / region was removed from the form. Prior values survive edits to existing records.
-- Build privately using `deployment/app-patches/make_v678.py` on the exact v677 offline build listed below. Local files are in `work/tli-v678/`. This supersedes the v677 release candidate on PR #73. Production release needs a clean synthetic access run and owner approval. Rollback is v676 for both channels.
+- Build privately using `deployment/app-patches/make_v678.py` on the exact v677 offline build listed below. Local files are in `work/tli-v678/`. This supersedes the v677 release candidate on PR #73. The owner approved the web rollout on 7 December. Rollback is v676 for both channels.
 - 28 synthetic data and validation checks passed in each build. WebKit passed 12 field-interaction checks at both desktop and mobile widths.
+- Release checks: 444/444 passed after reseeding the Singapore synthetic project. Scoped storage policies passed on synthetic placeholder objects, then in a rolled-back production rehearsal. All four private production uploads matched their SHA-256 hashes on download. Activation added only four scoped Storage policies and made v678 current for Community and Member in one transaction. Real leader and member scopes each saw their own two files and could list meetings and speeches. Anonymous and unapproved scopes saw no v678 files.
 - Private file hashes:
   - `HelloDivisionG_v678.html` `e518a516508e2e43fe6e607a768741ec7529493fffbbab96fdc5b9384a11f5f0`
   - `v678-community.html` `6a6a4f328df3b321b82a285308d6f05b9d70373dc66029cf7c01f9f12a15522b`
@@ -26,7 +27,7 @@ Updated 28 November 2026 (Asia/Makassar).
   - `v677-member.html.gz` `0cef9afe6e693b8eb811dbd768fbae0de13403983a3580f1cf21afbfa975ae86`
 - Verification: 18 synthetic recognition-round, attendance-save, scope and rollup checks in each build. WebKit passed 19 synthetic checks at both mobile and desktop widths.
 
-## v676 Recognition Progress cards (7 December 2026), LIVE
+## v676 Recognition Progress cards (7 December 2026), ROLLBACK FOR v678
 - Owner said "Release v676" on 7 Dec 2026, which also releases the v675 Distinguished readiness logic from PR #70 (CSP credit, out-of-reach tiers; calculations unchanged by v676).
 - deployment/app-patches/v676/ (make_v676.py from the v675 offline file 0987ff06…, result ea34bca3…): recognitionBarHTML redrawn as a card per unit — tier steps (achieved / next target / later / out of reach with the reason once, both numbers), the next target as a checklist (paid clubs, Distinguished clubs, Area visits R1/R2; have / need, bar, Done or "N more by Apr/May/Jun 2027"), "N of M requirements to go · X% ready", missed-CSP count under the name; legend and notes rewritten; presentation mode uses the same cards; PowerPoint export unchanged (v675).
 - The branch merged main first, so v676 keeps v673 speech records and Club Exco (PR #70's branch predates them). Version lists hold v673, v675 and v676.
