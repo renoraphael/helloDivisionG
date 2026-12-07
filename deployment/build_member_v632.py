@@ -49,7 +49,8 @@ assert sha256(original).hexdigest() in (
  "577720c1446b07203ebbbd83df15fc2dd7018dc986defb6f6fe5add87207b88e",
  "be42e54013771ab2e8a42a9ccbfb874a720c68fedd54a96f35db19fcf7185bb4",
  "0987ff06b6710164fad7d95898f5cbf56c66854f2af1e78af0eae4da7dde2308",
- "ea34bca3bfabff5197b529d0a6b939d692a6d28409cf84905b3955c2b7dcc68d")
+ "ea34bca3bfabff5197b529d0a6b939d692a6d28409cf84905b3955c2b7dcc68d",
+ "6680b2e143e02122f21784a35f21efc4dd74bfd6b71ac8fc6a310ace46688006")
 source=original.decode()
 known_rows=[]
 for key in ('memberRecords','officerRecords'):
@@ -461,6 +462,12 @@ if release and int(release.group(1))>=664:
  assert '</script' not in exco_js.lower()
  before,close,after=source.rpartition('</body>')
  source=before+'<script id="hdg-club-exco">'+exco_js+'</script>\n'+close+after
+# From v673 members see their speeches across clubs (deployment/speech-records.js, schema 027).
+if release and int(release.group(1))>=673:
+ sp_js=(root/'deployment/speech-records.js').read_text()
+ assert '</script' not in sp_js.lower()
+ before,close,after=source.rpartition('</body>')
+ source=before+'<script id="hdg-speech-records">'+sp_js+'</script>\n'+close+after
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(source)
 print('Local staging build:',len(source),'characters')
