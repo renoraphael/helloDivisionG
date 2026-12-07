@@ -9,8 +9,8 @@ Updated 28 November 2026 (Asia/Makassar).
 - 28 synthetic data and validation checks passed in each build. WebKit passed 12 field-interaction checks at both desktop and mobile widths.
 - Private file hashes:
   - `HelloDivisionG_v678.html` `e518a516508e2e43fe6e607a768741ec7529493fffbbab96fdc5b9384a11f5f0`
-  - `v678-community.html` `f5b40e70e7d0a3466847aff362953ae851f285c78dab26fda89ab780380b04d5`
-  - `v678-community.html.gz` `1f35eb3e8f273f706d4f4e94a43f3d994330c47dee0720ea44bd1c3542b8a2fe`
+  - `v678-community.html` `6a6a4f328df3b321b82a285308d6f05b9d70373dc66029cf7c01f9f12a15522b`
+  - `v678-community.html.gz` `b5bd21ae65b70ecfa944ec4e86344ac7ab354f1d149415c7123417dc450b18b2`
   - `v678-member.html` `41e87e8e3ce796f9468074648fd8ff1db4b4e68452841ee4772f894b75010412`
   - `v678-member.html.gz` `0c4b0584d44a8cc3836c9a1d907a4e99de1ced6fb1d506e1e3417f5fb98fd6f1`
 
