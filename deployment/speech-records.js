@@ -144,7 +144,12 @@ function progress(list){
 
 /* Club picker plus, when the club runs meeting series (e.g. Canggu), one button per roster. */
 function toolbar(){
- const clubOpts=st.clubs.map(c=>`<option value="${H(c.club)}"${c.club===st.club?' selected':''}>${H(c.name)}</option>`).join('');
+ /* Grouped by Area (G1, G2, ...); clubs with no known Area come last. A single group needs no heading. */
+ const opt=c=>`<option value="${H(c.club)}"${c.club===st.club?' selected':''}>${H(c.name)}</option>`;
+ st.clubs.forEach(c=>{if(!c.area)c.area=areaOf(c.club);}); /* looked up when drawn: the club lists may load after boot */
+ const areas=[...new Set(st.clubs.map(c=>c.area||''))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,undefined,{numeric:true}));
+ const clubOpts=areas.length<2?st.clubs.map(opt).join('')
+  :areas.map(a=>`<optgroup label="${H(a?'Area '+a:'Other clubs')}">${st.clubs.filter(c=>(c.area||'')===a).map(opt).join('')}</optgroup>`).join('');
  const keys=st.club?rostersOf(st.club,(st.known||{})[st.club]):[];
  const seg=keys.length>1?`<div class="hdg-sp-field"><span>Roster</span><div class="hdg-sp-seg" role="group" aria-label="Roster">${keys.map(k=>`<button type="button" data-sp-series="${H(k)}" aria-pressed="${k===st.series}">${H(k?seriesName(st.club,k):'Main meetings')}</button>`).join('')}</div></div>`:'';
  return `<div class="hdg-sp-bar"><label class="hdg-sp-club"><span>Club</span><select id="hdgSpClubPick"><option value="">Choose a club</option>${clubOpts}</select></label>${seg}</div>`;
@@ -225,7 +230,7 @@ function summary(at){
  return `<div class="hdg-sp-tiles">
   ${tile(sp.length,'Speeches',`${meetings} meeting${meetings===1?'':'s'} · ${H(yl)}${edu?` · ${edu} education`:''}`)}
   ${tile(speakers,'Speakers',q?`of ${q.rows.length} members`:H(yl))}
-  ${q?tile(q.waiting.length,'Waiting','no speech in 8 weeks, none planned',q.waiting.length?'warn':''):''}
+  ${q?tile(q.waiting.length,'Waiting','no speech in 8 weeks, none planned',q.waiting.length?'is-alert':''):''}
   ${tile(next?'<span class="is-date">'+H(day(next.date))+'</span>':'—','Next speech',next?H((memberOf(next)||{}).name||next.speaker||''):'None on saved agendas')}
  </div>`;
 }
@@ -426,6 +431,13 @@ async function clubsICanSee(){
  try{if(typeof db!=='undefined'&&document.getElementById('officers'))(db.clubs||[]).forEach(c=>{const k=cn(c.number);if(k&&!out.has(k))out.set(k,{club:k,name:c.name});});}catch(_){}
  return [...out.values()].sort((a,b)=>String(a.name).localeCompare(b.name));
 }
+/* The club's Area (e.g. "G1"), from the division's lists or the District 87 directory; '' when unknown. */
+function areaOf(k){
+ try{if(typeof db!=='undefined'){const c=(db.clubs||[]).find(x=>cn(x.number)===k);if(c&&c.area)return String(c.area).trim().toUpperCase();}}catch(_){}
+ try{if(typeof district87DirectoryRows==='function'){const c=district87DirectoryRows().find(x=>cn(x.number)===k);
+  if(c&&c.area){const a=String(c.area).trim().toUpperCase();return /^[A-Z]/.test(a)?a:String(c.division||'').toUpperCase()+(Number(a)||a);}}}catch(_){}
+ return '';
+}
 async function boot(tries=0){
  const c=cloud();
  if(!c||typeof c.mySpeeches!=='function'||typeof c.accountId!=='function'||!c.accountId()){if(tries<40)setTimeout(()=>boot(tries+1),1500);return;}
@@ -462,7 +474,11 @@ const css=document.createElement('style');css.id='hdg-speeches-style';css.textCo
 .hdg-sp-tile b{font-size:22px;line-height:1.15;font-weight:800}
 .hdg-sp-tile>span{font-size:13px;font-weight:700}
 .hdg-sp-tile small{font-size:12px}
-.hdg-sp-tile.warn b{color:#ffd28a}
+/* v683: was "warn", which the Toastmasters themes paint pale yellow app-wide (unreadable gold on cream). */
+.hdg-sp-tile.is-alert{background:rgba(242,185,75,.14);border-color:rgba(242,185,75,.55)}
+.hdg-sp-tile.is-alert b{color:#ffd28a}
+.hdg-sp-tile.is-alert>span{color:#fff}
+.hdg-sp-tile.is-alert small{color:#ffe2a8}
 .hdg-sp-tile b .is-date{font-size:19px;font-weight:800}
 /* filters */
 .hdg-sp-filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}

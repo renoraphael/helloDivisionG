@@ -2,6 +2,18 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v683 Speeches club picker grouped by Area; readable Waiting tile, live in Singapore (8 December 2026) - branch feat/speech-area-groups
+Owner request: group the clubs by Area, and fix the poorly readable Waiting card. No database change.
+
+- `deployment/speech-records.js`: the club picker lists clubs under `<optgroup>` headings (Area G1 ... G4, then "Other clubs"); the app's searchable picker sheet already shows optgroups as headings. The Area comes from `db.clubs` or `district87DirectoryRows()` and is looked up when the picker is drawn, because the club lists can load after the Speeches boot. A list with one Area (a member with one club) stays flat.
+- The Waiting tile used the class `warn`, which the Toastmasters themes style app-wide as a pale yellow badge (`#F2DF74 !important`), so gold text sat on cream. It now uses `is-alert` with its own gold tint on the dark card.
+- Built with `deployment/app-patches/make_v683.py` from the released v682 files (only the speech records script changes):
+  - HelloDivisionG_v683.html `65f9a8829079bfd503740640baf322ef830616751d40f75e37dcd2e2b8029224` (also ~/Downloads; the offline file has no speech records script, so it differs from v682 only in its name)
+  - v683-community.html `f46e380448fb6b574f5924b4d01429dd79e259a3da1d899002a25d97e909715b` / .gz `5e52a4be9ce415ac74d22a93691bb74c65b9290259a4cba5473f0f537e8b48dd`
+  - v683-member.html `8f14f2e8f73ec24165081758be0a090b11b04145eefab78c4a6945a75cbfa8e4` / .gz `d7958a2a5f44b8d1bf984e49d69d505884cc6d59342dba878b92e3c9e1e93442`
+- Checked locally on the synthetic test project: the Leader picker shows Area G1-G4 headings in the sheet, the Waiting tile is readable in the default and Toastmasters themes, and the Member app (one club) shows a flat list with no console errors.
+- Released with owner approval on 8 December 2026: the four files were uploaded and verified by downloading them and comparing SHA-256 hashes; `deployment/storage-policy-v683.sql` was applied and the hdg_releases rows added (after a rolled-back dry run); v683 is current for community and member. Checked as real accounts in a rolled-back transaction: the leader reads only v683-community and the member only v683-member; both can read meetings and speeches. The ACL diff shows only the four new download policies. Rollback: make v682 current (its files and policies remain).
+
 ## v682 Event details and Overview figures that explain themselves, live in Singapore (8 December 2026) - branch feat/event-details-figures
 Owner request: build event details and tap-to-explain Overview figures from the iPhone app. No database change.
 
