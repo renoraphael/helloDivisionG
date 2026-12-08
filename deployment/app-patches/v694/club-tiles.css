@@ -1,0 +1,20 @@
+/* v694 club profile tiles: icons and colour coding. :is(#v694,…) lifts these above the theme's long :not() chains. */
+.v694t{--tone:#8fbcff;position:relative}
+.v694t.t-green{--tone:#4fcc97}.v694t.t-gold{--tone:#f2b94b}.v694t.t-red{--tone:#ff8f84}.v694t.t-cyan{--tone:#5ac8fa}.v694t.t-blue{--tone:#8fbcff}.v694t.t-violet{--tone:#c4a2ff}
+.v694t .v694-ic{font-style:normal;display:grid!important;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--tone) 22%,transparent);color:var(--tone);flex:none}
+.v694-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:is(#v694,.clubx-metric).v694t{border-color:color-mix(in srgb,var(--tone) 45%,transparent)!important;box-shadow:inset 3px 0 0 var(--tone)}
+:is(#v694,.clubx-metric).v694t>.v694-ic{position:absolute;top:10px;right:10px}
+:is(#v694,.clubx-metric).v694t>span{padding-right:34px}
+:is(#v694,.clubx-metric).v694-go{cursor:pointer;transition:transform .15s,background .15s}
+:is(#v694,.clubx-metric).v694-go:hover,:is(#v694,.clubx-metric).v694-go:focus-visible{transform:translateY(-2px);outline:2px solid color-mix(in srgb,var(--tone) 70%,transparent);outline-offset:1px}
+.v694-more{display:block;margin-top:6px;font-style:normal;font-size:11.5px;font-weight:800;color:var(--tone)}
+:is(#v694,.clubx-statuses)>div.v694t{justify-content:flex-start!important;gap:10px!important;border-color:color-mix(in srgb,var(--tone) 40%,transparent)!important}
+:is(#v694,.clubx-statuses)>div.v694t>.v694-ic{width:24px;height:24px;border-radius:8px}
+:is(#v694,.clubx-statuses)>div.v694t>.v694-ic svg{width:15px;height:15px}
+:is(#v694,.clubx-statuses)>div.v694t>strong{margin-left:auto;color:var(--tone)!important}
+:is(#v694,.clubx-statuses)>div.v694t.t-blue>strong{color:#fff!important}
+:is(#v694,.clubx-leader).v694t{display:grid!important;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:center;border-color:color-mix(in srgb,var(--tone) 40%,transparent)!important}
+:is(#v694,.clubx-leader).v694t>.v694-ic{grid-row:span 2}
+:is(#v694,.clubx-leader).v694t>span{color:var(--tone)!important}
+:is(#v694,.clubx-leader).v694t>*:not(.v694-ic){grid-column:2}
