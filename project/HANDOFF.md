@@ -2,6 +2,9 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v688 v686 fix plus the Bali Speakers Club slides; path badge, smaller project title, Group Photo (9 December 2026, not yet released) - branch fix/v688-merge-slides
+Built with `deployment/app-patches/make_v688.py` from the released v686 files (so the manual project fix is in), applying the same renderer edits and scripts as v687 (`v686/`, `v687/`) plus `v688/speaker-pathway.js` (Pathways badge from `item.pathwayLogo` / `pathwayBadgeURI`, project title 20px) and `v688/group-photo.js` (club logo, "Let's Level Up Together", club number without leading zeros, Toastmasters logo across the top; "Group Photo" bottom left; no corner mark or footer). Checked in the offline file with a saved Bali Speakers Club meeting and an unsaved synthetic copy.
+
 ## v686 manual agenda project corrections, live in Singapore (8 December 2026)
 
 The compact picker applies the selected catalogue name and code together before resolving the timer and project parts. It emits a change and persists the selected speaker row through the existing meeting save flow. This preserves other slots, including empty slots, and keeps the existing hosted meeting permissions. Parser matching is unchanged.
@@ -14,7 +17,9 @@ Built from the verified v685 files with `deployment/app-patches/make_v686.py`. W
 - v686-member.html.gz `3b8266aac6eda697e50dde8c289aa65fe642e311224146fb2f28fb1354c1a680`
 - HelloDivisionG_v686.html `58e1d791431075c3f8e193b70d438975ee4e983616eae78237b449a8100b23a7`
 
-## v686-v687 Bali Speakers Club slides, live in Singapore (8 December 2026) - branch feat/slides-sessions
+## v687 Bali Speakers Club slides, live in Singapore (8 December 2026) - branch feat/slides-sessions
+**Version collision, corrected in v688.** This work was built on v685 and first numbered v686, while the other assistant's v686 (manual project fix, above) had already been released. v687 therefore does not contain the v686 fix, and merging PR #82 replaced `make_v686.py` with this branch's script (restored in v688: the slides step-1 script is now `make_v687_step1.py`) and left the sign-in page pointing at v686. Also, ~/Downloads/HelloDivisionG_v686.html was overwritten with the slides build for a while; it has been restored byte-for-byte (`58e1d791…`) from `make_v686.py`. Lesson: before building, check `origin/main` and the hdg_releases table for a newer release than your base.
+
 Owner requests: the agenda QR could not be scanned; one slide per General Evaluation speaker; proper title slides for each session; a more visual speaker slide; next-theme reveal after Club Business; Hall of Fame title not secret, awards in two clicks (category, then name) ordered Evaluator, Table Topics, Prepared Speech; Guest Comments before the Group Photo; Group Photo with the middle empty. No database change. v686 was built but never released on its own; v687 includes it.
 
 - Renderer: `make_v686.py` / `make_v687.py` edit the `v469-bsc-reference-renderer` script in place with exact-match asserts:
