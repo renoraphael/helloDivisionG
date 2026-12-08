@@ -2,6 +2,21 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v684-v685 Search in the top bar; top bar in the usual order, live in Singapore (8 December 2026) - branch feat/search-topbar
+Owner requests: the Search button below Overview in the sidebar was awkward, so move it to the top bar; then order the top bar the way websites usually do. No database change. v684 was built but never released on its own; v685 includes it.
+
+- `deployment/app-patches/v681/iphone-upgrades.js` / `.css` (the v681 block is replaced in place by the build scripts):
+  - `addButton()` puts `#hdgFindBtn` in the first visible `.toolbar-shell` (class `in-bar`, 40px like the bar's icon buttons); the sidebar `.nav` / `.member-community-nav` is only a fallback. A 2-second check puts it back if the bar is redrawn.
+  - The member app hides every top-bar child except account, theme and sign out (`body.role-member .toolbar-shell > :not(...)`, id-weighted); an id-weighted exception lets Search show at desktop widths.
+  - `arrangeBar()` orders the bar: Search | Export, Present | Theme, Notifications (`#taskBellDropdown`, `#emyViewToggle`) | Account (`#userSwitcher`), Sign out. Unknown items stay between the actions and the icons; nodes move only when the order is wrong, so an open menu is not disturbed.
+  - Phones (820px and below) keep the round search button.
+- Built with `deployment/app-patches/make_v684.py` (from v683) and `make_v685.py` (from v684):
+  - HelloDivisionG_v685.html `f7cef59c6ff5cad5afa0c52c8142b8cfb3b148c0f63f5c966e93cf81c051c48c` (also ~/Downloads, with v684 `8798ff392c3e26697ae6741877db286496b562684bbd72da7958d57d3977ed96`)
+  - v685-community.html `7c5ba645143519194af84ed95d382be91cf24fd0b1fa515c75de38284e5ab5ba` / .gz `94deb968d0556eca50e1012a1fc9de237133c78888205116a396126d98461d18`
+  - v685-member.html `540c561a42a3fb9c09f3120a4ffb2eec13b9a23c82f92222b1df1feb41297e6e` / .gz `f99b4b69764272fab938328fe68034f3954fe44c18b76533f217a7b587368f7f`
+- Checked locally: offline file, Leader and Member apps on the synthetic test project at 1400px show the new order, Search opens the palette, the Export and bell menus open; at 390px the round button shows and the bar button is hidden.
+- Released with owner approval on 8 December 2026: the four files were uploaded and verified by downloading them and comparing SHA-256 hashes; `deployment/storage-policy-v685.sql` was applied and the hdg_releases rows added (after a rolled-back dry run); v685 is current for community and member. Checked as real accounts in a rolled-back transaction: the leader reads only v685-community and the member only v685-member; both can read meetings and speeches. The ACL diff shows only the four new download policies. Rollback: make v683 current (its files and policies remain).
+
 ## v683 Speeches club picker grouped by Area; readable Waiting tile, live in Singapore (8 December 2026) - branch feat/speech-area-groups
 Owner request: group the clubs by Area, and fix the poorly readable Waiting card. No database change.
 

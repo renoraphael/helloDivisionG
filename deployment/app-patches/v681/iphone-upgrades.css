@@ -5,6 +5,12 @@
 .hdg-find-btn kbd,.hdg-find kbd{font:inherit;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.25);color:#b7c6da}
 .hdg-find-btn.in-nav{margin:6px 8px 10px;justify-content:flex-start;width:calc(100% - 16px)}
 .hdg-find-btn.in-nav kbd{margin-left:auto}
+/* v684: top bar placement, sized like the bar's 40px icon buttons */
+.hdg-find-btn.in-bar{height:40px;min-height:40px;border-radius:13px;padding:0 8px 0 12px;gap:10px;min-width:150px;margin-right:4px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#eaf2ff;font-weight:600;flex:none}
+.hdg-find-btn.in-bar .hdg-find-btn-t{color:#b7c6da;margin-right:auto}
+.hdg-find-btn.in-bar:hover .hdg-find-btn-t{color:#eaf2ff}
+/* The member app hides every top-bar item except account, theme and sign out (id-weighted rule); Search is allowed. */
+@media(min-width:821px){body.role-member .toolbar-shell>#hdgFindBtn#hdgFindBtn#hdgFindBtn{display:inline-flex!important}}
 .hdg-find-btn.floating{position:fixed;right:16px;top:16px;z-index:9000;background:#004165;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @media(max-width:760px){.hdg-find-btn kbd{display:none}}
 #hdgFind{position:fixed;inset:0;z-index:2147483000}
@@ -40,7 +46,7 @@ html.hdg-find-open body{overflow:hidden}
 .hdg-share-x{min-width:36px;min-height:36px;border-radius:10px;border:0;background:transparent;color:#b7c6da;font-size:15px;cursor:pointer}
 .hdg-find-fab{display:none}
 @media(max-width:820px){
- .hdg-find-btn.in-nav,.hdg-find-btn.floating{display:none}
+ .hdg-find-btn.in-nav,.hdg-find-btn.in-bar,.hdg-find-btn.floating{display:none}
  .hdg-find-fab{display:grid;place-items:center;position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2147482500;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,47,92,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:22px;box-shadow:0 8px 22px rgba(0,0,0,.4);cursor:pointer}
  html.hdg-find-open .hdg-find-fab{display:none}
 }
