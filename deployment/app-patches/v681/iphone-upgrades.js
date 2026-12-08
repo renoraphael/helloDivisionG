@@ -121,7 +121,10 @@ document.addEventListener('keydown',e=>{
 },true);
 function addButton(){
  const visible=el=>el&&el.getClientRects().length>0;
- const host=[...document.querySelectorAll('.nav, .member-community-nav')].find(visible)||null;
+ /* v684: in the top bar beside the bell, account and Export (owner: the sidebar spot was awkward);
+    the sidebar stays a fallback for a screen without a visible top bar. */
+ const bar=[...document.querySelectorAll('.toolbar-shell')].find(visible)||null;
+ const host=bar||[...document.querySelectorAll('.nav, .member-community-nav')].find(visible)||null;
  let b=document.getElementById('hdgFindBtn');
  if(!b){
   b=document.createElement('button');b.type='button';b.id='hdgFindBtn';b.className='hdg-find-btn';
@@ -129,8 +132,8 @@ function addButton(){
   b.setAttribute('aria-label','Search everything');b.addEventListener('click',openFind);
  }
  if(host){
-  if(b.parentElement!==host){b.classList.remove('floating');b.classList.add('in-nav');
-   const at=host.classList.contains('nav')?host.firstElementChild?.nextSibling:host.firstElementChild;host.insertBefore(b,at||null);}
+  if(b.parentElement!==host){b.classList.remove('floating','in-nav','in-bar');b.classList.add(bar?'in-bar':'in-nav');
+   const at=bar?host.firstElementChild:host.classList.contains('nav')?host.firstElementChild?.nextSibling:host.firstElementChild;host.insertBefore(b,at||null);}
  }else if(!b.parentElement){b.classList.add('floating');document.body.appendChild(b);}
  if(!document.getElementById('hdgFindFab')){const f=document.createElement('button');f.type='button';f.id='hdgFindFab';f.className='hdg-find-fab';f.setAttribute('aria-label','Search everything');f.innerHTML='<span aria-hidden="true">⌕</span>';f.addEventListener('click',openFind);document.body.appendChild(f);}
  return !!host;
@@ -212,5 +215,7 @@ function start(tries=0){
 }
 /* The member app swaps sidebars when the window is resized across the phone breakpoint. */
 let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(addButton,300);});
+/* The top bar can be redrawn (account switch, theme): put the button back if it went missing. */
+setInterval(()=>{const b=document.getElementById('hdgFindBtn');if(!b||!b.isConnected||!b.getClientRects().length)addButton();},2000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>start(),{once:true});else start();
 })();
