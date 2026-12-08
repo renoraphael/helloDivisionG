@@ -2,6 +2,18 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v686 manual agenda project corrections, live in Singapore (8 December 2026)
+
+The compact picker applies the selected catalogue name and code together before resolving the timer and project parts. It emits a change and persists the selected speaker row through the existing meeting save flow. This preserves other slots, including empty slots, and keeps the existing hosted meeting permissions. Parser matching is unchanged.
+
+Built from the verified v685 files with `deployment/app-patches/make_v686.py`. WebKit selected a different Engaging Humor project over an imported title, captured the saved row, and reopened it with the corrected code, name, timing and evaluator. All 25 saved parser cases passed. All 450 synthetic access checks passed. All four protected files matched on download. Production rehearsal and activation verified leader and member download scopes, and added only four scoped storage policies. Rollback target is v685 for both channels.
+
+- v686-community.html `e0b4ca5ec6fa9294e8844646c04a90b310e980049918a9d0cf3fd4acc2767e7f`
+- v686-member.html `5117b4a49953ff68739f434dbed29292f65ebdcb54a653a2bc840fc8d904b4de`
+- v686-community.html.gz `97f66c5468655c400f878636e0674905e72f21173a009bd43e1f0abeebc39123`
+- v686-member.html.gz `3b8266aac6eda697e50dde8c289aa65fe642e311224146fb2f28fb1354c1a680`
+- HelloDivisionG_v686.html `58e1d791431075c3f8e193b70d438975ee4e983616eae78237b449a8100b23a7`
+
 ## v684-v685 Search in the top bar; top bar in the usual order, live in Singapore (8 December 2026) - branch feat/search-topbar
 Owner requests: the Search button below Overview in the sidebar was awkward, so move it to the top bar; then order the top bar the way websites usually do. No database change. v684 was built but never released on its own; v685 includes it.
 
