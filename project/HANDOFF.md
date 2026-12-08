@@ -2,7 +2,7 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
-## v681 Speeches redesign and iPhone app features (8 December 2026) - branch feat/speech-ui-iphone, NOT RELEASED
+## v681 Speeches redesign and iPhone app features, live in Singapore (8 December 2026) - branch feat/speech-ui-iphone
 Owner request: improve the Speeches tab (club picker, members list, speeches table, import screen) and bring features from the iPhone app to the web app. No database change.
 
 - `deployment/speech-records.js`: club picker plus one button per meeting series (Main meetings / Canggu); summary tiles for the selected Toastmasters year; Speaker queue (members with no speech in 8 weeks and none booked, longest wait first; then booked or recent speakers); speeches grouped by meeting; year buttons and a search box; "Mark cancelled" shown on hover (always on touch); stepped roster import with a drag-and-drop zone. Speaker names come from the club member list (`hdg_club_exco` candidates) with the agenda nickname as a hint.
@@ -13,7 +13,7 @@ Owner request: improve the Speeches tab (club picker, members list, speeches tab
   - v681-community.html `d492184e820ec132f20282b9af9039478aa672a5950ad30df60d1333066ae7a0` / .gz `f1569b53a82ff86ed23bb5f1d16412480ff9e0972c60925649d4f03eb7a9d543`
   - v681-member.html `e0a2481997dbab00d12bf3deb648c5c7d37db3c6cb1b68a37433cbe3b90612d0` / .gz `b000fea23fe7f4a27780e02eece79d4337e4039c9bea77cc0548af00259b9e40`
 - Checked locally against the synthetic test project (Leader as officer, Member as member, 1280 and 390 wide): roster import of a synthetic sheet (8 rows), year and search filters, Mark cancelled / Restore, speaker queue, search for clubs, members, member IDs and District 87 clubs, share bar (with sharing stubbed on). The preview browser refuses Wake Lock and file sharing, so those two are untested on a real phone. Test rows were deleted afterwards.
-- Not done: upload, storage policy, switch to v681 (needs owner approval). Rollback: make v680 current.
+- Released with owner approval on 8 December 2026: the four files were uploaded to `hdg-private-app` and verified by downloading them and comparing SHA-256 hashes; `deployment/storage-policy-v681.sql` was applied and the hdg_releases rows added (after a rolled-back dry run); v681 is current for community and member. Checked as real accounts in a rolled-back transaction: the leader reads only v681-community and the member only v681-member; both can read meetings and speeches. The ACL diff shows only the four new download policies. Rollback: make v680 current (its files and policies remain).
 
 ## v680 server-side DCP refresh, live in Singapore (7 December 2026)
 
