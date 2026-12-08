@@ -25,7 +25,7 @@ function rostersOf(no,known){
  return [...keys];
 }
 const where=s=>(s.clubName||s.club||'')+(s.series?' · '+seriesName(s.club,s.series):'');
-const st={view:'mine',mine:null,clubs:[],club:'',series:'',log:null,members:null,adding:false,msg:'',busy:false,importText:'',preview:null,importMsg:''};
+const st={view:'mine',mine:null,clubs:[],club:'',series:'',log:null,members:null,adding:false,msg:'',busy:false,importText:'',preview:null,importMsg:'',year:'',q:''};
 function body(){return document.getElementById('hdgSpeechBody');}
 function toast(t,kind){if(typeof window.showDataSafetyNotice==='function'){try{window.showDataSafetyNotice(t,kind||'good');}catch(_){}}}
 
@@ -72,16 +72,63 @@ async function loadClub(){
 }
 
 /* ---------- pieces ---------- */
-function pill(s){return `<span class="hdg-sp-pill ${H(s.status)}">${H(STATUS[s.status]||s.status)}</span>`;}
+/* v681 redesign (owner request 8 December 2026): the club log reads like the roster sheet. A club picker with the
+   club's meeting series as buttons, a summary strip, a speaker queue that puts the members waiting longest first,
+   and the speeches grouped by meeting instead of one long table with a button on every row. */
+function pill(s){return s.status==='delivered'?'':`<span class="hdg-sp-pill ${H(s.status)}">${H(STATUS[s.status]||s.status)}</span>`;}
 function proj(s){return [s.projectCode,s.projectName].filter(Boolean).join(' ');}
+function tmYear(d){const m=String(d||'').match(/^(\d{4})-(\d{2})/);if(!m)return null;return +m[2]>=7?+m[1]:+m[1]-1;}
+const yearLabel=y=>`${y}/${String(y+1).slice(2)}`;
+function nowYear(){const t=new Date();return t.getMonth()>=6?t.getFullYear():t.getFullYear()-1;}
+const wday=v=>{const d=new Date(String(v)+'T00:00:00');return isNaN(d)?day(v):d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+function weeksAgo(v){if(!v)return null;return Math.floor((new Date()-new Date(v+'T00:00:00'))/(7*864e5));}
+const ago=w=>w===null?'':w<=0?'this week':w===1?'last week':w+' weeks ago';
+function memberOf(s){return Array.isArray(st.members)&&s.person?st.members.find(m=>m.person===s.person)||null:null;}
+function speakerHTML(s,withClub){
+ const m=memberOf(s),name=m?m.name:(s.speaker||'Speaker');
+ const nick=m&&s.speaker&&s.speaker.toLowerCase()!==String(m.name).toLowerCase()&&!String(m.name).toLowerCase().includes(s.speaker.toLowerCase())?`“${s.speaker}”`:'';
+ const id=s.memberId?'#'+cn(s.memberId):'';
+ const sub=[nick,withClub?where(s):'',id].filter(Boolean).map(H).join(' · ');
+ return `<div class="hdg-sp-who"><b>${H(name)}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+}
+function codeChip(s){
+ if(s.kind==='education')return '<span class="hdg-sp-code edu">Education</span>';
+ return s.projectCode?`<span class="hdg-sp-code">${H(s.projectCode)}</span>`:'';
+}
+function item(s,opts){
+ const act=opts.manage?`<button type="button" class="hdg-sp-link" data-sp="${s.status==='cancelled'?'uncancel':'cancel'}" data-id="${H(s.id)}">${s.status==='cancelled'?'Restore':'Mark cancelled'}</button>`
+  :opts.own&&s.source==='member'?`<button type="button" class="hdg-sp-link" data-sp="delete" data-id="${H(s.id)}">Remove</button>`:'';
+ const projLine=[s.projectName,s.pathway].filter(Boolean).map(H).join(' · ');
+ return `<div class="hdg-sp-item${s.status==='cancelled'?' is-cancelled':''}">
+  ${opts.who?speakerHTML(s,opts.club):''}
+  <div class="hdg-sp-what"><span class="hdg-sp-title">${s.title?H(s.title):'<span class="hdg-sp-muted">No title</span>'}</span>
+   <span class="hdg-sp-proj">${codeChip(s)}${projLine?`<span>${projLine}</span>`:''}</span></div>
+  <div class="hdg-sp-eval">${s.evaluator?`<small>Evaluator</small><b>${H(s.evaluator)}</b>`:''}</div>
+  <div class="hdg-sp-side">${pill(s)}${act}</div>
+ </div>`;
+}
+/* Speeches grouped by meeting (date and place), newest first; upcoming ones soonest first. */
+function byMeeting(list,opts,empty){
+ if(!list.length)return `<p class="hdg-sp-muted">${H(empty)}</p>`;
+ const groups=new Map();
+ for(const s of list){const k=s.date+'|'+(opts.club||opts.where?where(s):'');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(s);}
+ return `<div class="hdg-sp-log">${[...groups].map(([k,arr])=>{
+  const [d,place]=k.split('|');arr.sort((a,b)=>(a.kind==='education')-(b.kind==='education')||(a.slot||0)-(b.slot||0));
+  const n=arr.filter(s=>s.kind==='speech').length,e=arr.length-n,w=weeksAgo(d);
+  const when=arr[0].status==='planned'?'':ago(w);
+  return `<section class="hdg-sp-meet"><header><b>${H(wday(d))}</b>${place?`<span>${H(place)}</span>`:''}<small>${n} speech${n===1?'':'es'}${e?` · ${e} education`:''}${when?' · '+when:''}</small></header>${arr.map(s=>item(s,opts)).join('')}</section>`;
+ }).join('')}</div>`;
+}
+/* Kept for My speeches and the import preview: a plain table. */
 function row(s,opts={}){
- const who=opts.who?`<td><b>${H(s.speaker)}</b>${s.memberId?` <small>#${H(cn(s.memberId))}</small>`:''}</td>`:'';
+ const who=opts.who?`<td><b>${H(s.speaker)}</b></td>`:'';
  const whereCell=opts.club?`<td>${H(where(s))}</td>`:'';
- const act=opts.manage?`<td class="hdg-sp-act">${s.status==='cancelled'?`<button type="button" class="btn ghost" data-sp="uncancel" data-id="${H(s.id)}">Restore</button>`:`<button type="button" class="btn ghost" data-sp="cancel" data-id="${H(s.id)}">Mark cancelled</button>`}</td>`
-  :opts.own&&s.source==='member'?`<td class="hdg-sp-act"><button type="button" class="btn ghost" data-sp="delete" data-id="${H(s.id)}">Remove</button></td>`:opts.own||opts.manage?'<td></td>':'';
- return `<tr class="${s.status==='cancelled'?'is-cancelled':''}"><td class="hdg-sp-date">${H(day(s.date))}</td>${who}${whereCell}
-  <td>${s.kind==='education'?'<span class="hdg-sp-kind">Education</span> ':''}${H(s.title||'')}${s.title?'':'<span class="hdg-sp-muted">No title</span>'}</td>
-  <td>${H(s.pathway||'')}${s.pathway&&proj(s)?'<br>':''}<small>${H(proj(s))}</small></td><td>${H(s.evaluator||'')}</td><td>${pill(s)}</td>${act}</tr>`;
+ return `<tr><td class="hdg-sp-date">${H(day(s.date))}</td>${who}${whereCell}<td>${H(s.title||'')}</td><td>${codeChip(s)} <small>${H(s.projectName||'')}</small></td><td>${H(s.evaluator||'')}</td></tr>`;
+}
+function table(list,opts,empty){
+ if(!list.length)return `<p class="hdg-sp-muted">${H(empty)}</p>`;
+ const head=`<tr><th>Date</th>${opts.who?'<th>Speaker</th>':''}${opts.club?'<th>Club</th>':''}<th>Title</th><th>Project</th><th>Evaluator</th></tr>`;
+ return `<div class="hdg-sp-wrap"><table class="hdg-sp-table"><thead>${head}</thead><tbody>${list.map(s=>row(s,opts)).join('')}</tbody></table></div>`;
 }
 /* Progress per pathway: delivered projects by level. */
 function progress(list){
@@ -94,17 +141,13 @@ function progress(list){
   return `<div class="hdg-sp-path"><div class="hdg-sp-path-top"><b>${H(p)}</b><small>${arr.length} speech${arr.length===1?'':'es'}</small></div><div class="hdg-sp-levels">${levels}</div><small>Latest: ${H(proj(last)||last.title||'')} · ${H(day(last.date))} · ${H(where(last))}</small></div>`;
  }).join('')}</div>`;
 }
-function table(list,opts,empty){
- if(!list.length)return `<p class="hdg-sp-muted">${H(empty)}</p>`;
- const head=`<tr><th>Date</th>${opts.who?'<th>Speaker</th>':''}${opts.club?'<th>Club</th>':''}<th>Title</th><th>Project</th><th>Evaluator</th><th>Status</th>${opts.own||opts.manage?'<th></th>':''}</tr>`;
- return `<div class="hdg-sp-wrap"><table class="hdg-sp-table"><thead>${head}</thead><tbody>${list.map(s=>row(s,opts)).join('')}</tbody></table></div>`;
-}
 
-/* One option per roster: the club's main meetings, then each of its meeting series. */
-function rosterPicker(){
- const opts=st.clubs.map(c=>rostersOf(c.club,(st.known||{})[c.club]).map(k=>{const v=c.club+'|'+k,sel=c.club===st.club&&k===st.series;
-  return `<option value="${H(v)}"${sel?' selected':''}>${H(c.name)}${k?' · '+H(seriesName(c.club,k)):''}</option>`;}).join('')).join('');
- return `<label class="hdg-sp-club"><span>Roster</span><select id="hdgSpClubPick"><option value="">Choose a club</option>${opts}</select></label>`;
+/* Club picker plus, when the club runs meeting series (e.g. Canggu), one button per roster. */
+function toolbar(){
+ const clubOpts=st.clubs.map(c=>`<option value="${H(c.club)}"${c.club===st.club?' selected':''}>${H(c.name)}</option>`).join('');
+ const keys=st.club?rostersOf(st.club,(st.known||{})[st.club]):[];
+ const seg=keys.length>1?`<div class="hdg-sp-field"><span>Roster</span><div class="hdg-sp-seg" role="group" aria-label="Roster">${keys.map(k=>`<button type="button" data-sp-series="${H(k)}" aria-pressed="${k===st.series}">${H(k?seriesName(st.club,k):'Main meetings')}</button>`).join('')}</div></div>`:'';
+ return `<div class="hdg-sp-bar"><label class="hdg-sp-club"><span>Club</span><select id="hdgSpClubPick"><option value="">Choose a club</option>${clubOpts}</select></label>${seg}</div>`;
 }
 /* ---------- views ---------- */
 function render(){
@@ -120,10 +163,10 @@ function mineView(){
  const up=list.filter(s=>s.status==='planned').reverse(),past=list.filter(s=>s.status!=='planned');
  const add=st.adding?addForm():`<button type="button" class="btn primary" data-sp="add">Add a speech the app missed</button>`;
  return `<div class="hdg-sp-card"><div class="hdg-sp-kicker">Progress</div>${progress(list)}</div>
-  ${up.length?`<div class="hdg-sp-card"><div class="hdg-sp-kicker">Coming up</div>${table(up,{club:1,own:1},'')}</div>`:''}
-  <div class="hdg-sp-card"><div class="hdg-sp-kicker">Speeches given</div>${table(past,{club:1,own:1},'No speeches recorded yet. They appear here when a club saves an agenda with you as a speaker.')}
+  ${up.length?`<div class="hdg-sp-card"><div class="hdg-sp-kicker">Coming up</div>${byMeeting(up,{where:1,own:1},'')}</div>`:''}
+  <div class="hdg-sp-card"><div class="hdg-sp-kicker">Speeches given</div>${byMeeting(past,{where:1,own:1},'No speeches recorded yet. They appear here when a club saves an agenda with you as a speaker.')}
    <div class="hdg-sp-add">${add}</div></div>
-  ${(m.evaluated||[]).length?`<div class="hdg-sp-card"><div class="hdg-sp-kicker">Speeches you evaluated</div>${table(m.evaluated,{who:1,club:1},'')}</div>`:''}`;
+  ${(m.evaluated||[]).length?`<div class="hdg-sp-card"><div class="hdg-sp-kicker">Speeches you evaluated</div>${byMeeting(m.evaluated,{who:1,where:1},'')}</div>`:''}`;
 }
 function addForm(){
  return `<div class="hdg-sp-editor">
@@ -139,48 +182,94 @@ function addForm(){
   <div class="hdg-sp-actions"><span class="hdg-sp-msg" role="status">${H(st.msg)}</span><button type="button" class="btn ghost" data-sp="add-cancel">Cancel</button><button type="button" class="btn primary" data-sp="add-save"${st.busy?' disabled':''}>${st.busy?'Saving…':'Save'}</button></div>
  </div>`;
 }
-function clubView(){
- const picker=rosterPicker();
- const l=st.log;
- if(!st.club)return `<div class="hdg-sp-card" id="hdgSpClub">${picker}</div>`;
- if(!l)return `<div class="hdg-sp-card" id="hdgSpClub">${picker}<div class="hdg-sp-note">Loading…</div></div>`;
- if(l.error)return `<div class="hdg-sp-card" id="hdgSpClub">${picker}<div class="hdg-sp-note bad">${H(l.error)}</div></div>`;
- const at=l.atClub||[],up=at.filter(s=>s.status==='planned').reverse(),past=at.filter(s=>s.status!=='planned');
- return `<div class="hdg-sp-card" id="hdgSpClub">${picker}</div>
-  ${st.series?`<p class="hdg-sp-muted">This roster is ${H(seriesName(st.club,st.series))}, kept separate from the club's main meetings.</p>`:membersGrid(at.concat(l.membersElsewhere||[]))}
-  <div class="hdg-sp-card"><div class="hdg-sp-kicker">Coming up</div>${table(up,{who:1,manage:1},'No upcoming speeches on saved agendas.')}</div>
-  <div class="hdg-sp-card"><div class="hdg-sp-kicker">${st.series?'Speeches at '+H(seriesName(st.club,st.series)):'Speeches at this club'}</div>${table(past,{who:1,manage:1},'No speeches recorded at this club yet.')}</div>
-  ${st.series?'':`<div class="hdg-sp-card"><div class="hdg-sp-kicker">Your members at other clubs</div>${table(l.membersElsewhere||[],{who:1,club:1},'None recorded.')}</div>`}`;
+function inYear(s){return st.year==='all'||tmYear(s.date)===+st.year;}
+function match(s){
+ const q=String(st.q||'').trim().toLowerCase();if(!q)return true;
+ const m=memberOf(s);
+ return [s.speaker,m&&m.name,s.memberId,s.title,s.projectCode,s.projectName,s.pathway,s.evaluator].some(v=>String(v||'').toLowerCase().includes(q));
 }
-/* Members' progress: everyone in the club's member list, with their latest speech and how long ago. */
-function membersGrid(all){
- const members=st.members;if(!Array.isArray(members)||!members.length)return '';
- const today=new Date();const weeks=d=>d?Math.floor((today-new Date(d+'T00:00:00'))/(7*864e5)):null;
+function clubView(){
+ const bar=toolbar();
+ const l=st.log;
+ if(!st.club)return `<div class="hdg-sp-card" id="hdgSpClub">${bar}<p class="hdg-sp-muted">Choose a club to see its speeches, who is waiting for a speech, and its members' speeches at other clubs.</p></div>`;
+ if(!l)return `<div class="hdg-sp-card" id="hdgSpClub">${bar}<div class="hdg-sp-note">Loading…</div></div>`;
+ if(l.error)return `<div class="hdg-sp-card" id="hdgSpClub">${bar}<div class="hdg-sp-note bad">${H(l.error)}</div></div>`;
+ const at=l.atClub||[];
+ const years=[...new Set(at.map(s=>tmYear(s.date)).filter(Boolean).concat(nowYear()))].sort((a,b)=>b-a);
+ if(st.year!=='all'&&!years.includes(+st.year))st.year=String(nowYear());
+ const filters=`<div class="hdg-sp-filters"><div class="hdg-sp-seg small" role="group" aria-label="Toastmasters year">${years.map(y=>`<button type="button" data-sp-year="${y}" aria-pressed="${String(y)===String(st.year)}">${yearLabel(y)}</button>`).join('')}<button type="button" data-sp-year="all" aria-pressed="${st.year==='all'}">All</button></div>
+  <label class="hdg-sp-search"><span class="sr-only">Find a speech</span><input type="search" id="hdgSpQ" placeholder="Find a speaker, project or evaluator" value="${H(st.q||'')}"></label></div>`;
+ const name=st.series?seriesName(st.club,st.series):'this club';
+ return `<div class="hdg-sp-card" id="hdgSpClub">${bar}${summary(at)}</div>
+  ${st.series?`<p class="hdg-sp-muted hdg-sp-sep">${H(seriesName(st.club,st.series))} keeps its own roster, separate from the club's main meetings.</p>`:membersBlock(at.concat(l.membersElsewhere||[]))}
+  <div class="hdg-sp-card"><div class="hdg-sp-head"><div class="hdg-sp-kicker">Speeches at ${H(name)}</div></div>${filters}<div id="hdgSpLog">${logHTML()}</div></div>
+  ${!st.series&&(l.membersElsewhere||[]).length?`<div class="hdg-sp-card"><div class="hdg-sp-kicker">Your members at other clubs</div>${byMeeting(l.membersElsewhere.filter(inYear),{who:1,club:1},'None in this year.')}</div>`:''}`;
+}
+function logHTML(){
+ const at=(st.log&&st.log.atClub)||[];
+ const up=at.filter(s=>s.status==='planned'&&match(s)).sort((a,b)=>String(a.date).localeCompare(b.date));
+ const past=at.filter(s=>s.status!=='planned'&&inYear(s)&&match(s));
+ return `${up.length?`<div class="hdg-sp-sub">Coming up</div>${byMeeting(up,{who:1,manage:1},'')}<div class="hdg-sp-sub">Given</div>`:''}
+  ${byMeeting(past,{who:1,manage:1},st.q?'No speech matches that search.':st.year==='all'?'No speeches recorded here yet. Saved agendas add them, or import the roster sheet.':`No speeches recorded in ${yearLabel(+st.year)}. Saved agendas add them, or import the roster sheet.`)}`;
+}
+/* Four figures for the selected year. */
+function summary(at){
+ const given=at.filter(s=>s.status==='delivered'&&inYear(s));
+ const sp=given.filter(s=>s.kind==='speech'),edu=given.length-sp.length;
+ const meetings=new Set(sp.map(s=>s.date)).size;
+ const speakers=new Set(sp.map(s=>s.person||s.speaker)).size;
+ const next=at.filter(s=>s.status==='planned').sort((a,b)=>String(a.date).localeCompare(b.date))[0];
+ const yl=st.year==='all'?'all years':yearLabel(+st.year);
+ const q=st.series?null:queue(at.concat((st.log&&st.log.membersElsewhere)||[]));
+ const tile=(n,l,s,cls)=>`<div class="hdg-sp-tile${cls?' '+cls:''}"><b>${n}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+ return `<div class="hdg-sp-tiles">
+  ${tile(sp.length,'Speeches',`${meetings} meeting${meetings===1?'':'s'} · ${H(yl)}${edu?` · ${edu} education`:''}`)}
+  ${tile(speakers,'Speakers',q?`of ${q.rows.length} members`:H(yl))}
+  ${q?tile(q.waiting.length,'Waiting','no speech in 8 weeks, none planned',q.waiting.length?'warn':''):''}
+  ${tile(next?'<span class="is-date">'+H(day(next.date))+'</span>':'—','Next speech',next?H((memberOf(next)||{}).name||next.speaker||''):'None on saved agendas')}
+ </div>`;
+}
+function queue(all){
+ const members=st.members;if(!Array.isArray(members)||!members.length)return null;
  const rows=members.map(m=>{
   const mine=all.filter(s=>s.person===m.person&&s.status==='delivered'&&s.kind==='speech').sort((a,b)=>String(b.date).localeCompare(a.date));
-  const next=all.find(s=>s.person===m.person&&s.status==='planned');
-  const w=weeks(mine[0]&&mine[0].date);
-  return {m,mine,next,w};
- }).sort((a,b)=>(b.w??999)-(a.w??999));
- const quiet=rows.filter(r=>!r.next&&(r.w===null||r.w>=8)).length;
- return `<div class="hdg-sp-card"><div class="hdg-sp-kicker">Members</div><p class="hdg-sp-muted">${quiet} member${quiet===1?'':'s'} with no speech in the last 8 weeks and none planned.</p>
-  <div class="hdg-sp-wrap"><table class="hdg-sp-table"><thead><tr><th>Member</th><th>Speeches</th><th>Latest</th><th>Next</th></tr></thead><tbody>${rows.map(r=>`
-   <tr class="${!r.next&&(r.w===null||r.w>=8)?'is-quiet':''}"><td><b>${H(r.m.name)}</b></td><td>${r.mine.length}</td>
-   <td>${r.mine[0]?`${H(proj(r.mine[0])||r.mine[0].title||'')}<br><small>${H(day(r.mine[0].date))} · ${H(where(r.mine[0]))} · ${r.w===0?'this week':r.w+' week'+(r.w===1?'':'s')+' ago'}</small>`:'<span class="hdg-sp-muted">No speech recorded</span>'}</td>
-   <td>${r.next?`${H(day(r.next.date))}<br><small>${H(where(r.next))}</small>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const next=all.filter(s=>s.person===m.person&&s.status==='planned').sort((a,b)=>String(a.date).localeCompare(b.date))[0];
+  return {m,mine,next,w:weeksAgo(mine[0]&&mine[0].date)};
+ });
+ const waiting=rows.filter(r=>!r.next&&(r.w===null||r.w>=8)).sort((a,b)=>(b.w??1e4)-(a.w??1e4)||String(a.m.name).localeCompare(b.m.name));
+ const active=rows.filter(r=>!waiting.includes(r)).sort((a,b)=>(a.next?0:1)-(b.next?0:1)||String(a.next?.date||'').localeCompare(String(b.next?.date||''))||String(b.mine[0]?.date||'').localeCompare(String(a.mine[0]?.date||'')));
+ return {rows,waiting,active};
+}
+/* VPE view: who to schedule next, then everyone who spoke recently or is booked. */
+function membersBlock(all){
+ const q=queue(all);if(!q)return '';
+ const chips=q.waiting.map(r=>`<li class="hdg-sp-chip${r.w===null?' never':''}"><b>${H(r.m.name)}</b><small>${r.w===null?'No speech recorded':`Last spoke ${ago(r.w)}`}</small></li>`).join('');
+ const rows=q.active.map(r=>{const s=r.mine[0];return `<li class="hdg-sp-mrow">
+   <div class="hdg-sp-who"><b>${H(r.m.name)}</b><small>${r.mine.length} speech${r.mine.length===1?'':'es'}</small></div>
+   <div class="hdg-sp-what">${s?`<span class="hdg-sp-proj">${codeChip(s)}<span>${H(s.projectName||s.title||'')}</span></span><small>${H(day(s.date))}${s.club!==st.club?' · '+H(where(s)):''} · ${ago(r.w)}</small>`:'<small class="hdg-sp-muted">No speech recorded yet</small>'}</div>
+   <div class="hdg-sp-next">${r.next?`<span class="hdg-sp-pill planned">Booked ${H(day(r.next.date))}</span>`:''}</div></li>`;}).join('');
+ return `<div class="hdg-sp-card"><div class="hdg-sp-head"><div class="hdg-sp-kicker">Speaker queue</div><small class="hdg-sp-muted">From the club's member list</small></div>
+  ${q.waiting.length?`<div class="hdg-sp-sub">Waiting for a speech · ${q.waiting.length}</div><p class="hdg-sp-muted">No speech in the last 8 weeks and none booked. Longest wait first.</p><ul class="hdg-sp-chips">${chips}</ul>`:'<p class="hdg-sp-muted">Every member has spoken in the last 8 weeks or is booked.</p>'}
+  ${rows?`<div class="hdg-sp-sub">Booked or spoke recently · ${q.active.length}</div><ul class="hdg-sp-mlist">${rows}</ul>`:''}
+ </div>`;
 }
 
 /* ---------- roster sheet import (one column per meeting) ---------- */
 function importView(){
- const picker=rosterPicker();
  const p=st.preview;
- return `<div class="hdg-sp-card">${picker}
-  <p class="hdg-sp-muted">Choose the roster the sheet belongs to: the club's main meetings or one of its meeting series (each keeps its own roster). In Google Sheets open the roster tab (one column per meeting, rows like "Speaker 1", "-- Title", "-- Pathway", "-- Project Num.", "-- Evaluator 1"), then File → Download → CSV, and choose the file here. Only speeches are read: other rows (roles, Word of the Day) are ignored.</p>
-  <input type="file" id="hdgSpFile" accept=".csv,text/csv">
-  ${p?`<div class="hdg-sp-preview"><b>${p.rows.length} speeches found</b> in ${p.meetings} meetings (${H(day(p.first))} to ${H(day(p.last))}).${p.skipped?` ${p.skipped} empty or placeholder slots skipped.`:''}
-   <div class="hdg-sp-wrap">${table(p.rows.slice(0,8).map(r=>({date:r.date,speaker:r.speaker,title:r.title,pathway:r.pathway,projectCode:r.projectCode,projectName:r.projectName,evaluator:r.evaluator,status:'delivered',kind:r.kind})),{who:1},'')}</div>
-   ${p.rows.length>8?`<p class="hdg-sp-muted">…and ${p.rows.length-8} more.</p>`:''}
-   <div class="hdg-sp-actions"><span class="hdg-sp-msg" role="status">${H(st.importMsg)}</span><button type="button" class="btn primary" data-sp="import"${st.busy||!st.club?' disabled':''}>${st.busy?'Importing…':'Import '+p.rows.length+' speeches'}</button></div></div>`:st.importMsg?`<p class="hdg-sp-msg">${H(st.importMsg)}</p>`:''}
+ const target=st.club?(st.clubs.find(c=>c.club===st.club)||{}).name+(st.series?' · '+seriesName(st.club,st.series):''):'';
+ return `<div class="hdg-sp-card hdg-sp-steps">
+  <ol>
+   <li><div class="hdg-sp-step-n">1</div><div><b>Choose the roster</b><p class="hdg-sp-muted">The club's main meetings or one of its meeting series. Each keeps its own roster.</p>${toolbar()}</div></li>
+   <li><div class="hdg-sp-step-n">2</div><div><b>Download the roster tab as CSV</b><p class="hdg-sp-muted">In Google Sheets open the roster tab (one column per meeting), then <b>File → Download → Comma-separated values (.csv)</b>.</p>
+    <details class="hdg-sp-more"><summary>What is read from the sheet</summary><p class="hdg-sp-muted">Dates in the first rows; for each meeting the rows "Speaker 1", "-- Title", "-- Pathway", "-- Project Num.", "-- Evaluator 1" and the education session. Roles, Word of the Day and empty or "choose…" slots are ignored. Importing again updates the same speeches instead of adding copies.</p></details></div></li>
+   <li><div class="hdg-sp-step-n">3</div><div><b>Add the file</b>
+    <label class="hdg-sp-drop${st.club?'':' is-off'}" id="hdgSpDrop"><input type="file" id="hdgSpFile" accept=".csv,text/csv"${st.club?'':' disabled'}><span class="hdg-sp-drop-ic" aria-hidden="true">⤓</span><span><b>${!st.club?'Choose the roster first':p&&st.fileName?H(st.fileName):'Drop the CSV here or choose a file'}</b><small>${!st.club?'Step 1':p?'Drop another file to replace it':'Imports into '+H(target)}</small></span></label></div></li>
+  </ol>
+  ${p?`<div class="hdg-sp-preview"><div class="hdg-sp-tiles">${[[p.rows.filter(r=>r.kind==='speech').length,'Speeches'],[p.rows.filter(r=>r.kind==='education').length,'Education'],[p.meetings,'Meetings'],[p.skipped,'Empty slots skipped']].map(([n,l])=>`<div class="hdg-sp-tile"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+   <p class="hdg-sp-muted">${H(day(p.first))} to ${H(day(p.last))}. First ${Math.min(8,p.rows.length)} shown.</p>
+   ${table(p.rows.slice(0,8).map(r=>({date:r.date,speaker:r.speaker,title:r.title,pathway:r.pathway,projectCode:r.projectCode,projectName:r.projectName,evaluator:r.evaluator,status:'delivered',kind:r.kind})),{who:1},'')}
+   <div class="hdg-sp-actions"><span class="hdg-sp-msg" role="status">${H(st.importMsg)}</span><button type="button" class="btn ghost" data-sp="import-clear">Choose another file</button><button type="button" class="btn primary" data-sp="import"${st.busy||!st.club?' disabled':''}>${st.busy?'Importing…':`Import ${p.rows.length} into ${H(target)}`}</button></div></div>`:st.importMsg?`<p class="hdg-sp-msg">${H(st.importMsg)}</p>`:''}
  </div>`;
 }
 function parseCsv(text){
@@ -243,6 +332,8 @@ async function doImport(){
 document.addEventListener('click',async e=>{
  const panel=e.target.closest&&e.target.closest('#communityPanelSpeeches');if(!panel)return;
  const v=e.target.closest('[data-sp-view]');if(v){st.view=v.dataset.spView;render();if(st.view==='club'&&st.club&&!st.log)loadClub();return;}
+ const sr=e.target.closest('[data-sp-series]');if(sr){if(sr.dataset.spSeries===st.series)return;st.series=sr.dataset.spSeries;st.log=null;st.members=null;st.preview=null;if(st.view==='club')loadClub();else render();return;}
+ const yr=e.target.closest('[data-sp-year]');if(yr){st.year=yr.dataset.spYear;render();return;}
  const a=e.target.closest('[data-sp]');if(!a)return;
  const act=a.dataset.sp,id=a.dataset.id;
  if(act==='add'){st.adding=true;st.msg='';render();return;}
@@ -263,16 +354,25 @@ document.addEventListener('click',async e=>{
  if(act==='cancel'||act==='uncancel'){
   try{await cloud().updateSpeech(id,{cancelled:act==='cancel'});await loadClub();}catch(err){toast(String(err&&err.message||err),'warn');}return;}
  if(act==='import')doImport();
+ if(act==='import-clear'){st.preview=null;st.importMsg='';render();}
 });
+async function readRoster(file){
+ if(!file)return;
+ const text=await file.text();const p=rosterRows(text);st.fileName=file.name;
+ if(!p||!p.rows.length){st.preview=null;st.importMsg='No speeches found in '+file.name+'. Download the roster tab itself as CSV (one column per meeting, dates in the first rows).';}
+ else{st.preview=p;st.importMsg='';}
+ render();
+}
 document.addEventListener('change',async e=>{
- if(e.target&&e.target.id==='hdgSpClubPick'){const [c,k]=String(e.target.value||'').split('|');st.club=c||'';st.series=k||'';st.log=null;st.members=null;if(st.view==='club')loadClub();else render();}
- if(e.target&&e.target.id==='hdgSpFile'&&e.target.files&&e.target.files[0]){
-  const text=await e.target.files[0].text();const p=rosterRows(text);
-  if(!p||!p.rows.length){st.preview=null;st.importMsg='No speeches found. Download the roster tab itself as CSV (one column per meeting, dates in the first rows).';}
-  else{st.preview=p;st.importMsg='';}
-  render();
- }
+ if(e.target&&e.target.id==='hdgSpClubPick'){st.club=String(e.target.value||'');st.series='';st.log=null;st.members=null;st.preview=null;if(st.view==='club')loadClub();else render();}
+ if(e.target&&e.target.id==='hdgSpFile'&&e.target.files&&e.target.files[0])readRoster(e.target.files[0]);
 });
+document.addEventListener('input',e=>{
+ if(e.target&&e.target.id==='hdgSpQ'){st.q=e.target.value;const box=document.getElementById('hdgSpLog');if(box)box.innerHTML=logHTML();}
+});
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('#hdgSpDrop');if(!d||!st.club)return;e.preventDefault();d.classList.add('is-over');}));
+document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('#hdgSpDrop');if(d)d.classList.remove('is-over');});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#hdgSpDrop');if(!d)return;e.preventDefault();d.classList.remove('is-over');if(st.club)readRoster(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]);});
 
 /* ---------- agenda: a linked speaker's history under their row ---------- */
 const hist=new Map(); /* member ID -> Promise of speeches */
@@ -335,48 +435,125 @@ async function boot(tries=0){
 window.hdgSpeechRoster=rosterRows; /* for tests */
 
 const css=document.createElement('style');css.id='hdg-speeches-style';css.textContent=`
-.hdg-sp{display:grid;gap:14px}
+.hdg-sp{display:grid;gap:14px;--sp-line:var(--v6-line,rgba(255,255,255,.18));--sp-mut:var(--v6-mut,#b7c6da);--sp-acc:var(--v6-acc,#f2b94b)}
+.hdg-sp .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hdg-sp-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.hdg-sp-tabs button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--v6-line,rgba(255,255,255,.25));background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.hdg-sp-tabs button.on{background:var(--v6-acc,#f2b94b);border-color:var(--v6-acc,#f2b94b);color:#092d56}
-.hdg-sp-card{border:1px solid var(--v6-line,rgba(255,255,255,.2));border-radius:16px;background:var(--v6-card,#083f79);padding:16px;display:grid;gap:10px;color:#fff}
-.hdg-sp-kicker{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--v6-acc,#f2b94b)}
-.hdg-sp-wrap{overflow-x:auto}
-.hdg-sp-table{width:100%;border-collapse:collapse}
-.hdg-sp-table th{text-align:left;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--v6-mut,#b7c6da);padding:7px 9px;border-bottom:1px solid var(--v6-line,rgba(255,255,255,.2))}
-.hdg-sp-table td{padding:9px;border-bottom:1px solid var(--v6-line,rgba(255,255,255,.12));font-size:14px;vertical-align:top}
-.hdg-sp-table small,.hdg-sp-muted{color:var(--v6-mut,#b7c6da);font-size:13px}
-.hdg-sp-date{white-space:nowrap;font-weight:700}
-.hdg-sp-table tr.is-cancelled td{opacity:.55;text-decoration:line-through}
-.hdg-sp-table tr.is-quiet td:first-child b{color:#ffd28a}
+.hdg-sp-tabs button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--sp-line);background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.hdg-sp-tabs button.on{background:var(--sp-acc);border-color:var(--sp-acc);color:#092d56}
+.hdg-sp-card{border:1px solid var(--sp-line);border-radius:16px;background:var(--v6-card,#083f79);padding:16px 18px;display:grid;gap:12px;color:#fff;min-width:0}
+.hdg-sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hdg-sp-kicker{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sp-acc)}
+.hdg-sp-sub{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sp-mut);margin-top:4px}
+.hdg-sp-muted,.hdg-sp small{color:var(--sp-mut)}
+.hdg-sp-muted{font-size:13.5px;margin:0}
+.hdg-sp-sep{margin:-4px 4px}
+/* picker */
+.hdg-sp-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px}
+.hdg-sp-club,.hdg-sp-field{display:grid;gap:5px;font-size:12.5px;font-weight:700;color:var(--sp-mut)}
+.hdg-sp-club{flex:0 1 340px;min-width:220px}
+.hdg-sp-club select{min-height:40px;padding:6px 12px;border-radius:11px;border:1px solid var(--sp-line);background:var(--v6-in,#06386f);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.hdg-sp-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid var(--sp-line)}
+.hdg-sp-seg button{min-height:34px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:#dfe8f3;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.hdg-sp-seg button[aria-pressed="true"]{background:var(--sp-acc);color:#092d56}
+.hdg-sp-seg.small button{min-height:30px;padding:0 11px;font-size:13px}
+/* summary */
+.hdg-sp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.hdg-sp-tile{display:grid;gap:1px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.hdg-sp-tile b{font-size:22px;line-height:1.15;font-weight:800}
+.hdg-sp-tile>span{font-size:13px;font-weight:700}
+.hdg-sp-tile small{font-size:12px}
+.hdg-sp-tile.warn b{color:#ffd28a}
+.hdg-sp-tile b .is-date{font-size:19px;font-weight:800}
+/* filters */
+.hdg-sp-filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.hdg-sp-search{flex:1 1 220px;max-width:360px}
+.hdg-sp-search input{width:100%;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--sp-line);background:var(--v6-in,#06386f);color:#fff;font:inherit;font-size:14px}
+/* speeches by meeting */
+.hdg-sp-log{display:grid;gap:10px}
+.hdg-sp-meet{border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden}
+.hdg-sp-meet header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 12px;background:rgba(255,255,255,.05)}
+.hdg-sp-meet header b{font-size:14px}
+.hdg-sp-meet header span{font-size:13px;font-weight:700;color:#dfe8f3}
+.hdg-sp-meet header small{font-size:12.5px;margin-left:auto}
+.hdg-sp-item{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,2.2fr) minmax(90px,.8fr) 118px;gap:4px 16px;align-items:center;padding:9px 12px;border-top:1px solid rgba(255,255,255,.07)}
+.hdg-sp-meet header+.hdg-sp-item{border-top:0}
+.hdg-sp-item:not(:has(.hdg-sp-who)){grid-template-columns:minmax(0,2.4fr) minmax(90px,.8fr) 118px}
+.hdg-sp-who,.hdg-sp-what,.hdg-sp-eval{display:grid;gap:2px;min-width:0}
+.hdg-sp-who b{font-size:14.5px}
+.hdg-sp-who small,.hdg-sp-eval small,.hdg-sp-what>small{font-size:12px}
+.hdg-sp-title{font-size:14.5px;font-weight:600}
+.hdg-sp-proj{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:13px;color:#cfdced}
+.hdg-sp-code{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:1px 7px;border-radius:6px;background:rgba(242,185,75,.18);color:#ffe2a8;border:1px solid rgba(242,185,75,.4)}
+.hdg-sp-code.edu{background:rgba(118,175,255,.18);color:#d6e7ff;border-color:rgba(118,175,255,.45)}
+.hdg-sp-eval b{font-size:13.5px;font-weight:600}
+.hdg-sp-side{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.hdg-sp-link{border:0;background:transparent;color:var(--sp-mut);font:inherit;font-size:12.5px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;opacity:0;transition:opacity .15s}
+.hdg-sp-item:hover .hdg-sp-link,.hdg-sp-link:focus-visible{opacity:1}
+.hdg-sp-link:hover{color:#fff;background:rgba(255,255,255,.1)}
+@media(hover:none){.hdg-sp-link{opacity:1}}
+.hdg-sp-item.is-cancelled .hdg-sp-who,.hdg-sp-item.is-cancelled .hdg-sp-what,.hdg-sp-item.is-cancelled .hdg-sp-eval{opacity:.5;text-decoration:line-through}
+.hdg-sp-item.is-cancelled .hdg-sp-link{opacity:1}
 .hdg-sp-pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.hdg-sp-pill.delivered{background:rgba(79,204,151,.2);color:#c9f5df}
 .hdg-sp-pill.planned{background:rgba(118,175,255,.22);color:#d6e7ff}
-.hdg-sp-pill.cancelled{border:1px solid rgba(255,255,255,.3);color:var(--v6-mut,#b7c6da)}
-.hdg-sp-kind{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--v6-acc,#f2b94b)}
-.hdg-sp-act{text-align:right}.hdg-sp-act .btn{min-height:34px;padding:0 12px;opacity:1!important}
+.hdg-sp-pill.cancelled{border:1px solid rgba(255,255,255,.3);color:var(--sp-mut)}
+/* speaker queue */
+.hdg-sp-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hdg-sp-chip{display:grid;gap:0;padding:6px 11px;border-radius:11px;border:1px solid rgba(255,210,138,.45);background:rgba(255,210,138,.08)}
+.hdg-sp-chip b{font-size:13.5px}
+.hdg-sp-chip small{font-size:11.5px}
+.hdg-sp-chip.never{border-style:dashed}
+.hdg-sp-mlist{list-style:none;margin:0;padding:0;display:grid}
+.hdg-sp-next{text-align:right}
+.hdg-sp-mrow{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2.4fr) 160px;gap:4px 16px;align-items:center;padding:8px 2px;border-top:1px solid rgba(255,255,255,.07)}
+/* My speeches */
 .hdg-sp-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-.hdg-sp-path{border:1px solid var(--v6-line,rgba(255,255,255,.15));border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.hdg-sp-path{border:1px solid var(--sp-line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
 .hdg-sp-path-top{display:flex;justify-content:space-between;gap:8px}
 .hdg-sp-levels{display:flex;gap:4px;flex-wrap:wrap}
-.hdg-sp-lv{font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;border:1px solid var(--v6-line,rgba(255,255,255,.2));color:var(--v6-mut,#b7c6da)}
-.hdg-sp-lv.on{background:var(--v6-acc,#f2b94b);border-color:var(--v6-acc,#f2b94b);color:#092d56}
+.hdg-sp-lv{font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;border:1px solid var(--sp-line);color:var(--sp-mut)}
+.hdg-sp-lv.on{background:var(--sp-acc);border-color:var(--sp-acc);color:#092d56}
 .hdg-sp-add{padding-top:4px}
-.hdg-sp-editor{border:1px solid var(--v6-acc,#f2b94b);border-radius:14px;padding:14px;display:grid;gap:10px}
+.hdg-sp-editor{border:1px solid var(--sp-acc);border-radius:14px;padding:14px;display:grid;gap:10px}
 .hdg-sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.hdg-sp-grid label,.hdg-sp-club{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--v6-mut,#b7c6da)}
+.hdg-sp-grid label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--sp-mut)}
 .hdg-sp-grid .wide{grid-column:1/-1}
-.hdg-sp-grid input,.hdg-sp-club select{min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--v6-line,rgba(255,255,255,.25));background:var(--v6-in,#06386f);color:#fff;font:inherit;font-size:16px}
-.hdg-sp-club{max-width:420px}
+.hdg-sp-grid input{min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--sp-line);background:var(--v6-in,#06386f);color:#fff;font:inherit;font-size:16px}
 .hdg-sp-actions{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .hdg-sp-actions .btn{min-height:42px;padding:0 18px;opacity:1!important}
 .hdg-sp-msg{flex:1;font-size:13.5px;font-weight:600}
-.hdg-sp-note{padding:14px;border:1px dashed var(--v6-line,rgba(255,255,255,.25));border-radius:12px;color:var(--v6-mut,#b7c6da)}
+.hdg-sp-note{padding:14px;border:1px dashed var(--sp-line);border-radius:12px;color:var(--sp-mut)}
 .hdg-sp-note.bad{color:#ffc9c9}
-.hdg-sp-hint{grid-column:1/-1;font-size:12.5px;line-height:1.45;color:var(--v6-mut,#b7c6da);padding:6px 10px;border-left:3px solid var(--v6-acc,#f2b94b);border-radius:0;margin-top:4px}
+/* tables (My speeches import preview) */
+.hdg-sp-wrap{overflow-x:auto}
+.hdg-sp-table{width:100%;border-collapse:collapse}
+.hdg-sp-table th{text-align:left;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sp-mut);padding:7px 9px;border-bottom:1px solid var(--sp-line)}
+.hdg-sp-table td{padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;vertical-align:top}
+.hdg-sp-date{white-space:nowrap;font-weight:700}
+/* import steps */
+.hdg-sp-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.hdg-sp-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
+.hdg-sp-steps li>div:last-child{display:grid;gap:7px;min-width:0}
+.hdg-sp-steps li b{font-size:15px}
+.hdg-sp-step-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--sp-acc);color:#092d56}
+.hdg-sp-more summary{cursor:pointer;font-size:13px;font-weight:700;color:#dfe8f3}
+.hdg-sp-more p{margin-top:6px}
+.hdg-sp-drop{position:relative;display:flex;align-items:center;gap:14px;padding:18px;border:2px dashed rgba(255,255,255,.3);border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s}
+.hdg-sp-drop:hover,.hdg-sp-drop.is-over{border-color:var(--sp-acc);background:rgba(242,185,75,.08)}
+.hdg-sp-drop.is-off{opacity:.55;cursor:not-allowed}
+.hdg-sp-drop input{position:absolute;inset:0;opacity:0;cursor:inherit}
+.hdg-sp-drop>span:last-child{display:grid;gap:2px}
+.hdg-sp-drop-ic{font-size:26px;line-height:1;color:var(--sp-acc)}
+.hdg-sp-preview{display:grid;gap:10px;border-top:1px solid var(--sp-line);padding-top:14px}
+.hdg-sp-hint{grid-column:1/-1;font-size:12.5px;line-height:1.45;color:var(--sp-mut,#b7c6da);padding:6px 10px;border-left:3px solid var(--v6-acc,#f2b94b);border-radius:0;margin-top:4px}
 .hdg-sp-hint-warn{color:#ffd28a}
-.hdg-sp-preview{display:grid;gap:8px;border-top:1px solid var(--v6-line,rgba(255,255,255,.15));padding-top:10px}
-@media(max-width:640px){.hdg-sp-table thead{display:none}.hdg-sp-table tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--v6-line,rgba(255,255,255,.12))}.hdg-sp-table td{border:0;padding:2px 4px}}
+@media(max-width:720px){
+ .hdg-sp-item,.hdg-sp-item:not(:has(.hdg-sp-who)),.hdg-sp-mrow{grid-template-columns:minmax(0,1fr) auto}
+ .hdg-sp-item .hdg-sp-who{grid-column:1/-1}
+ .hdg-sp-item .hdg-sp-eval{grid-column:1;grid-row:auto}
+ .hdg-sp-mrow .hdg-sp-what{grid-column:1/-1;grid-row:2}
+ .hdg-sp-meet header small{margin-left:0;width:100%}
+ .hdg-sp-table thead{display:none}.hdg-sp-table tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--sp-line)}.hdg-sp-table td{border:0;padding:2px 4px}
+}
 `;
 document.head.appendChild(css);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>boot(),{once:true});else boot();
