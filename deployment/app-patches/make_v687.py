@@ -1,4 +1,4 @@
-"""Build private v687 from a verified v686 file.
+"""Build private v687 from the intermediate file of make_v687_step1.py (not the released v686).
 
 v687 (owner request 8 December 2026), Bali Speakers Club slides: two-click Hall of Fame awards (category,
 then name) in the order Evaluator, Table Topics, Prepared Speech; a Guest Comments slide before the Group

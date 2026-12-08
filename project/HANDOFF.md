@@ -2,6 +2,18 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v689 repeat-project warning skips the meeting being edited, live in Singapore (9 December 2026) - branch fix/v688-merge-slides
+Owner report: editing a saved agenda warned "L4P1 was already given on 8 Dec 2026" about the same 8 Dec meeting. `hintHTML` in `deployment/speech-records.js` compared speech dates with `row.closest('[data-meeting-date]')`, an attribute the agenda editor never has, so the date was always empty. It now takes the date and club from `communityAgendaCurrentRecord()` and leaves that meeting out of both the warning and "Last speeches"; another meeting or another club on the same day still warns. Built with `deployment/app-patches/make_v689.py` from v688 (only the speech records script changes):
+  - HelloDivisionG_v689.html `134dd98e328ee099d51076808063e07a710133eeb86c89ed34a95a23fc1408bb` (also ~/Downloads)
+  - v689-community.html `7a1c70db58287af81f1f775519ae72bb5ff64b8d2a094e8cffc20b9a85471b83` / .gz `1f969c7c792e6bb69acbadf6afe3cde77502a5de5faec7bc0af57f1a37b14956`
+  - v689-member.html `4e780e1f0b8f15a051725c0a2b99e7928772ab9cb3296e03562a34553843a94a` / .gz `2f1552dd12620249bc9176661ab19ee3b00f28143805e4abc63b0bb215a4b162`
+- Checked: the extracted `hintHTML` with the owner's case (same meeting: no warning; later meeting and other club same day: warning); the Leader build loads on the synthetic test project without console errors.
+- Released with owner approval on 9 December 2026: before release, origin/main and hdg_releases showed nothing newer than v687; the four files were uploaded and verified by downloading them and comparing SHA-256 hashes; `deployment/storage-policy-v689.sql` was applied and the hdg_releases rows added (after a rolled-back dry run); v689 is current for community and member. Checked as real accounts in a rolled-back transaction: the leader reads only v689-community and the member only v689-member; both can read meetings and speeches. The ACL diff shows only the four new download policies. Rollback: make v687 current (lacks the v686 fix) or, better, v686 (lacks the slides).
+
+## v688 v686 fix plus the Bali Speakers Club slides; path badge, smaller project title, Group Photo (9 December 2026, released as part of v689) - branch fix/v688-merge-slides
+v688 files were uploaded to the private bucket but never given download policies or made current; v689 contains everything below.
+Built with `deployment/app-patches/make_v688.py` from the released v686 files (so the manual project fix is in), applying the same renderer edits and scripts as v687 (`v686/`, `v687/`) plus `v688/speaker-pathway.js` (Pathways badge from `item.pathwayLogo` / `pathwayBadgeURI`, project title 20px) and `v688/group-photo.js` (club logo, "Let's Level Up Together", club number without leading zeros, Toastmasters logo across the top; "Group Photo" bottom left; no corner mark or footer). Checked in the offline file with a saved Bali Speakers Club meeting and an unsaved synthetic copy.
+
 ## v686 manual agenda project corrections, live in Singapore (8 December 2026)
 
 The compact picker applies the selected catalogue name and code together before resolving the timer and project parts. It emits a change and persists the selected speaker row through the existing meeting save flow. This preserves other slots, including empty slots, and keeps the existing hosted meeting permissions. Parser matching is unchanged.
@@ -14,7 +26,9 @@ Built from the verified v685 files with `deployment/app-patches/make_v686.py`. W
 - v686-member.html.gz `3b8266aac6eda697e50dde8c289aa65fe642e311224146fb2f28fb1354c1a680`
 - HelloDivisionG_v686.html `58e1d791431075c3f8e193b70d438975ee4e983616eae78237b449a8100b23a7`
 
-## v686-v687 Bali Speakers Club slides, live in Singapore (8 December 2026) - branch feat/slides-sessions
+## v687 Bali Speakers Club slides, live in Singapore (8 December 2026) - branch feat/slides-sessions
+**Version collision, corrected in v688.** This work was built on v685 and first numbered v686, while the other assistant's v686 (manual project fix, above) had already been released. v687 therefore does not contain the v686 fix, and merging PR #82 replaced `make_v686.py` with this branch's script (restored in v688: the slides step-1 script is now `make_v687_step1.py`) and left the sign-in page pointing at v686. Also, ~/Downloads/HelloDivisionG_v686.html was overwritten with the slides build for a while; it has been restored byte-for-byte (`58e1d791…`) from `make_v686.py`. Lesson: before building, check `origin/main` and the hdg_releases table for a newer release than your base.
+
 Owner requests: the agenda QR could not be scanned; one slide per General Evaluation speaker; proper title slides for each session; a more visual speaker slide; next-theme reveal after Club Business; Hall of Fame title not secret, awards in two clicks (category, then name) ordered Evaluator, Table Topics, Prepared Speech; Guest Comments before the Group Photo; Group Photo with the middle empty. No database change. v686 was built but never released on its own; v687 includes it.
 
 - Renderer: `make_v686.py` / `make_v687.py` edit the `v469-bsc-reference-renderer` script in place with exact-match asserts:

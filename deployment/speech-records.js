@@ -387,10 +387,15 @@ function historyFor(memberId){
 }
 function hintHTML(list,row){
  if(!Array.isArray(list))return '';
- const done=list.filter(s=>s.status==='delivered'&&s.kind==='speech');
+ /* v689: leave out the meeting being edited (same date and club). The date used to be read from a
+    data-meeting-date attribute the agenda editor never has, so a saved agenda warned about itself. */
+ let rec=null;try{rec=typeof communityAgendaCurrentRecord==='function'?communityAgendaCurrentRecord():null;}catch(_){}
+ const date=String(rec&&rec.meetingDate||row.closest('[data-meeting-date]')?.dataset.meetingDate||'').slice(0,10);
+ const club=rec&&rec.clubNumber?cn(rec.clubNumber):'';
+ const sameMeeting=s=>!!date&&String(s.date||'').slice(0,10)===date&&(!club||!s.club||cn(s.club)===club);
+ const done=list.filter(s=>s.status==='delivered'&&s.kind==='speech'&&!sameMeeting(s));
  const code=String((row.querySelector('.agenda-sp-project-num')||{}).value||'').replace(/\s+/g,'').toUpperCase();
- const date=row.closest('[data-meeting-date]')?.dataset.meetingDate||'';
- const repeat=code&&done.find(s=>String(s.projectCode||'').toUpperCase()===code&&s.date!==date);
+ const repeat=code&&done.find(s=>String(s.projectCode||'').replace(/\s+/g,'').toUpperCase()===code);
  const recent=done.slice(0,3).map(s=>`${H(s.projectCode||s.title||'Speech')} · ${H(day(s.date))} · ${H(s.clubName||'')}`).join(' &nbsp;|&nbsp; ');
  const evals=[...new Set(done.map(s=>s.evaluator).filter(Boolean))].slice(0,3);
  if(!done.length)return '<div class="hdg-sp-hint">No earlier speeches recorded.</div>';
