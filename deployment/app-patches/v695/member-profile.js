@@ -51,8 +51,9 @@ function roleOf(name,rows){
 }
 function tile(k,t,label,value,sub,extra){return `<div class="v695-tile" style="--tone:${TONE[t]||TONE.blue}">${extra||ic(k,t)}<div><span>${H(label)}</span><strong>${H(value)}</strong><small>${H(sub||'')}</small></div></div>`;}
 function decorate(key){
- const body=document.getElementById('detailMemberBody');if(!body||body.dataset.v695===key)return;
- const rows=rowsFor(key);if(!rows.length)return;body.dataset.v695=key;body.classList.add('v695');
+ /* the body is redrawn on every open (also after an alias or Pathway change): decorate whenever the strip is missing */
+ const body=document.getElementById('detailMemberBody');if(!body||body.querySelector('.v695-strip'))return;
+ const rows=rowsFor(key);if(!rows.length)return;body.classList.add('v695');
  const act=rows.filter(r=>r.active!==false),main=(act[0]||rows[0]),c=clubOf(main.clubNumber),fill=brand(c);
  /* avatar in the club's colour */
  const av=body.querySelector('.member-profile-avatar');if(av&&fill)av.style.setProperty('--v695-club',fill);
@@ -63,8 +64,12 @@ function decorate(key){
  /* four status tiles */
  const rn=renewal(rows),sn=since(rows);
  let path='',pathSub='Not recorded yet',badge='';
- try{const ps=fn('readMemberPathways',main)||[];const p=ps.find(x=>x.primary&&x.status!=='completed')||ps.find(x=>x.status==='ongoing')||ps[0];
-  if(p){path=fn('pathwayDisplayName',p.pathway)||p.pathway;pathSub=p.status==='completed'?'Completed':ps.length>1?`${ps.length} paths`:'Ongoing';const u=fn('pathwayBadgeURI',p.pathway);if(u)badge=`<img class="v695-badge" src="${H(u)}" alt="">`;}}catch(_){}
+ /* the profile's own Pathway cards (the reader function is private to the profile script) */
+ const cards=[...body.querySelectorAll('.member-pathway-card')],done=c=>c.classList.contains('is-completed');
+ const pc=cards.find(c=>c.classList.contains('is-primary')&&!done(c))||cards.find(c=>!done(c))||cards[0];
+ if(pc){const nm=pc.querySelector('.member-pathway-card-copy strong');path=String(nm?nm.textContent:'').trim().replace(/\s*\([A-Z]{2,4}\)$/,'');
+  const open=cards.filter(c=>!done(c)).length;pathSub=done(pc)?'Completed':cards.length>1?`${open} ongoing · ${cards.length-open} completed`:'Ongoing';
+  const img=pc.querySelector('img');if(img&&img.getAttribute('src'))badge=`<img class="v695-badge" src="${H(img.getAttribute('src'))}" alt="">`;}
  const clubName=c?c.name:(main.clubName||'—'),clubSub=[c&&c.area?'Area '+c.area:'',rows.length>1?`+${rows.length-1} more club${rows.length>2?'s':''}`:''].filter(Boolean).join(' · ');
  const clubIc=fill?`<i class="v695-ic v695-club-ic" style="--tone:${fill}" aria-hidden="true"><svg viewBox="0 0 24 24">${P.club}</svg></i>`:'';
  const strip=`<div class="v695-strip">${tile('renew',rn.t,'Membership',rn.v,rn.s)}${tile('since','violet','Member since',sn.v,sn.s)}${tile('club','blue','Club',clubName,clubSub,clubIc)}${tile('path',path?'cyan':'grey','Pathway',path||'None yet',pathSub,badge)}</div>`;
