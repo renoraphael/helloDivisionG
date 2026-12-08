@@ -2,7 +2,7 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
-## v682 Event details and Overview figures that explain themselves (8 December 2026) - branch feat/event-details-figures, NOT RELEASED
+## v682 Event details and Overview figures that explain themselves, live in Singapore (8 December 2026) - branch feat/event-details-figures
 Owner request: build event details and tap-to-explain Overview figures from the iPhone app. No database change.
 
 - `deployment/app-patches/v682/details.js` and `.css`. `communityCalendarEventsForMonth` and `renderCommunityCalendar` are wrapped so each calendar tile knows its event (day:index, same per-day sort as the app). A click or Enter on a tile opens a sheet: date, recurrence, time in the calendar zone plus the venue's own zone and the device's zone when they differ, place with Open in Maps, online link (URL found in the special meeting, the series notes or the club profile), format, person in charge (TLI lead, contest chair and chief judge, or the club's President and VPE), notes, Area, and Add to calendar (`downloadCommunityEvent`, `downloadSpecialMeetingIcs`) or Club profile. "+N more" lists the whole day. TLI and contest notes are leaders' working notes, so they are not shown. Club meeting tiles used to open the club profile directly; the sheet has a Club profile button instead.
@@ -12,7 +12,7 @@ Owner request: build event details and tap-to-explain Overview figures from the 
   - v682-community.html `160fde4ebb73075bd6628c44b9b3ac5d170d56f5cd4b5e8631f55aff391c318c` / .gz `3d00f373ebd30cc0bda44b5ad3e5b3256a74d63fd05ef85a07b590d65948ef77`
   - v682-member.html `238f71de86085aca175b855bfdf55b19d656c99a289ba1c7fdb28b8feae220d2` / .gz `ba213ead2e56f20172a0358ea3c2c8ac2a8b1fc3b5b01102880588e1e80a6c9a`
 - Checked locally: Leader app on the synthetic test project (figures, club rows open the profile, Escape closes). Calendar and figures were checked in the offline v682 file with the Division's own data, at 1280 and 390 px: a club meeting, a TLI, the day list and the Club profile button all worked, and all six sheets match their cards (16, 203, 238, 185, 12, 1).
-- Not done: upload, storage policy, switch to v682 (needs owner approval). Rollback: make v681 current.
+- Released with owner approval on 8 December 2026: the four files were uploaded and verified by downloading them and comparing SHA-256 hashes; `deployment/storage-policy-v682.sql` was applied and the hdg_releases rows added (after a rolled-back dry run); v682 is current for community and member. Checked as real accounts in a rolled-back transaction: the leader reads only v682-community and the member only v682-member; both can read meetings and speeches. The ACL diff shows only the four new download policies. Rollback: make v681 current (its files and policies remain).
 
 ## v681 Speeches redesign and iPhone app features, live in Singapore (8 December 2026) - branch feat/speech-ui-iphone
 Owner request: improve the Speeches tab (club picker, members list, speeches table, import screen) and bring features from the iPhone app to the web app. No database change.
