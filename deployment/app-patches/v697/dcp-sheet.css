@@ -13,6 +13,11 @@
 #dcpDetailDialog .v697-tile strong{display:block;font-size:24px;font-weight:800;line-height:1.1}
 #dcpDetailDialog .v697-next{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px;line-height:1.45;color:#e8eef7}
 #dcpDetailDialog .v697-next .v697-ic{width:26px;height:26px}
+#dcpDetailDialog .v697-next>span{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px}
+#dcpDetailDialog .v697-need{display:inline-flex;align-items:center;gap:6px;font-style:normal}
+#dcpDetailDialog .v697-need i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(242,185,75,.14);border:1px solid rgba(242,185,75,.4);color:#ffd88a;white-space:nowrap}
+#dcpDetailDialog .v697-head{font-weight:600}
+#dcpDetailDialog .v697-need u{text-decoration:none;font-size:12px;color:#93a6bf}
 #dcpDetailDialog .v697-ok{color:#7fe0b4}
 #dcpDetailDialog .v697-report{margin:8px 0 0;color:#a9b9ce;font-size:12.5px}
 #dcpDetailDialog .v697-compare{margin:14px 0 0;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}

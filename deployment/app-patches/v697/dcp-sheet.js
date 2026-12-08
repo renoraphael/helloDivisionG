@@ -28,13 +28,14 @@ function next(goals,members,growth){
  const L=[['Distinguished',5],['Select Distinguished',7],["President's Distinguished",9]];
  const reached=[...L].reverse().find(([,need])=>g>=need&&okM);
  const target=L.find(([,need])=>g<need);
- const parts=[];
- if(reached)parts.push(`<b class="v697-ok">${H(reached[0])}</b> reached`);
- if(target)parts.push(`${target[1]-g} more goal${target[1]-g===1?'':'s'} for ${H(target[0])}`);
- else if(g>=10&&m<25)parts.push(`${25-m} more members for Smedley Distinguished`);
- else if(g>=10&&m>=25)parts.push('<b class="v697-ok">Smedley Distinguished</b> in reach');
- if(!okM)parts.push(`also needs 20 members (${Math.max(0,20-m)} more) or net growth of 5 (${Math.max(0,5-gr)} more)`);
- return parts.join(' · ');
+ let head='';
+ if(target)head=`<b>${target[1]-g}</b> goal${target[1]-g===1?'':'s'} to ${H(target[0].replace(' Distinguished',''))}`;
+ else if(g>=10&&m<25)head=`<b>${25-m}</b> members to Smedley`;
+ else if(g>=10)head='<b class="v697-ok">Smedley</b> in reach';
+ if(reached&&!target)head=head||`<b class="v697-ok">${H(reached[0])}</b>`;
+ else if(reached)head=`<b class="v697-ok">${H(reached[0].replace(' Distinguished',''))}</b> ✓ · `+head;
+ const chips=okM?'':`<em class="v697-need"><i>+${Math.max(0,20-m)} members</i><u>or</u><i>+${Math.max(0,5-gr)} growth</i></em>`;
+ return (head?`<strong class="v697-head">${head}</strong>`:'')+chips;
 }
 const LEVELS=[[5,'Distinguished'],[7,'Select'],[9,"President's"],[10,'Smedley']];
 function track(goals,okM,m){
@@ -86,7 +87,7 @@ function redraw(content){
    </div>
    ${track(goals,memN>=20||gr>=5,memN)}
    ${nx?`<p class="v697-next">${ic('trophy','gold')}<span>${nx}</span></p>`:''}
-   ${report?`<p class="v697-report">${H(report)}</p>`:''}
+   ${report?`<p class="v697-report">${H(report.replace(/^Official report/,'Report').replace(/ reporting period/,'').replace(/(\d{1,2} \w{3}) \d{4}/,'$1'))}</p>`:''}
   </div></div>`;
  const sec=groups.map(g=>{const [k,t]=GROUP[g.name.toLowerCase()]||['doc','blue'];const met=g.rows.filter(r=>r.v!=null&&r.v>=r.t).length;
   return `<div class="v697-sec" style="--tone:${TONE[t]}">${ic(k,t)}<b>${H(g.name)}</b><small>${met} of ${g.rows.length} met</small></div><div class="v697-list">${g.rows.map(r=>{
