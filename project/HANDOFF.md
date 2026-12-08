@@ -14,6 +14,25 @@ Built from the verified v685 files with `deployment/app-patches/make_v686.py`. W
 - v686-member.html.gz `3b8266aac6eda697e50dde8c289aa65fe642e311224146fb2f28fb1354c1a680`
 - HelloDivisionG_v686.html `58e1d791431075c3f8e193b70d438975ee4e983616eae78237b449a8100b23a7`
 
+## v686-v687 Bali Speakers Club slides, live in Singapore (8 December 2026) - branch feat/slides-sessions
+Owner requests: the agenda QR could not be scanned; one slide per General Evaluation speaker; proper title slides for each session; a more visual speaker slide; next-theme reveal after Club Business; Hall of Fame title not secret, awards in two clicks (category, then name) ordered Evaluator, Table Topics, Prepared Speech; Guest Comments before the Group Photo; Group Photo with the middle empty. No database change. v686 was built but never released on its own; v687 includes it.
+
+- Renderer: `make_v686.py` / `make_v687.py` edit the `v469-bsc-reference-renderer` script in place with exact-match asserts:
+  - agenda QR 170px at (1240,600) with "Scan for the agenda" beside it, was 90px at the top right under the presenter's Fullscreen / Close and the storyboard's Hide button; grid values in the second row and editorial subtitles are narrowed to stay clear of it;
+  - new layouts: `session-title`, `ge-role`, `hall-category`, `guest-comments`, `group-photo` (title at the top only); `speaker` is redrawn (eyebrow, name, speech title in quotes, pathway, project, five-step level bar from the project code, green / yellow / red timing lights from the speech time, evaluator at the top right). The old speaker branch stays unreachable as `speaker-v469`.
+- Deck (`v686/bsc-sessions.js`, `v687/bsc-hall.js`) wraps `agendaPresentationSlides` for key `bsc` after v481:
+  - session titles `session-prepared|topics|evaluation|ge` replace the old hidden `section-*` slides;
+  - General Evaluation: `ge-role-tte` (when `agendaHasTteV407`), `-grammarian`, `-ahCounter`, `-timer`, `-ge`, after the vote, replacing the `ge-report` grid; unassigned roles are left out;
+  - `next-theme-result` after `join`; `hall` not secret;
+  - each award is `hall-cat-<k>` then the secret `hall-<k>`, for evaluation, topics, prepared; the category follows its winner's visibility unless the presenter changed it; `guest-comments` before `group-photo`.
+  - New slides carry `v481key` and read the v481 hidden-slide store, so Hide / Show works on them.
+- Built from v685 (v686) and v686 (v687):
+  - HelloDivisionG_v687.html `78fff646ff9aa344f3ddb525003bafc1f9d1213c23220e3b3a3c8deec591877f` (also ~/Downloads, with v686 `b592e74e6b5e40f838caffcf6bc495743ce6e1615024cf0c22fd42647d862e07`)
+  - v687-community.html `55a8f9fa2b10cc51256b2a97e41b729a9e52ff463fe3f0c80f3a78ebf688c288` / .gz `096e4ecceb754049a7d2cab89cff31199160ff8b3be90075a2b06bc559d9312f`
+  - v687-member.html `7c8c5109878bea9ca1118a8de7cc3e2beeb793f06804b4396fe054701f709816` / .gz `dce2395a7e47536e02d1aca4a3a1071d5bdadbfe5902c4d73af9620b92c826e8`
+- Checked locally in the offline file with a saved Bali Speakers Club meeting (and an unsaved copy with synthetic speakers and roles): slide order, speaker card, session titles, GE role slides, Hall of Fame category and winner slides, Guest Comments, Group Photo; storyboard Hide buttons on every slide; presenter shows the new slides; no console errors.
+- Released with owner approval on 8 December 2026: the four files were uploaded and verified by downloading them and comparing SHA-256 hashes; `deployment/storage-policy-v687.sql` was applied and the hdg_releases rows added (after a rolled-back dry run); v687 is current for community and member. Checked as real accounts in a rolled-back transaction: the leader reads only v687-community and the member only v687-member; both can read meetings and speeches. The ACL diff shows only the four new download policies. Rollback: make v685 current (its files and policies remain).
+
 ## v684-v685 Search in the top bar; top bar in the usual order, live in Singapore (8 December 2026) - branch feat/search-topbar
 Owner requests: the Search button below Overview in the sidebar was awkward, so move it to the top bar; then order the top bar the way websites usually do. No database change. v684 was built but never released on its own; v685 includes it.
 
