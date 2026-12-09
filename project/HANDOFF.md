@@ -2,9 +2,9 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
-## v698 Area CSP status, staged on synthetic (9 December 2026)
+## v698 Area CSP status, live in Singapore (9 December 2026)
 
-029 retains the official CSP boolean in the scheduled report. The Area badge, club health table and CSP counts use dated recognition evidence instead of the legacy record flag. Existing local DCP imports are respected if newer. The December 8 snapshot for 16 clubs was verified independently and bundled for offline use. WebKit verified Makassar’s Area row reads Submitted, plus negative, prior-year and stale-report cases. Synthetic storage scopes passed. Roll back both clients to v697 if necessary; the extra report field is backward-compatible.
+029 retains the official CSP boolean in the scheduled report. The Area badge, club health table and CSP counts use dated recognition evidence instead of the legacy record flag. Existing local DCP imports are respected if newer. The December 8 snapshot for 16 clubs was verified independently and bundled for offline use. WebKit verified Makassar’s Area row reads Submitted, plus negative, prior-year and stale-report cases. Desktop and phone WebKit checks and all 450 synthetic access checks passed. Owner approved production. Migration 029 preserved all grants. Both private builds were downloaded and hash-verified, then activated after a rolled-back policy rehearsal. Roll back both clients to v697 if necessary; the extra report field is backward-compatible.
 
 Private files in work/csp-status:
 
