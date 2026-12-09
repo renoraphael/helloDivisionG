@@ -126,3 +126,16 @@
  #data-hub #v699 .v699-hist .data-update-kind{grid-column:2}
  #data-hub #v699 .v699-det>summary small{display:none}
 }
+/* one place for each fact and each action: these duplicates are hidden, not deleted */
+body:has(#data-hub:not([hidden])) #lastUpdated{display:none!important}
+#data-hub #v699 .data-hub-status,
+#data-hub #v699 .product-tag,
+#data-hub #v699 .onboard-coverage-mini,
+#data-hub #v699 .ti-sync-grid,
+#data-hub #v699 #tiSyncFreshnessBadge,
+#data-hub #v699 #dbControlSources,
+#data-hub #v699 #dbControlStats,
+#data-hub #v699 .database-explorer,
+#data-hub #v699 .eyebrow,
+#data-hub #v699 .v699-steps li small{display:none!important}
+#data-hub #v699 .v699-about .data-hub-status{display:none!important}
