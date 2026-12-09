@@ -1176,7 +1176,7 @@ for role in ('officer', 'member', 'outsider', 'signed_out'):
     status, report = rpc('hdg_dcp_report', T[role])
     if role in ('officer', 'member'):
         ok = status == 200 and isinstance(report, dict) and set(report) == {'year', 'date', 'month', 'clubs'}
-        ok = ok and bool(report['clubs']) and all(set(c) == {'goals', 'members', 'growth', 'progress'}
+        ok = ok and bool(report['clubs']) and all(set(c) == {'goals', 'members', 'growth', 'progress', 'cspSubmitted'} and isinstance(c['cspSubmitted'], bool)
                                                   for c in report['clubs'].values())
     elif role == 'outsider':
         ok = status == 200 and report is None

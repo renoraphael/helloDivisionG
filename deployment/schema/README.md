@@ -79,3 +79,7 @@ Production note (21 November 2026): 002 resets all function grants in `public` a
 The database fetches the public District 87 Club Performance report from a fixed URL and saves only Division G club numbers and aggregate figures. The reader is `public.hdg_dcp_report()`. It returns the source date, month, year and a club-number map for the existing web display. Only the private scheduler can fetch or replace the snapshot. The previous snapshot survives a failed fetch, an older report or missing clubs.
 
 On an approved rollout apply 028, run `select hdg_dcp_private.refresh()`, verify the source date and coverage, then apply `deployment/dcp-cron.sql` for 18:00 Singapore and Makassar time. Inspect `cron.job_run_details` for the result. To stop the refresh use `select cron.unschedule('hdg-dcp-daily')`. The parser checks the 2026–27 goal structure and requires review for the next program year.
+
+## Official CSP column (029)
+
+The daily Division G report includes `cspSubmitted`, taken from the official club row’s CSP column. Only Y and N are accepted. An unexpected value rejects the report and the previous verified snapshot remains available. This migration replaces the existing private parser and refreshes the report in the same transaction. Reader permissions and the daily schedule are unchanged.

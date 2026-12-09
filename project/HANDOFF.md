@@ -2,6 +2,17 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v698 Area CSP status, staged on synthetic (9 December 2026)
+
+029 retains the official CSP boolean in the scheduled report. The Area badge, club health table and CSP counts use dated recognition evidence instead of the legacy record flag. Existing local DCP imports are respected if newer. The December 8 snapshot for 16 clubs was verified independently and bundled for offline use. WebKit verified Makassar’s Area row reads Submitted, plus negative, prior-year and stale-report cases. Synthetic storage scopes passed. Roll back both clients to v697 if necessary; the extra report field is backward-compatible.
+
+Private files in work/csp-status:
+
+- v698-community.html `b209c968cf06c73fd8516c564d5296dbc1bbb6785f1b91dbc33431d534f18af4`
+- v698-member.html `37b6ed78c1601c43e7fda2e00112f9b03da037e39f2926523d950f7f93a1956b`
+- v698-member.html.gz `0070b2adb7288e650d758343ba73568e3f9baf478cad3048243ec88558a5cf01`
+- v698-community.html.gz `5ef499cad661637eb514b03c7f26676c9e3b266153a10dcc4adaca02ddc1eed5`
+
 ## v692-v697 Overview figure sheets, top-bar search, club and member profiles, DCP club detail, live in Singapore (9 December 2026) - branch feat/overview-figure-ios
 Owner requests. Each version builds from the verified previous one; none of v692-v696 was released on its own. v692 (`v692/details.js` / `.css`): the Overview figure sheets in the iPhone drill-down style (summary card, grouped club lists). v693 (`v693/iphone-upgrades.js` / `.css`): search is a field in the top bar with a drop-down; phones keep the floating button and sheet. v694 (`v694/club-tiles.js` / `.css`, `v694/details.js`): club profile tiles with icons and colours; Current members, Mar 27 secured and Sep 27 secured open member lists (1 July base renewed / not renewed, new members). v695 (`v695/member-profile.js` / `.css`): member profile with a four-tile strip, role pill, section and fact icons. v696: the Edit identity button is removed. v697 (`v697/dcp-sheet.js` / `.css`): DCP club detail with a goals ring, recognition path (5/7/9/10, held when members are short), a short next-step line with member/growth chips, ten goal tiles that jump to their row, and category groups with a pip per unit. The version rename gives the member-profile script the id `v697-member-profile`.
   - HelloDivisionG_v697.html `d188ebf59b74d3beee0b29b96847d2b3cc52738cca98bec3517d92bfada6cf23` (also ~/Downloads)
