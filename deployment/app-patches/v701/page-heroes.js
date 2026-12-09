@@ -68,6 +68,19 @@ function decorateContestCards(){
  });
 }
 
+
+/* Settings: District and Division are read-only, so they show as plain values; the inputs stay in the page for Save */
+function settingsValues(){
+ ['settingsDbDistrict','settingsDbDivision'].forEach(id=>{
+  const i=$(id);if(!i||!i.closest('#v700'))return;
+  i.classList.add('v701-ro');i.tabIndex=-1;i.setAttribute('aria-hidden','true');
+  let v=i.parentElement.querySelector(':scope>.v701-val');
+  if(!v){v=document.createElement('span');v.className='v701-val';i.parentElement.appendChild(v);}
+  const t=i.value||'\u2013';if(v.textContent!==t)v.textContent=t;
+ });
+}
+setInterval(settingsValues,600);
+
 function wrap(name){
  const f=window[name];if(typeof f!=='function'||f.__v701)return;
  const w=function(){const r=f.apply(this,arguments);refresh();return r;};

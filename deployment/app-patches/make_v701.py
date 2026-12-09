@@ -26,7 +26,7 @@ if sha256(data).hexdigest() not in {
 html = data.decode()
 
 js = (patches/'v701/page-heroes.js').read_text()
-css = (patches/'v701/page-heroes.css').read_text() + (patches/'v701/contest-cards.css').read_text()
+css = (patches/'v701/page-heroes.css').read_text() + (patches/'v701/contest-cards.css').read_text() + (patches/'v701/settings-controls.css').read_text()
 assert '</script' not in js.lower() and '</style' not in css.lower()
 close = html.rfind('</body>')
 assert close > 0
