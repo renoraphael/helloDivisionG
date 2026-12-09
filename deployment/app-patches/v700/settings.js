@@ -121,7 +121,51 @@ function plainHistoryTags(){
   const t=k.textContent.trim();if(TAGS[t])k.textContent=TAGS[t];
  });
 }
-function fixes(){try{plainAliasCount();plainHistoryTags();}catch(e){console.error('v700',e);}}
+
+/* ---- About this data: short plain bullets (max 3 per topic, no internal names), set on the existing elements ---- */
+const ABOUT=[
+ ['Central data source','One shared set of data',['Every page reads from one shared set of data.','Imports and edits update it once; every page follows.']],
+ ['Data onboarding','Spreadsheet and CSV',['Official Toastmasters CSVs are the best source for members and officers.','The spreadsheet export lets you edit most other data in Excel.','The full backup file also keeps agendas and meeting images.']],
+ ['Canonical database','Your data',['Imports and edits are saved in one place.','Pages only read it; totals are worked out, not stored twice.']],
+ ['Browser data storage','Where it is saved',['Your data is saved in this browser, with a safety copy.','Only small preferences are kept anywhere else.']],
+ ['Members list rules','Members list',['Use the Members list CSV from Toastmasters.','Each club’s starting count stays at its 1 July number.','Names show in the directory, never on slides.']],
+ ['Officers list notes','Officers list',['Use the Officers list CSV from Toastmasters.','It has no training status, so officers show “Unknown” until you set it.']],
+ ['Visit emails','Visit reports',['Choose the visit emails you saved from Toastmasters.','Club, Area and visit date are read and matched for you.','Files are read on this computer and never uploaded.']],
+ ['Daily dashboard date safety','Dashboard dates',['Older dashboard data never replaces newer data.','You can override this when you are sure.']],
+ ['Names and nicknames','Names and nicknames',['Chinese names and nicknames belong to the person, in every club.','The Toastmasters name is never changed.']]];
+const AUDIT_NOTE=['Built into the app: the Pathways list, timing rules, templates and brand assets.','Spreadsheet export: clubs, members, officers, training, contests and events.','Full backup: everything, including agendas and meeting images.'];
+function bullets(el,list){
+ if(!el)return;const key=list.join('|');
+ if(el.dataset.v700b===key&&el.querySelector(':scope>.v700-bul'))return;
+ el.dataset.v700b=key;el.innerHTML='<ul class="v700-bul">'+list.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+}
+function aboutText(){
+ const items=[...document.querySelectorAll('#v699About .v699-about-item')];if(!items.length)return;
+ items.forEach(it=>{
+  const h=it.querySelector(':scope>h4');if(!h)return;
+  if(!it.dataset.v700k)it.dataset.v700k=h.textContent.trim();
+  const def=ABOUT.find(a=>a[0]===it.dataset.v700k);
+  if(def){
+   if(h.textContent!==def[1])h.textContent=def[1];
+   const body=it.querySelector(':scope>*:not(h4)');
+   if(body){
+    const hero=body.classList.contains('data-hub-hero')?body.querySelector('p'):null;
+    if(hero){[...body.children].forEach(c=>{if(!c.contains(hero))c.style.display='none';});[...hero.parentElement.children].forEach(c=>{if(c!==hero)c.style.display='none';});bullets(hero,def[2]);}
+    else bullets(body.querySelector('.ti-sync-warning')?body.querySelector('.ti-sync-warning'):body,def[2]);
+   }
+  }else if(it.dataset.v700k==='Editable vs. built-in data'){
+   const c=it.querySelector('.card');if(!c)return;
+   h.textContent='What can be edited';
+   const t=c.querySelector('h2');if(t&&t.textContent!=='Built in or editable')t.textContent='Built in or editable';
+   const sm=c.querySelector('.section-title .small');if(sm&&sm.textContent!=='Your records are yours to edit; only fixed lists are built in.')sm.textContent='Your records are yours to edit; only fixed lists are built in.';
+   bullets($('dataPortabilityAuditNote'),AUDIT_NOTE);
+  }
+ });
+ /* the spreadsheet card gets one short hint line under its title, like the other import cards */
+ const ob=document.querySelector('#v699p-pack .onboard-center-card h2');
+ if(ob&&!ob.nextElementSibling?.classList.contains('v700-hint')){const p=document.createElement('p');p.className='small v700-hint';p.textContent='Download your data, edit it in Excel, then bring it back.';ob.after(p);}
+}
+function fixes(){try{plainAliasCount();plainHistoryTags();aboutText();}catch(e){console.error('v700',e);}}
 
 function wrap(name){
  const f=window[name];if(typeof f!=='function'||f.__v700)return;
@@ -147,6 +191,8 @@ function wrap(name){
 
 function watch(){
  const a=$('memberAliasCount');if(a&&!a._v700){a._v700=true;new MutationObserver(plainAliasCount).observe(a,{childList:true,characterData:true,subtree:true});}
+ ['dataPortabilityAuditNote'].forEach(id=>{const e=$(id);if(e&&!e._v700){e._v700=true;new MutationObserver(()=>{try{aboutText();}catch(_){}}).observe(e,{childList:true});}});
+ document.querySelectorAll('#v699About .v699-about-item').forEach(it=>{const e=it.querySelector(':scope>*:not(h4)');if(e&&!e._v700){e._v700=true;new MutationObserver(()=>{try{aboutText();}catch(_){}}).observe(e,{childList:true});}});
  const h=$('dataUpdateHistory');if(h&&!h._v700){h._v700=true;new MutationObserver(plainHistoryTags).observe(h,{childList:true});}
 }
 function boot(){try{build();fixes();watch();}catch(e){console.error('v700',e);}}
