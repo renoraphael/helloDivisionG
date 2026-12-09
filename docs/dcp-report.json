@@ -1,17 +1,18 @@
 {
   "clubs": {
     "00692744": {
-      "goals": 4,
-      "growth": -1,
-      "members": 24,
+      "cspSubmitted": true,
+      "goals": 5,
+      "growth": 0,
+      "members": 25,
       "progress": [
         7,
         2,
-        2,
+        3,
         1,
         0,
         0,
-        3,
+        4,
         0,
         6,
         0,
@@ -20,6 +21,7 @@
       ]
     },
     "00763437": {
+      "cspSubmitted": true,
       "goals": 1,
       "growth": -5,
       "members": 9,
@@ -39,6 +41,7 @@
       ]
     },
     "01337773": {
+      "cspSubmitted": true,
       "goals": 1,
       "growth": -3,
       "members": 9,
@@ -58,9 +61,10 @@
       ]
     },
     "01491511": {
+      "cspSubmitted": false,
       "goals": 2,
-      "growth": 0,
-      "members": 13,
+      "growth": 1,
+      "members": 14,
       "progress": [
         0,
         0,
@@ -68,7 +72,7 @@
         0,
         1,
         0,
-        2,
+        3,
         0,
         3,
         0,
@@ -77,6 +81,7 @@
       ]
     },
     "01505268": {
+      "cspSubmitted": true,
       "goals": 1,
       "growth": -6,
       "members": 14,
@@ -96,6 +101,7 @@
       ]
     },
     "02928105": {
+      "cspSubmitted": false,
       "goals": 0,
       "growth": -8,
       "members": 0,
@@ -115,6 +121,7 @@
       ]
     },
     "04267871": {
+      "cspSubmitted": true,
       "goals": 0,
       "growth": -3,
       "members": 5,
@@ -134,6 +141,7 @@
       ]
     },
     "04634530": {
+      "cspSubmitted": true,
       "goals": 0,
       "growth": -9,
       "members": 3,
@@ -153,6 +161,7 @@
       ]
     },
     "07803635": {
+      "cspSubmitted": true,
       "goals": 1,
       "growth": -2,
       "members": 8,
@@ -172,6 +181,7 @@
       ]
     },
     "07840709": {
+      "cspSubmitted": true,
       "goals": 2,
       "growth": 0,
       "members": 11,
@@ -191,6 +201,7 @@
       ]
     },
     "07853104": {
+      "cspSubmitted": true,
       "goals": 2,
       "growth": -1,
       "members": 7,
@@ -210,6 +221,7 @@
       ]
     },
     "28676908": {
+      "cspSubmitted": false,
       "goals": 2,
       "growth": -2,
       "members": 24,
@@ -229,6 +241,7 @@
       ]
     },
     "28679045": {
+      "cspSubmitted": true,
       "goals": 2,
       "growth": -1,
       "members": 11,
@@ -248,6 +261,7 @@
       ]
     },
     "28679301": {
+      "cspSubmitted": true,
       "goals": 2,
       "growth": 0,
       "members": 20,
@@ -267,9 +281,10 @@
       ]
     },
     "28680376": {
+      "cspSubmitted": true,
       "goals": 2,
-      "growth": 3,
-      "members": 23,
+      "growth": -8,
+      "members": 12,
       "progress": [
         0,
         1,
@@ -286,9 +301,10 @@
       ]
     },
     "28680580": {
+      "cspSubmitted": true,
       "goals": 2,
-      "growth": 4,
-      "members": 24,
+      "growth": 0,
+      "members": 20,
       "progress": [
         2,
         0,
@@ -297,7 +313,7 @@
         0,
         0,
         4,
-        0,
+        1,
         5,
         0,
         1,
@@ -305,7 +321,7 @@
       ]
     }
   },
-  "date": "2026-12-06",
-  "month": "November",
+  "date": "2026-12-08",
+  "month": "December",
   "year": "2026-2027"
 }

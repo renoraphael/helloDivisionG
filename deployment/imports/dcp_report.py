@@ -33,14 +33,14 @@ def parse(page):
             cells = [unescape(re.sub("<[^>]+>", "", cell)).strip() for cell in
                      re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)]
             number = number.zfill(8)
-            if len(cells) != 18 or not cells[0].startswith(number) or number in clubs:
+            if len(cells) != 18 or cells[1] not in ("Y", "N") or not cells[0].startswith(number) or number in clubs:
                 raise ValueError("Club row format changed")
             base, members, growth, goals, *progress = map(int, cells[2:])
             met = [n >= target for n, target in zip(progress, TARGETS)]
             if (members-base != growth or min(base, members, *progress) < 0 or
                     goals != sum(met[:8]) + all(met[8:10]) + all(met[10:])):
                 raise ValueError("Official club totals inconsistent")
-            clubs[number] = dict(members=members, growth=growth, goals=goals, progress=progress)
+            clubs[number] = dict(cspSubmitted=cells[1] == "Y", members=members, growth=growth, goals=goals, progress=progress)
     return dict(year=year, date=date, month=month, clubs=clubs)
 
 
