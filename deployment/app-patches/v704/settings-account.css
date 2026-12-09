@@ -1,0 +1,41 @@
+/* v704 Settings: one width for every group, and the Account / Privacy groups in the same list style. */
+#settings #v700,#settings #v704{max-width:760px!important;width:100%;margin-left:0!important;margin-right:auto!important;box-sizing:border-box}
+#settings #v704{--line:rgba(255,255,255,.14);--panel:rgba(255,255,255,.05);--mut:#b7c6da;display:flex;flex-direction:column;gap:22px;margin-top:22px}
+#settings #v704:empty{display:none}
+#settings #v704 .t-blue{--tone:#8fbcff}#settings #v704 .t-green{--tone:#4fcc97}#settings #v704 .t-gold{--tone:#f2b94b}#settings #v704 .t-red{--tone:#ff8f84}#settings #v704 .t-violet{--tone:#c4a2ff}
+#settings .v704-gone{display:none!important}
+#settings #v704 .v704-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#settings #v704 .v704-group>h3{margin:0 0 8px 6px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)!important}
+#settings #v704 .v704-list{border-radius:18px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+#settings #v704 .v704-list>*+*{border-top:1px solid var(--line)}
+#settings #v704 .v704-row,#settings #v704 .v704-disc>summary,#settings #v704 .v704-nav{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px;min-height:64px;margin:0;box-sizing:border-box}
+#settings #v704 .v704-ic{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--tone,#8fbcff) 22%,transparent);color:var(--tone,#8fbcff)}
+#settings #v704 .v704-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#settings #v704 .v704-txt{display:grid;gap:1px;min-width:0;text-align:left}
+#settings #v704 .v704-txt b{font-size:15.5px;font-weight:700;color:#fff!important;line-height:1.25}
+#settings #v704 .v704-txt small{font-size:13px;color:var(--mut)!important;font-weight:600;line-height:1.35}
+#settings #v704 .v704-sync[data-tone="green"] .v704-txt b{color:#4fcc97!important}
+#settings #v704 .v704-sync[data-tone="gold"] .v704-txt b{color:#f2b94b!important}
+#settings #v704 .v704-sync[data-tone="red"] .v704-txt b{color:#ff8f84!important}
+#settings #v704 .v704-sync[data-tone="green"] .v704-ic{--tone:#4fcc97}#settings #v704 .v704-sync[data-tone="gold"] .v704-ic{--tone:#f2b94b}#settings #v704 .v704-sync[data-tone="red"] .v704-ic{--tone:#ff8f84}
+#settings #v704 .v704-ctl{display:flex;justify-content:flex-end}
+#settings #v704 .v704-btn{box-sizing:border-box;height:36px;min-height:36px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:650;white-space:nowrap}
+/* rows that are buttons: the button is the whole row */
+#settings #v704 .v704-row.v704-signout,#settings #v704 .v704-row.v704-privacy{display:block;padding:0}
+#settings #v704 .v704-outbtn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) 16px;column-gap:12px;align-items:center;padding:12px 14px;min-height:64px;width:100%;cursor:pointer}
+#settings #v704 .v704-outbtn:hover,#settings #v704 .v704-outbtn:focus-visible,#settings #v704 .v704-disc>summary:hover{background:rgba(255,255,255,.07);outline:0}
+#settings #v704 .v704-signout .v704-txt b{color:#ff8f84!important}
+#settings #v704 .v704-chev{width:9px;height:9px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);transform:rotate(45deg);justify-self:end}
+#settings #v704 .v704-disc[hidden],#settings #v704 .v704-conflict[hidden],#settings #v704 .v704-aside[hidden]{display:none!important}
+#settings #v704 .v704-disc>summary{list-style:none;cursor:pointer}
+#settings #v704 .v704-disc>summary::-webkit-details-marker{display:none}
+#settings #v704 .v704-disc[open]>summary .v704-chev{transform:rotate(135deg)}
+#settings #v704 .v704-disc>:not(summary){margin:0 14px 12px 60px}
+#settings #v704 .v704-disc input{max-width:100%;box-sizing:border-box;height:36px;border-radius:12px;padding:0 12px}
+#settings #v704 .v704-conflict{padding:12px 14px;display:grid;gap:8px}
+#settings #v704 .v704-aside{padding:8px 14px;margin:0}
+@media(max-width:560px){#settings #v704 .v704-sync{grid-template-columns:34px minmax(0,1fr)}#settings #v704 .v704-sync .v704-ctl{grid-column:1/-1}#settings #v704 .v704-btn{width:100%}#settings #v704 .v704-disc>:not(summary){margin-left:14px}}
+#settings #v704 #hdg-retry.v704-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:12px;border:1px solid rgb(43,92,153);background:rgb(10,70,136);color:#fff;font-size:13.5px;font-weight:650;white-space:nowrap;cursor:pointer}
+#settings #v704 #hdg-retry.v704-btn:hover,#settings #v704 #hdg-retry.v704-btn:focus-visible{background:rgb(13,92,198);outline:0}
+#settings #v704 .v704-aside:empty{display:none}
+#settings #v704 .v704-list>.v704-aside:empty+*{border-top:0}
