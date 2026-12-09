@@ -34,7 +34,7 @@ function groups(){
  return {earned,almost,far,total:rows.length};
 }
 const needs=r=>(r.n1===1&&r.n2===1)?'1 more at each TLI':[r.n1?`${r.n1} more at TLI 1`:'',r.n2?`${r.n2} more at TLI 2`:''].filter(Boolean).join(' and ');
-const score=r=>`TLI 1 ${r.t1} · TLI 2 ${r.t2}`;
+const score=r=>`TLI 1: ${r.t1} · TLI 2: ${r.t2}`;
 const row=(r,txt)=>`<li><span class="v702-n">${esc(r.name)}</span><span class="v702-s">${esc(txt)}</span></li>`;
 
 function build(){
@@ -46,7 +46,7 @@ function build(){
  if(left){
   let chips=left.querySelector(':scope>.v702-chips');
   if(!chips){chips=document.createElement('div');chips.className='v702-chips';left.appendChild(chips);}
-  const html=`<span class="v702-chip">Earned ${g.earned.length}/${g.total}</span><span class="v702-chip">Almost ${g.almost.length}</span>`;
+  const html=g.total?`<span class="v702-chip">${g.total} ${g.total===1?'club':'clubs'}</span>`:'';
   if(chips.dataset.sig!==html){chips.dataset.sig=html;chips.innerHTML=html;}
  }
  let tiles=hero.querySelector(':scope>.v702-tiles');
