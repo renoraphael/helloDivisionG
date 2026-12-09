@@ -1,0 +1,15 @@
+/* v701 Settings controls: one look for every control on the right (iOS Settings style). */
+#settings #v700{--fld-bg:rgba(7,58,112,.72);--fld-bd:rgba(107,160,218,.38)}
+#settings #v700 .v700-row{min-height:64px}
+#settings #v700 .v700-ctl{align-items:center}
+/* editable fields: District, Division, Director, Backup reminder, Table. Same height, width, radius, fill, left-aligned text. */
+#settings #v700 .v700-ctl input[type=text],#settings #v700 .v700-ctl input:not([type]),#settings #v700 .v700-ctl select{box-sizing:border-box;width:240px!important;max-width:100%;height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:12px!important;border:1px solid var(--fld-bd)!important;background-color:var(--fld-bg)!important;color:#fff!important;font-size:14.5px!important;font-weight:600!important;text-align:left!important;margin:0!important;box-shadow:none!important}
+#settings #v700 .v700-ctl select{-webkit-appearance:none;appearance:none;padding-right:34px!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7c6da' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:16px!important}
+#settings #v700 .v700-ctl input:focus,#settings #v700 .v700-ctl select:focus{outline:2px solid #8fbcff!important;outline-offset:1px}
+/* buttons: Reset is secondary (the same as "Download backup"), Save is primary ("Check my data"), both on the controls' width */
+#settings #v700 .v700-ctl .btn{box-sizing:border-box;height:36px!important;min-height:36px!important;width:240px!important;max-width:100%;padding:0 16px!important;border-radius:12px!important;font-size:13.5px!important;justify-content:center}
+#settings #v700 .v700-save .btn{width:240px!important;height:40px!important;min-height:40px!important;border-radius:12px!important}
+@media(max-width:560px){
+ #settings #v700 .v700-ctl input[type=text],#settings #v700 .v700-ctl input:not([type]),#settings #v700 .v700-ctl select,#settings #v700 .v700-ctl .btn{width:100%!important}
+ #settings #v700 .v700-save .btn{width:100%!important}
+}

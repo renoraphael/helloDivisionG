@@ -1,0 +1,69 @@
+/* v700 Settings, grouped like iOS Settings. Scoped under #settings #v700 so ids outrank the theme's :not() chains. */
+#settings #v700{--tone:#8fbcff;--line:rgba(255,255,255,.14);--panel:rgba(255,255,255,.05);--mut:#b7c6da;display:grid;gap:22px;max-width:760px;margin:16px 0 8px}
+#settings #v700 .t-green{--tone:#4fcc97}#settings #v700 .t-gold{--tone:#f2b94b}#settings #v700 .t-red{--tone:#ff8f84}
+#settings #v700 .t-cyan{--tone:#5ac8fa}#settings #v700 .t-blue{--tone:#8fbcff}#settings #v700 .t-violet{--tone:#c4a2ff}
+#settings.v700-on>.v700-gone{display:none!important}
+#settings #v700 .v700-group{margin:0;min-width:0}
+#settings #v700 .v700-group>h3{margin:0 0 8px 6px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)!important}
+#settings #v700 .v700-list{border-radius:18px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+/* a row: tinted icon chip, label + hint on the left, control on the right */
+#settings #v700 .v700-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px;min-height:60px;border:0;border-top:1px solid var(--line);margin:0;border-radius:0;background:transparent;text-align:left}
+#settings #v700 .v700-list>.v700-row:first-child{border-top:0}
+#settings #v700 .v700-ic{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--tone) 22%,transparent);color:var(--tone)}
+#settings #v700 .v700-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#settings #v700 .v700-txt{display:grid;gap:1px;min-width:0}
+#settings #v700 .v700-txt b{font-size:15.5px;font-weight:700;color:#fff!important;line-height:1.25}
+#settings #v700 .v700-txt small{font-size:13px;color:var(--mut)!important;font-weight:600;line-height:1.35}
+#settings #v700 .v700-ctl{min-width:0;display:flex;justify-content:flex-end}
+#settings #v700 .v700-ctl input[type=text],#settings #v700 .v700-ctl input:not([type]),#settings #v700 .v700-ctl select{width:min(240px,42vw);min-height:40px;text-align:right}
+#settings #v700 .v700-ctl #settingsDbDivision{width:90px}
+#settings #v700 .v700-ctl .btn{white-space:nowrap}
+/* the checkbox, as a switch */
+#settings #v700 .v700-switch{position:relative;display:inline-block;width:52px;height:32px;flex:none;cursor:pointer}
+#settings #v700 .v700-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+#settings #v700 .v700-knob{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.22);transition:background .2s}
+#settings #v700 .v700-knob::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+#settings #v700 .v700-switch input:checked~.v700-knob{background:#4fcc97}
+#settings #v700 .v700-switch input:checked~.v700-knob::after{transform:translateX(20px)}
+#settings #v700 .v700-switch input:focus-visible~.v700-knob{outline:2px solid #8fbcff;outline-offset:2px}
+/* theme choices: the existing card, without its chrome */
+#settings #v700 .v700-theme>.v622-appearance{margin:0!important;padding:14px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#settings #v700 .v700-theme>.v622-appearance>h3,#settings #v700 .v700-theme>.v622-appearance>p{display:none!important}
+/* Save */
+#settings #v700 .v700-save{display:flex;justify-content:flex-end}
+#settings #v700 .v700-save .btn{min-width:120px;min-height:44px;border-radius:14px}
+/* Data & backups row */
+#settings #v700 .v700-nav{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) 16px;column-gap:12px;align-items:center;padding:12px 14px;min-height:60px;width:100%;cursor:pointer}
+#settings #v700 .v700-nav:hover,#settings #v700 .v700-nav:focus-visible{background:rgba(255,255,255,.07);outline:0}
+#settings #v700 .v700-chev{width:9px;height:9px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);transform:rotate(45deg);justify-self:end}
+@media(max-width:560px){
+ #settings #v700 .v700-row{grid-template-columns:34px minmax(0,1fr);row-gap:8px}
+ #settings #v700 .v700-ctl{grid-column:1/-1;justify-content:stretch}
+ #settings #v700 .v700-ctl input[type=text],#settings #v700 .v700-ctl input:not([type]),#settings #v700 .v700-ctl select{width:100%;text-align:left}
+ #settings #v700 .v700-ctl #settingsDbDivision{width:100%}
+ #settings #v700 .v700-row:has(.v700-switch){grid-template-columns:34px minmax(0,1fr) auto}
+ #settings #v700 .v700-row:has(.v700-switch) .v700-ctl{grid-column:auto}
+ #settings #v700 .v700-ctl .btn{width:100%}
+}
+
+/* ---- v700 fixes ---- */
+/* Database & Imports: "Browse records" shows the explorer that v699 keeps hidden */
+#data-hub #v699.v700-explorer-on .database-explorer{display:block!important}
+/* top bar: the page was forced to at least 1180px wide, so 1024px screens scrolled sideways. From 821px to 1280px it fits. */
+@media(min-width:821px) and (max-width:1280px){
+ html,html body{min-width:0!important}
+ html body .app{grid-template-columns:240px minmax(0,1fr)!important}
+ html body .topbar .app-title-block{min-width:0!important;flex:1 1 0!important}
+ html body .topbar .toolbar-shell{flex-wrap:wrap!important;max-width:100%!important;min-width:0!important}
+ html body .topbar .toolbar-shell #hdgFindBtn{flex:1 1 150px!important;min-width:0!important;width:auto!important}
+}
+/* the user switcher shows the avatar only below 1200px */
+@media(min-width:821px) and (max-width:1199px){
+ html body .topbar #userSwitcher .user-switcher-summary .user-switcher-copy{display:none!important}
+}
+
+/* About this data: short bullets */
+#data-hub #v699 .v700-bul{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:14px;line-height:1.45;color:#dfe8f3}
+#data-hub #v699 .v700-bul li{margin:0}
+#data-hub #v699 #dataPortabilityAuditGrid{display:none!important}
+#data-hub #v699 .v700-hint{margin:2px 0 0}
