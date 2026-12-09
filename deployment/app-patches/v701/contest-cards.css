@@ -1,8 +1,8 @@
 /* v701 Contest Schedule: a grid of compact cards (3 / 2 / 1 columns by the width of the page content). */
 #contests{container-type:inline-size;container-name:v701c}
 #contests #contestSchedule{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
-@container v701c (min-width:760px){#contests #contestSchedule{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@container v701c (min-width:1200px){#contests #contestSchedule{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@container v701c (min-width:520px){#contests #contestSchedule{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container v701c (min-width:820px){#contests #contestSchedule{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 #contests #contestSchedule>.v663-empty{grid-column:1/-1}
 #contests #contestSchedule .v663-card{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"date top act" "title title title" "line line line" "team team team" "ready ready ready";gap:8px 12px!important;padding:14px!important;align-items:start!important;min-width:0;--tone:#8fbcff}
 #contests #contestSchedule .v663-main{display:contents!important}
@@ -25,3 +25,12 @@
 #contests #contestSchedule .v663-ready{grid-area:ready;display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important}
 #contests #contestSchedule .v663-ready span{font-size:12px!important;padding:3px 10px!important;border-radius:99px;opacity:.75}
 #contests #contestSchedule .v663-ready span.ok{opacity:1;background:rgba(79,204,151,.18)!important;border-color:rgba(79,204,151,.55)!important;color:#c9f5df!important}
+
+/* compact cards at ~280px: tight rows, pills wrap, nothing overflows */
+#contests #contestSchedule .v663-card{overflow:hidden;padding:12px!important;gap:6px 10px!important}
+#contests #contestSchedule .v663-date{width:52px!important;max-width:56px}
+#contests #contestSchedule .v663-top .v663-pill,#contests #contestSchedule .v663-top .v663-when{font-size:11px!important;padding:2px 8px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#contests #contestSchedule .v663-team>div{padding:4px 8px;max-height:40px;box-sizing:border-box}
+#contests #contestSchedule .v663-team b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#contests #contestSchedule .v663-team .v701-ti{width:26px;height:26px}
+#contests #contestSchedule .v663-ready span{font-size:11px!important;padding:2px 8px!important}
