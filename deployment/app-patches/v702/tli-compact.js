@@ -29,11 +29,11 @@ function groups(){
  });
  const byName=(a,b)=>String(a.name).localeCompare(String(b.name));
  const earned=rows.filter(r=>r.short===0).sort(byName);
- const almost=rows.filter(r=>r.short>0&&r.short<=2).sort((a,b)=>a.short-b.short||byName(a,b));
- const far=rows.filter(r=>r.short>2).sort((a,b)=>a.short-b.short||byName(a,b));
+ const almost=rows.filter(r=>r.short>0&&r.t1>=3&&r.t2>=3).sort((a,b)=>a.short-b.short||byName(a,b));
+ const far=rows.filter(r=>r.short>0&&!(r.t1>=3&&r.t2>=3)).sort((a,b)=>a.short-b.short||byName(a,b));
  return {earned,almost,far,total:rows.length};
 }
-const needs=r=>[r.n1?`${r.n1} more at TLI 1`:'',r.n2?`${r.n2} more at TLI 2`:''].filter(Boolean).join(' and ');
+const needs=r=>(r.n1===1&&r.n2===1)?'1 more at each TLI':[r.n1?`${r.n1} more at TLI 1`:'',r.n2?`${r.n2} more at TLI 2`:''].filter(Boolean).join(' and ');
 const score=r=>`TLI 1 ${r.t1} · TLI 2 ${r.t2}`;
 const row=(r,txt)=>`<li><span class="v702-n">${esc(r.name)}</span><span class="v702-s">${esc(txt)}</span></li>`;
 
@@ -59,7 +59,7 @@ function build(){
  const list=(rs,f)=>rs.length?`<ul class="v702-list">${rs.map(f).join('')}</ul>`:'';
  const html=`<p class="v702-rule">A club earns TLI credit with at least ${NEED} officers trained at TLI 1 and at least ${NEED} at TLI 2.</p>
  <div class="v702-grp t-green"><h3>Earned <b>${g.earned.length}</b></h3>${g.earned.length?list(g.earned,r=>row(r,score(r))):'<p class="v702-empty">No club has earned it yet.</p>'}</div>
- <div class="v702-grp t-gold"><h3>Almost there <b>${g.almost.length}</b></h3>${g.almost.length?list(g.almost,r=>row(r,'Needs '+needs(r))):'<p class="v702-empty">No club is within 2 officers of earning it.</p>'}</div>
+ <div class="v702-grp t-gold"><h3>Almost there <b>${g.almost.length}</b></h3>${g.almost.length?list(g.almost,r=>row(r,'Needs '+needs(r))):'<p class="v702-empty">No club has 3 or more officers at both TLIs yet.</p>'}</div>
  <details class="v702-grp t-grey v702-far"><summary><h3>${g.far.length===1?'1 club is':g.far.length+' clubs are'} too far to earn it</h3></summary>${list(g.far,r=>row(r,score(r)))}</details>`;
  if(box.dataset.sig!==html){const open=box.querySelector('.v702-far')?.open;box.dataset.sig=html;box.innerHTML=html;if(open)box.querySelector('.v702-far').open=true;}
  /* sessions: one compact list; past sessions folded away */
