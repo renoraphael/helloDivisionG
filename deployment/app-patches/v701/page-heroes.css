@@ -1,0 +1,21 @@
+/* v701 summary bars: icon chip + title + sentence + live chips, centred beside the tiles / button. */
+:is(#area-overview,#tli,#contests) .v701-hero{align-items:center!important}
+:is(#area-overview,#tli,#contests) .v701-left{display:grid!important;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;--tone:#8fbcff;min-width:0}
+:is(#area-overview,#tli,#contests) .v701-left.v701-left>*:not(.v701-ic){grid-column:2;margin-top:0!important;margin-bottom:0!important}
+:is(#area-overview,#tli,#contests) .v701-ic{grid-column:1;grid-row:1/span 4;align-self:center;font-style:normal;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--tone) 22%,transparent);color:var(--tone)}
+:is(#area-overview,#tli,#contests) .v701-ic.t-cyan{--tone:#5ac8fa}
+:is(#area-overview,#tli,#contests) .v701-ic.t-violet{--tone:#c4a2ff}
+:is(#area-overview,#tli,#contests) .v701-ic.t-gold{--tone:#f2b94b}
+:is(#area-overview,#tli,#contests) .v701-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(#area-overview,#tli,#contests) .v701-hero .v701-left>h2.hdg-h,:is(#area-overview,#tli,#contests) .v701-hero .v701-left>h2{display:block!important;margin:2px 0 0!important;font-size:24px!important;line-height:1.2!important;font-weight:800;color:#fff}
+:is(#area-overview,#tli,#contests) .v701-left p{margin:0!important;font-size:15px;line-height:1.4}
+:is(#area-overview,#tli,#contests) .v701-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}
+:is(#area-overview,#tli,#contests) .v701-chips[hidden]{display:none}
+:is(#area-overview,#tli,#contests) .v701-chip{display:inline-block;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:700;color:#e6eef8;white-space:nowrap}
+@media(max-width:700px){
+ :is(#area-overview,#tli,#contests) .v701-hero{flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+ :is(#area-overview,#tli,#contests) .v701-left{grid-template-columns:44px minmax(0,1fr)}
+ :is(#area-overview,#tli,#contests) .v701-ic{width:44px;height:44px;border-radius:14px}
+ :is(#area-overview,#tli,#contests) .v701-hero .v701-left>h2.hdg-h,:is(#area-overview,#tli,#contests) .v701-hero .v701-left>h2{font-size:21px!important}
+ :is(#area-overview,#tli,#contests) .v701-chip{white-space:normal}
+}
