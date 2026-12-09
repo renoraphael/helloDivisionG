@@ -1,0 +1,17 @@
+/* v707: theme tokens for every component added in v681-v706. The component styles take their navy surfaces, accent blue,
+   borders and muted text from these variables (see make_v707.py, which swaps the hard-coded values for var(--hdg-*, original)).
+   Division G blue is the default: the originals are the fallbacks, so nothing is set for it. Status tones stay semantic. */
+html.theme-ti{
+ --hdg-sheet-a:rgba(4,60,95,.96);--hdg-sheet-s:#053e62;
+ --hdg-field:rgba(0,81,128,.72);--hdg-field-rgb:0,81,128;
+ --hdg-btn:rgb(0,96,148);--hdg-btn-hover:rgba(10,128,190,.85);--hdg-th:#06476f;
+ --hdg-accent:#f4e47b;--hdg-accent-rgb:244,228,123;--hdg-line-rgb:244,228,123;
+ --hdg-mut:#cfdde6;--hdg-mut2:#aebfca;--hdg-back-rgb:0,24,42}
+html.theme-maroon{
+ --hdg-sheet-a:rgba(75,24,33,.96);--hdg-sheet-s:#4d1a22;
+ --hdg-field:rgba(110,36,50,.72);--hdg-field-rgb:110,36,50;
+ --hdg-btn:rgb(139,36,56);--hdg-btn-hover:rgba(176,52,76,.85);--hdg-th:#5b1f29;
+ --hdg-accent:#f4e47b;--hdg-accent-rgb:244,228,123;--hdg-line-rgb:244,228,123;
+ --hdg-mut:#e6d0d4;--hdg-mut2:#c7a9af;--hdg-back-rgb:30,4,10}
+/* the figure sheets set their "blue" tone inline */
+[style*="--tone:#8fbcff"]{--tone:var(--hdg-accent,#8fbcff)!important}
