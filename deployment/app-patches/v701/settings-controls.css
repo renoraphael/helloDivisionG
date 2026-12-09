@@ -16,5 +16,5 @@
  #settings #v700 .v700-row:has(.v701-val){grid-template-columns:34px minmax(0,1fr) auto}
  #settings #v700 .v700-row:has(.v701-val) .v700-ctl{grid-column:auto}
  #settings #v700 .v700-ctl input[type=text]:not(.v701-ro),#settings #v700 .v700-ctl input:not([type]):not(.v701-ro),#settings #v700 .v700-ctl select,#settings #v700 .v700-ctl .btn{width:100%!important}
- #settings #v700 .v700-save .btn{width:100%}
+ #settings #v700 .v700-save .btn{width:100%!important}
 }
