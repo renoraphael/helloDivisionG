@@ -1,0 +1,40 @@
+/* v704 Details: nothing clipped, compact chips, a tidy Database Explorer. Scoped under #data-hub #v699. */
+#data-hub #v699 .v699-det-body{padding:6px 2px 8px!important}
+#data-hub #v699 .v699-det-body>.v699-flat,#data-hub #v699 .v699-det-body>.card{overflow:visible!important;padding:14px 16px!important;margin:0 0 12px!important;min-width:0}
+#data-hub #v699 .v699-det-body h2,#data-hub #v699 .v699-det-body h3,#data-hub #v699 .v699-det-body .eyebrow{margin-left:0!important;padding-left:2px!important;transform:none!important;text-indent:0!important;overflow:visible!important;max-width:100%}
+#data-hub #v699 .v699-det-body .section-title,#data-hub #v699 .v699-det-body .durable-storage-head,#data-hub #v699 .v699-det-body .database-control-head{gap:10px;align-items:flex-start;min-width:0;flex-wrap:wrap}
+#data-hub #v699 .v699-det-body .badge{white-space:nowrap}
+#data-hub #v699 .v704-gone{display:none!important}
+/* stat chips: the control-center tiles, the saved-copy tiles and the ten counts */
+#data-hub #v699 #dbControlStats,#data-hub #v699 #centralDbStats,#data-hub #v699 .durable-storage-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:8px!important}
+#data-hub #v699 .db-control-stat,#data-hub #v699 .central-db-stat,#data-hub #v699 .durable-storage-grid>div{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num lab";column-gap:10px;align-items:center;padding:8px 12px!important;min-height:0!important;border-radius:12px!important;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);min-width:0}
+#data-hub #v699 .db-control-stat strong,#data-hub #v699 .central-db-stat strong,#data-hub #v699 .durable-storage-grid>div strong{grid-area:num;font-size:19px!important;line-height:1.1!important;color:#fff;overflow-wrap:anywhere;margin:0!important}
+#data-hub #v699 .db-control-stat span,#data-hub #v699 .central-db-stat span,#data-hub #v699 .durable-storage-grid>div span{grid-area:lab;font-size:11.5px!important;line-height:1.25!important;font-weight:700;text-transform:none;letter-spacing:0;color:#b7c6da;overflow-wrap:anywhere}
+#data-hub #v699 .db-control-stat small,#data-hub #v699 .central-db-stat small{display:none!important}
+/* text-valued tiles (storage, last save, safety copy) read better with the label above */
+#data-hub #v699 .durable-storage-grid>div,#data-hub #v699 #dbControlStats .db-control-stat:nth-child(1),#data-hub #v699 #dbControlStats .db-control-stat:nth-child(5){grid-template-columns:minmax(0,1fr);grid-template-areas:"lab" "num";row-gap:2px}
+#data-hub #v699 .durable-storage-grid>div strong,#data-hub #v699 #dbControlStats .db-control-stat:nth-child(1) strong,#data-hub #v699 #dbControlStats .db-control-stat:nth-child(5) strong{font-size:14px!important}
+#data-hub #v699 .database-source-strip{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#data-hub #v699 .db-source-chip{min-width:0;overflow-wrap:anywhere}
+#data-hub #v699 .db-source-chip strong{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block}
+/* Database Explorer */
+#data-hub #v699 details.database-explorer{margin-top:12px}
+#data-hub #v699 .database-explorer-body{padding:10px 2px 2px}
+#data-hub #v699 .v704-tool{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important}
+#data-hub #v699 .v704-tool label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#b7c6da}
+#data-hub #v699 .v704-tool select,#data-hub #v699 .v704-search{box-sizing:border-box;height:36px;border-radius:12px;border:1px solid rgba(107,160,218,.38);background-color:rgba(7,58,112,.72);color:#fff;font-size:14px;font-weight:600;padding:0 12px}
+#data-hub #v699 .v704-tool select{-webkit-appearance:none;appearance:none;padding-right:32px;min-width:190px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7c6da' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+#data-hub #v699 .v704-search{flex:1 1 180px;min-width:140px}
+#data-hub #v699 .v704-tool select:focus,#data-hub #v699 .v704-search:focus{outline:2px solid #8fbcff;outline-offset:1px}
+#data-hub #v699 .v704-count{font-size:13px;font-weight:700;color:#b7c6da;white-space:nowrap}
+#data-hub #v699 #databaseExplorerTable{max-height:420px;overflow:auto;margin-top:10px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+#data-hub #v699 #databaseExplorerTable table{table-layout:auto!important;width:100%!important;min-width:max-content;border-collapse:separate;border-spacing:0}
+#data-hub #v699 #databaseExplorerTable thead th{position:sticky;top:0;z-index:2;background:#0d3a74;color:#dfe8f3;font-size:12px;text-align:left;padding:8px 10px;white-space:nowrap}
+#data-hub #v699 #databaseExplorerTable .column-resize-handle{display:none!important}
+#data-hub #v699 #databaseExplorerTable td{padding:8px 10px;font-size:13.5px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:320px;vertical-align:top;border-top:1px solid rgba(255,255,255,.07)}
+#data-hub #v699 #databaseExplorerTable td:first-child,#data-hub #v699 #databaseExplorerTable th:first-child{min-width:200px;font-weight:700}
+#data-hub #v699 #databaseExplorerTable tbody tr:nth-child(even) td{background:rgba(255,255,255,.035)}
+#data-hub #v699 #databaseExplorerTable tbody tr:hover td{background:rgba(143,188,255,.14)}
+#data-hub #v699 #databaseExplorerTable .v704-num{text-align:right!important;font-variant-numeric:tabular-nums}
+@media(max-width:560px){#data-hub #v699 #dbControlStats,#data-hub #v699 #centralDbStats,#data-hub #v699 .durable-storage-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#data-hub #v699 .v704-tool select,#data-hub #v699 .v704-search{width:100%;flex:1 1 100%}}
+@media(max-width:560px){#data-hub #v699 .v699-det-body>.v699-flat,#data-hub #v699 .v699-det-body>.card{padding:12px 8px!important}#data-hub #v699 .v699-det-body{padding:4px 0 6px!important}}

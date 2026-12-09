@@ -1,0 +1,3 @@
+/* v706: keep clipping, but let glyph overhang at the left edge show */
+.v706-oc{overflow:clip!important;overflow-clip-margin:8px}
+#data-hub #v699 #dbControlStats .db-control-stat[hidden]{display:none!important}
