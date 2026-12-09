@@ -24,14 +24,15 @@ if sha256(data).hexdigest() not in {
 html = data.decode()
 
 js = (patches/'v706/drop-import.js').read_text()
-css = (patches/'v706/drop-import.css').read_text()
-assert '</script' not in js.lower() and '</style' not in css.lower()
+js2 = (patches/'v706/edge-clip.js').read_text()
+css = (patches/'v706/drop-import.css').read_text() + (patches/'v706/edge-clip.css').read_text()
+assert '</script' not in (js+js2).lower() and '</style' not in css.lower()
 marker = 'function boot0(){'
 assert html.count(marker) == 1
 html = html.replace(marker, 'window.__hdgV705api={memberDiff,officerDiff,build,save,show,links};' + marker)
 close = html.rfind('</body>')
 assert close > 0
-html = html[:close] + f'<style id="v706-drop-import-style">\n{css}</style>\n<script id="v706-drop-import">\n{js}</script>\n' + html[close:]
+html = html[:close] + f'<style id="v706-drop-import-style">\n{css}</style>\n<script id="v706-drop-import">\n{js}</script>\n<script id="v706-edge-clip">\n{js2}</script>\n' + html[close:]
 
 # Only the visible build names; ids such as v698-member-profile are unrelated and stay as they are.
 for name in ('Hello Division G! v705','v705-community','v705-member'):
