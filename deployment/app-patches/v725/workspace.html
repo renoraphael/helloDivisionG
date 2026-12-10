@@ -1,0 +1,41 @@
+      <section id="v725MeetingBar" class="v725-meeting-bar no-print" aria-label="Meeting workspace" hidden>
+        <div class="v725-current">
+          <div class="v725-heading" aria-live="polite">
+            <span class="eyebrow">Current meeting</span>
+            <strong id="v725MeetingName">Choose a meeting</strong>
+            <span id="v725MeetingDetails"></span>
+          </div>
+          <div class="v725-actions">
+            <button class="btn ghost compact" type="button" data-v725-action="change">Change meeting</button>
+            <button class="btn ghost compact" type="button" data-v725-action="poster">Poster</button>
+            <button class="btn primary compact" type="button" data-v725-action="return" hidden>Return to timer</button>
+          </div>
+        </div>
+        <nav class="v725-stages" aria-label="Meeting stages">
+          <button type="button" data-v725-action="prepare">Prepare</button>
+          <button type="button" data-v725-action="run">Run</button>
+          <button type="button" data-v725-action="results">Results</button>
+        </nav>
+        <div class="v725-tools" data-v725-tools="prepare" aria-label="Preparation tools" role="group">
+          <button type="button" data-v725-action="agenda">Agenda</button>
+          <button type="button" data-v725-action="ttm">Prepare Table Topics</button>
+          <button type="button" data-v725-action="deck">Review deck</button>
+        </div>
+        <div class="v725-tools" data-v725-tools="run" aria-label="Live meeting tools" role="group" hidden>
+          <button type="button" data-v725-action="present">Present / Resume</button>
+          <button type="button" data-v725-action="timer">Timer</button>
+          <button type="button" data-v725-action="vote">Open voting</button>
+        </div>
+        <span id="v725MeetingRoles" class="v725-roles"></span>
+      </section>
+
+      <dialog id="v725TimerDialog" class="v725-dialog" aria-labelledby="v725TimerTitle">
+        <h3 id="v725TimerTitle">Save or discard the current time</h3>
+        <p id="v725TimerMessage" role="status">The current meeting has an unsaved time.</p>
+        <div class="v725-actions">
+          <button class="btn ghost" type="button" data-v725-timer="cancel" autofocus>Keep timing</button>
+          <button class="btn ghost" type="button" data-v725-timer="discard">Discard and change</button>
+          <button class="btn primary" type="button" data-v725-timer="save">Save and change</button>
+        </div>
+      </dialog>
+

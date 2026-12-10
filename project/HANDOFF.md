@@ -2,6 +2,15 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v725 meeting workspace, local build (11 December 2026)
+
+- Built the offline, Community and Member HTML files from the three verified v724 inputs. The Current meeting bar routes Prepare, Run and Results through the existing Community panels. The exact meeting ID survives club browsing and reload. Switching records requires resolving a running or unsaved timer. Agenda generation stays with each meeting for the current session.
+- Poster opens the selected meeting and keeps local drafts by meeting ID. Operators can review Agenda changes field by field, apply updates or keep their poster copy. The PNG renderer uses the editable prepared-speaker list.
+- Review fixes add one Meetings entry to Community and the member menu, preserve existing routes, and tighten the sticky bar on phones. Return to timer follows running, paused unsaved and manual unsaved times. The workspace respects hidden controls even under the legacy button styles.
+- In v724, an unavailable meeting lookup could assign the new ID to the previous Poster fields. v725 now repairs older drafts with mismatched dates before rendering, then uses the exact record for date, theme, Word of the Day and speakers. Club schedule and profile data can fill missing logistics.
+- JavaScriptCore ran all 25 saved WhatsApp formats with zero failures. Synthetic checks covered exact selection, role scope, stage routes, the timer shortcut and guard, sparse and undated Poster records, legacy draft repair, draft isolation, and selective updates. All three builds passed JavaScript syntax checks. Local HTTP binding and WebKit execution were blocked, so the parser report page, desktop and phone layout, browser PNG download and native iPhone build remain unverified.
+- The three private builds are in the requested output directory. Changes are uncommitted for Opus to commit. Deployment and remote access checks are pending.
+
 ## v698 Area CSP status, live in Singapore (9 December 2026)
 
 029 retains the official CSP boolean in the scheduled report. The Area badge, club health table and CSP counts use dated recognition evidence instead of the legacy record flag. Existing local DCP imports are respected if newer. The December 8 snapshot for 16 clubs was verified independently and bundled for offline use. WebKit verified Makassar’s Area row reads Submitted, plus negative, prior-year and stale-report cases. Desktop and phone WebKit checks and all 450 synthetic access checks passed. Owner approved production. Migration 029 preserved all grants. Both private builds were downloaded and hash-verified, then activated after a rolled-back policy rehearsal. Roll back both clients to v697 if necessary; the extra report field is backward-compatible.
