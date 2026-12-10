@@ -1,18 +1,35 @@
 /* v710 compact Renewal Outlook */
 #overview .renewal-overview-card.v710-replaced{display:none!important}
-/* title line: icon, "Renewal Outlook", then the three figures on the same line; they drop below on narrow screens */
-#overview .section-title.v710-title{display:grid!important;grid-template-columns:40px auto minmax(0,1fr)!important;align-items:center!important;gap:8px 14px}
-#overview .section-title.v710-title>.small{display:none!important}
-#v710Chips{grid-column:3;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;min-width:0}
-@media(max-width:900px){#v710Chips{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
+/* title line: icon, title with its one-line subtitle, then the three figures; they drop below on narrow screens */
+#overview .section-title.v710-title{display:grid!important;grid-template-columns:40px auto minmax(0,1fr)!important;align-items:center!important;column-gap:14px;row-gap:2px}
+#v710Chips{grid-column:3;grid-row:1/span 2;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:flex-end;align-content:center;min-width:0}
+@media(max-width:900px){#v710Chips{grid-column:1/-1;grid-row:3;justify-content:flex-start;margin-top:6px}}
 #v710Chips .v710-chip{display:inline-flex;align-items:baseline;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);white-space:nowrap}
 #v710Chips small{font-size:12px;font-weight:700;color:var(--hdg-mut,#b7c6da)}
 #v710Chips b{font-size:15px;font-weight:800;color:#fff}
 #v710Chips em{font-style:normal;font-size:12px;font-weight:700;color:var(--hdg-accent,#8fbcff)}
-#v710{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-@media(min-width:1100px){#v710{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+/* one grid for the whole Overview lower part: single column below 1100px, 2x2 above with equal heights in a row */
+#overview #v708,#overview #v710{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:16px;align-items:stretch!important}
+@media(min-width:1100px){#overview #v708,#overview #v710{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #overview #v708 .v708-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#overview #v710.v710-open{align-items:start!important}
+#overview #v708>.v708-card,#overview #v710>.v710-card{display:flex;flex-direction:column;margin:0!important;min-width:0}
+#overview #v708 .v708-sbody{flex:1;align-content:center}
+#overview #v708 .v708-list{flex:1;grid-auto-rows:1fr}
+#overview #v708 .v708-list li{display:flex}
+#overview #v708 .v708-list li[hidden]{display:none}
+#overview #v708 .v708-more{align-self:flex-start}
+#overview #v708 .v708-tiles{flex:1;grid-auto-rows:1fr}
+#overview #v708 .v708-tile{align-content:space-evenly}
+#overview #v708 .v708-mv{flex:1}
+#overview #v708 .v708-b{height:clamp(16px,2.4vh,22px)}
+#overview #v710 .v710-rows{flex:1;display:flex;flex-direction:column}
+#overview #v710 .v710-rows>.v710-row{flex:1}
+#overview #v710 ul{flex:1;grid-auto-rows:1fr}#overview #v710 li{display:flex}#overview #v710 li[hidden]{display:none}
+#overview #v710 .v710-more{align-self:flex-start}
+#v710 .v710-sub{margin:-5px 0 8px 2px;font-size:12px;font-weight:600;color:var(--hdg-mut,#b7c6da)}
 #v710 .t-green{--t:#4fe09a}#v710 .t-gold{--t:#ffbc52}#v710 .t-red{--t:#ff6d7a}#v710 .t-accent{--t:var(--hdg-accent,#8fbcff)}
-#v710 .v710-card{padding:12px 14px!important;margin:0!important;min-width:0}
+#v710 .v710-card{padding:12px 14px!important}
 #v710 h3{margin:0 0 8px!important;padding-left:2px;font-size:15px!important;font-weight:800!important;line-height:1.25!important}
 /* area grid */
 #v710 .v710-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 78px;gap:12px;align-items:center;padding:7px 2px;border-top:1px solid rgba(255,255,255,.1)}

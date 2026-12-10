@@ -18,23 +18,23 @@ function figures(){
  const list=clubs.map(c=>({c,r:renewalPerformance(c)})).sort((a,b)=>b.r.sepSecured-a.r.sepSecured||b.r.sepRate-a.r.sepRate);
  return {areas,list,total:divisionRecognition().base,paid:clubs.filter(currentPaidClub).length,ready:clubs.filter(c=>aprilRenewalReadiness(c).ready).length,base:sum(clubs,base),sep:sum(clubs,sep27SecuredCount)};
 }
-const chips=f=>[['Oct paid',`${f.paid}/${f.total}`,''],['Sep 27 secured',`${f.sep}/${f.base}`,`${pc(f.sep,f.base)}%`],['8+ to Sep 27',`${f.ready}/${f.total}`,'']]
- .map(([k,v,x])=>`<span class="v710-chip"><small>${k}</small><b>${v}</b>${x?`<em>${x}</em>`:''}</span>`).join('');
+const chips=f=>[['Paid in Oct',`${f.paid}/${f.total} clubs`,''],['Paid to Sep 27',`${f.sep} of ${f.base}`,`(${pc(f.sep,f.base)}%)`],['Clubs with 8+ paid to Sep 27',`${f.ready}/${f.total}`,'']]
+ .map(([k,v,x])=>`<span class="v710-chip"><small>${k}:</small><b>${v}</b>${x?`<em>${x}</em>`:''}</span>`).join('');
 
 function cell(label,n,base,tone){const v=pc(n,base);return `<div class="v710-cell" aria-label="${label}: ${n} of ${base}, ${v}%"><span><b>${n}/${base}</b> · ${v}%</span><i class="v710-bar"><i class="t-${tone(v)}" style="width:${Math.min(100,v)}%"></i></i></div>`;}
 function areaBlock(f){
- const rows=f.areas.map(a=>`<div class="v710-row"><b>${esc(a.code)}</b>${cell('Mar 27 secured',a.mar,a.base,toneMar)}${cell('Sep 27 secured',a.sep,a.base,toneSep)}<span class="v710-ready${a.ready?' t-green':''}">${a.ready}/${a.n}</span></div>`).join('');
- return `<section class="card v710-card v710-areas"><h3>Area renewal</h3>
- ${f.areas.length?`<div class="v710-row v710-head"><span>Area</span><span>Mar 27 secured</span><span>Sep 27 secured</span><span class="v710-ready">8+ to Sep 27</span></div>${rows}`:'<p class="v710-note">No areas yet.</p>'}
- <p class="v710-note">Percent of the 1 July base. Sep 27 is early progress, not an October warning.</p></section>`;
+ const rows=f.areas.map(a=>`<div class="v710-row"><b>${esc(a.code)}</b>${cell('Paid to Mar 27',a.mar,a.base,toneMar)}${cell('Paid to Sep 27',a.sep,a.base,toneSep)}<span class="v710-ready${a.ready?' t-green':''}">${a.ready}/${a.n}</span></div>`).join('');
+ return `<section class="card v710-card v710-areas"><h3>By area</h3>
+ ${f.areas.length?`<div class="v710-row v710-head"><span>Area</span><span>Paid to Mar 27</span><span>Paid to Sep 27</span><span class="v710-ready">Clubs at 8+</span></div><div class="v710-rows">${rows}</div>`:'<p class="v710-note">No areas yet.</p>'}
+ <p class="v710-note">Early figures: most Sep 27 renewals come nearer April, so low numbers now are normal. Compared with 1 July members.</p></section>`;
 }
 function clubBlock(f){
  const rows=f.list.map(({c,r},i)=>{
   const tone=r.april.ready?'green':r.april.close?'gold':'accent';
-  const pill=String(r.april.label||'').replace(/^(\d+)\/(\d+) secured$/,'$1 of $2');
-  return `<li${i>=5&&!showAll?' hidden':''}><button type="button" class="v710-club" data-club="${esc(c.number)}"><i class="v710-dot t-${tone}"></i><span><b>${esc(c.name)}</b><small>${esc(c.area||'')} · ${r.sepSecured}/${r.base} to Sep 27</small></span><em class="v710-pill t-${tone}">${esc(pill)}</em></button></li>`;
+  const pill=r.april.reported?'April paid':r.april.ready?'8+ paid':r.april.close?'Close to 8':`${r.sepSecured} of 8`;
+  return `<li${i>=5&&!showAll?' hidden':''}><button type="button" class="v710-club" data-club="${esc(c.number)}"><i class="v710-dot t-${tone}"></i><span><b>${esc(c.name)}</b><small>${esc(c.area||'')} · ${r.sepSecured} of ${r.base} members paid</small></span><em class="v710-pill t-${tone}">${esc(pill)}</em></button></li>`;
  }).join('');
- return `<section class="card v710-card v710-clubs"><h3>Sep 2027 progress</h3>
+ return `<section class="card v710-card v710-clubs"><h3>Clubs paying ahead</h3><p class="v710-sub">Already renewed for Sep 27</p>
  ${f.list.length?`<ul>${rows}</ul>`:'<p class="v710-note">No Sep 2027 pre-renewal data yet.</p>'}
  ${f.list.length>5?`<button type="button" class="v710-more" data-v710-more aria-expanded="${showAll}">${showAll?'Show fewer':'Show all '+f.list.length}</button>`:''}</section>`;
 }
@@ -44,11 +44,17 @@ function build(){
   const table=$('renewalPerformanceTable'),old=table&&table.closest('.renewal-overview-card');if(!old)return;
   let box=$('v710');if(!box){box=document.createElement('div');box.id='v710';old.parentNode.insertBefore(box,old.nextSibling);}
   const title=old.previousElementSibling&&old.previousElementSibling.classList.contains('section-title')?old.previousElementSibling:null;
-  let bar=$('v710Chips');if(title&&!bar){bar=document.createElement('div');bar.id='v710Chips';title.appendChild(bar);title.classList.add('v710-title');
-   const icon=title.querySelector('.title-icon');if(icon)icon.style.setProperty('grid-row','1','important');}   /* the theme spans it over two rows, onto the figures */
+  let bar=$('v710Chips');
+  if(title){
+   if(!bar){bar=document.createElement('div');bar.id='v710Chips';title.appendChild(bar);title.classList.add('v710-title');}
+   const h=title.querySelector('h2>span:not(.title-icon)'),sub=title.querySelector(':scope>.small');
+   if(h&&h.textContent!=='Renewal outlook')h.textContent='Renewal outlook';
+   if(sub&&sub.textContent!=='How many members have already paid ahead')sub.textContent='How many members have already paid ahead';
+  }
   const f=figures(),has=(db.clubs||[]).length>0;
   const html=has?areaBlock(f)+clubBlock(f):'',head=has?chips(f):'';
   if(box._h!==html){box.innerHTML=html;box._h=html;}
+  box.classList.toggle('v710-open',showAll);
   if(bar&&bar._h!==head){bar.innerHTML=head;bar._h=head;}
   old.classList.toggle('v710-replaced',has);
  }catch(e){console.error('v710');}
