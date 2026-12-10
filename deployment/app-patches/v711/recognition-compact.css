@@ -1,0 +1,46 @@
+/* v711 compact Recognition Progress (Overview only) */
+#overview .section-title.v711-title{display:grid!important;grid-template-columns:40px auto minmax(0,1fr)!important;align-items:center!important;column-gap:14px;row-gap:2px}
+#v711Legend{grid-column:3;grid-row:1/span 2;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:flex-end;font-size:12px;font-weight:600;color:var(--hdg-mut,#b7c6da)}
+#v711Legend b{margin-right:3px}#v711Legend .t-green{color:#4fe09a}#v711Legend .t-gold{color:#ffbc52}
+@media(max-width:900px){#v711Legend{grid-column:1/-1;grid-row:3;justify-content:flex-start;margin-top:6px}}
+#overview .recognition-unified-card:has(>#recognitionUnifiedPlanner.v711){padding:12px!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-legend{display:none!important}
+#overview #recognitionUnifiedPlanner.v711 .recognition-single-rows{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-items:stretch}
+@media(min-width:901px){#overview #recognitionUnifiedPlanner.v711 .recognition-single-rows{grid-template-columns:repeat(2,minmax(0,1fr))!important}#overview #recognitionUnifiedPlanner.v711 .v676-card.is-division{grid-column:1/-1}}
+#overview #recognitionUnifiedPlanner.v711 .v676-card{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 10px;padding:10px 14px!important;margin:0!important;min-width:0;border-radius:14px}
+#overview #recognitionUnifiedPlanner.v711 .v676-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;flex:1 1 100%;grid-row:auto}
+#overview #recognitionUnifiedPlanner.v711 .v676-id strong{font-size:16px!important;line-height:1.25}
+#overview #recognitionUnifiedPlanner.v711 .v676-id span{font-size:12px!important;font-weight:600;color:var(--hdg-mut,#b7c6da)}
+#overview #recognitionUnifiedPlanner.v711 .v676-id span::before{content:"· ";}
+#overview #recognitionUnifiedPlanner.v711 .v676-id span.v676-csp{color:#ffbc52}
+#overview #recognitionUnifiedPlanner.v711 .v676-target{display:contents}
+#overview #recognitionUnifiedPlanner.v711 .v676-steps{display:flex;flex-wrap:wrap;gap:5px;order:1}
+#overview #recognitionUnifiedPlanner.v711 .v676-step{gap:4px!important;padding:2px 9px!important;border-radius:99px!important;font-size:11.5px!important;line-height:1.4}
+#overview #recognitionUnifiedPlanner.v711 .v676-step svg,#overview #recognitionUnifiedPlanner.v711 .v676-step-sep{display:none!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-step small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#overview #recognitionUnifiedPlanner.v711 .v676-step{position:relative}
+#overview #recognitionUnifiedPlanner.v711 .v676-step b{font-size:11.5px!important;font-weight:700}
+#overview #recognitionUnifiedPlanner.v711 .v676-step-mark{font-size:10px!important;width:auto}
+#overview #recognitionUnifiedPlanner.v711 .v676-step.is-out{color:var(--hdg-mut,#b7c6da);opacity:.75}
+#overview #recognitionUnifiedPlanner.v711 .v676-target-head{order:2;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 8px;flex:1 1 auto}
+#overview #recognitionUnifiedPlanner.v711 .v676-target-head b{font-size:13px!important;font-weight:800}
+#overview #recognitionUnifiedPlanner.v711 .v676-target-head span{font-size:12px!important;font-weight:600;color:var(--hdg-mut,#b7c6da)}
+#overview #recognitionUnifiedPlanner.v711 .v676-reqs{order:3;flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr);gap:0 22px}
+@media(min-width:901px){#overview #recognitionUnifiedPlanner.v711 .v676-card.is-division .v676-reqs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#overview #recognitionUnifiedPlanner.v711 .v676-req{display:grid!important;grid-template-columns:minmax(86px,1.1fr) 42px minmax(36px,1fr) minmax(104px,auto)!important;gap:8px!important;align-items:center;padding:3px 0!important;font-size:12.5px!important;border-top:1px solid rgba(255,255,255,.1)}
+#overview #recognitionUnifiedPlanner.v711 .v676-req>span{grid-column:auto!important;order:0!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-req-label{font-size:12.5px!important;font-weight:600}
+#overview #recognitionUnifiedPlanner.v711 .v676-req-count{font-size:12px!important;text-align:right;color:var(--hdg-mut,#b7c6da)}
+#overview #recognitionUnifiedPlanner.v711 .v676-req-count b{font-size:13px!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-req-bar{height:4px!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-req-bar i{background:#ffbc52}
+#overview #recognitionUnifiedPlanner.v711 .v676-req.is-done .v676-req-bar i{background:#4fe09a}
+#overview #recognitionUnifiedPlanner.v711 .v676-ok,#overview #recognitionUnifiedPlanner.v711 .v676-gap{font-size:12px!important;text-align:right;white-space:nowrap}
+#overview #recognitionUnifiedPlanner.v711 .v676-gap{color:#ffbc52}#overview #recognitionUnifiedPlanner.v711 .v676-ok{color:#4fe09a;font-size:14px!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-out{order:4;flex:1 1 100%;margin:0!important;font-size:11.5px!important;line-height:1.4;font-weight:600;color:var(--hdg-mut,#b7c6da)}
+#overview #recognitionUnifiedPlanner.v711 .v676-out[role="button"]{cursor:pointer}
+#overview #recognitionUnifiedPlanner.v711 .v676-out:focus-visible{outline:2px solid var(--hdg-accent,#8fbcff);outline-offset:2px}
+@media(max-width:420px){#overview #recognitionUnifiedPlanner.v711 .v676-req{grid-template-columns:minmax(88px,1fr) 34px minmax(16px,.5fr) minmax(96px,auto)!important;gap:6px!important}}
+#overview #recognitionUnifiedPlanner.v711 .v676-step.is-later,#overview #recognitionUnifiedPlanner.v711 .v676-step.is-later b{color:var(--hdg-mut,#b7c6da)!important}
+#overview #recognitionUnifiedPlanner.v711 .v676-req.is-zero .v676-gap{color:var(--hdg-mut,#b7c6da)}
+@media(max-width:420px){#overview #recognitionUnifiedPlanner.v711 .v676-steps{gap:4px;flex:1 1 100%}#overview #recognitionUnifiedPlanner.v711 .v676-step{padding:2px 6px!important;gap:3px!important}}

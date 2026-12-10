@@ -1,0 +1,11 @@
+/* v709 phone polish and one theme leftover */
+/* Overview "Club standing": on phones the donut sits above the legend rows, which use the full width */
+@media(max-width:560px){
+ #v708 .v708-sbody{flex-direction:column;align-items:stretch;gap:12px}
+ #v708 .v708-donut{align-self:center;width:128px;height:128px}
+ #v708 .v708-legend{flex:none;width:100%}
+}
+/* Overview top tiles: the whole tile is tappable on phones, so the "Details ›" hint (which sat on the footer text) is hidden */
+@media(max-width:640px){#kpiGrid .v682-more{display:none!important}}
+/* v676 division card: accent border and tint follow the theme */
+.v676-card.is-division{border-color:rgba(var(--hdg-accent-rgb,118,175,255),.45)!important;background:rgba(var(--hdg-accent-rgb,118,175,255),.07)!important}

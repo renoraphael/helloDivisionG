@@ -1,0 +1,24 @@
+/* v712 Settings uses the window: one column up to 900px, two columns when the page itself is 1200px or wider (cap 1400px) */
+#settings{container:hdg-settings / inline-size}
+#settings #v700,#settings #v704{max-width:900px!important}
+/* field rows: the control column is about 45% of the row, at least 220px; short fields stay short inside it */
+@media(min-width:561px){
+ #settings #v700 .v700-row:not(.v700-nav){grid-template-columns:34px minmax(0,1fr) minmax(220px,45%)}
+ #settings #v700 .v700-ctl input[type=text],#settings #v700 .v700-ctl input:not([type]),#settings #v700 .v700-ctl select{width:100%}
+ #settings #v700 .v700-ctl #settingsDbDistrict,#settings #v700 .v700-ctl #settingsDbDivision{width:120px}
+}
+@container hdg-settings (min-width:1200px){
+ #settings #v700,#settings #v704{max-width:1400px!important}
+ #settings #v700{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:stretch}
+ #settings #v700>.v700-group:first-child{grid-column:1/-1}
+ #settings #v700>.v700-group:last-child{order:1}                 /* Data sits beside Tables */
+ #settings #v700>.v700-save{order:2;grid-column:1;margin-top:-10px}   /* Save stays under the groups it saves */
+ #settings #v700>.v700-group{display:flex;flex-direction:column}
+ #settings #v700>.v700-group>.v700-list{flex:1;display:flex;flex-direction:column}
+ #settings #v700 .v700-list>.v700-row{flex:1 0 auto}
+ #settings #v704:not(:empty){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:stretch}
+ #settings #v704>.v704-group{display:flex;flex-direction:column;min-width:0}
+ #settings #v704>.v704-group>.v704-list{flex:1;display:flex;flex-direction:column}
+ #settings #v704>.v704-group[data-g="privacy"] .v704-privacy{flex:1;display:flex}
+ #settings #v704>.v704-group[data-g="privacy"] .v704-outbtn{width:100%}
+}
