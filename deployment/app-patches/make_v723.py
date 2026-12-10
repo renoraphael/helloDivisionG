@@ -1,6 +1,6 @@
 """Build private v723 from a verified v722 file.
 
-v723: the month is the headline of "Renewed until" labels; the standing row is scoped to the profile sheet."""
+v723: the month is the headline of "Renewed until" labels; officer tiles show full names; a gavel replaces the crown."""
 import re
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -35,9 +35,20 @@ html = html.replace(':is(#v722,.clubx-statuses)', '#clubProfileSheetBody .clubx-
 # the month is joined by a non-breaking space after the split, so the Overview figure match accepts any space
 swap('|renewed until mar 2027|', r'|renewed until mar\s2027|', 'kpi match any space')
 
+# a gavel, the symbol of presiding, replaces the crown wherever it was used; Sergeant at Arms moves to a key
+GAVEL = """gavel:'<path d="M13 4l7 7M10 7l7 7M11.5 5.5l-4 4 7 7 4-4M8 12L3 17l2 2 5-5"/>'"""
+CROWN_PATH = '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'
+assert GAVEL in html and html.count(CROWN_PATH) == 3
+html = html.replace(CROWN_PATH, GAVEL[len("gavel:'"):-1])
+swap("""[/president|ketua/i,'gold','crown']""", """[/president|ketua/i,'gold','gavel']""", 'president icon')
+swap("""[/sergeant|saa/i,'red','gavel']""", """[/sergeant|saa/i,'red','key']""", 'saa icon')
+i_roles = html.index("const ROLES=[[/president|ketua/i")
+i_set = html.rindex(" crown:'", 0, i_roles)
+html = html[:i_set] + """ key:'<circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5M16.5 7l3 3M13.8 9.7l2.4 2.4"/>',\n""" + html[i_set:]
+
 close = html.rfind('</body>')
 assert close > 0
-html = (html[:close] + '<script id="v723-renewal-label">\n' + (patches/'v723'/'renewal-label.js').read_text() + '</script>\n' + html[close:])
+html = (html[:close] + '<style id="v723-officer-tiles-style">\n' + (patches/'v723'/'officers.css').read_text() + '</style>\n' + '<script id="v723-renewal-label">\n' + (patches/'v723'/'renewal-label.js').read_text() + '</script>\n' + html[close:])
 
 # Only the visible build names; ids such as v698-member-profile are unrelated and stay as they are.
 for name in ('Hello Division G! v722','v722-community','v722-member'):
