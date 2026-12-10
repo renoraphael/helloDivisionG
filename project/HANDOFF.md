@@ -2,6 +2,14 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v722-v723 Club profile performance card and officer tiles, live in Singapore (11 December 2026) - branch release/v722-v723
+Owner requests. v722: Standing / CSP / Chartered are a plain info row (they looked like buttons but did nothing) with one-line values; "secured" renewal wording reads "renewed until" across the app (narrow table headers "Renewed to Mar 27" with the full phrase as a tooltip); the "See members" tiles open again (an old build rename had left the click handler on data-v698-members instead of data-v694-members); the DCP tile shows "See goals". v723: "Renewed until" is a small muted caption with MAR 2027 / SEP 2027 as the headline; club officer roles stay on one line and names are never truncated; President's icon is a gavel instead of a crown, Sergeant at Arms a key.
+  - HelloDivisionG_v723.html `dd54810be931a795d5761f06ed7c03a5275d8db335170ea432902042fae70493` (also ~/Downloads, with v722)
+  - v723-community.html `b695598df40751716b50a3ad71b0f710c6a0dc3f1b06a0828bfb621165f6b9f7` / .gz `a82f523dd7c9ddcc7c6fd410262c28f42c536c3f33b0c1d60e501988042624fa`
+  - v723-member.html `659bf8f2f64db1d49d1a70fbbce1a63c8fd48e44eaf4bf55abaf83aaead7fa94` / .gz `d5310c13bafb754158cd94a5e76092e88214ee9762c78b87ebacf0c3d5df78cb`
+- Opus rebuilt v722 and v723 from the committed make scripts and checked the club profile at 1280, 1920 and phone width in Division G blue and maroon: four tiles equal height on desktop, all 16 clubs show officer names uncut with one-line roles, the Mar 2027 tile opens its member list. Left as before (already in v721): small labels compute to about 7px at smaller windows; one club's long meeting time is cut on phones.
+- Released with owner approval (11 December 2026): origin/main and hdg_releases showed nothing newer than v721; files uploaded and verified by SHA-256; `deployment/storage-policy-v723.sql` applied after a rolled-back dry run; v723 current for community and member. Real-account check passed; ACL diff: only the four new v723 policies. Sign-in page opens v723.
+
 ## v721 President's Distinguished needs 20 members, live in Singapore (10 December 2026) - branch release/v721
 Owner correction to v720: President's Distinguished needs at least 20 members; net growth does not count. Rule now: Distinguished 5 goals with 20 members or net growth of 3; Select 7 with 20 members or net growth of 5; President's 9 with 20 members only; Smedley 10 goals and 25 members only. Reverted in the club engine, the recognition level table and the DCP sheet (hint shows only "+N members" when President's is the target). No club has 9+ goals, so v720's mistake changed no club's level while live.
   - HelloDivisionG_v721.html `ae4e87bb7a1bb9724ea18fd6486b63eea77a0088e349c1c51cf363381c950a97` (also ~/Downloads)
