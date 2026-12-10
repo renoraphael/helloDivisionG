@@ -2,6 +2,14 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v721 President's Distinguished needs 20 members, live in Singapore (10 December 2026) - branch release/v721
+Owner correction to v720: President's Distinguished needs at least 20 members; net growth does not count. Rule now: Distinguished 5 goals with 20 members or net growth of 3; Select 7 with 20 members or net growth of 5; President's 9 with 20 members only; Smedley 10 goals and 25 members only. Reverted in the club engine, the recognition level table and the DCP sheet (hint shows only "+N members" when President's is the target). No club has 9+ goals, so v720's mistake changed no club's level while live.
+  - HelloDivisionG_v721.html `ae4e87bb7a1bb9724ea18fd6486b63eea77a0088e349c1c51cf363381c950a97` (also ~/Downloads)
+  - v721-community.html `a3dbd176103af723a53141230e657a6bca1344ebf4c7cd39923c6d6039db300f` / .gz `3fc4d7d0b96f7f7189f5e7fac5ee79f2fb21e5ca363e9bfe058faec1c887589b`
+  - v721-member.html `b6aff6e7a146889b6c5ed0b30e5ad8ca39952f5edc0a819bc47afcfd8c464b7c` / .gz `e2773a5c5beb98077ba2d048271968ad1bba3c0dbf24d47f59ccd42c0cc263d3`
+- Opus rebuilt v721 from the committed make script; sheet logic tested on synthetic clubs (9 goals/16/+5 Select, President's needs +4 members; 9/20/+0 President's; 7/15/+5 Select).
+- Released with owner approval (10 December 2026): origin/main and hdg_releases showed nothing newer than v720; files uploaded and verified by SHA-256; `deployment/storage-policy-v721.sql` applied after a rolled-back dry run; v721 current for community and member. Real-account check passed; ACL diff: only the four new v721 policies. Sign-in page opens v721.
+
 ## v720 Club recognition membership thresholds per level, live in Singapore (10 December 2026) - branch release/v720
 Found by the iPhone port: the v697 DCP detail sheet asked for net growth of 5 at every level, and President's Distinguished ignored net growth in the recognition level table and the club engine. Official rule now used everywhere: Distinguished 5 goals with 20 members or net growth of 3; Select 7 and President's 9 with 20 members or net growth of 5; Smedley 10 goals and 25 members (growth does not count). The sheet's track stops and "+N members or +N growth" hint use the target level's figure. No current club has net growth of +3 or +4, so no club's level changes today; Empire's hint reads +2 growth instead of +4.
   - HelloDivisionG_v720.html `3150b1b5b09176b13ee2ec920026f5b455f720153b65645d11162a09e3b902b2` (also ~/Downloads)
