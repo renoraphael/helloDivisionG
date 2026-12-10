@@ -2,6 +2,14 @@
 
 Updated 28 November 2026 (Asia/Makassar).
 
+## v720 Club recognition membership thresholds per level, live in Singapore (10 December 2026) - branch release/v720
+Found by the iPhone port: the v697 DCP detail sheet asked for net growth of 5 at every level, and President's Distinguished ignored net growth in the recognition level table and the club engine. Official rule now used everywhere: Distinguished 5 goals with 20 members or net growth of 3; Select 7 and President's 9 with 20 members or net growth of 5; Smedley 10 goals and 25 members (growth does not count). The sheet's track stops and "+N members or +N growth" hint use the target level's figure. No current club has net growth of +3 or +4, so no club's level changes today; Empire's hint reads +2 growth instead of +4.
+  - HelloDivisionG_v720.html `3150b1b5b09176b13ee2ec920026f5b455f720153b65645d11162a09e3b902b2` (also ~/Downloads)
+  - v720-community.html `d7cdb0af1bcc1391c0560a85e92be6a1f06b153b6fb503f56de8cb96745bdd52` / .gz `9fc408aff0a7030da27177faea046ba248986101c305368a1b70d3cca7b26407`
+  - v720-member.html `f5f159e4cca75b101762bc2e362880d8c4798840f7264ef7d67f5414ccaaaa2b` / .gz `eba4663f21ff07476afd95592645c02e16971f76d8f76b10cd6201e1b01fa480`
+- Opus rebuilt v720 from the committed make script and ran the sheet logic on synthetic clubs (6 goals/15/+3 Distinguished; 9/16/+5 President's; 10/22/+6 President's, 3 members to Smedley).
+- Released with owner approval (10 December 2026): origin/main and hdg_releases showed nothing newer than v719; files uploaded and verified by SHA-256; `deployment/storage-policy-v720.sql` applied after a rolled-back dry run; v720 current for community and member. Real-account check passed; ACL diff: only the four new v720 policies. Sign-in page opens v720.
+
 ## v718-v719 TLI credit counts the 7 official officer roles, live in Singapore (10 December 2026) - branch release/v718-v719
 Owner rule corrections: someone holding two official offices counts twice toward the 4-officer TLI credit, and only the 7 official club officer roles count (President, VP Education, VP Membership, VP Public Relations, Secretary, Treasurer, Sergeant at Arms); liaison and other roles do not. v718: every TLI count (TLI Update page, TLI editor live status, original round counts, per-club officers trained) counts distinct (person, official role) pairs instead of unique people; attendance stays stored per person. v719: non-official roles are marked "doesn't count for TLI", more role spellings recognised, new rule text. Data: 1 of 101 current officer records excluded (a liaison, no TLI credit). Malang TLI 1 3 to 7, TLI 2 1 to 3; clubs 3 earned / 0 almost / 13 too far became 3 / 1 / 12.
   - HelloDivisionG_v719.html `27ea145101ff28c34ebe095bb31bb402e09b439c00e88caf147d1b307af71c97` (also ~/Downloads)
