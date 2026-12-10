@@ -1,0 +1,12 @@
+/* v722: Standing, CSP and Chartered are information, not controls: no box, no icon tile, no hover. */
+:is(#v722,.clubx-statuses){display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 0!important;margin-top:10px!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+:is(#v722,.clubx-statuses)>div.v694t{flex:0 0 auto;justify-content:flex-start!important;gap:6px!important;min-height:0!important;padding:0 14px 0 0!important;margin:0 14px 0 0!important;border:0!important;border-right:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;background:none!important;box-shadow:none!important;cursor:default;transform:none!important}
+:is(#v722,.clubx-statuses)>div.v694t:last-child{border-right:0!important;margin-right:0!important;padding-right:0!important}
+:is(#v722,.clubx-statuses)>div.v694t>.v694-ic{width:15px;height:15px;border-radius:0;background:none!important;border:0!important;box-shadow:none!important}
+:is(#v722,.clubx-statuses)>div.v694t>span,:is(#v722,.clubx-statuses)>div.v694t>strong{margin:0!important;white-space:nowrap!important;overflow:visible!important;text-align:left!important}
+@media(max-width:560px){
+ :is(#v722,.clubx-statuses){flex-direction:column;align-items:stretch;gap:0!important}
+ :is(#v722,.clubx-statuses)>div.v694t{border-right:0!important;margin:0!important;padding:7px 0!important}
+ :is(#v722,.clubx-statuses)>div.v694t+div.v694t{border-top:1px solid rgba(255,255,255,.1)!important}
+ :is(#v722,.clubx-statuses)>div.v694t>strong{margin-left:auto!important}
+}
