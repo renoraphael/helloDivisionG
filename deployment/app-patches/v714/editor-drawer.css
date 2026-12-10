@@ -1,0 +1,18 @@
+/* v714: open and close motion for the editor drawer (transform and opacity only) */
+#v713Drawer{overflow:clip}
+#v713Drawer .v713-back{opacity:0;transition:opacity .2s ease-out}
+#v713Drawer .v713-panel{transform:translate3d(100%,0,0);opacity:.6;will-change:transform,opacity;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s cubic-bezier(.2,.8,.2,1)}
+#v713Drawer.is-open .v713-back{opacity:1}
+#v713Drawer.is-open .v713-panel{transform:translate3d(0,0,0);opacity:1}
+#v713Drawer.is-closing .v713-back{transition:opacity .22s cubic-bezier(.4,0,1,1)}
+#v713Drawer.is-closing .v713-panel{pointer-events:none;transition:transform .22s cubic-bezier(.4,0,1,1),opacity .22s cubic-bezier(.4,0,1,1)}
+@media(max-width:639px){
+ #v713Drawer .v713-panel{transform:translate3d(0,100%,0);transition-duration:.3s,.3s}
+ #v713Drawer.is-closing .v713-panel{transition-duration:.24s,.24s}
+}
+@media(prefers-reduced-motion:reduce){
+ #v713Drawer .v713-panel,#v713Drawer.is-closing .v713-panel{transform:none!important;opacity:0;transition:opacity .12s linear!important}
+ #v713Drawer.is-open .v713-panel{opacity:1}
+ #v713Drawer .v713-back,#v713Drawer.is-closing .v713-back{transition:opacity .12s linear!important}
+}
