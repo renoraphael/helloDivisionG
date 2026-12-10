@@ -1,0 +1,17 @@
+/* v713 editor drawer for Contest Update and TLI */
+#v713Drawer{position:fixed;inset:0;z-index:2147483200}
+#v713Drawer[hidden]{display:none}
+#v713Drawer .v713-back{position:absolute;inset:0;background:rgba(var(--hdg-back-rgb,4,14,30),.62)}
+#v713Drawer .v713-panel{position:absolute;top:0;right:0;bottom:0;width:min(600px,100%);display:flex;flex-direction:column;box-shadow:-18px 0 40px rgba(0,0,0,.35)}
+html.v713-open,html.v713-open body{overflow:hidden!important}
+#v713Drawer .v663-dlg{display:flex!important;flex-direction:column!important;flex:1;min-height:0;margin:0!important;border-radius:0!important;border-width:0 0 0 1px!important;animation:none!important;box-sizing:border-box}
+#v713Drawer .v663-dlg[hidden]{display:none!important}
+#v713Drawer .v663-dlg .v663-shell{flex:1;min-height:0;height:100%}
+#v713Drawer .v663-dlg .v663-head,#v713Drawer .v663-dlg .v663-picker,#v713Drawer .v663-dlg .v663-tabs,#v713Drawer .v663-dlg .v663-foot{flex:none;border-radius:0!important}
+#v713Drawer .v663-dlg .v663-body{flex:1;min-height:0;overflow-y:auto!important;overscroll-behavior:contain}
+#v713Drawer .v663-dlg .v663-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+#v713Drawer .v663-dlg .v663-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#v713Drawer .v663-dlg .v663-grid>.wide,#v713Drawer .v663-dlg .v663-grid>.full{grid-column:1/-1!important}
+#v713Drawer .v663-dlg .v663-grid>*{min-width:0}
+/* contest and TLI cards keep their content at the top: a row may be equal height, never spread out */
+:is(#contests,#tli) .v663-list>.v663-card{align-content:start!important}
