@@ -199,7 +199,7 @@ function mount(){
  el('hdg-password').addEventListener('input',()=>{el('hdg-password-help').dataset.ok=el('hdg-password').value.length>=8?'yes':'no';});
  showAuthMode(global.HDG_ENTRY_LOADER&&new URLSearchParams(location.search).get('view')==='signup');
  el('hdg-retry').onclick=async()=>{await queue.flush();await poll();};
- el('hdg-signout').onclick=async()=>{if(queue.snapshot())await preserveConflict();try{await request('/auth/v1/logout',{});}catch(_){}setSession(null);location.reload();};
+ el('hdg-signout').onclick=async()=>{if(queue.snapshot())await preserveConflict();try{await request('/auth/v1/logout?scope=local',{});}catch(_){}setSession(null);location.reload();};
  mountToolbarSignOut();
  mountSyncCard();
  el('hdg-download-local').onclick=()=>downloadPending();
@@ -494,7 +494,7 @@ function showDivisionSetup(ctx){
  if(!(ctx.divisions||[]).length)card.append(node('p','No division is linked to your role yet. Contact the maintainer.'));
  card.append(node('p','You will get the full app for your division once its member and officer lists are imported.','hdg-small'));
  const out=node('button','Sign out','hdg-main-action');out.type='button';
- out.onclick=async()=>{try{await request('/auth/v1/logout',{});}catch(_){}setSession(null);location.reload();};
+ out.onclick=async()=>{try{await request('/auth/v1/logout?scope=local',{});}catch(_){}setSession(null);location.reload();};
  card.append(out);
  el('hdg-cloud-gate').hidden=false;
 }
