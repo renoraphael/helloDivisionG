@@ -84,7 +84,10 @@ test('replays FIFO across a reload with the same request ID after a lost respons
   const request = async (path, body) => {
     if (isLoad(path)) return response(...applied.values());
     requests.push(body.p_request_id);
-    if (!applied.has(body.p_request_id)) applied.set(body.p_request_id, body.p_changes[0].patch);
+    if (!applied.has(body.p_request_id)) {
+      const {id, kind, patch: data} = body.p_changes[0];
+      applied.set(body.p_request_id, {id, kind, data, version: 1});
+    }
     if (offline) throw new TypeError('Connection dropped after commit');
     return {status: 'saved'};
   };
@@ -103,7 +106,7 @@ test('replays FIFO across a reload with the same request ID after a lost respons
   reload.emit('online');
   await until(() => reload.api.snapshot().status === 'ready');
   assert.deepEqual(requests, [a, a, a, b]);
-  assert.deepEqual(reload.api.snapshot().items, [{name: 'First'}, {name: 'Second'}]);
+  assert.deepEqual(reload.api.snapshot().items.map(row => row.data.name), ['First', 'Second']);
   assert.equal(entries.length, 0);
   await reload.api.signOut();
 });
@@ -221,5 +224,80 @@ test('loads owner-only recovery on conflict and closes on revoked access', async
   await api.save([project('Never replayed')]);
   await api.sync();
   assert.equal(api.snapshot().status, 'closed');
+  assert.equal(entries.length, 0);
+});
+
+test('projects pending changes immediately and counts a journal before the workspace loads', async () => {
+  const {tab, entries} = fixture();
+  const first = tab();
+  const binding = session('A', async () => response());
+  await first.api.start(binding);
+  const create = project('Offline draft');
+  const saving = first.api.save([create]);
+  assert.equal(first.api.snapshot().items[0].data.name, 'Offline draft');
+  assert.equal(first.api.snapshot().items[0].version, 1);
+  await saving;
+  const change = {id: create.id, kind: create.kind, version: 1, patch: {name: 'Revised'}, base: {name: 'Offline draft'}};
+  await first.api.save([change]);
+  assert.equal(first.api.snapshot().items[0].data.name, 'Revised');
+  assert.equal(first.api.snapshot().items[0].version, 2);
+  first.emit('pagehide');
+  assert.deepEqual(first.api.snapshot().items, []);
+
+  const reload = tab();
+  assert.equal(await reload.api.pendingCount(binding), 2);
+  assert.equal(await reload.api.pendingCount({...binding, authSession: 'different-session'}), 0);
+  await reload.api.signOut(binding);
+  assert.equal(entries.length, 0);
+  await reload.api.start(binding);
+  assert.equal(reload.api.snapshot().loaded, false);
+});
+
+test('a second tab clears an optimistic journal entry drained by the first', async () => {
+  const {tab, entries} = fixture();
+  const a = tab(), b = tab();
+  const rows = [];
+  const binding = session('A', async (path, body) => {
+    if (isLoad(path)) return response(...rows);
+    const {id, kind, patch: data} = body.p_changes[0];
+    rows.push({id, kind, data, version: 1});
+    return {status: 'saved'};
+  });
+  await a.api.start(binding);
+  await b.api.start(binding);
+  await b.api.save([project('Second tab')]);
+  assert.equal(entries.length, 1);
+  await a.api.sync();
+  await b.api.sync();
+  assert.equal(b.api.snapshot().pending, 0);
+  assert.equal(b.api.snapshot().items[0].version, 1);
+  await a.api.signOut();
+});
+
+test('an explicit sign-out waits for a wipe already triggered by revocation', async () => {
+  const {tab, journal, entries} = fixture();
+  const {api} = tab();
+  const wipe = journal.wipe;
+  let finishWipe, denied = false;
+  journal.wipe = scope => new Promise(resolve => {
+    finishWipe = async () => { await wipe(scope); resolve(); };
+  });
+  const binding = session('A', async () => {
+    if (denied) throw Object.assign(new Error('Revoked'), {status: 403});
+    return response();
+  });
+  await api.start(binding);
+  await api.save([project('Discard on revocation')]);
+  denied = true;
+  const checking = api.sync();
+  await until(() => finishWipe);
+  assert.equal(api.snapshot().loaded, false);
+  assert.equal(entries.length, 1);
+  let signedOut = false;
+  const signingOut = api.signOut(binding).then(() => { signedOut = true; });
+  await wait(0);
+  assert.equal(signedOut, false);
+  await finishWipe();
+  await Promise.all([signingOut, checking]);
   assert.equal(entries.length, 0);
 });

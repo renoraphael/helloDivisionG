@@ -12,6 +12,7 @@ const kinds = {
   updates: ['update', 'date text']
 };
 const links = {projectId: ['project_id', 'projects'], meetingId: ['meeting_id', 'meetings'], nextId: ['next_id', 'meetings']};
+const linkColumns = new Set(Object.values(links).map(([column]) => column));
 const seedFields = {
   projects: 'name status priority due goal progressMode progress',
   meetings: 'title date start end tz location attendees agenda notes decisions status repeat',
@@ -96,11 +97,43 @@ function openJournal(indexedDB, keyRange) {
   };
 }
 
+// Predict the RPC's effects while edits are still in the local journal.
+function applyChanges(rows, changes) {
+  for (const change of changes) {
+    const {id, kind, patch} = change;
+    if (change.delete) {
+      rows.delete(id);
+      for (const [otherId, row] of rows) {
+        if ((row.kind === 'update' && row.project_id === id) || row.meeting_id === id) rows.delete(otherId);
+        else if (row.project_id === id || row.next_id === id) {
+          rows.set(otherId, {...row, version: row.version + 1,
+            project_id: row.project_id === id ? null : row.project_id,
+            next_id: row.next_id === id ? null : row.next_id});
+        }
+      }
+      continue;
+    }
+    const old = rows.get(id);
+    if (!old && change.version !== 0) continue;
+    const row = {...old, id, kind, version: (old?.version ?? 0) + 1, data: {...old?.data}};
+    for (const [field, value] of Object.entries(patch)) {
+      if (linkColumns.has(field)) row[field] = value;
+      else if (value === null) delete row.data[field];
+      else row.data[field] = value;
+    }
+    rows.set(id, row);
+  }
+}
+
 function createWorkspace({journal, storage, events, crypto, debounce = 700, withLock = (_, work) => work()}) {
   let current;
   let starting = 0;
+  let closing = Promise.resolve();
   const listeners = new Set();
+  const pendingWipes = new Set();
   let previews = new WeakMap();
+  const markerFor = (backend, uid) => markerPrefix + JSON.stringify([backend, uid]);
+  const scopeFor = (backend, uid, authSession, marker) => JSON.stringify([backend, uid, authSession, marker]);
   const assertCurrent = session => {
     if (!session || session !== current || session.controller.signal.aborted ||
         (storage.getItem(session.markerKey) || '') !== session.marker) {
@@ -110,16 +143,25 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
   function snapshot() {
     const session = current;
     try { assertCurrent(session); } catch (_) { return {status: 'closed', loaded: false, items: [], recovery: [], pending: 0}; }
-    if (session.suspended) return {status: 'loading', loaded: false, items: [], recovery: [], pending: session.pending};
+    if (session.suspended) return {status: 'loading', loaded: false, items: [], recovery: [], pending: session.jobs.size};
+    const items = new Map(session.items.map(item => [item.id, item]));
+    for (const job of session.jobs.values()) if (!job.p_import) applyChanges(items, job.p_changes);
     return structuredClone({
-      status: session.status, loaded: session.approved === true, items: session.items, recovery: session.recovery,
-      imported: session.imported, pending: session.pending, blockedRequest: session.blockedRequest
+      status: session.status, loaded: session.approved === true, items: session.approved ? [...items.values()] : [],
+      recovery: session.recovery, imported: session.imported, pending: session.jobs.size,
+      importing: [...session.jobs.values()].some(job => job.p_import),
+      importConflict: session.importConflict, blockedRequest: session.blockedRequest
     });
   }
   function publish() {
     for (const listener of listeners) {
       try { listener(snapshot()); } catch (_) { /* A rendering error must not interrupt sync. */ }
     }
+  }
+  async function wipe(scope) {
+    pendingWipes.add(scope);
+    await journal.wipe(scope);
+    pendingWipes.delete(scope);
   }
   async function close(session, invalidate) {
     if (session !== current) return;
@@ -129,15 +171,16 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
     clearTimeout(session.timer);
     session.items = [];
     session.recovery = [];
-    session.pending = 0;
+    session.jobs.clear();
     previews = new WeakMap();
     // Invalidate a copied session and notify other tabs before any network logout.
     try {
       if (invalidate) storage.setItem(session.markerKey, JSON.stringify([crypto.randomUUID(), session.authSession]));
     } finally {
+      const priorClose = closing;
+      closing = Promise.allSettled([priorClose, session.writes]).then(() => wipe(session.scope));
       publish();
-      await session.writes;
-      await journal.wipe(session.scope);
+      await closing;
     }
   }
   async function load(session) {
@@ -155,6 +198,15 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
   }
   async function drain(session) {
     try {
+      const staged = [...session.jobs.keys()];
+      await session.writes;
+      assertCurrent(session);
+      const local = await journal.list(session.scope);
+      assertCurrent(session);
+      const journalIds = new Set(local.map(({job}) => job.p_request_id));
+      // Another tab may already have drained a job from the shared journal.
+      for (const id of staged) if (!journalIds.has(id)) session.jobs.delete(id);
+      for (const {job} of local) session.jobs.set(job.p_request_id, job);
       const opened = !session.approved;
       if (opened) await load(session);
       session.blockedRequest = undefined;
@@ -165,7 +217,6 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
         const pending = await journal.list(session.scope);
         assertCurrent(session);
         if (session.suspended) return;
-        session.pending = pending.length;
         const entry = pending[0];
         if (!entry) break;
         // A repeated request keeps its UUID and exact payload, including after a lost response.
@@ -177,6 +228,15 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
         assertCurrent(session);
         if (!['saved', 'conflict'].includes(result?.status)) throw new Error('Invalid private save response');
         await journal.remove(session.scope, entry.job.p_request_id);
+        assertCurrent(session);
+        session.jobs.delete(entry.job.p_request_id);
+        if (result.status === 'saved') {
+          const items = new Map(session.items.map(item => [item.id, item]));
+          applyChanges(items, entry.job.p_changes);
+          session.items = [...items.values()];
+          if (entry.job.p_import) session.imported = true;
+        }
+        if (entry.job.p_import) session.importConflict = result.status === 'conflict';
         changed = true;
       }
       if (session.suspended) return;
@@ -184,7 +244,7 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
       session.status = 'ready';
     } catch (error) {
       if (current !== session || session.controller.signal.aborted || session.suspended) return;
-      if (error.status === 401 || error.status === 403) {
+      if (error.status === 401 || error.status === 403 || error.code === '42501') {
         await close(session, true);
         return;
       }
@@ -209,13 +269,13 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
     const generation = ++starting;
     if (current) await close(current, true);
     if (generation !== starting) return;
-    const markerKey = markerPrefix + JSON.stringify([backend, uid]);
+    const markerKey = markerFor(backend, uid);
     const marker = storage.getItem(markerKey) || '';
     if (marker && JSON.parse(marker)[1] === authSession) return;
     current = {
       backend, uid, authSession, request, markerKey, marker,
-      scope: JSON.stringify([backend, uid, marker]), controller: new AbortController(),
-      writes: Promise.resolve(), items: [], recovery: [], pending: 0, status: 'loading'
+      scope: scopeFor(backend, uid, authSession, marker), controller: new AbortController(),
+      writes: Promise.resolve(), items: [], recovery: [], jobs: new Map(), status: 'loading'
     };
     publish();
     return sync();
@@ -223,14 +283,16 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
   async function enqueue(session, job) {
     assertCurrent(session);
     if (!session.approved || session.suspended) throw new Error('Private workspace is unavailable');
+    if (job.p_import) session.importConflict = false;
+    session.jobs.set(job.p_request_id, job);
     const durable = session.writes.then(() => {
       assertCurrent(session);
       return journal.add(session.scope, job);
     });
     session.writes = durable.catch(() => {});
-    await durable;
+    try { await durable; }
+    catch (error) { session.jobs.delete(job.p_request_id); throw error; }
     assertCurrent(session);
-    session.pending++;
     clearTimeout(session.timer);
     session.timer = setTimeout(() => {
       void Promise.resolve(session.running).catch(() => {}).then(() => {
@@ -253,6 +315,7 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
     assertCurrent(session);
     if (session.blockedRequest !== requestId) throw new Error('No blocked save with that request ID');
     await journal.remove(session.scope, requestId);
+    session.jobs.delete(requestId);
     return sync();
   }
 
@@ -333,7 +396,8 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
   }
   function importBackup(preview) {
     const prepared = previews.get(preview);
-    if (!prepared || prepared.session !== current || current.imported || !prepared.job.p_changes.length) {
+    if (!prepared || prepared.session !== current || current.imported ||
+        [...current.jobs.values()].some(job => job.p_import) || !prepared.job.p_changes.length) {
       throw new Error('Select and preview a backup before importing');
     }
     return enqueue(prepared.session, prepared.job);
@@ -372,9 +436,31 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
 
   return {
     start, snapshot, save, sync, discard, previewImport, importBackup,
-    signOut() {
+    async pendingCount(binding) {
+      const active = current;
+      if (active) {
+        await active.writes;
+        if (active === current) return (await journal.list(active.scope)).length;
+      }
+      if (!binding?.uid || !binding.authSession) return 0;
+      const {backend, uid, authSession} = binding;
+      const marker = storage.getItem(markerFor(backend, uid)) || '';
+      if (marker && JSON.parse(marker)[1] === authSession) return 0;
+      return (await journal.list(scopeFor(backend, uid, authSession, marker))).length;
+    },
+    async signOut(binding) {
       starting++;
-      return close(current, true);
+      if (current) return close(current, true);
+      await closing.catch(() => {});
+      await Promise.all([...pendingWipes].map(wipe));
+      // Auth can expire during boot before a private workspace has opened.
+      if (!binding?.uid || !binding.authSession) return;
+      const {backend, uid, authSession} = binding;
+      const markerKey = markerFor(backend, uid);
+      const marker = storage.getItem(markerKey) || '';
+      if (marker && JSON.parse(marker)[1] === authSession) return;
+      storage.setItem(markerKey, JSON.stringify([crypto.randomUUID(), authSession]));
+      await wipe(scopeFor(backend, uid, authSession, marker));
     },
     subscribe(listener) {
       listeners.add(listener);
