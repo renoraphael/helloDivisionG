@@ -1,4 +1,4 @@
-"""Build v730 from a verified v729 file: "See all reports" opens the visit report list instead of the Overview."""
+"""Build v730 from a verified v729 file: "See all reports" opens the visit report list, and the reports are shown visually."""
 import re
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -30,13 +30,35 @@ swap("""onclick="location.hash='#areas'">Open Visit Report Library</button>""",
      """onclick="openVisitReports()">Open Visit Report Library</button>""")
 swap("""btn('button[onclick*="#areas"]','See all reports');""", """btn('button[onclick*="openVisitReports"]','See all reports');""")
 
+here = Path(__file__).resolve().parent / 'v730'
+# Visit reports: meters for the scores, the notes as quotes, and a club-by-round grid above the list.
+start = html.index('<div class="ad-visit-score-grid">\n          <div class="ad-visit-score"><span>Summary</span>')
+end = html.index('<details class="ad-visit-details">', start)
+html = html[:start] + '${v730Scores(r)}\n        ${v730Notes(r)}\n\n        ' + html[end:]
+swap('return `<details class="ad-visit-report-disclosure">\n      <summary', 'return `<details class="ad-visit-report-disclosure" data-v730-report="${esc(r.id)}">\n      <summary')
+swap("""<span class="badge ${statusClass}">${esc(r.status||'Completed')}</span>""",
+     """${v730SummaryBadge(r)}\n          <span class="badge ${statusClass}">${esc(r.status||'Completed')}</span>""")
+swap("""          ${r.rawEml?'<span class="badge ad-source-badge">Source saved</span>':''}
+          <span class="ad-report-chevron">⌄</span>
+        </div>
+""", """          ${r.rawEml?'<span class="badge ad-source-badge">Source saved</span>':''}
+          <span class="ad-report-chevron">⌄</span>
+        </div>
+        ${v730Warning(r)}
+""")
+swap("""$('reportTable').innerHTML='<div class="empty">No AD club visit reports yet.</div>';""",
+     """$('reportTable').innerHTML=v730Grid()+'<div class="empty">No AD club visit reports yet.</div>';""")
+swap("""$('reportTable').innerHTML=`<div class="ad-visit-report-list collapsed-default">""",
+     """$('reportTable').innerHTML=v730Grid()+`<div class="ad-visit-report-list collapsed-default">""")
+swap('function renderReports() {', (here / 'reports.js').read_text() + 'function renderReports() {')
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = (html[:close] + """<style id="v730-style">
 #area-overview .ad-report-section-title{scroll-margin-top:96px}
 #area-overview .ad-report-list-card.v730-found{animation:v730-found 2.4s ease-out}
 @keyframes v730-found{0%,45%{box-shadow:0 0 0 3px #f2b94b}100%{box-shadow:0 0 0 3px transparent}}
-</style>
+""" + (here / 'reports.css').read_text() + """</style>
 <script id="v730-visit-reports">
 /* Open the Area page at the visit report list, with the newest report (the first one) open. */
 function openVisitReports(){
