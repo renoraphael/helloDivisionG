@@ -16,7 +16,7 @@ function keyDates(){
    else undated.push(item);
   }
  });
- (db.tlis||[]).filter(t=>inRange(t.date)).forEach(t=>items.push({date:t.date,title:t.name,who:t.areas?`Officers · ${t.areas}`:'Club officers',where:where(t),type:'training',rank:3}));
+ (db.tlis||[]).filter(t=>inRange(t.date)).forEach(t=>items.push({date:t.date,title:t.name,who:t.areas?`Officers · ${t.areas}`:'Club officers',where:where(t)||(t.mode==='Online'?'Online':''),type:'training',rank:1.5}));
  (db.database?.specialMeetings||[]).filter(e=>e.communityEvent&&inRange(e.date)).forEach(e=>items.push({date:e.date,title:e.title,who:e.area||'Community',where:e.venue||'',type:'event',rank:4}));
  items.push(
   {date:d.tliEnd,title:'Officer training window closes (Nov–Feb)',who:'All clubs',type:'deadline',rank:2},

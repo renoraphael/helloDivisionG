@@ -114,6 +114,28 @@ end = html.index('/* ---------- Area Director deck ---------- */', start)
 html = html[:start] + (Path(__file__).resolve().parent / 'v729' / 'keydates.js').read_text() + '\n' + html[end:]
 swap("tliSlide(''),contestSlide(),", "tliSlide(''),keyDatesSlide(),")
 
+# 6. Online sessions have no venue: say "Online" wherever a venue, location or "TBA" would show.
+swap("function tliLocationLabel(t) {\n", "function tliLocationLabel(t) {\n  if(t.mode==='Online' && !t.venue && !t.city) return 'Online';\n")
+swap("""const place=[t.venue&&!/^tba$/i.test(t.venue)?t.venue:'',t.city].filter(Boolean).join(', ')||'Venue TBA';
+ const when=whenLabel(t);""", """const place=[t.venue&&!/^tba$/i.test(t.venue)?t.venue:'',t.city].filter(Boolean).join(', ')||(t.mode==='Online'?'Online':'Venue TBA');
+ const when=whenLabel(t);""")
+swap("<strong>${esc(t.venue||'Venue TBA')}</strong><span>${esc([t.city,t.island].filter((v,i,a)=>v&&a.findIndex(x=>normalized(x)===normalized(v))===i).join(' · ')||'Location TBD')}</span>",
+     "<strong>${esc(t.venue||(t.mode==='Online'?'Online':'Venue TBA'))}</strong><span>${esc([t.city,t.island].filter((v,i,a)=>v&&a.findIndex(x=>normalized(x)===normalized(v))===i).join(' · ')||(t.mode==='Online'?'No venue needed':'Location TBD'))}</span>")
+swap("""<div class="tli-history-primary">${esc(t.venue||'Venue TBA')}</div>""",
+     """<div class="tli-history-primary">${esc(t.venue||(t.mode==='Online'?'Online':'Venue TBA'))}</div>""")
+swap("location:[t.venue,t.city,t.island].filter(Boolean).join(', '),description:t.notes||'Toastmasters Leadership Institute'",
+     "location:[t.venue,t.city,t.island].filter(Boolean).join(', ')||(t.mode==='Online'?'Online':''),description:t.notes||'Toastmasters Leadership Institute'")
+swap("meta:[t.venue,t.city,t.island].filter(Boolean).join(' · '),area:t.areas||'Division G'",
+     "meta:[t.venue,t.city,t.island].filter(Boolean).join(' · ')||(t.mode==='Online'?'Online':''),area:t.areas||'Division G'")
+swap(" else if(sp||e.special){place=e.venue||(sp&&sp.venue)||'';}\n",
+     " else if(sp||e.special){place=e.venue||(sp&&sp.venue)||'';}\n if(rec&&!place&&rec.mode==='Online')place='Online';\n")
+swap("const missingVenue=!t.venue||/^tba$/i.test(String(t.venue));\n    const missingTime=!t.start;",
+     "const missingVenue=t.mode!=='Online'&&(!t.venue||/^tba$/i.test(String(t.venue)));\n    const missingTime=!t.start;")
+swap("`${t.city||t.island||'Location'} · ${t.date?prettyDate(t.date):'date TBA'}",
+     "`${t.city||t.island||(t.mode==='Online'?'Online':'Location')} · ${t.date?prettyDate(t.date):'date TBA'}")
+swap("""<div class="v728-dim">${E(t.date?prettyDate(t.date):'TBD')}</div>""",
+     """<div class="v728-dim">${E(t.date?prettyDate(t.date):'TBD')}${t.mode==='Online'?' · Online':''}</div>""")
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = (html[:close] + """<style id="v729-style">
@@ -126,7 +148,8 @@ window.addEventListener('hdg-dcp-report',()=>{
  const at=slideIndex;buildSlides();slideIndex=at;showSlide();
 });
 </script>
-""" + html[close:])
+<script id="v729-district-tli">
+""" + (Path(__file__).resolve().parent / 'v729' / 'district-tli.js').read_text() + '</script>\n' + html[close:])
 
 for name in ('Hello Division G! v728', 'v728-community', 'v728-member'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v728', 'v729'), html)
