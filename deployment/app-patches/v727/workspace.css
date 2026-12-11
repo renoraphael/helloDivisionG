@@ -1,0 +1,64 @@
+#v727ProjectsNav[hidden], #pwBackupFile[hidden], #projects[hidden] { display: none !important; }
+body.ad-simple .nav #v727ProjectsNav:not([hidden]),
+body.role-member .nav #v727ProjectsNav:not([hidden]) { display: flex !important; }
+#projects .pw {
+  --pw-card: #004165;
+  --pw-card2: #006094;
+  --pw-gold: #F2DF74;
+  --pw-input: #004165;
+}
+#projects .pw-hero { background: linear-gradient(145deg,#004165,#006094); }
+html.theme-maroon #projects .pw {
+  --pw-card: #772432;
+  --pw-card2: #781327;
+  --pw-line: #A9B2B1;
+  --pw-muted: #F5F5F5;
+  --pw-input: #3B0104;
+}
+html.theme-maroon #projects .pw-hero { background: linear-gradient(145deg,#3B0104,#781327); }
+#projects .pw-cloud-tools { margin: 0 0 14px; }
+#projects .pw-cloud-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+#projects .pw-cloud-tools > .pw-cloud-buttons .pw-btn { background: var(--pw-card); }
+#projects .pw-import-preview, #projects .pw-recovery {
+  margin-top: 12px;
+  background: var(--pw-card);
+  padding: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#projects .pw-import-preview p, #projects .pw-recovery p { margin: 8px 0; }
+#projects .pw-recovery article { border-top: 1px solid var(--pw-line); padding: 8px 0; }
+#projects .pw-recovery p { white-space: pre-wrap; }
+#projects .pw-btn:disabled { opacity: .65; cursor: default; }
+#projects .pw-act .tx, #projects .pw-act .ow, #projects .pw-act .du,
+#projects .pw-addrow input { min-width: 0; }
+#projects .pw-act { grid-template-columns: 22px minmax(0,1fr) minmax(0,140px) minmax(0,140px) 28px; }
+#projects .pw-addrow { grid-template-columns: minmax(0,1fr) minmax(0,140px) minmax(0,140px) auto; }
+.v727-signout {
+  width: min(92vw, 480px);
+  background: white;
+  color: #004165;
+  border: 1px solid #A9B2B1;
+  border-radius: 16px;
+  padding: 20px;
+}
+.v727-signout::backdrop { background: rgba(0,0,0,.6); }
+.v727-signout form > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.v727-signout .btn.ghost { color: #004165; border-color: #A9B2B1; }
+.v727-signout .btn.primary { background: #004165; color: white; }
+@media (max-width: 600px) {
+  #projects .pw-hero { flex-wrap: wrap; padding: 14px; }
+  #projects .pw-tabs { flex-wrap: wrap; }
+  #projects .pw-grid, #projects .pw-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #projects .pw-act, #projects .pw-acts.wide .pw-act { grid-template-columns: 22px minmax(0,1fr) minmax(0,1fr) 28px; }
+  #projects .pw-act .tx, #projects .pw-act .src { grid-column: 2 / -1; }
+  #projects .pw-act .ow { grid-column: 2; }
+  #projects .pw-addrow .du, #projects .pw-act .du { min-width: 0; }
+  #projects .pw-addrow { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
+  #projects .pw-addrow .tx { grid-column: 1 / -1; }
+  #projects .pw-addrow.upd { grid-template-columns: minmax(0,1fr) auto; }
+  #projects .pw-addrow.upd .tx { grid-column: 1; }
+}
+@media print {
+  #v727ProjectsNav, #projects, .v727-signout { display: none !important; }
+}

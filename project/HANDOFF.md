@@ -2,6 +2,13 @@
 
 Updated 11 December 2026 (Asia/Makassar).
 
+## v727 private Projects (Codex), built, not released; renumbered from v726 by Opus (11 December 2026)
+
+- On `codex/v727`, built all three files from hash-pinned v726 inputs. Community opens the owner-only Projects editor after current leader approval and a successful private load. It journals edits, supports one confirmed offline backup import, and clears private content on sign-out or access loss. Member remains member-only. Both hosted builds drop manual Action Centre tasks and keep generated reminders and shared dismissals. Offline Projects stays local.
+- The protected Community HTML contains the client and auth hooks. The Pages launcher already selects releases dynamically and uses local-scope logout. The inline adapter also uses local-scope logout. A refresh response is accepted only for the login that started it, and confirmed refresh rejection closes the private workspace.
+- The requested private `out727` directory contains SHA-256 `4c78be4e95caa4349d278df9393f5795f9de2d466511ed9431260e50c6a2ab65` (offline), `49149024f02141292cb714d5367fbad197ad6465573c4365cf7738413d8f2303` (Community), and `e716b1f6de218fb8049070a6f3f87a2036d7a68177b36f6e0036d24382035a2e` (Member).
+- Thirteen local Node checks passed. All inline scripts parsed and JavaScriptCore ran all 25 WhatsApp fixtures with zero failures. Loopback binding and browser access were unavailable in this session, so the official parser page, signed-in desktop and phone-width tests, and native iPhone build remain unverified. See [v727 test steps](../deployment/tests/README.md#v727-private-projects).
+- Opus owns the commit and release. The cached `origin/main` now includes the v726 release merge, so reconcile its handoff entry as needed. Verify the synthetic access and two-account browser flows, review any legacy shared task data, and coordinate the 031 cutover with the v727 Storage policies and release registration. Schema, launcher, and uploaded assets have no changes from this build session.
 ## v726 meeting stage labels and TLI round chips, built, not released (11 December 2026) - branch claude/v726-meeting-labels
 Owner feedback on v725: "Prepare / Run / Results" said nothing about what is inside. The stage buttons now read Before / During / After the meeting with what each holds (Agenda · Table Topics · Slides; Present · Timer · Voting; Timing report · Vote results); phones show Before / During / After with the same hint. TLI page club lists: each round is its own chip ("TLI 1 6/7"), green with a tick when it meets the 4 needed, muted otherwise. Built by Opus from the v725 files with `make_v726.py`; checked at 1280 px and phone width, no console errors. Private Projects (Codex, branch codex/v726) moves to v727.
 
