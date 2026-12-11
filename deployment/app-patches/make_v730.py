@@ -1,4 +1,4 @@
-"""Build v730 from a verified v729 file: "See all reports" opens the visit report list, the reports are shown visually, and importing and adding them is simpler."""
+"""Build v730 from a verified v729 file: "See all reports" opens the visit report list, the reports are shown visually, importing and adding them is simpler, and the Area and Clubs pages share one design and one club model."""
 import re
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -131,13 +131,55 @@ swap("""  resetVisitReportForm();
   saveData();""")
 swap('function resetVisitReportForm(){', (here / 'inbox.js').read_text() + 'function resetVisitReportForm(){')
 
+# Parts 4-7: Area and Clubs pages are one design drawn from one club-row model (v730/clubs.js).
+def cut(start, end, new):
+    global html
+    assert html.count(start) == 1 and html.count(end) == 1, (start, end)
+    a, b = html.index(start), html.index(end)
+    assert a < b, (start, end)
+    html = html[:a] + new + html[b:]
+
+cut('function renderClubTable() {', 'function renderAreas(){', (here / 'clubs.js').read_text() + '\n')
+cut('function renderAreaOverview(){', 'function splitFutureLeaderEntries(value){', "function renderAreaOverview(){ hdgDrawPage('area'); }\n\n\n")
+swap("return {tliEnd:'2027-02-28',", "return {tliEnd:'2027-02-28', visitR1:'2026-11-30',")
+# The deck uses the same award outlook.
+cut("const AWARDS=['Distinguished',", 'const dcpSource=clubs=>{',
+    'const AWARDS=HDG_AWARDS,rank=hdgAwardRank,clubOutlook=hdgClubOutlook;\n'
+    'const goalsFor=r=>{for(let g=0;g<=10;g++)if(rank(hdgClubAwardLevel(1000,1000,g,true))>=r)return g;return 10;};\n'
+    'const membersFor=(m,net,r)=>{for(let k=0;k<=60;k++)if(rank(hdgClubAwardLevel(m+k,net+k,goalsFor(r),true))>=r)return k;return 60;};\n')
+swap("if(document.querySelector('#areaOverviewTable .area-performance-block'))renderAreaOverview();",
+     "if(document.querySelector('#areaOverviewTable .hdg-table'))renderAreaOverview();\n  if(document.querySelector('#clubTable .hdg-table'))renderClubTable();")
+# The club editor opens under the club's row, as it did under a table row.
+swap("return trig.closest(ANCHOR_SEL)||", "return trig.closest('.hdg-row')||trig.closest(ANCHOR_SEL)||")
+# The club profile shows the same member figure as the Area and Clubs pages.
+swap('''  const current=currentClubMemberCount(c);
+  const marPct''', '''  const current=clubRecognition(c).members;
+  const marPct''')
+swap('<span>Current members</span><strong>${currentClubMemberCount(c)}</strong>', '<span>Current members</span><strong>${clubRecognition(c).members}</strong>')
+# One header, filter bar and table shell on both pages.
+shell = lambda page, body: (f'<div class="hdg-page" id="{page}"><div class="hdg-head"></div><div class="hdg-tools no-print"></div>'
+                            f'<div id="{body}"></div><p class="hdg-foot"></p></div>')
+a = html.index('<div class="area-overview-hero">')
+b = html.index('<div id="areaOverviewTable"></div>', a)
+b = html.index('</div>', b + len('<div id="areaOverviewTable"></div>')) + len('</div>')
+assert html.count('<div class="area-overview-hero">') == 1 and 'Toastmasters dashboard snapshot' in html[a:b] and b - a < 900, (a, b)
+html = html[:a] + shell('hdgAreaPage', 'areaOverviewTable') + html[b:]
+a = html.index('<div class="section-title"><h2>Club Database</h2></div>')
+b = html.index('<div id="clubTable"></div>', a)
+b = html.index('</div>', b + len('<div id="clubTable"></div>')) + len('</div>')
+old = html[a:b]
+assert b - a < 1600 and old.count('<select ') == 3, (a, b)
+selects = ''.join(re.findall(r'<select id="clubFilter\w+".*?</select>', old, re.S))
+assert selects.count('</select>') == 3
+html = html[:a] + shell('hdgClubsPage', 'clubTable') + f'<div hidden>{selects}</div>' + html[b:]
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = (html[:close] + """<style id="v730-style">
 #area-overview .ad-report-section-title{scroll-margin-top:96px}
 #area-overview .ad-report-list-card.v730-found{animation:v730-found 2.4s ease-out}
 @keyframes v730-found{0%,45%{box-shadow:0 0 0 3px #f2b94b}100%{box-shadow:0 0 0 3px transparent}}
-""" + (here / 'reports.css').read_text() + """</style>
+""" + (here / 'reports.css').read_text().replace('#reportTable', ':is(#reportTable,#hdgReportDialog)') + (here / 'clubs.css').read_text() + """</style>
 <script id="v730-visit-reports">
 /* Open the Area page at the visit report list, with the newest report (the first one) open. */
 function openVisitReports(){
