@@ -1,4 +1,4 @@
-"""Build v730 from a verified v729 file: "See all reports" opens the visit report list, and the reports are shown visually."""
+"""Build v730 from a verified v729 file: "See all reports" opens the visit report list, the reports are shown visually, and importing and adding them is simpler."""
 import re
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -31,7 +31,7 @@ swap("""onclick="location.hash='#areas'">Open Visit Report Library</button>""",
 swap("""btn('button[onclick*="#areas"]','See all reports');""", """btn('button[onclick*="openVisitReports"]','See all reports');""")
 
 here = Path(__file__).resolve().parent / 'v730'
-# Visit reports: meters for the scores, the notes as quotes, and a club-by-round grid above the list.
+# Visit reports: meters for the scores and the notes as quotes.
 start = html.index('<div class="ad-visit-score-grid">\n          <div class="ad-visit-score"><span>Summary</span>')
 end = html.index('<details class="ad-visit-details">', start)
 html = html[:start] + '${v730Scores(r)}\n        ${v730Notes(r)}\n\n        ' + html[end:]
@@ -46,11 +46,90 @@ swap("""          ${r.rawEml?'<span class="badge ad-source-badge">Source saved</
         </div>
         ${v730Warning(r)}
 """)
-swap("""$('reportTable').innerHTML='<div class="empty">No AD club visit reports yet.</div>';""",
-     """$('reportTable').innerHTML=v730Grid()+'<div class="empty">No AD club visit reports yet.</div>';""")
-swap("""$('reportTable').innerHTML=`<div class="ad-visit-report-list collapsed-default">""",
-     """$('reportTable').innerHTML=v730Grid()+`<div class="ad-visit-report-list collapsed-default">""")
 swap('function renderReports() {', (here / 'reports.js').read_text() + 'function renderReports() {')
+
+# Import box: one row. The by-hand form hides behind a small link.
+start = html.index('<div class="ad-inbox" id="adVisitInbox">')
+end = html.index('<details class="editor-disclosure" id="adReportEditor"', start)
+html = html[:start] + """<div class="ad-inbox" id="adVisitInbox">
+        <input id="adVisitEmailInput" type="file" accept=".eml,message/rfc822" multiple hidden />
+        <div class="ad-import-drop" id="adVisitDropZone">
+          <span>Drop Toastmasters visit emails (.eml) here or</span>
+          <button class="btn primary" type="button" onclick="$('adVisitEmailInput').click()">Choose files</button>
+        </div>
+        <div class="v730-inbox-foot">
+          <div id="adVisitImportStatus"></div>
+          <button class="v730-link" type="button" onclick="downloadVisitReportArchive()">Download report archive</button>
+        </div>
+      </div>
+
+      """ + html[end:]
+start = html.index('<details class="editor-disclosure" id="adReportEditor"')
+end = html.index('<form id="reportForm">', start)
+html = html[:start] + """<details id="adReportEditor" ontoggle="if(!this.open&&document.getElementById('reportId').value)resetVisitReportForm()">
+        <summary><span id="v730FormTitle">Add a report by hand</span></summary>
+          <div class="card">
+            """ + html[end:]
+swap("""                <button class="btn" type="button" onclick="resetVisitReportForm()">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </details>""", """                <button class="btn" type="button" onclick="resetVisitReportForm()">Clear</button>
+              </div>
+            </form>
+          </div>
+      </details>""")
+
+RATINGS = ['Needs Support', 'Improvement Recommended', 'Below Expectations', 'Meets Expectations', 'Exceeds Expectations', 'Far Exceeds Expectations']
+MEETING = ['Needs Support', 'Improvement Recommended', 'Meets Expectations', 'Great', 'Exceptional']
+CONCERNS = ['Major Concerns', 'Moderate Concerns', 'Minor Concerns', 'No Concerns']
+for field, placeholder, words in (('reportSummaryScore', 'Exceeds Expectation', RATINGS), ('reportMeetingScore', 'Great', MEETING),
+        ('reportExperienceScore', 'Exceptional', MEETING), ('reportSupportScore', 'Exceeds Expectations', RATINGS),
+        ('reportConcernsScore', 'No Concerns', CONCERNS)):
+    swap(f'<input id="{field}" placeholder="{placeholder}"/>',
+         f'<select id="{field}"><option value="">Not recorded</option>' + ''.join(f'<option>{w}</option>' for w in words) + '</select>')
+swap('<label>Visit conducted by / member ID</label><input id="reportConductedBy" placeholder="Name or member ID"/>',
+     '<label>Area Director (name or member ID)</label><input id="reportConductedBy"/>')
+swap("""                <div class="field span2"><label>Top goals / next 6 months</label>""", """              </div>
+              <details id="v730FormMore"><summary>More details</summary>
+              <div class="form-grid">
+                <div class="field span2"><label>Top goals / next 6 months</label>""")
+swap("""<textarea id="reportConcernsNotes"></textarea></div>
+              </div>""", """<textarea id="reportConcernsNotes"></textarea></div>
+              </div>
+              </details>""")
+
+swap("""  if($('reportStatus')) $('reportStatus').value='Completed';
+}
+function editVisitReport(id){""", """  if($('reportStatus')) $('reportStatus').value='Completed';
+  ['reportSummaryScore','reportMeetingScore','reportExperienceScore','reportSupportScore','reportConcernsScore'].forEach(id=>v730SetScore(id,''));
+  v730FormState(false);
+}
+function editVisitReport(id){""")
+for field, key in (('reportSummaryScore', 'summaryScore'), ('reportMeetingScore', 'meetingObservationScore'),
+        ('reportExperienceScore', 'clubExperienceScore'), ('reportSupportScore', 'clubSupportScore'), ('reportConcernsScore', 'clubConcernsScore')):
+    swap(f"$('{field}').value=r.{key}||'';", f"v730SetScore('{field}',r.{key});")
+# An imported report's section text stays in its full details; editing no longer copies it into the notes.
+swap("$('reportObservations').value=r.observations||r.sections?.meetingObservation||'';", "$('reportObservations').value=r.observations||'';")
+swap("$('reportConcernsNotes').value=r.concernsNotes||r.sections?.clubConcerns||'';", "$('reportConcernsNotes').value=r.concernsNotes||'';")
+swap("""  window.scrollTo({top:$('adReportEditor')?.offsetTop||0,behavior:'smooth'});""",
+     """  v730FormState(true);
+  $('adReportEditor')?.scrollIntoView({block:'start'});""")
+# Saving an edit keeps what the form has no field for (report start date, events planned).
+swap("""  const report={
+    id,type:'clubVisit',area:club.area""", """  const report={
+    ...previous,
+    id,type:'clubVisit',area:club.area""")
+
+# Import result: just the chips.
+swap("""  return `<div>Processed ${total} file${total===1?'':'s'}.</div>
+    <div class="ad-import-result">""", """  return `<div class="ad-import-result">""")
+swap("""  resetVisitReportForm();
+  saveData();""", """  resetVisitReportForm();
+  if($('adReportEditor'))$('adReportEditor').open=false;
+  saveData();""")
+swap('function resetVisitReportForm(){', (here / 'inbox.js').read_text() + 'function resetVisitReportForm(){')
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
