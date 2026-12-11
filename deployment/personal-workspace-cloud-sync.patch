@@ -1,0 +1,89 @@
+diff --git a/docs/cloud-sync.js b/docs/cloud-sync.js
+index 98d0408..7d93b7f 100644
+--- a/docs/cloud-sync.js
++++ b/docs/cloud-sync.js
+@@ -155,20 +155,45 @@ function showStatus(message,kind='ok'){
+  const box=el('hdg-cloud-bar');if(box)box.dataset.kind=kind;
+  updateSyncAlert();
+  if(kind==='conflict'){el('hdg-conflict').hidden=false;}
+- if(kind==='auth'){ready=false;document.body.classList.remove('hdg-authorized');el('hdg-cloud-gate').hidden=false;el('hdg-auth-message').textContent=message;}
++ if(kind==='auth'){void wipePersonalWorkspace();ready=false;document.body.classList.remove('hdg-authorized');el('hdg-cloud-gate').hidden=false;el('hdg-auth-message').textContent=message;}
+ }
+-async function request(path,body,authenticated=true,retry=true,method){
++function authSessionId(){
++ const part=session?.access_token?.split('.')[1];
++ try{return part&&JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/'))).session_id;}
++ catch(_){return null;}
++}
++function assertPrivateSession(binding){
++ if(!binding)return;
++ binding.signal.throwIfAborted();
++ if(session?.user?.id!==binding.uid||authSessionId()!==binding.authSession)throw Object.assign(new Error('Private workspace session ended.'),{status:401});
++}
++async function request(path,body,authenticated=true,retry=true,method,binding){
++ assertPrivateSession(binding);
+  if(authenticated&&(!session||!session.access_token))throw Object.assign(new Error('Please sign in.'),{status:401});
+  if(authenticated&&session.expires_at&&session.expires_at*1000<Date.now()+60000)await refresh();
++ assertPrivateSession(binding);
+  const headers={apikey:CONFIG.key,'Content-Type':'application/json'};
+  if(authenticated)headers.Authorization='Bearer '+session.access_token;
+- const response=await fetch(CONFIG.url+path,{method:method||(body===undefined?'GET':'POST'),headers,body:body===undefined?undefined:JSON.stringify(body)});
++ const response=await fetch(CONFIG.url+path,{method:method||(body===undefined?'GET':'POST'),headers,body:body===undefined?undefined:JSON.stringify(body),signal:binding?.signal});
+  const result=await response.json().catch(()=>({}));
+- if(response.status===401&&authenticated&&retry){await refresh();return request(path,body,true,false,method);}
++ assertPrivateSession(binding);
++ if(response.status===401&&authenticated&&retry){assertPrivateSession(binding);await refresh();return request(path,body,true,false,method,binding);}
+  if(!response.ok)throw Object.assign(new Error(result.msg||result.message||result.error_description||result.error||'Request failed'),{status:response.status,code:result.code});
+  return result;
+ }
++async function wipePersonalWorkspace(){
++ try{await global.hdgPersonalWorkspace?.signOut();}catch(_){/* Workspace access closes before a journal wipe is attempted. */}
++}
++function startPersonalWorkspace(){
++ const workspace=global.hdgPersonalWorkspace,uid=session?.user?.id;
++ if(!workspace||!uid)return;
++ const authSession=authSessionId();
++ if(!authSession)return;
++ void workspace.start({backend:CONFIG.url,uid,authSession,
++  request:(path,body,signal)=>request(path,body,true,true,undefined,{uid,authSession,signal})}).catch(()=>{});
++}
+ cloud.signOutMember=async()=>{
++ await wipePersonalWorkspace();
+  let timer;
+  try{
+   await Promise.race([
+@@ -183,7 +208,7 @@ cloud.signOutMember=async()=>{
+  }
+ };
+ async function refresh(){
+- if(!refreshing)refreshing=(async()=>{if(!session?.refresh_token)throw Object.assign(new Error('Please sign in again.'),{status:401});const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token},false);setSession(next);})().finally(()=>refreshing=null);
++ if(!refreshing)refreshing=(async()=>{if(!session?.refresh_token)throw Object.assign(new Error('Please sign in again.'),{status:401});const previous=session;const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:previous.refresh_token},false);if(session?.refresh_token!==previous.refresh_token||session?.access_token!==previous.access_token)throw Object.assign(new Error('Session changed.'),{status:401});setSession(next);})().finally(()=>refreshing=null);
+  return refreshing;
+ }
+ function mount(){
+@@ -199,7 +224,7 @@ function mount(){
+  el('hdg-password').addEventListener('input',()=>{el('hdg-password-help').dataset.ok=el('hdg-password').value.length>=8?'yes':'no';});
+  showAuthMode(global.HDG_ENTRY_LOADER&&new URLSearchParams(location.search).get('view')==='signup');
+  el('hdg-retry').onclick=async()=>{await queue.flush();await poll();};
+- el('hdg-signout').onclick=async()=>{if(queue.snapshot())await preserveConflict();try{await request('/auth/v1/logout?scope=local',{});}catch(_){}setSession(null);location.reload();};
++ el('hdg-signout').onclick=async()=>{await wipePersonalWorkspace();if(queue.snapshot())await preserveConflict();try{await request('/auth/v1/logout?scope=local',{});}catch(_){}setSession(null);location.reload();};
+  mountToolbarSignOut();
+  mountSyncCard();
+  el('hdg-download-local').onclick=()=>downloadPending();
+@@ -494,7 +519,7 @@ function showDivisionSetup(ctx){
+  if(!(ctx.divisions||[]).length)card.append(node('p','No division is linked to your role yet. Contact the maintainer.'));
+  card.append(node('p','You will get the full app for your division once its member and officer lists are imported.','hdg-small'));
+  const out=node('button','Sign out','hdg-main-action');out.type='button';
+- out.onclick=async()=>{try{await request('/auth/v1/logout?scope=local',{});}catch(_){}setSession(null);location.reload();};
++ out.onclick=async()=>{await wipePersonalWorkspace();try{await request('/auth/v1/logout?scope=local',{});}catch(_){}setSession(null);location.reload();};
+  card.append(out);
+  el('hdg-cloud-gate').hidden=false;
+ }
+@@ -533,6 +558,7 @@ async function connect(){
+  const row=await readState();
+  const access=await request('/rest/v1/hdg_officer_access?division_code=eq.G&select=app_role');
+  el('hdg-admin').hidden=!access.some(a=>a.app_role==='administrator');
++ startPersonalWorkspace();
+  // Only initialize the new, separate cloud cache after approval is verified.
+  if(!localReady){
+   await initializeDurableStorage();
