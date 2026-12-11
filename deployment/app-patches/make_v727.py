@@ -6,9 +6,9 @@ from hashlib import sha256
 from pathlib import Path
 
 SOURCE_HASHES = {
-    'HelloDivisionG_v726.html': '28adcd913410ec48fcb0831ca53d5b9659105ab3ef804428b9dcb7193221f951',
-    'v726-community.html': '68d99333e47aece647851e2946d5273f7e52c3b2cb1d33cd30a5207f60969f0d',
-    'v726-member.html': 'fbc160f5fa029135978f6862358f9412a94577eb4a8945a4233d9bd7da4bc072',
+    'HelloDivisionG_v726.html': 'a7d50b02227516be955f08f77dd0b72b3d259287676f462c36cd31b624768b20',
+    'v726-community.html': '78f153ffae7fc40abe414be3f18c5c88988365a95f8a0f23b9b82dcc45b474dd',
+    'v726-member.html': '1185e66e2342c61f4dae00170a74b34805276ab88526fb39bedc6c8df6fe6603',
 }
 
 parser = ArgumentParser(description=__doc__)

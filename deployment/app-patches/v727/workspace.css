@@ -42,6 +42,8 @@ html.theme-maroon #projects .pw-hero { background: linear-gradient(145deg,#3B010
   border-radius: 16px;
   padding: 20px;
 }
+.v727-signout h2 { color: #004165; margin: 0 0 8px; font-size: 20px; }
+.v727-signout p { color: #33475b; margin: 0 0 14px; }
 .v727-signout::backdrop { background: rgba(0,0,0,.6); }
 .v727-signout form > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .v727-signout .btn.ghost { color: #004165; border-color: #A9B2B1; }
