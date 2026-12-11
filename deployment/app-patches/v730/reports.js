@@ -37,8 +37,9 @@ function v730Text(value){return typeof niceStampsInTextV599==='function'?niceSta
 function v730Notes(r){
  const author=v730Author(r);
  const notes=[['nextGoals','Next 6 months'],['supportNeeded','Support needed'],['observations','Observations'],['concernsNotes','Concerns notes']].filter(([field])=>v730Has(r[field])).map(([field,label])=>{
-  const text=String(v730Text(r[field])).trim(),long=text.length>260;
-  const body=long?`<details class="v730-more"><summary><span class="v730-short">${esc(text.slice(0,220).replace(/\s+\S*$/,''))}… <u>Read more</u></span><span class="v730-less"><u>Show less</u></span></summary><div class="v730-quote">${esc(text)}</div></details>`:`<div class="v730-quote">${esc(text)}</div>`;
+  const raw=String(r[field]).trim(),text=String(v730Text(r[field])).trim(),entries=v730Entries(raw),long=!!entries||text.length>260;
+  const original=`<details class="v730-original"><summary>Show original</summary><div class="v730-quote">${esc(raw)}</div></details>`;
+  const body=entries?v730EntryRows(entries,v730Text)+original:(text!==raw?original:'')+(text.length>260?`<details class="v730-more"><summary><span class="v730-short">${esc(text.slice(0,220).replace(/\s+\S*$/,''))}… <u>Read more</u></span><span class="v730-less"><u>Show less</u></span></summary><div class="v730-quote">${esc(text)}</div></details>`:`<div class="v730-quote">${esc(text)}</div>`);
   return `<figure class="v730-note${long?' wide':''}"><div class="v730-label">${label}</div>${body}<figcaption>— ${esc(author?`${author}, Area Director visit`:'Area Director visit')}</figcaption></figure>`;
  }).join('');
  const leaders=splitFutureLeaderEntries(r.futureLeaders).length?`<div class="ad-visit-key future-leaders v730-leaders"><span>Future leaders</span>${formatFutureLeaders(r.futureLeaders)}</div>`:'';

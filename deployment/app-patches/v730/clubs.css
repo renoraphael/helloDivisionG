@@ -4,13 +4,19 @@
 .hdg-page button,.hdg-page summary,.hdg-page input{font-family:inherit;text-transform:none;min-height:0;box-shadow:none!important;transform:none!important}
 .hdg-page .hdg-head{margin-bottom:12px}
 .hdg-page p.hdg-asof{margin:0 0 8px!important;font-size:12.5px;color:var(--hdg-muted)}
-/* each figure in its own cell */
-.hdg-page .hdg-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--hdg-line);border:1px solid var(--hdg-line);border-radius:14px;overflow:hidden}
-.hdg-page .hdg-stat{padding:9px 13px;background:#1c3466;text-align:left;min-width:0}
-html.theme-maroon .hdg-page .hdg-stat{background:#4c1830}
-.hdg-page .hdg-stat b{display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
-.hdg-page .hdg-stat span{display:block;font-size:12px;color:#fff}
-.hdg-page .hdg-stat small{display:block;font-size:11px;color:var(--hdg-muted);font-variant-numeric:tabular-nums}
+/* the app's stat cards, sized for six in a row (:is keeps these above the Overview card sizes they share) */
+.hdg-page .hdg-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+:is(#hdg-x,.hdg-page) .hdg-stats .card.kpi-card{min-height:0!important;min-width:0;margin:0!important;padding:10px 12px!important;gap:4px!important;cursor:default}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-head{margin:0!important}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-label{font-size:11.5px!important;line-height:1.25}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-metric-row{display:block;margin:0!important}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-value{font-size:21px!important;line-height:1.15!important;font-variant-numeric:tabular-nums}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-sub{margin:2px 0 0!important;font-size:11px!important}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-mini-progress{height:5px;margin:auto 0 0!important}
+:is(#hdg-x,.hdg-page) .hdg-stats.in-group .card.kpi-card{padding:7px 9px!important}
+:is(#hdg-x,.hdg-page) .hdg-stats.in-group .kpi-value{font-size:16px!important}
+:is(#hdg-x,.hdg-page) .hdg-stats.in-group .kpi-sub{display:none}
+:is(#hdg-x,.hdg-page) .hdg-stats.in-group .card.kpi-card:nth-child(5) .kpi-sub{display:block}
 .hdg-page .hdg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
 .hdg-page .hdg-seg{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--hdg-panel)}
 .hdg-page .hdg-seg button{padding:5px 13px;border:0!important;border-radius:99px;background:transparent!important;color:var(--hdg-muted)!important;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -25,20 +31,19 @@ html.theme-maroon .hdg-page .hdg-stat{background:#4c1830}
 .hdg-page .hdg-group{display:flex;flex-direction:column;gap:10px;padding:12px 14px}
 .hdg-page .hdg-area{font-family:Montserrat,sans-serif;font-size:18px;font-weight:800}
 .hdg-page .hdg-meta{margin-left:10px;font-size:12px;color:var(--hdg-muted)}
-.hdg-page .hdg-stats.in-group .hdg-stat{padding:6px 10px}
-.hdg-page .hdg-stats.in-group .hdg-stat b{font-size:15px}
-.hdg-page .hdg-stats.in-group .hdg-stat small{display:none}
-.hdg-page .hdg-stats.in-group .hdg-stat:nth-child(5) small{display:block}
 .hdg-page .hdg-row{display:grid;gap:10px;align-items:center;min-height:64px;padding:9px 14px;border-top:1px solid var(--hdg-line)}
 .hdg-page .hdg-table>.hdg-row:first-child{border-top:0}
 .hdg-page .area-t .hdg-row{grid-template-columns:minmax(150px,1.5fr) 74px minmax(88px,.8fr) minmax(150px,1.3fr) 62px 106px 96px}
-.hdg-page .clubs-t .hdg-row{grid-template-columns:minmax(124px,1.3fr) 26px minmax(86px,1fr) 66px 86px minmax(112px,1fr) 58px 100px 84px 56px;gap:8px}
-.hdg-page .clubs-t.with-sep .hdg-row{grid-template-columns:minmax(114px,1.2fr) 24px minmax(78px,.9fr) 62px 80px 80px minmax(108px,1fr) 56px 96px 80px 56px}
+.hdg-page .clubs-t .hdg-row{grid-template-columns:minmax(112px,1.2fr) 24px 118px 66px 78px minmax(104px,1fr) 56px 96px 80px 56px;gap:8px}
+.hdg-page .clubs-t.with-sep .hdg-row{grid-template-columns:minmax(100px,1.2fr) 22px 104px 60px 70px 70px minmax(100px,1fr) 54px 92px 76px 56px;gap:7px}
 .hdg-page .hdg-row[data-club]{cursor:pointer}
 .hdg-page .hdg-row[data-club]:hover{background:rgba(255,255,255,.04)}
 .hdg-page .hdg-row.hdg-th{min-height:0;padding-top:7px;padding-bottom:7px;background:rgba(255,255,255,.05);font-size:11px;color:var(--hdg-muted)}
 .hdg-page .hdg-th button{padding:0;border:0!important;background:none!important;color:inherit!important;font-size:11px;font-weight:400;cursor:pointer}
+.hdg-page .hdg-th small{display:block;font-size:10px;text-align:right}
 .hdg-page .hdg-cell{min-width:0}
+.hdg-page .hdg-nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdg-page .hdg-sub.hdg-chg.up{color:#a3cfb2}.hdg-page .hdg-sub.hdg-chg.down{color:#dfaca6}
 .hdg-page .hdg-cell.num{text-align:right;font-variant-numeric:tabular-nums}
 .hdg-page .hdg-name{display:block;font-size:14px;font-weight:600;line-height:1.25;color:#fff!important;text-decoration:none}
 .hdg-page .hdg-name:hover{text-decoration:underline;text-underline-offset:3px}

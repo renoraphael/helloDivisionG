@@ -46,7 +46,7 @@ swap("""          ${r.rawEml?'<span class="badge ad-source-badge">Source saved</
         </div>
         ${v730Warning(r)}
 """)
-swap('function renderReports() {', (here / 'reports.js').read_text() + 'function renderReports() {')
+swap('function renderReports() {', (here / 'reports.js').read_text() + (here / 'observations.js').read_text() + 'function renderReports() {')
 
 # Import box: one row. The by-hand form hides behind a small link.
 start = html.index('<div class="ad-inbox" id="adVisitInbox">')
@@ -151,6 +151,14 @@ swap("if(document.querySelector('#areaOverviewTable .area-performance-block'))re
      "if(document.querySelector('#areaOverviewTable .hdg-table'))renderAreaOverview();\n  if(document.querySelector('#clubTable .hdg-table'))renderClubTable();")
 # The club editor opens under the club's row, as it did under a table row.
 swap("return trig.closest(ANCHOR_SEL)||", "return trig.closest('.hdg-row')||trig.closest(ANCHOR_SEL)||")
+# The new tiles are the Overview's stat cards: its card styles now cover them too (style blocks only, never scripts).
+def share_cards(block):
+    return re.sub(r'#overview (?=\.kpi-|\.tone-|\.card[:\.{ ,])', ':is(#overview,.hdg-stats) ', block.group(0))
+html, shared = re.subn(r'<style[^>]*>.*?</style>', share_cards, html, flags=re.S)
+assert html.count(':is(#overview,.hdg-stats) .kpi-card') > 10
+# A club's location in its profile keeps each name whole.
+swap("<span>Location</span><strong>${esc([c.city,c.island].filter(Boolean).join(' · ')||'Not set')}</strong>",
+     "<span>Location</span><strong>${[c.city,c.island].filter(Boolean).map(x=>`<span style=\"white-space:nowrap;display:inline\">${esc(x)}</span>`).join(' · ')||'Not set'}</strong>")
 # The club profile shows the same member figure as the Area and Clubs pages.
 swap('''  const current=currentClubMemberCount(c);
   const marPct''', '''  const current=clubRecognition(c).members;

@@ -45,28 +45,34 @@ function hdgClubRowModel(c){
   needsAction:rec.cspStatus.state==='missed'||!!flag||r2.state==='overdue'
  };
 }
-function hdgClubStats(rows){
- const sum=f=>rows.reduce((s,r)=>s+f(r),0),of=f=>`${rows.filter(f).length}/${rows.length}`;
- const secured=sum(r=>r.renewedMar.n),base=sum(r=>r.base);
+/* Accent by state: green done, blue in progress, amber when the deadline month is here or the count is low, red for a real problem. */
+function hdgClubStats(rows,today=cspCalendarDate()){
+ const sum=f=>rows.reduce((s,r)=>s+f(r),0),total=rows.length;
+ const count=(label,note,f,tone)=>{const k=rows.filter(f).length;return {label,note,value:`${k}/${total}`,progress:pct(k,Math.max(1,total)),tone:total&&k===total?'green':tone(k/Math.max(1,total))};};
+ const visits=round=>{
+  const get=r=>round===1?r.r1:r.r2,has=state=>rows.some(r=>get(r).state===state);
+  return count(`Round ${round} visits`,`by ${round===1?'30 Nov':'31 May'}`,r=>['report','noreport'].includes(get(r).state),()=>has('overdue')?'red':has('month')?'amber':'blue');
+ };
+ const secured=sum(r=>r.renewedMar.n),base=sum(r=>r.base),rate=pct(secured,Math.max(1,base)),distinguished=rows.filter(r=>r.level).length;
  return [
-  {value:of(r=>r.paid),label:'Paid clubs',note:'Oct 2026 dues'},
-  {value:of(r=>r.csp.state==='credited'),label:'CSP',note:'Success Plan'},
-  {value:of(r=>r.r1.state==='report'||r.r1.state==='noreport'),label:'Round 1 visits',note:'by 30 Nov'},
-  {value:of(r=>r.r2.state==='report'||r.r2.state==='noreport'),label:'Round 2 visits',note:'by 31 May'},
-  {value:`${pct(secured,Math.max(1,base))}%`,label:'Renewed to Mar',note:`${secured} of ${base}`},
-  {value:String(rows.filter(r=>r.level).length),label:'Distinguished',note:'meets it now'}
+  count('Paid clubs','Oct 2026 dues',r=>r.paid,share=>share<.5?'red':share<.75?'amber':'blue'),
+  count('CSP','Success Plan',r=>r.csp.state==='credited',share=>rows.some(r=>r.csp.state==='missed')?(share<.5?'red':'amber'):'blue'),
+  visits(1),visits(2),
+  {label:'Renewed to Mar',note:`${secured} of ${base}`,value:`${rate}%`,progress:Math.min(100,rate),tone:rate>=90?'green':rate<50&&today>='2027-03-01'?'red':rate<75&&today>='2027-03-01'?'amber':'blue'},
+  {label:'Distinguished',note:'meets it now',value:String(distinguished),progress:pct(distinguished,Math.max(1,total)),tone:distinguished?'green':'blue'}
  ];
 }
 
 /* ---------- cells, the same on both pages ---------- */
-const hdgStatStrip=(rows,cls='')=>`<div class="hdg-stats ${cls}">${hdgClubStats(rows).map(s=>`<div class="hdg-stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span><small>${esc(s.note)}</small></div>`).join('')}</div>`;
+/* The Overview's stat card (kpi-card): accent by state, thin progress bar. */
+const hdgStatStrip=(rows,cls='')=>`<div class="hdg-stats ${cls}">${hdgClubStats(rows).map(s=>`<div class="card kpi-card tone-${s.tone}"><div class="kpi-head"><div class="kpi-label">${esc(s.label)}</div></div><div class="kpi-metric-row"><div class="kpi-value">${esc(s.value)}</div><div class="kpi-sub">${esc(s.note)}</div></div><div class="kpi-mini-progress" aria-hidden="true"><span style="width:${s.progress}%"></span></div></div>`).join('')}</div>`;
 const hdgCell=(cls,label,html,title='')=>`<div class="hdg-cell ${cls}"${title?` title="${esc(title)}"`:''}>${label?`<span class="hdg-lab">${label}</span>`:''}${html}</div>`;
 const hdgBar=value=>`<div class="hdg-bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,value))}%"></i></div>`;
 const hdgRenewedCell=(m,key,label)=>hdgCell(key==='renewedMar'?'c-mar':'c-sep',label,`<span class="hdg-num-text">${m[key].n} of ${m[key].base}</span>${hdgBar(m[key].pct)}`,
  `${m[key].pct}% of the 1 July base${key==='renewedMar'?` · Oct 2026 dues: ${m.paid?'paid':'not paid'}`:''}`);
 function hdgMembersCell(m){
- const change=m.change>0?`+${m.change}`:m.change<0?`−${-m.change}`:'0';
- return hdgCell('c-members num','Members',`<span class="hdg-big">${m.members}</span><div class="hdg-sub">${change}</div>${m.flag?`<span class="hdg-chip ${m.flag.tone}" title="${esc(m.flag.title||'')}">${m.flag.text}</span>`:''}`,`1 July base ${m.base}, change ${change}`);
+ const change=m.change>0?`+${m.change}`:m.change<0?`−${-m.change}`:'±0';
+ return hdgCell('c-members num','Members (vs 1 Jul)',`<span class="hdg-big">${m.members}</span><div class="hdg-sub hdg-chg ${m.change>0?'up':m.change<0?'down':'zero'}">${change}</div>${m.flag?`<span class="hdg-chip ${m.flag.tone}" title="${esc(m.flag.title||'')}">${m.flag.text}</span>`:''}`,`${change} since the 1 July base of ${m.base}`);
 }
 function hdgDcpCell(m){
  const bar=Array.from({length:10},(_,i)=>`<i class="${i<m.goals?'on':''}"></i>`).join('');
@@ -117,19 +123,21 @@ function hdgTools(page,rows,areas,area){
  const more=page==='clubs'&&cspCalendarDate()<'2027-04-01'?`<button type="button" class="hdg-link" data-more aria-pressed="${view.more}">${view.more?'Fewer columns':'More columns'}</button>`:'';
  return `<div class="hdg-seg" role="group" aria-label="Area">${chips}</div><button type="button" class="hdg-toggle" ${count?'style="color:#ffd98c!important"':''} data-needs aria-pressed="${view.needs}" title="CSP missed, below 8 members, suspension risk or Round 2 visit overdue">Needs action · ${count}</button><input type="search" class="hdg-search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" value="${esc(view.q)}"/>${more}`;
 }
-function hdgSortHead(page,key,label,cls=''){
+function hdgSortHead(page,key,label,cls='',note=''){
  const view=hdgView[page],on=view.sort===key;
- return `<div class="hdg-cell ${cls}"><button type="button" data-sort="${key}" aria-label="Sort by ${label}">${label}${on?(view.down?' ▼':' ▲'):''}</button></div>`;
+ return `<div class="hdg-cell ${cls}"><button type="button" data-sort="${key}" aria-label="Sort by ${label}">${label}${on?(view.down?' ▼':' ▲'):''}${note?`<small>${note}</small>`:''}</button></div>`;
 }
 const hdgNameCell=(m,page)=>hdgCell('c-name','',`<a class="hdg-name" href="#club-${esc(m.number)}" data-profile="${esc(m.number)}">${esc(m.name)}</a><div class="hdg-sub">#${esc(hdgClubNo(m.number)||'—')}${page==='clubs'?`<span class="hdg-phone"> · ${esc(m.area)}</span>`:''}</div>`);
+/* A place name never breaks in the middle: one line each, cut with an ellipsis only when there is no room. */
+const hdgPlace=(text,cls='')=>text?`<div class="hdg-nw ${cls}" title="${esc(text)}">${esc(text)}</div>`:'';
 const hdgSepShown=()=>hdgView.clubs.more||cspCalendarDate()>='2027-04-01';
 function hdgHeadRow(page){
  const sep=page==='clubs'&&hdgSepShown();
- return `<div class="hdg-row hdg-th">${hdgSortHead(page,'name','Club','c-name')}${page==='clubs'?'<div class="hdg-cell">Area</div><div class="hdg-cell">Location</div>':''}${hdgSortHead(page,'members','Members','num')}${hdgSortHead(page,'renewed','Renewed to Mar')}${sep?'<div class="hdg-cell">Renewed to Sep</div>':''}${hdgSortHead(page,'goals','DCP')}<div class="hdg-cell">CSP</div><div class="hdg-cell">Round 1</div><div class="hdg-cell">Round 2</div>${page==='clubs'?'<div class="hdg-cell"><span class="hdg-sr">Actions</span></div>':''}</div>`;
+ return `<div class="hdg-row hdg-th">${hdgSortHead(page,'name','Club','c-name')}${page==='clubs'?'<div class="hdg-cell">Area</div><div class="hdg-cell">Location</div>':''}${hdgSortHead(page,'members','Members','num','change since 1 Jul')}${hdgSortHead(page,'renewed','Renewed to Mar')}${sep?'<div class="hdg-cell">Renewed to Sep</div>':''}${hdgSortHead(page,'goals','DCP')}<div class="hdg-cell">CSP</div><div class="hdg-cell">Round 1</div><div class="hdg-cell">Round 2</div>${page==='clubs'?'<div class="hdg-cell"><span class="hdg-sr">Actions</span></div>':''}</div>`;
 }
 function hdgRow(m,page){
  const sep=page==='clubs'&&hdgSepShown();
- const place=page==='clubs'?hdgCell('c-area','',esc(m.area))+hdgCell('c-loc','',`<div>${esc([m.city,m.region].filter(Boolean).join(' · ')||'—')}</div><div class="hdg-sub">${esc(m.format)}</div>`):'';
+ const place=page==='clubs'?hdgCell('c-area','',esc(m.area))+hdgCell('c-loc','',`${hdgPlace(m.city||'—')}${hdgPlace(m.region,'hdg-sub')}${hdgPlace(m.format,'hdg-sub')}`):'';
  const actions=page==='clubs'?hdgCell('c-acts','',`<button type="button" class="hdg-icon" id="hdg-edit-${esc(m.id)}" data-edit="${esc(m.id)}" aria-label="Edit ${esc(m.name)}" title="Edit">✎</button><details class="hdg-menu"><summary class="hdg-icon" aria-label="More actions for ${esc(m.name)}">⋯</summary><button type="button" data-delete="${esc(m.id)}">Delete club</button></details>`):'';
  return `<div class="hdg-row" data-club="${esc(m.number)}">${hdgNameCell(m,page)}${place}${hdgMembersCell(m)}${hdgRenewedCell(m,'renewedMar','Renewed to Mar')}${sep?hdgRenewedCell(m,'renewedSep','Renewed to Sep'):''}${hdgDcpCell(m)}${hdgCspCell(m)}${hdgVisitCell(m,1)}${hdgVisitCell(m,2)}${actions}</div>`;
 }
