@@ -133,8 +133,31 @@ swap("const missingVenue=!t.venue||/^tba$/i.test(String(t.venue));\n    const mi
      "const missingVenue=t.mode!=='Online'&&(!t.venue||/^tba$/i.test(String(t.venue)));\n    const missingTime=!t.start;")
 swap("`${t.city||t.island||'Location'} · ${t.date?prettyDate(t.date):'date TBA'}",
      "`${t.city||t.island||(t.mode==='Online'?'Online':'Location')} · ${t.date?prettyDate(t.date):'date TBA'}")
-swap("""<div class="v728-dim">${E(t.date?prettyDate(t.date):'TBD')}</div>""",
-     """<div class="v728-dim">${E(t.date?prettyDate(t.date):'TBD')}${t.mode==='Online'?' · Online':''}</div>""")
+
+# 7. Officer training: one card per round instead of one per session.
+start = html.index('<div class="v728-sessions">${shown.map(')
+end = html.index("return slide('Officer training'", start)
+html = html[:start] + '${tliRounds(sessions)}`;\n ' + html[end:]
+swap('function tliSlide(area){', (Path(__file__).resolve().parent / 'v729' / 'tli-rounds.js').read_text() + 'function tliSlide(area){')
+
+# 8. A calendar entry may span days (the District conference); it stays off the Bali meeting poster.
+swap("""      const displayDate=shiftISODate(s.date,converted.dayShift);
+      const d=new Date(`${displayDate}T12:00:00`);
+      if(d.getFullYear()===year&&d.getMonth()===month){
+        items.push({""", """      for(let day=s.date,i=0;day&&i<7;i++,day=s.endDate&&day<s.endDate?shiftISODate(day,1):''){
+      const displayDate=shiftISODate(day,converted.dayShift);
+      const d=new Date(`${displayDate}T12:00:00`);
+      if(d.getFullYear()===year&&d.getMonth()===month){
+        items.push({""")
+swap("""          communityEvent:!!s.communityEvent,brand:s.brand||'',region
+        });
+      }
+""", """          communityEvent:!!s.communityEvent,brand:s.brand||'',region
+        });
+      }
+      }
+""")
+swap("(db.database?.specialMeetings||[]).forEach(x=>{const c=byNumber.get(", "(db.database?.specialMeetings||[]).forEach(x=>{if(x.districtEvent)return;const c=byNumber.get(")
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
@@ -149,7 +172,8 @@ window.addEventListener('hdg-dcp-report',()=>{
 });
 </script>
 <script id="v729-district-tli">
-""" + (Path(__file__).resolve().parent / 'v729' / 'district-tli.js').read_text() + '</script>\n' + html[close:])
+""" + (Path(__file__).resolve().parent / 'v729' / 'district-tli.js').read_text() + '</script>\n'
+        + '<script id="v729-district-conference">\n' + (Path(__file__).resolve().parent / 'v729' / 'conference.js').read_text() + '</script>\n' + html[close:])
 
 for name in ('Hello Division G! v728', 'v728-community', 'v728-member'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v728', 'v729'), html)

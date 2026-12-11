@@ -17,23 +17,33 @@ function keyDates(){
   }
  });
  (db.tlis||[]).filter(t=>inRange(t.date)).forEach(t=>items.push({date:t.date,title:t.name,who:t.areas?`Officers · ${t.areas}`:'Club officers',where:where(t)||(t.mode==='Online'?'Online':''),type:'training',rank:1.5}));
- (db.database?.specialMeetings||[]).filter(e=>e.communityEvent&&inRange(e.date)).forEach(e=>items.push({date:e.date,title:e.title,who:e.area||'Community',where:e.venue||'',type:'event',rank:4}));
+ (db.database?.specialMeetings||[]).filter(e=>e.communityEvent&&inRange(e.date)).forEach(e=>{
+  const span=e.endDate&&e.endDate>e.date;
+  items.push({date:e.date,end:span?e.endDate:'',label:span?`${+e.date.slice(8)}–${prettyDate(e.endDate).replace(/ \d{4}$/,'')}`:'',title:e.title,who:e.districtEvent?'Division G':e.area||'Community',where:e.venue||'',detail:e.districtEvent?e.notes||'':'',type:e.districtEvent?'conference':'event',rank:e.districtEvent?1:4});
+ });
+ /* A training session on the day the window closes shares that line. */
+ const last=items.find(x=>x.type==='training'&&x.date===d.tliEnd);
+ if(last){last.title+='; officer training window (Nov–Feb) closes';last.who='All clubs';}
+ else items.push({date:d.tliEnd,title:'Officer training window closes (Nov–Feb)',who:'All clubs',type:'deadline',rank:2});
  items.push(
-  {date:d.tliEnd,title:'Officer training window closes (Nov–Feb)',who:'All clubs',type:'deadline',rank:2},
   {date:d.renewal,title:'Renewals due; clubs need 8 members',who:'All clubs',type:'deadline',rank:2},
   {date:d.paidClubs,label:'April',title:'Paid clubs counted for recognition',who:'Areas · Division',type:'deadline',rank:2},
   {date:d.visitR2,title:'Area Director visits, Round 2',who:'Area Directors',type:'deadline',rank:2},
-  {date:d.yearEnd,title:'Distinguished results; program year ends',who:'Clubs · Areas · Division',type:'deadline',rank:2});
+  {date:d.yearEnd,title:'Term ends and Distinguished results; new Division G Director takes office 1 Jul',who:'Everyone',type:'deadline',rank:2});
  items.forEach(x=>x.label=x.label||prettyDate(x.date).replace(/ \d{4}$/,''));
  items.sort((a,b)=>a.date.localeCompare(b.date)||a.rank-b.rank);
  return {items,undated,from};
 }
 function keyDatesSlide(){
- const {items,undated,from}=keyDates(),now=today(),next=items.find(x=>x.date>=now),year=from.slice(0,4);
- const columns=['January','February','March','April','May','June'].map((month,i)=>{
-  const all=items.filter(x=>+x.date.slice(5,7)===i+1),keep=new Set([...all].sort((a,b)=>(b===next)-(a===next)||a.rank-b.rank).slice(0,3)),shown=all.filter(x=>keep.has(x)),more=all.length-shown.length;
-  return `<div class="v729-month"><div class="v729-mname">${month}</div>${shown.map(x=>`<div class="v729-date ${x.type}${x.date<now?' past':''}${x===next?' next':''}">${x===next?'<div class="v729-next">Next up</div>':''}<div class="v729-day">${E(x.label)}</div><div class="v729-what">${E(x.title)}</div>${x.where?`<div class="v729-where">${E(x.where)}</div>`:''}<div class="v729-who">${E(x.who)}</div></div>`).join('')||'<div class="v729-none">No fixed dates yet</div>'}${more?`<div class="v729-none">+ ${more} more</div>`:''}</div>`;
+ const {items,undated,from}=keyDates(),now=today(),last=x=>x.end||x.date,next=items.find(x=>last(x)>=now),year=from.slice(0,4);
+ const room=11,keep=new Set([...items].sort((a,b)=>(b===next)-(a===next)||(last(a)<now)-(last(b)<now)||a.rank-b.rank).slice(0,room)),shown=items.filter(x=>keep.has(x)),more=items.length-shown.length;
+ const months=['January','February','March','April','May','June'];
+ let month='';
+ const rows=shown.map(x=>{
+  const m=months[+x.date.slice(5,7)-1],first=m!==month;month=m;
+  return `<div class="v729-row ${x.type}${first?' first':''}${last(x)<now?' past':''}${x===next?' next':''}"><div class="v729-mname">${first?m:''}</div><div class="v729-day">${E(x.label)}</div><div class="v729-what"><div class="v729-title">${E(x.title)}${x===next?'<span class="v729-next">Next up</span>':''}</div>${x.detail?`<div class="v729-detail">${E(x.detail)}</div>`:''}</div><div class="v729-where">${E(x.where||'')}</div><div class="v729-who">${E(x.who)}</div></div>`;
  }).join('');
- const note=undated.length?`<div class="v728-note">Date to be announced: ${undated.map(x=>E(x.title+(x.where?` (${x.where})`:''))).join('; ')}.</div>`:'';
- return slide(`Key dates — second half of 2026–27`,next?`Next up: ${next.title}, ${next.label} ${year}`:'All listed dates for this program year have passed',`<div class="v729-months">${columns}</div>${note}<div class="v729-legend">${[['contest','Contests'],['deadline','Deadlines'],...(items.some(x=>x.type==='training'||x.type==='event')?[['other','Training and events']]:[])].map(([k,l])=>`<div class="v729-key"><div class="v729-swatch ${k}"></div><div>${l}</div></div>`).join('')}</div>`);
+ const notes=[more?`+ ${more} more in the calendar.`:'',undated.length?`Date to be announced: ${undated.map(x=>x.title+(x.where?` (${x.where})`:'')).join('; ')}.`:''].filter(Boolean).join(' ');
+ const keys=[['contest','Contests'],['conference','District conference'],['deadline','Deadlines'],['other','Training and events']].filter(([k])=>items.some(x=>x.type===k||(k==='other'&&(x.type==='training'||x.type==='event'))));
+ return slide(`Key dates — second half of 2026–27`,next?`Next up: ${next.title.split(';')[0]}, ${next.label} ${year}`:'All listed dates for this program year have passed',`<div class="v729-agenda${shown.length>9?' dense':''}">${rows}</div>${notes?`<div class="v728-note">${E(notes)}</div>`:''}<div class="v729-legend">${keys.map(([k,l])=>`<div class="v729-key"><div class="v729-swatch ${k}"></div><div>${l}</div></div>`).join('')}</div>`);
 }
