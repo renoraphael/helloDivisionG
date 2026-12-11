@@ -1,0 +1,21 @@
+/* v726: Saved meetings are one-line date chips instead of tall tiles. */
+html:not(#v726a) #community #v690Saved {gap: 3px;}
+html:not(#v726a) #community #v690Saved .v690-cards {gap: 6px; padding: 8px 3px 5px; scroll-padding-inline: 3px;}
+html:not(#v726a) #community #v690Saved .v690-card {display: flex; flex-direction: row; align-items: center; gap: 7px; width: auto; min-width: 0; min-height: 36px; padding: 0 12px; border-radius: 10px;}
+html:not(#v726a) #community #v690Saved .v690-date {display: flex; align-items: baseline; gap: 4px; width: auto; padding: 0; border-radius: 0; background: none; white-space: nowrap;}
+html:not(#v726a) #community #v690Saved .v690-date :is(small,b) {font-family: inherit; font-size: 13.5px !important; line-height: 1.2 !important; font-weight: 700; letter-spacing: 0; color: inherit;}
+html:not(#v726a) #community #v690Saved .v690-date small {display: inline-block; text-transform: lowercase;}
+html:not(#v726a) #community #v690Saved .v690-date small::first-letter {text-transform: uppercase;}
+html:not(#v726a) #community #v690Saved .v690-date b {font-weight: 800;}
+html:not(#v726a) #community #v690Saved .v690-tag {position: static; order: 2; padding: 1px 6px; border-radius: 5px; font-size: 10px !important; line-height: 1.4 !important; white-space: nowrap;}
+html:not(#v726a) #community #v690Saved .v690-club {order: 1; max-width: 130px; padding: 1px 6px; border-radius: 5px; font-size: 11px !important; line-height: 1.45 !important;}
+/* the club picker already names the club */
+html:not(#v726a) #community .v724-club:has(#agendaImportClub option:checked:not([value=""])) #v690Saved .v690-club {display: none;}
+/* wide screens: the label sits beside the chips, so the strip is a single line */
+@media (min-width: 761px) {
+  html:not(#v726a) #community #v690Saved:has(.v690-cards) {grid-template-columns: auto minmax(0,1fr); align-items: center; column-gap: 10px;}
+  html:not(#v726a) #community #v690Saved:has(.v690-cards) .v690-head {flex-direction: column; align-items: flex-start; gap: 0;}
+}
+@media (max-width: 760px) {
+  html:not(#v726a) #community #v690Saved .v690-card {min-height: 40px; padding: 0 11px;}
+}
