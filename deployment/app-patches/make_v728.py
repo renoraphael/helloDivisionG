@@ -61,6 +61,25 @@ function attention(d){
 swap("const chips=f=>[['Paid in Oct'", "window.__v728Renewal=figures;\nconst chips=f=>[['Paid in Oct'")
 swap("const needs=r=>(r.n1===1&&r.n2===1)", "window.__v728Tli=()=>({g:groups(),NEED});\nconst needs=r=>(r.n1===1&&r.n2===1)")
 
+# Club award thresholds in one function, so the deck asks the same engine clubRecognition uses (v721 rule, unchanged).
+swap("""  let level = 'Not qualified';
+  if (standing && csp && members >= 25 && goals >= 10) level = 'Smedley Distinguished';
+  else if (standing && csp && members >= 20 && goals >= 9) level = "President's Distinguished";
+  else if (standing && csp && ((members >= 20) || net >= 5) && goals >= 7) level = 'Select Distinguished';
+  else if (standing && csp && ((members >= 20) || net >= 3) && goals >= 5) level = 'Distinguished';
+  return {members, net, goals, csp, cspStatus, standing, level, distinguished:level !== 'Not qualified'};
+}""", """  const level = hdgClubAwardLevel(members, net, goals, csp);
+  return {members, net, goals, csp, cspStatus, standing, level, distinguished:level !== 'Not qualified'};
+}
+function hdgClubAwardLevel(members, net, goals, csp) {
+  const standing = members >= 8;
+  if (standing && csp && members >= 25 && goals >= 10) return 'Smedley Distinguished';
+  if (standing && csp && members >= 20 && goals >= 9) return "President's Distinguished";
+  if (standing && csp && ((members >= 20) || net >= 5) && goals >= 7) return 'Select Distinguished';
+  if (standing && csp && ((members >= 20) || net >= 3) && goals >= 5) return 'Distinguished';
+  return 'Not qualified';
+}""")
+
 # Ways to open the promotion slide on its own.
 swap("""              <span>Open the council presentation</span>
             </button>""", """              <span>Open the council presentation</span>
@@ -75,7 +94,8 @@ swap('<button class="btn primary" onclick="openPresentation()" type="button">Sta
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = (html[:close] + '<style id="v728-deck-style">\n' + (patches / 'v728' / 'deck.css').read_text() + '</style>\n'
-        + '<script id="v728-deck">\n' + (patches / 'v728' / 'deck.js').read_text() + '</script>\n' + html[close:])
+        + '<script id="v728-deck">\n' + (patches / 'v728' / 'deck.js').read_text() + '</script>\n'
+        + '<script id="v728-makassar-takeover">\n' + (patches / 'v728' / 'takeover.js').read_text() + '</script>\n' + html[close:])
 
 for name in ('Hello Division G! v727', 'v727-community', 'v727-member'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v727', 'v728'), html)

@@ -126,15 +126,14 @@ html #presentation #slides#slides {position: absolute !important; inset: 0 !impo
 #slides#slides#slides .v728-canvas .v728-by {font-size: 14px !important; font-weight: 700; color: var(--v728-accent); margin-top: 18px;}
 
 /* promotion */
-#slides#slides#slides .v728-pitch {position: absolute; left: 56px; top: 56px; width: 400px;}
+#slides#slides#slides .v728-pitch {position: absolute; left: 56px; top: 56px; width: 374px;}
 #slides#slides#slides .v728-canvas .v728-slogan {margin-top: 12px; font-size: 46px !important; font-weight: 800; line-height: 1.1 !important;}
 .v728-benefits {display: grid; gap: 16px; margin-top: 30px !important;}
 .v728-benefit {display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 14px; align-items: start;}
 #slides#slides#slides .v728-canvas .v728-bnum {width: 34px; height: 34px; border-radius: 10px; background: var(--v728-accent); color: #10223d; display: flex; align-items: center; justify-content: center; font-weight: 800;}
-.v728-devices {position: absolute; left: 480px; right: 40px; top: 90px; bottom: 80px;}
-.v728-mac {position: absolute; left: 26px; top: 34px; width: 520px;}
-.v728-screen {height: 372px; border: 12px solid #0b0f17; border-radius: 18px 18px 6px 6px; background: #0e2a55; display: grid; grid-template-columns: 58px minmax(0,1fr); overflow: hidden;}
-.v728-hinge {height: 18px; margin: 0 -34px !important; border-radius: 3px 3px 18px 18px; background: #c3ccd9;}
+.v728-mac {position: absolute; left: 716px; top: 168px; width: 480px; animation: v728-in .8s .15s cubic-bezier(.2,.7,.2,1) backwards;}
+.v728-screen {height: 318px; border: 11px solid #0b0f17; border-radius: 17px 17px 6px 6px; background: #0e2a55; display: grid; grid-template-columns: 70px minmax(0,1fr); overflow: hidden;}
+.v728-hinge {height: 16px; margin: 0 -26px !important; border-radius: 3px 3px 16px 16px; background: #c3ccd9;}
 .v728-canvas .m-side {background: #0a2147; padding: 12px 9px; display: flex; flex-direction: column; gap: 12px;}
 #slides#slides#slides .v728-canvas .m-logo {width: 32px; height: 32px; border-radius: 9px; background: #f2d36b; color: #10223d; display: flex; align-items: center; justify-content: center; font-weight: 800;}
 .m-nav {height: 9px; border-radius: 5px; background: rgba(255,255,255,.18);} .m-nav.on {background: #76afff;}
@@ -150,11 +149,91 @@ html #presentation #slides#slides {position: absolute !important; inset: 0 !impo
 .m-row {display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 8px; align-items: center;}
 #slides#slides#slides .v728-canvas .m-big {font-size: 30px !important; font-weight: 800; color: #fff;}
 #slides#slides#slides .v728-canvas .m-btn {font-size: 11px !important; font-weight: 800; color: #10223d; background: #f2d36b; border-radius: 8px; padding: 7px 10px; text-align: center; margin-top: 8px;}
-.v728-phone {position: absolute; right: 0; top: 0; width: 228px; height: 470px; padding: 9px; border-radius: 40px; background: #0b0f17; border: 2px solid #8d97a8;}
-.v728-pscreen {position: relative; height: 100%; border-radius: 31px; background: #0e2a55; padding: 40px 12px 40px; display: flex; flex-direction: column; gap: 9px; overflow: hidden;}
-.m-island {position: absolute; top: 9px; left: 50%; width: 70px; height: 19px; margin-left: -35px !important; border-radius: 12px; background: #000;}
-.m-item {display: flex; gap: 7px; align-items: center;} .m-dot {width: 8px; height: 8px; border-radius: 50%;}
-#slides#slides#slides .v728-canvas .m-time {font-size: 28px !important; font-weight: 800; color: #5fdca6; text-align: center;}
-.m-tabs {position: absolute; left: 20px; right: 20px; bottom: 14px; display: flex; justify-content: space-between;}
-.m-tab {width: 28px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.22);} .m-tab.on {background: #76afff;}
+
+/* the iPhone: app palette (canvas, panel, border, accent) and Montserrat headings */
+.v728-phone {position: absolute; left: 452px; top: 34px; width: 306px; height: 622px; padding: 9px; border-radius: 50px; background: #05070b; border: 3px solid #9aa4b4; box-shadow: 0 30px 70px rgba(0,0,0,.5); animation: v728-in .8s cubic-bezier(.2,.7,.2,1) backwards;}
+.v728-pscreen {position: relative; height: 100%; border-radius: 40px; background: #002a63; overflow: hidden;}
+.i-status {position: absolute; left: 0; right: 0; top: 0; height: 40px; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 26px;}
+#slides#slides#slides .v728-canvas .i-status div {font-size: 12px !important; font-weight: 800; color: #fff;}
+.i-island {position: absolute; left: 50%; top: 10px; width: 84px; height: 24px; margin-left: -42px !important; border-radius: 14px; background: #000;}
+.i-battery {margin-left: auto !important; width: 22px; height: 11px; border-radius: 3px; background: #fff;}
+.i-stage {position: absolute; left: 0; right: 0; top: 44px; bottom: 0; overflow: hidden;}
+.i-screen {position: absolute; inset: 0; padding: 0 12px; display: flex; flex-direction: column; gap: 9px; animation: v728-screen 20s var(--d) infinite both;}
+.i-nav {padding: 2px 4px 0; position: relative; z-index: 2; background: #002a63;}
+.v728-canvas .i-card {background: #063b78; border: 1px solid #2b5c99; border-radius: 18px; padding: 11px 13px;}
+#slides#slides#slides .v728-canvas .i-screen :is(div,span) {font-size: 12px !important; line-height: 1.3 !important; color: #fff;}
+#slides#slides#slides .v728-canvas .i-screen .i-large {font-size: 25px !important; font-weight: 800;}
+#slides#slides#slides .v728-canvas .i-screen .i-herotitle {font-size: 22px !important; font-weight: 800;}
+#slides#slides#slides .v728-canvas .i-screen .i-metric {font-size: 22px !important; font-weight: 800;}
+#slides#slides#slides .v728-canvas .i-screen .i-section {font-size: 15px !important; font-weight: 700; margin-bottom: 5px;}
+#slides#slides#slides .v728-canvas .i-screen .i-title {font-size: 13.5px !important; font-weight: 700;}
+#slides#slides#slides .v728-canvas .i-screen .i-eyebrow {font-size: 9.5px !important; font-weight: 700; text-transform: uppercase; color: #76afff;}
+#slides#slides#slides .v728-canvas .i-screen .i-cap {font-size: 11px !important; color: #d3d9d8;}
+#slides#slides#slides .v728-canvas .i-screen .i-accent {color: #76afff; font-weight: 700;}
+#slides#slides#slides .v728-canvas .i-screen .i-green {color: #4fcc97;} #slides#slides#slides .v728-canvas .i-screen .i-gold {color: #f2bb58;}
+.v728-canvas .i-bg-green {background: #4fcc97;} .v728-canvas .i-bg-gold {background: #f2bb58;} .v728-canvas .i-bg-red {background: #ff8291;} .v728-canvas .i-bg-accent {background: #76afff;}
+.i-next {display: flex; gap: 8px; margin-top: 9px !important;}
+.i-bar {width: 4px; align-self: stretch; border-radius: 2px;}
+.i-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 9px;}
+.i-scroll {display: flex; flex-direction: column; gap: 9px; animation: v728-scroll 20s var(--d) infinite both;}
+.i-area {display: grid; grid-template-columns: 22px minmax(0,1fr) 32px; gap: 8px; align-items: center; margin-top: 6px !important;}
+.i-track {height: 7px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden;}
+.i-grow {height: 100%; border-radius: 4px; transform-origin: left; animation: v728-grow 20s var(--d) infinite both;}
+.i-seg {display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; padding: 3px; border-radius: 12px; background: #063b78; border: 1px solid #2b5c99; text-align: center;}
+#slides#slides#slides .v728-canvas .i-screen .i-segon {background: #2a5fb0; border-radius: 9px; font-weight: 700;}
+.i-rowtop {display: flex; align-items: center; gap: 10px;}
+.i-chip {width: 30px; height: 30px; border-radius: 10px; opacity: .85; flex: none;}
+.i-grow1 {flex: 1; min-width: 0;}
+#slides#slides#slides .v728-canvas .i-screen .i-pill {font-size: 10.5px !important; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,.1);}
+.i-detail {max-height: 96px; overflow: hidden; animation: v728-expand 20s var(--d) infinite both;}
+.i-stats {display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 11px 0 9px !important; text-align: center;}
+.i-timer {display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 12px !important;}
+.i-ringbox {position: relative; width: 190px; height: 190px; margin-bottom: 8px !important;}
+.i-ring {width: 100%; height: 100%; transform: rotate(-90deg);}
+.i-ring circle {fill: none; stroke-width: 10;} .i-ringbg {stroke: rgba(255,255,255,.12);}
+.i-ringfg {stroke: #4fcc97; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 18; animation: v728-ring 20s var(--d) infinite both;}
+#slides#slides#slides .v728-canvas .i-screen .i-time {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 40px !important; font-weight: 800;}
+.i-lights {display: flex; gap: 14px; margin-top: 12px !important;} .i-light {width: 26px; height: 26px; border-radius: 50%;}
+#slides#slides#slides .v728-canvas .i-screen .i-button {background: #2a5fb0; border-radius: 16px; padding: 13px; text-align: center; font-size: 14px !important; font-weight: 700;}
+.i-meet {display: flex; align-items: center; gap: 11px; animation: v728-rise 20s calc(var(--d) + var(--i) * .14s) infinite both;}
+.i-date {text-align: center; width: 34px;}
+#slides#slides#slides .v728-canvas .i-screen .i-day {font-size: 20px !important; font-weight: 800;}
+.i-meet .i-bar {height: 34px; align-self: center;}
+.i-tabbar {position: absolute; left: 12px; right: 12px; bottom: 14px; height: 58px; z-index: 4; display: grid; grid-template-columns: repeat(4,1fr); padding: 4px; border-radius: 32px; background: rgba(16,60,116,.92); border: 1px solid rgba(255,255,255,.2);}
+.i-tabpill {position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) / 4); border-radius: 28px; background: rgba(255,255,255,.16); animation: v728-pill 20s infinite both;}
+.i-tab {position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #d3d9d8; animation: v728-tab 20s var(--d) infinite both;}
+.i-tab svg {width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+#slides#slides#slides .v728-canvas .i-tab .i-tablabel {font-size: 9.5px !important; font-weight: 700; color: inherit;}
+
+@keyframes v728-in {from {opacity: 0; transform: translateY(46px);}}
+@keyframes v728-screen {0% {opacity: 0; transform: translateX(34px);} 3% {opacity: 1; transform: none;} 24% {opacity: 1; transform: none;} 26.5%,100% {opacity: 0; transform: translateX(-34px);}}
+@keyframes v728-scroll {0%,10% {transform: none;} 20%,100% {transform: translateY(-122px);}}
+@keyframes v728-grow {0%,3% {transform: scaleX(0);} 13%,100% {transform: scaleX(1);}}
+@keyframes v728-expand {0%,8% {max-height: 0; opacity: 0;} 13%,100% {max-height: 96px; opacity: 1;}}
+@keyframes v728-ring {0%,3% {stroke-dashoffset: 100; stroke: #4fcc97;} 14% {stroke: #4fcc97;} 18% {stroke: #f2bb58;} 24%,100% {stroke-dashoffset: 18; stroke: #f2bb58;}}
+@keyframes v728-rise {0%,2% {opacity: 0; transform: translateY(22px);} 6%,100% {opacity: 1; transform: none;}}
+@keyframes v728-pill {0%,23% {transform: none;} 26%,48% {transform: translateX(100%);} 51%,73% {transform: translateX(200%);} 76%,98% {transform: translateX(300%);} 100% {transform: none;}}
+@keyframes v728-tab {0%,24% {color: #76afff;} 26%,100% {color: #d3d9d8;}}
+
+/* still frame: reduced motion and the PowerPoint export */
+@media (prefers-reduced-motion: reduce) {
+  #slides#slides .v728-canvas * {animation: none !important;}
+  #slides#slides .v728-canvas .i-screen:not(.i-s1) {display: none;}
+  #slides#slides .v728-canvas .i-tabpill + .i-tab {color: #76afff;}
+}
+#presentation#presentation.v728-exporting .v728-canvas * {animation: none !important; transition: none !important;}
+#presentation#presentation.v728-exporting .v728-canvas .i-screen:not(.i-s1) {display: none;}
+#presentation#presentation.v728-exporting .v728-canvas .i-tabpill + .i-tab {color: #76afff;}
 #slides#slides#slides .v728-canvas .v728-fine {position: absolute; right: 56px; bottom: 56px; font-size: 11px !important; color: var(--v728-dim);}
+
+/* potential Distinguished clubs */
+.v728-dclubs {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows),minmax(0,auto)); gap: 7px 14px; align-content: start; flex: 1; min-height: 0;}
+.v728-dclub {display: grid; grid-template-columns: minmax(0,1fr) 54px 76px; gap: 10px; align-items: center; padding: 5px 12px; border-radius: 10px; background: var(--v728-panel); border: 1px solid var(--v728-line); border-left: 4px solid #f2b94b;}
+.v728-dclub.done {border-left-color: #4fcc97;}
+.v728-dname {min-width: 0;}
+#slides#slides#slides .v728-canvas .v728-dneed {font-size: 12px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+#slides#slides#slides .v728-canvas .v728-dneed span {font-size: 12px !important;}
+#slides#slides#slides .v728-canvas .v728-dnum .v728-label {font-size: 10px !important;}
+.v728-dclubs.dense {gap: 4px 14px;}
+.v728-dclubs.dense .v728-dclub {padding: 2px 12px;}
+#slides#slides#slides .v728-canvas .v728-takeover {justify-self: start; align-self: flex-start; display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 99px; border: 1px solid #f2b94b; background: rgba(242,185,75,.18); color: #ffd98c; font-size: 12px !important; font-weight: 800;}
