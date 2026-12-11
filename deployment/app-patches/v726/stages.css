@@ -29,3 +29,8 @@ html:not(#v726a) #community #v725MeetingBar .v726-stage[aria-current] small {col
   #community #v725MeetingBar .v725-tools:not([hidden]) {margin-top: -5px; padding: 4px; gap: 4px;}
   #community #v725MeetingBar .v725-tools button {min-height: 34px; padding-inline: 4px; border-radius: 9px;}
 }
+/* Long themes stay on one line in the pinned bar on phones; the full theme is in the agenda below. */
+@media (max-width: 720px) {
+  #v725MeetingDetails {display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%;}
+  .v725-heading {min-width: 0;}
+}
