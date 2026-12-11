@@ -1,4 +1,4 @@
-"""Build v726 from a verified v725 file: meeting stage buttons say Before / During / After the meeting and what each holds; TLI club lists show each round as a seven-seat meter."""
+"""Build v726 from a verified v725 file: meeting stage buttons say Before / During / After the meeting and what each holds; TLI club lists show each round as a seven-seat meter; Saved meetings are compact date chips."""
 import re
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -46,7 +46,7 @@ swap("list(g.almost,r=>row(r,'Needs '+needs(r)))", "list(g.almost,r=>row(r,score
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
-html = html[:close] + '<style id="v726-stage-labels">\n' + (patches / 'v726' / 'stages.css').read_text() + (patches / 'v726' / 'tli.css').read_text() + '</style>\n' + html[close:]
+html = html[:close] + '<style id="v726-stage-labels">\n' + (patches / 'v726' / 'stages.css').read_text() + (patches / 'v726' / 'tli.css').read_text() + (patches / 'v726' / 'saved.css').read_text() + '</style>\n' + html[close:]
 
 for name in ('Hello Division G! v725', 'v725-community', 'v725-member'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v725', 'v726'), html)
