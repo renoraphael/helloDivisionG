@@ -1,0 +1,8 @@
+/* v726: TLI club lists show each round as its own chip. */
+.v702-s.v726-tlis {display: inline-flex; gap: 6px; flex-wrap: nowrap;}
+.v726-tli {display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); color: var(--muted, inherit); font-size: 12.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; opacity: .9;}
+.v726-tli b {font-weight: 600; opacity: .75;}
+.v726-tli i {font-style: normal; font-weight: 600; opacity: .6;}
+.v726-tli em {font-style: normal; margin-left: 1px;}
+.v726-tli.ok {color: #4fcc97; border-color: rgba(79,204,151,.5); background: rgba(79,204,151,.14); opacity: 1;}
+@media (max-width: 520px) {.v726-tli {padding: 2px 7px; font-size: 12px;} .v702-s.v726-tlis {gap: 4px;}}

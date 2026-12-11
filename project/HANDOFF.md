@@ -2,6 +2,9 @@
 
 Updated 11 December 2026 (Asia/Makassar).
 
+## v726 meeting stage labels and TLI round chips, built, not released (11 December 2026) - branch claude/v726-meeting-labels
+Owner feedback on v725: "Prepare / Run / Results" said nothing about what is inside. The stage buttons now read Before / During / After the meeting with what each holds (Agenda · Table Topics · Slides; Present · Timer · Voting; Timing report · Vote results); phones show Before / During / After with the same hint. TLI page club lists: each round is its own chip ("TLI 1 6/7"), green with a tick when it meets the 4 needed, muted otherwise. Built by Opus from the v725 files with `make_v726.py`; checked at 1280 px and phone width, no console errors. Private Projects (Codex, branch codex/v726) moves to v727.
+
 ## v724-v725 Meetings workspace and WhatsApp importer, live in Singapore (11 December 2026) - branch release/v724-v725
 Owner requests. v724 (Sonnet): the Agenda importer matches the iPhone app (one paste box, green summary plus one line per warning); the unused Excel roster import is removed. v725 (Codex): one Meetings entry replaces the Agenda, TTM Tool, Slides and Timer & Ballot tabs; a shared current-meeting bar with Prepare / Run / Results; Return to timer only while a time is running or unsaved; the Poster uses only the selected meeting's date, theme and Word of the Day (v724 could carry another meeting's fields), with start time and venue from the club profile.
   - HelloDivisionG_v724.html `754cc0a5c675945cb7ea2b2147aa23dabf95f7f2cc0562f5fe79ea87dbc0cfc3`, HelloDivisionG_v725.html `e61eda8886be4820ac125bb094347cf8ade503f339b48a7185b51ed9adf7ef2f` (also ~/Downloads)
