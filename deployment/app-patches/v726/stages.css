@@ -1,0 +1,11 @@
+/* v726: stage buttons say when and what, not just Prepare / Run / Results. */
+.v725-stages button.v726-stage {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 6px 8px; line-height: 1.15; text-align: center;}
+.v726-stage strong {font-size: 14px; font-weight: 800;}
+.v726-stage small {font-size: 12px; font-weight: 600; opacity: .78;}
+.v725-stages button.v726-stage[aria-current] small {opacity: .85;}
+@media (max-width: 720px) {
+  .v725-stages button.v726-stage {min-height: 44px; padding: 4px 3px;}
+  .v726-stage strong {font-size: 13px;}
+  .v726-stage small {font-size: 11px;}
+  .v726-tail {display: none;}
+}
