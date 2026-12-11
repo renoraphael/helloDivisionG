@@ -1,7 +1,7 @@
 /* v729 (owner, 11 December 2026): the District 87 Annual Conference in Kuching, 21-23 May 2027, as an ordinary community
-   calendar entry. The owner wrote 2026; the 2026 conference is past, so 2027. No days are given for the meetings and contests
-   held there. Added once, and not at all if such an entry already exists. Written only by the Division Director, and in the
-   cloud app only once the shared record is loaded, so it syncs. */
+   calendar entry. The owner wrote 2026; the 2026 conference is past, so 2027. The DECM and DCM are on Friday 21 May (owner:
+   they are always on the Friday); no day is given for the District contests. Added once, and not at all if such an entry already
+   exists. Written only by the Division Director, and in the cloud app only once the shared record is loaded, so it syncs. */
 (function(){
  const ID='district87-conference-kuching-2027';
  const waiting=()=>!!document.getElementById('hdg-cloud-styles')&&!document.body.classList.contains('hdg-authorized');
@@ -14,7 +14,7 @@
   if(!exists)list.push({id:ID,clubNumber:'',clubName:'District 87',brand:'District 87',area:'District 87',areaScope:['G1','G2','G3','G4'],
    communityEvent:true,districtEvent:true,title:'District 87 Annual Conference — Kuching',date:'2027-05-21',endDate:'2027-05-23',start:'',end:'',timezone:'WITA',
    mode:'In-person',venue:'Kuching, Sarawak, Malaysia',
-   notes:'At the conference: District Executive Committee Meeting (DECM) · District Council Meeting (DCM), where the next Division G Director is confirmed · District contests.',
+   notes:'Fri 21 May: DECM and DCM (next Division G Director) · District contests',
    createdBy:'division',createdAt:new Date().toISOString()});
   db.database.d87ConferenceV729=true;
   if(!exists&&typeof saveData==='function')saveData();
