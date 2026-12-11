@@ -88,12 +88,38 @@ swap("""<div class="v728-note">${E(CLUB_RULE)}</div>`;""",
 swap("""  `<div class="v728-cclubs${clubs.length>4?' v728-3':''}">""",
      """  `<div class="v728-note">DCP goals: DCP report${clubs.map(c=>hdgDcpFacts(c)?.date).filter(Boolean).sort().slice(-1).map(d=>' '+E(prettyDate(d))).join('')}. Members: current roster.</div><div class="v728-cclubs${clubs.length>4?' v728-3':''}">""")
 
+# 4. Season deadlines in one place, used by the task list, the recognition views and the new Key dates slide.
+swap("""function hdgDcpFacts(c) {""", """/* v729: the 2026-27 deadlines the app already used, written once. */
+function hdgDeadlines() {
+  return {tliEnd:'2027-02-28', renewal:'2027-03-31', paidClubs:'2027-04-30', visitR2:'2027-05-31', yearEnd:'2027-06-30'};
+}
+function hdgMonthYear(iso) {
+  return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1]} ${iso.slice(0,4)}`;
+}
+function hdgDcpFacts(c) {""")
+swap("'high','2027-03-31','Membership'", "'high',hdgDeadlines().renewal,'Membership'")
+swap("'medium','2027-03-31','Renewal'", "'medium',hdgDeadlines().renewal,'Renewal'")
+swap("taskDaysUntil('2027-05-31')<=30?'high':'medium','2027-05-31','AD Visit'",
+     "taskDaysUntil(hdgDeadlines().visitR2)<=30?'high':'medium',hdgDeadlines().visitR2,'AD Visit'")
+swap("due:'Apr 2027'}", "due:hdgMonthYear(hdgDeadlines().paidClubs)}")
+swap("due:'Jun 2027',cap:", "due:hdgMonthYear(hdgDeadlines().yearEnd),cap:")
+swap("due:'May 2027'}", "due:hdgMonthYear(hdgDeadlines().visitR2)}")
+swap("paid club${paidGap===1?'':'s'} by Apr 2027`", "paid club${paidGap===1?'':'s'} by ${hdgMonthYear(hdgDeadlines().paidClubs)}`")
+swap("visit${r2Gap===1?'':'s'} by May 2027`", "visit${r2Gap===1?'':'s'} by ${hdgMonthYear(hdgDeadlines().visitR2)}`")
+swap("Distinguished club${distGap===1?'':'s'} by Jun 2027`)", "Distinguished club${distGap===1?'':'s'} by ${hdgMonthYear(hdgDeadlines().yearEnd)}`)")
+
+# 5. The contest results slide (it listed contestants) becomes one timeline of the second half of the year.
+start = html.index('function contestSlide(){')
+end = html.index('/* ---------- Area Director deck ---------- */', start)
+html = html[:start] + (Path(__file__).resolve().parent / 'v729' / 'keydates.js').read_text() + '\n' + html[end:]
+swap("tliSlide(''),contestSlide(),", "tliSlide(''),keyDatesSlide(),")
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = (html[:close] + """<style id="v729-style">
 /* The presentation controls already show the page number on screen; the slide's own number is for PowerPoint. */
 #presentation:not(.v728-exporting) #slides .v728-canvas .v728-footer .v728-page{display:none!important}
-</style>
+""" + (Path(__file__).resolve().parent / 'v729' / 'keydates.css').read_text() + """</style>
 <script id="v729-dcp-deck">
 window.addEventListener('hdg-dcp-report',()=>{
  if(!document.getElementById('presentation')?.classList.contains('active'))return;
