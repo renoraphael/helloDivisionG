@@ -1,0 +1,30 @@
+/* v731 maps: one frame, drawn as inline SVG */
+.dmap-stage::before{display:none}
+.d87-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.d87-svg .d87-other{opacity:.5}
+.d87-svg .d87-prov path{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.d87-svg .d87-coast{fill:none;stroke:#1F3550;stroke-opacity:.6;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.d87-tools{display:flex;gap:10px;margin:0 0 10px}
+.d87-tools.top{margin-bottom:12px}
+.d87-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.d87-seg button{border:0;border-radius:999px;padding:7px 16px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.d87-seg button:hover{background:rgba(255,255,255,.12)}
+.d87-seg button.on{background:#fff!important;color:#0b2a52!important}
+.d87-seg button{color:#fff}
+.d87-wrap{max-width:1100px}
+.d87-stage{position:relative;aspect-ratio:2000/808;width:100%;border:1px solid rgba(255,255,255,.2);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),#0a3b6e;container-type:inline-size}
+html.theme-maroon .d87-stage{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),#4d1a22}
+@container (max-width:760px){.d87-labels{display:none}}
+.d87-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;margin:12px 0}
+.d87-key{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.d87-key i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:5px;border:1px solid rgba(255,255,255,.4)}
+.d87-key strong{display:block;color:#fff}.d87-key small{display:block;color:var(--mut,#b7c6da);font-size:12px}
+@media(max-width:700px){.d87-tools{flex-wrap:wrap}}
+.dmap-stage{container-type:inline-size}
+/* narrow screens: the caption and the pin names step aside; the pin shows its club count and the list below names the places */
+@container (max-width:560px){
+ .dmap-cap{display:none}
+ .dmap-tag b{display:none}
+ .dmap-tag{padding:2px 6px}
+ .dmap-region{font-size:9px;letter-spacing:.12em}
+}
