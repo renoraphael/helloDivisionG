@@ -1,5 +1,8 @@
 /* ---------- v732: District Officer Training deck ---------- */
 /* Every figure is worked out here from the app's own models and the map data; nothing is typed in. */
+const WORDMARK='data:image/svg+xml;charset=utf-8,__WORDMARK_WHITE__';
+const TAGLINE='One Big Family';
+const withTagline=c=>({...c,html:c.html.replace('</div><div class="v728-cover-sub">',`</div><div class="v732-tagline">${TAGLINE}</div><div class="v728-cover-sub">`)});
 const HDG_SITE='renoraphael.github.io/helloDivisionG';
 const seaColour=()=>document.documentElement.classList.contains('theme-maroon')?'#4d1a22':'#0a3b6e';
 const mapCache=new Map();
@@ -43,7 +46,8 @@ function shareWords(s){
  return s>=.8?'over four-fifths':s>=.72?'about three-quarters':s>=.6?'about two-thirds':s>=.55?'more than half':s>=.45?'about half':s>=.38?'about two-fifths':s>=.28?'about a third':`about ${p}%`;
 }
 const km=(a,b)=>{const r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*6371*Math.asin(Math.sqrt(h));};
-const zoneOf=lon=>lon<114.3?'WIB':lon<125.2?'WITA':'Timor-Leste time';
+const zoneOf=lon=>lon<114.3?'WIB':lon<125.2?'WITA':'UTC+9';
+const ZONES={WIB:'WIB · UTC+7',WITA:'WITA · UTC+8','UTC+9':'Timor-Leste · UTC+9'};
 
 /* the club cities, exactly as the Division G map places them */
 function clubPlaces(){
@@ -71,7 +75,7 @@ const FEATURES=[['Dashboard','Membership, renewals, club health and recognition 
 function trainingDeck(u){
  const clubs=db.clubs||[],areas=db.areas||[],director=u.name||'Division G Director',role=u.label||'Division G Director';
  const geo=geography(),places=clubPlaces(),sh=landShare(),stats=areas.map(a=>({a,s:areaStats(a.code)}));
- const out=[cover('title','Toastmasters · District 87 · Region 9','Division G · District Officer Training',`${director} · ${role} · 2026–2027`,'Provided by Hello Division G!')];
+ const out=[withTagline(cover('title','Toastmasters · District 87 · Region 9','Division G · District Officer Training',`${director} · ${role} · 2026–2027`,'Provided by Hello Division G!'))];
 
  /* 2. District 87 */
  const key=[['M','Division M','All Sumatra'],['J','Division J','Jakarta · Banten · West Java'],['G','Division G','Rest of Indonesia · Timor-Leste'],['DS','Divisions D & S','Sarawak, one area'],['K','Division K','Sabah · Labuan · Brunei']];
@@ -82,11 +86,14 @@ function trainingDeck(u){
  /* 3. This is Division G */
  const pctShare=sh?Math.round(sh.share*1000)/10:0;
  const mapped=places.pinned.reduce((s,g)=>s+g.clubs.length,0);
+ const byZone={};places.exact.forEach(g=>{const z=zoneOf(g.lon);(byZone[z]=byZone[z]||new Set()).add(g.label);});
+ const zoneBox=z=>`<div class="v732-zone"><div class="v728-label">${E(ZONES[z])}</div><div class="v728-strong">${E([...byZone[z]].sort().join(' · '))}</div></div>`;
+ const zoneStrip=`<div class="v732-zones"><div class="v728-label v732-zones-t">${Object.keys(byZone).length>1?'The only division in District 87 with two time zones':'Time zones'}</div><div class="v732-zrow">${['WIB','WITA'].filter(z=>byZone[z]).map(zoneBox).join('')}${byZone['UTC+9']?zoneBox('UTC+9'):`<div class="v732-zone soon"><div class="v728-label">Soon · ${ZONES['UTC+9']}</div><div class="v728-dim">Division G and District 87 are working on it.</div></div>`}</div></div>`;
  out.push(slide('This is Division G',sh?`Division G covers ${shareWords(sh.share)} of District 87’s land area`:'This is Division G',
-  `<div class="v732-split"><div class="v732-left">${mapImg('focus',D87_FULL,760,'Division G in full colour, other divisions in grey')}<div class="v732-fine">Share of mapped land: ${pctShare}% (pixel area of the Division G outline over all division land on this map).</div></div>
+  `<div class="v732-split"><div class="v732-left">${mapImg('focus',D87_FULL,760,'Division G in full colour, other divisions in grey')}<div class="v732-fine">Share of mapped land: ${pctShare}% (pixel area of the Division G outline over all division land on this map).</div>${zoneStrip}</div>
   <div class="v732-stack">${tile({label:'Islands and regions with clubs',value:String(geo.regions.length),sub:geo.regions.join(' · ')||'No club cities placed yet',tone:'green'})}
   ${tile({label:'West to east between club cities',value:geo.km?`${geo.km.toLocaleString('en-US')} km`:'—',sub:geo.west?`${geo.west.label} to ${geo.east.label}, great-circle distance`:'Needs two placed club cities',tone:'accent'})}
-  ${tile({label:'Active clubs',value:String(places.clubs.length),sub:`${places.online.length} online · ${mapped} placed on the map`,tone:'gold'})}</div></div>`));
+  ${tile({label:'Active clubs',value:String(places.clubs.length),sub:`${places.online.length} online · ${mapped} placed on the map`,tone:'gold'})}</div></div>`,TAGLINE));
 
  /* 4. Who we are */
  const members=stats.reduce((s,x)=>s+x.s.members,0),base=stats.reduce((s,x)=>s+x.s.base,0),d=members-base;
@@ -125,12 +132,14 @@ function trainingDeck(u){
  const col=(title,tone,items)=>`<div class="v732-col b-${tone}"><div class="v732-col-t t-${tone}-text">${title}</div>${items.length?items.map(x=>`<div class="v732-bullet"><div class="v732-bn">${E(x.n)}</div><div><div class="v728-strong">${E(x.t)}</div><div class="v728-dim">${E(x.s)}</div></div></div>`).join(''):'<div class="v728-dim">Nothing to report from the data yet.</div>'}</div>`;
  out.push(slide('Challenges and opportunities','Where we need to work, and where we can grow',`<div class="v732-cols">${col('Challenges','gold',ch)}${col('Opportunities','green',op)}</div>`));
 
- /* 7. Leadership team */
+ /* 7. Leadership team: the Director, every officer the Director appointed (Community > Leaders data), then the Area Directors */
  let divTeam=[];try{divTeam=leadershipTeamRows('division','G');}catch(e){}
- const person=(role,nm,sub)=>`<div class="v732-person"><div class="v732-avatar">${E(String(nm||'?').trim().charAt(0).toUpperCase()||'?')}</div><div class="v732-pn"><div class="v728-label">${E(role)}</div><div class="v728-strong v732-nm">${E(nm||'Not assigned')}</div>${sub?`<div class="v728-dim">${E(sub)}</div>`:''}</div></div>`;
- out.push(slide('Leadership team','The people leading Division G',
-  `<div class="v732-lead-top">${person(role,director,'District 87 · Region 9')}${divTeam.length?`<div class="v732-team">${divTeam.slice(0,6).map(x=>`<div class="v732-trow"><span class="v728-dim">${E(x.role)}</span> <span class="v728-strong">${E(x.name)}</span></div>`).join('')}</div>`:''}</div>
-  <div class="v732-areas">${areas.map(a=>{let team=[];try{team=leadershipTeamRows('area',a.code);}catch(e){}const k=clubs.filter(c=>c.area===a.code).length;return `<div class="v732-acard">${person(`Area ${a.code} Director`,a.director||'Area Director',plural(k,'club'))}${team.slice(0,3).map(x=>`<div class="v732-trow"><span class="v728-dim">${E(x.role)}</span> <span class="v728-strong">${E(x.name)}</span></div>`).join('')}</div>`;}).join('')}</div>`));
+ const card=(role,nm,cls='')=>`<div class="v732-oc ${cls}"><div class="v732-avatar">${E(String(nm||'?').trim().charAt(0).toUpperCase()||'?')}</div><div class="v732-pn"><div class="v728-label">${E(role)}</div><div class="v728-strong v732-nm">${E(nm||'Not assigned')}</div></div></div>`;
+ const cols=divTeam.length>8?5:divTeam.length>6?4:Math.max(1,Math.min(4,divTeam.length));
+ out.push(slide('Leadership team','The Division G team',
+  `<div class="v732-org"><div class="v732-orow v732-top">${card(role,director,'lg')}</div>
+  ${divTeam.length?`<div class="v732-olab v728-label">Appointed by the Division Director</div><div class="v732-orow v732-appt" style="--n:${cols}">${divTeam.map(x=>card(x.role,x.name)).join('')}</div>`:''}
+  <div class="v732-olab v728-label">Area Directors</div><div class="v732-orow v732-ads" style="--n:${Math.max(1,areas.length)}">${areas.map(a=>card(`Area ${a.code} Director`,a.director||'Area Director')).join('')}</div></div>`));
 
  /* 8. Situation report, short */
  out.push(glance(''));
@@ -146,7 +155,7 @@ function trainingDeck(u){
  out.push(slide('Hello Division G!','One app and website for the Division’s officers and members',
   `<div class="v732-hello"><div class="v732-feats">${FEATURES.map(([t,x])=>`<div class="v732-feat"><div class="v728-strong">${E(t)}</div><div class="v728-dim">${E(x)}</div></div>`).join('')}</div>
   <div class="v732-access"><div class="v728-label">How officers get access</div><div class="v732-step"><span class="v732-sn">1</span><div>Open the sign-in page<div class="v728-strong v732-url">${E(HDG_SITE)}</div></div></div><div class="v732-step"><span class="v732-sn">2</span><div>Create your account</div></div><div class="v732-step"><span class="v732-sn">3</span><div>Access opens once approved and follows your role</div></div><div class="v728-dim">An unofficial District 87 tool.</div></div></div>`));
- out.push(promo(),cover('thanks','Toastmasters · District 87 · Region 9','Thank you',`${director} · ${role}`,'Provided by Hello Division G!'));
+ out.push(promo(),withTagline(cover('thanks','Toastmasters · District 87 · Region 9','Thank you',`${director} · ${role}`,'Provided by Hello Division G!')));
  return out;
 }
 /* The PowerPoint export has no way to draw an SVG, so each map becomes a picture first. */

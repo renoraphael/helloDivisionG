@@ -50,7 +50,12 @@ swap('''      : 'Full-screen Division G situation report based on the live dashb
 ''')
 
 # 2. The deck code (inside the v728 closure, so it can use its slide builders).
-swap('/* ---------- screen ---------- */', (here / 'deckb.js').read_text() + '/* ---------- screen ---------- */')
+from urllib.parse import quote
+mark = quote((here / 'division-g-logo-white.svg').read_text().strip(), safe="/:=,;'()!*~-_.")
+swap('/* ---------- screen ---------- */', (here / 'deckb.js').read_text().replace('__WORDMARK_WHITE__', mark) + '/* ---------- screen ---------- */')
+# the wordmark replaces the square logo on every deck cover, and sits small in each page's footer
+swap('${logo?`<img class="v728-logo" src="${logo}" alt="Division G">`:\'\'}', '<img class="v732-wordmark" data-svg="1" alt="Division G · District 87" src="${WORDMARK}">')
+swap("${d.kind==='page'?`<span>Dashboard updated", "${d.kind==='page'?`<img class=\"v732-corner\" data-svg=\"1\" alt=\"Division G · District 87\" src=\"${WORDMARK}\"><span>Dashboard updated")
 swap("deck=u.role==='area-director'?areaDeck(u):divisionDeck(u)", "deck=u.role==='area-director'?areaDeck(u):window.__hdgDeck==='training'?trainingDeck(u):divisionDeck(u)")
 swap("window.exportCanvaPptx=async function(){", "window.exportCanvaPptx=async function(kind){\n const deckKind=kind||window.__hdgDeck||'situation',prevDeck=window.__hdgDeck,training=deckKind==='training'&&activeDashboardUser().role!=='area-director';")
 swap("pptx.title=isArea?`Area ${u.area} Situation Report`:'Division G Situation Report'", "pptx.title=isArea?`Area ${u.area} Situation Report`:training?'Division G · District Officer Training':'Division G Situation Report'")
