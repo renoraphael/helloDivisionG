@@ -9,7 +9,8 @@
 :is(#hdg-x,.hdg-page) .hdg-stats .card.kpi-card{min-height:0!important;min-width:0;margin:0!important;padding:10px 12px!important;gap:4px!important;cursor:default}
 :is(#hdg-x,.hdg-page) .hdg-stats .kpi-head{margin:0!important}
 :is(#hdg-x,.hdg-page) .hdg-stats .kpi-label{font-size:11.5px!important;line-height:1.25}
-:is(#hdg-x,.hdg-page) .hdg-stats .kpi-metric-row{display:block;margin:0!important}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-metric-row{display:block!important;margin:0!important}
+:is(#hdg-x,.hdg-page) .hdg-stats .kpi-value,:is(#hdg-x,.hdg-page) .hdg-stats .kpi-sub{display:block!important;white-space:nowrap}
 :is(#hdg-x,.hdg-page) .hdg-stats .kpi-value{font-size:21px!important;line-height:1.15!important;font-variant-numeric:tabular-nums}
 :is(#hdg-x,.hdg-page) .hdg-stats .kpi-sub{margin:2px 0 0!important;font-size:11px!important}
 :is(#hdg-x,.hdg-page) .hdg-stats .kpi-mini-progress{height:5px;margin:auto 0 0!important}
