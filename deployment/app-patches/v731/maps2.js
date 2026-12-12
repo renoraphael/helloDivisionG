@@ -30,7 +30,7 @@ function d87Labels(mode){
 }
 function d87DistrictHTML(){
   const mode=d87State.mode;
-  d87State.vb=D87_FULL;
+  d87Fit(D87_FULL,'d87');
   const legend=D87_LEGEND[mode].map(([k,t,s,col])=>`<div class="d87-key"><i style="${col?`background:${col}`:'background:repeating-linear-gradient(45deg,#8B67BE 0 4px,#D0607C 4px 8px)'}"></i><div><strong>${esc(t)}</strong>${s?`<small>${esc(s)}</small>`:''}</div></div>`).join('');
   return `<div class="d87-wrap">
     <div class="d87-tools"><div class="d87-seg" role="group" aria-label="District 87 map type"><button type="button" class="${mode==='country'?'on':''}" onclick="d87SetMode('country')" aria-pressed="${mode==='country'}">Countries</button><button type="button" class="${mode==='division'?'on':''}" onclick="d87SetMode('division')" aria-pressed="${mode==='division'}">Divisions</button></div></div>
@@ -39,7 +39,7 @@ function d87DistrictHTML(){
     <div class="dmap-note">District 87 by ${mode==='country'?'country':'division'}. Sarawak is shown as one area, Divisions D &amp; S, because the line between them has not been surveyed.${mode==='country'?' Timor-Leste includes Oecusse.':' Timor-Leste, including Oecusse, is in Division G.'} Read only: the same map for everyone.</div>
   </div>`;
 }
-function d87SetView(v){d87State.view=v;dmapOpenKey='';renderDivisionMap();}
+function d87SetView(v){d87State.view=v;d87State.z=null;dmapOpenKey='';renderDivisionMap();}
 function d87SetMode(m){d87State.mode=m;renderDivisionMap();}
 function d87Switch(){
   return `<div class="d87-tools top"><div class="d87-seg" role="group" aria-label="Map"><button type="button" class="${d87State.view==='g'?'on':''}" onclick="d87SetView('g')" aria-pressed="${d87State.view==='g'}">Division G</button><button type="button" class="${d87State.view==='d87'?'on':''}" onclick="d87SetView('d87')" aria-pressed="${d87State.view==='d87'}">District 87</button></div></div>`;
@@ -47,11 +47,11 @@ function d87Switch(){
 function renderDivisionMapFull(){
   const host=$('communityDivisionMap');if(!host)return;
   const u=activeDashboardUser(),isAD=u.role==='area-director';
-  if(d87State.view==='d87'){host.innerHTML=d87Switch()+d87DistrictHTML();return;}
+  if(d87State.view==='d87'){host.innerHTML=d87Switch()+d87DistrictHTML();d87Wire(host.querySelector('.d87-stage'));return;}
   const counts=isAD?communityMapRegionCounts(u):{};
   const regions=COMMUNITY_MAP_REGIONS.filter(r=>counts[r]);
   const selected=isAD&&regions.length?communityMapSelectedIsland(u):'';
-  d87State.vb=selected?d87IslandView(selected):D87_G;
+  d87Fit(selected?d87IslandView(selected):D87_G,'g:'+selected);
   d87State.fine=selected==='Bali';
   const V=d87State.vb;
   const clubs=calendarScopedClubsForRole().filter(c=>!publicClubProfile(c).inactive);
@@ -78,8 +78,8 @@ function renderDivisionMapFull(){
   const pins=shown.map(g=>{
     const flip=g.x>58?' flip':'',up=g.y>60?' up':'';
     const n=g.clubs.length;
-    return `<button type="button" class="dmap-pin dir-${g.dir||'r'}" data-dkey="${esc(g.key)}" style="left:${g.x.toFixed(2)}%;top:${g.y.toFixed(2)}%" onclick="dmapTogglePin('${esc(g.key)}',event)" onmouseenter="dmapHover('${esc(g.key)}',true)" onmouseleave="dmapHover('${esc(g.key)}',false)" aria-label="${esc(g.label)}, ${n} club${n===1?'':'s'}"><i></i><span class="dmap-tag"><b>${esc(g.label)}</b><em>${n}</em></span></button>`+
-      `<div class="dmap-pop${flip}${up}" data-dkey="${esc(g.key)}" style="left:${g.x.toFixed(2)}%;top:${g.y.toFixed(2)}%"><div class="dmap-pop-head"><strong>${esc(g.label)}</strong><span>${n} club${n===1?'':'s'}</span></div>${g.clubs.map(clubBtn).join('')}</div>`;
+    return `<button type="button" class="dmap-pin dir-${g.dir||'r'}" data-fx="${d87Frame(g.lat,g.lon).x.toFixed(2)}" data-fy="${d87Frame(g.lat,g.lon).y.toFixed(2)}" data-dkey="${esc(g.key)}" style="left:${g.x.toFixed(2)}%;top:${g.y.toFixed(2)}%" onclick="dmapTogglePin('${esc(g.key)}',event)" onmouseenter="dmapHover('${esc(g.key)}',true)" onmouseleave="dmapHover('${esc(g.key)}',false)" aria-label="${esc(g.label)}, ${n} club${n===1?'':'s'}"><i></i><span class="dmap-tag"><b>${esc(g.label)}</b><em>${n}</em></span></button>`+
+      `<div class="dmap-pop${flip}${up}" data-fx="${d87Frame(g.lat,g.lon).x.toFixed(2)}" data-fy="${d87Frame(g.lat,g.lon).y.toFixed(2)}" data-dkey="${esc(g.key)}" style="left:${g.x.toFixed(2)}%;top:${g.y.toFixed(2)}%"><div class="dmap-pop-head"><strong>${esc(g.label)}</strong><span>${n} club${n===1?'':'s'}</span></div>${g.clubs.map(clubBtn).join('')}</div>`;
   }).join('');
   const online=groups.get('online')?.clubs||[];
   const other=groups.get('other')?.clubs||[];
@@ -91,7 +91,7 @@ function renderDivisionMapFull(){
   const approx=mapped.filter(g=>!g.exact).length;
   const toolbar=selected?`<div class="ad-map-island-toolbar"><div class="ad-map-island-title"><span>MAP FOCUS</span><strong>${esc(selected)}</strong></div><div class="ad-map-island-options">${regions.map(r=>`<button type="button" class="${r===selected?'active':''}" onclick="setCommunityMapIsland('${esc(r)}')" aria-pressed="${r===selected}">${esc(r)} <b>${counts[r]}</b></button>`).join('')}</div></div>`:'';
   host.innerHTML=`${d87Switch()}${toolbar}<div class="dmap-shell">
-    <div class="dmap-stage" style="aspect-ratio:${V.w.toFixed(1)}/${V.h.toFixed(1)}">
+    <div class="dmap-stage" style="aspect-ratio:${d87State.fit.w.toFixed(1)}/${d87State.fit.h.toFixed(1)}">
       ${d87Svg(V,'g')}
       <div class="dmap-cap"><span>${selected?esc(selected)+' · island view':'Division G footprint'}</span></div>
       ${pins}
@@ -102,6 +102,7 @@ function renderDivisionMapFull(){
       <div class="dmap-note">Pins sit at each city’s real latitude and longitude on the District 87 map, so distances between clubs are true to scale. Pins show the city, not the exact venue${approx?`; ${approx} location${approx===1?'':'s'} only list${approx===1?'s':''} a region, so ${approx===1?'it is':'they are'} shown near the region centre`:''}. Click a pin or a club to open it.</div>
     </aside>
   </div>`;
+  d87Wire(host.querySelector('.dmap-stage'));
   dmapSync();
 }
 function renderDivisionMap(){

@@ -61,6 +61,6 @@ function dmapPlace(c){
   if(hit)return {...hit,...dmapXY(hit.lat,hit.lon),exact:true};
   if(base.region==='Other')return base;
   const fb=DMAP_REGION_FALLBACK[base.region];
-  if(fb)return {key:base.key,label:base.label,region:base.region,dir:'r',...dmapXY(fb.lat,fb.lon),exact:false};
+  if(fb)return {key:base.key,label:base.label,region:base.region,dir:'r',lat:fb.lat,lon:fb.lon,...dmapXY(fb.lat,fb.lon),exact:false};
   return {key:'other',label:'Other / Unmapped',region:'Other'};
 }

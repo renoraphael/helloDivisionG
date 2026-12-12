@@ -31,3 +31,22 @@ html.theme-maroon .d87-stage{background:linear-gradient(180deg,rgba(255,255,255,
 }
 .dmap-cap{left:auto;top:auto;right:12px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.38)}
 .dmap-cap span{font-size:11px;color:#fff}
+
+/* zoom and pan */
+.dmap-stage,.d87-stage{cursor:grab;touch-action:pan-x pan-y;outline:none}
+.dmap-stage.d87-zoomed,.d87-stage.d87-zoomed{touch-action:none}
+.dmap-stage:focus-visible,.d87-stage:focus-visible{box-shadow:0 0 0 3px rgba(242,223,116,.7)}
+.d87-dragging{cursor:grabbing!important}
+.d87-dragging *{pointer-events:none}
+.d87-off{display:none!important}
+.dmap-pin,.dmap-pop{cursor:pointer}
+.d87-zoom{position:absolute;right:10px;top:10px;z-index:9;display:flex;flex-direction:column;gap:6px}
+.d87-zoom button{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(8,28,58,.72);color:#fff;font:inherit;font-size:19px;line-height:1;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.d87-zoom button:hover:not(:disabled){background:rgba(8,28,58,.92)}
+.d87-zoom button:disabled{opacity:.4;cursor:default}
+html.theme-maroon .d87-zoom button{background:rgba(70,16,28,.78)}
+@media print{.d87-zoom{display:none}}
+@container (max-width:560px){
+ .d87-zoom{flex-direction:row;right:6px;top:6px;gap:4px}
+ .d87-zoom button{width:28px;height:28px;font-size:16px}
+}

@@ -32,7 +32,7 @@ def cut(start, end, new):
 cut('function renderDivisionMapLegacy(){', '/* v633 — Division map: pins', '')
 cut('const DMAP_VIEW=', 'let dmapOpenKey', (here / 'maps.js').read_text() + '\n')
 cut('function renderDivisionMapFull(){', 'const COMMUNITY_MAP_REGIONS', '\n')
-cut('const BALI_AREA_MAP_URI=', 'function shiftCommunityCalendar', (here / 'maps2.js').read_text() + '\n')
+cut('const BALI_AREA_MAP_URI=', 'function shiftCommunityCalendar', (here / 'maps2.js').read_text() + (here / 'maps3.js').read_text() + '\n')
 cut('.dmap-land,.dmap-hl{position:absolute', '.dmap-cap{position:absolute', '')
 cut('<style>\n/* v197 — map context polish', '<style>\n/* v198', '')
 for gone in ('communityFocusedMapPoint', 'communityFocusedBaliPlace', 'renderAreaDirectorIslandMap', 'renderDivisionMapLegacy', 'BALI_AREA_MAP_URI', 'dmap-land'):
