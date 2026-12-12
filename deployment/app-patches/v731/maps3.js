@@ -12,6 +12,22 @@ function d87Clamp(w,x,y){
   x=Math.max(0,Math.min(D87_FULL.w-w,x));y=Math.max(0,Math.min(D87_FULL.h-h,y));
   return {x,y,w,h};
 }
+/* A pop-up never leaves the stage: pick the side with room, then nudge it in, keeping an 8px inset. */
+function d87FitPops(stage){
+  const sr=stage.getBoundingClientRect(),m=8;
+  stage.querySelectorAll('.dmap-pop.open').forEach(p=>{
+    p.style.translate='';p.style.maxHeight=Math.max(80,sr.height-2*m)+'px';p.style.overflowY='auto';
+    const x=sr.left+parseFloat(p.style.left)/100*sr.width,w=p.offsetWidth;
+    if(!p.classList.contains('up')){
+      const roomR=sr.right-m-(x+16),roomL=x-16-(sr.left+m);
+      p.classList.toggle('flip',roomR>=w?false:roomL>=w?true:roomL>roomR);
+    }
+    const r=p.getBoundingClientRect();let dx=0,dy=0;
+    if(r.left<sr.left+m)dx=sr.left+m-r.left;else if(r.right>sr.right-m)dx=sr.right-m-r.right;
+    if(r.top<sr.top+m)dy=sr.top+m-r.top;else if(r.bottom>sr.bottom-m)dy=sr.bottom-m-r.bottom;
+    if(dx||dy)p.style.translate=`${dx}px ${dy}px`;
+  });
+}
 function d87Apply(stage){
   const st=d87State,v=st.vb,fit=st.fit;
   const svg=stage.querySelector('.d87-svg');
@@ -25,6 +41,7 @@ function d87Apply(stage){
   const zoomed=Math.abs(v.w-fit.w)>.5||Math.abs(v.x-fit.x)>.5||Math.abs(v.y-fit.y)>.5;
   stage.classList.toggle('d87-zoomed',zoomed);
   const set=(sel,off)=>{const b=stage.querySelector(sel);if(b)b.disabled=off;};
+  d87FitPops(stage);
   set('[data-z=in]',v.w<=fit.w/D87_MAXZOOM+.5);set('[data-z=out]',v.w>=fit.w-.5);set('[data-z=fit]',!zoomed);
 }
 function d87Set(stage,r){
@@ -49,6 +66,9 @@ function d87Wire(stage){
   stage.setAttribute('aria-label','Map. Plus and minus zoom, arrow keys move, 0 fits the map.');
   stage.insertAdjacentHTML('beforeend','<div class="d87-zoom no-print"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit the whole map">⤢</button></div>');
   d87Apply(stage);
+  const watch=new MutationObserver(()=>{d87FitPops(stage);watch.takeRecords();});
+  watch.observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',()=>{if(stage.isConnected)d87FitPops(stage);});
   const frac=(cx,cy)=>{const r=stage.getBoundingClientRect();return [(cx-r.left)/r.width,(cy-r.top)/r.height];};
   stage.querySelector('.d87-zoom').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
