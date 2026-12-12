@@ -8,7 +8,7 @@ function d87Svg(vb,kind,labels){
   let fills;
   if(kind==='country')fills=['ID','MY','BN','TL'].map(k=>d87Path(k,D87_COL[k],g.cty[k])).join('');
   else if(kind==='division')fills=['M','J','K','G'].map(k=>d87Path(k,D87_COL[k],g.div[k])).join('')+d87Path('DS','url(#d87-ds)',g.div.D+g.div.S);
-  else fills=['ID','MY','BN','TL'].map(k=>d87Path(k,'#8C98A8',g.cty[k],' class="d87-other"')).join('')+d87Path('G',D87_COL.G,g.div.G)+d87Path('DS','url(#d87-ds)',g.div.D+g.div.S,' class="d87-other"');
+  else fills=['ID','MY','BN','TL'].map(k=>d87Path(k,'#8C98A8',g.cty[k],' class="d87-other"')).join('')+d87Path('G',D87_COL.G,g.div.G)+d87Path('DS','#8C98A8',g.div.D+g.div.S,' class="d87-other"');
   return `<svg class="d87-svg" xmlns="http://www.w3.org/2000/svg" viewBox="${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${kind==='g'?'Division G map':kind==='country'?'District 87 by country':'District 87 by division'}"><defs><pattern id="d87-ds" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#8B67BE"/><rect width="7" height="14" fill="#D0607C"/></pattern></defs>${fills}${prov}${coast}${labels||''}</svg>`;
 }
 /* Labels with a leader line, for wide screens; narrow screens use the legend below the map. */
@@ -69,7 +69,6 @@ function renderDivisionMapFull(){
   const mapped=all.filter(placed).sort((a,b)=>regionOrder.indexOf(a.region)-regionOrder.indexOf(b.region)||a.label.localeCompare(b.label));
   const off=all.filter(g=>!placed(g));
   const shown=selected?mapped.filter(g=>g.region===selected):mapped;
-  const regionLabels=[['Kalimantan',0.5,114.0,''],['Sulawesi',-2.0,120.6,''],['East Java',-9.6,112.8,' sea'],['Bali',-9.4,115.3,' sea']].filter(r=>regionCount.get(r[0])&&(!selected||r[0]===selected)).map(r=>{const p=dmapXY(r[1],r[2]);return `<span class="dmap-region${r[3]}" style="left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%">${esc(r[0])}</span>`;}).join('');
   const clubBtn=c=>{
     const p=divisionMapProfile(c),place=divisionMapLocationLabel(c);
     const sched=String(p.meetingSchedule||'').trim();
@@ -94,8 +93,8 @@ function renderDivisionMapFull(){
   host.innerHTML=`${d87Switch()}${toolbar}<div class="dmap-shell">
     <div class="dmap-stage" style="aspect-ratio:${V.w.toFixed(1)}/${V.h.toFixed(1)}">
       ${d87Svg(V,'g')}
-      <div class="dmap-cap"><span>${selected?esc(selected):'Division G footprint'}</span><strong>${selected?'Area Director island view':'East Java · Bali · Kalimantan · Sulawesi'}</strong></div>
-      ${regionLabels}${pins}
+      <div class="dmap-cap"><span>${selected?esc(selected)+' · island view':'Division G footprint'}</span></div>
+      ${pins}
     </div>
     <aside class="dmap-side">
       <div class="dmap-card"><span class="dmap-eyebrow">Active footprint</span><strong class="dmap-big">${clubs.length} clubs</strong>${regionRows}</div>

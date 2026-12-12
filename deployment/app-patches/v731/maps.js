@@ -31,7 +31,7 @@ const DMAP_CITIES=[
   {key:'palu',label:'Palu',region:'Sulawesi',lat:-0.90,lon:119.87,dir:'l',re:/\bpalu\b/},
   {key:'kendari',label:'Kendari',region:'Sulawesi',lat:-3.97,lon:122.51,dir:'r',re:/kendari/},
   {key:'surabaya',label:'Surabaya',region:'East Java',lat:-7.28,lon:112.75,dir:'t',re:/surabaya|sidoarjo|gresik|madura|bangkalan/},
-  {key:'malang',label:'Malang',region:'East Java',lat:-7.98,lon:112.63,dir:'b',re:/malang|batu\b/},
+  {key:'malang',label:'Malang',region:'East Java',lat:-7.98,lon:112.63,dir:'l',re:/malang|batu\b/},
   {key:'kediri',label:'Kediri',region:'East Java',lat:-7.82,lon:112.01,dir:'l',re:/kediri|blitar|tulungagung/},
   {key:'jember',label:'Jember',region:'East Java',lat:-8.17,lon:113.70,dir:'b',re:/jember|banyuwangi|lumajang|probolinggo/},
   {key:'madiun',label:'Madiun',region:'East Java',lat:-7.63,lon:111.52,dir:'t',re:/madiun|ngawi|ponorogo|pacitan/},

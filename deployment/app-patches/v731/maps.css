@@ -26,5 +26,8 @@ html.theme-maroon .d87-stage{background:linear-gradient(180deg,rgba(255,255,255,
  .dmap-cap{display:none}
  .dmap-tag b{display:none}
  .dmap-tag{padding:2px 6px}
+ .dmap-pin[data-dkey=malang] .dmap-tag{right:auto;left:-26px;top:12px}
  .dmap-region{font-size:9px;letter-spacing:.12em}
 }
+.dmap-cap{left:auto;top:auto;right:12px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.38)}
+.dmap-cap span{font-size:11px;color:#fff}
