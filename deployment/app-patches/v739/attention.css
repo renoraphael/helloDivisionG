@@ -1,0 +1,31 @@
+/* v739: attention cards. The count leads (same scale as slide 6), the title is smaller, the clubs are whole-name chips. */
+.v739-att{display:grid !important;grid-template-columns:max-content minmax(0,1fr);column-gap:20px;align-items:center;padding:14px 22px !important}
+#slides#slides#slides .v728-canvas .v739-n{font-size:46px !important;font-weight:800;line-height:1 !important;min-width:44px;text-align:center}
+.v739-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+#slides#slides#slides .v728-canvas .v732-att .v739-t{font-size:22px !important;font-weight:800;line-height:1.15 !important}
+.v739-chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+#slides#slides#slides .v728-canvas .v739-chip{display:inline-block;white-space:nowrap;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px !important;font-weight:600;line-height:1.35 !important;color:#fff}
+#slides#slides#slides .v728-canvas .v739-chip.v739-more{background:transparent;border:1px solid var(--v728-line);color:var(--v728-dim)}
+#slides#slides#slides .v728-canvas .v732-att .v739-none{font-size:14px !important}
+/* Situation report, Needs attention: the count leads there too */
+.v728-kind-t.v739-kt{display:flex;align-items:center;gap:14px}
+#slides#slides#slides .v728-canvas .v728-kind-t.v739-kt .v739-kn{font-size:46px !important;line-height:1 !important;font-weight:800}
+#slides#slides#slides .v728-canvas .v728-kind-t.v739-kt .v739-kl{font-size:20px !important;font-weight:800}
+
+/* Timor-Leste: next target (dashed ring, not an active club) */
+.v739-next .v739-ring{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:3px dashed #F08A24;background:rgba(11,42,82,.45)}
+.v739-next .v732-pl{border:1px dashed #F08A24}
+#slides#slides#slides .v728-canvas .v739-next .v732-pl{color:#FFB872}
+.v739-island-next{border:2px dashed #F08A24 !important;background:transparent !important}
+#slides#slides#slides .v728-canvas .v739-island-next .v728-strong{color:#FFB872}
+.dmap-next{position:absolute;z-index:4;width:0;height:0;pointer-events:none}
+.dmap-next i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:3px dashed #F08A24;background:rgba(11,42,82,.45)}
+.dmap-next span{position:absolute;right:15px;top:0;transform:translateY(-50%);white-space:nowrap;padding:2px 9px;border-radius:99px;background:rgba(8,28,58,.88);border:1px dashed #F08A24;color:#FFB872;font-size:12px;font-weight:800}
+.dmap-row-next{border-top:1px dashed #F08A24 !important;color:#FFB872 !important}
+
+/* Slide 2: country flags in a row under the corner logo, right edges aligned */
+.v739-flags{position:absolute;right:56px;top:58px;display:flex;gap:7px;align-items:center;justify-content:flex-end;z-index:2}
+.v739-flag{height:36px;width:auto;display:block}
+/* Slide 5: Timor-Leste country label */
+.v739-tl-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+#slides#slides#slides .v728-canvas .v739-tl-label{font-size:12.5px !important;font-weight:800;color:#FFB872;text-shadow:0 0 3px #0b2a52,0 0 6px #0b2a52}

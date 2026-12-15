@@ -2,6 +2,18 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v739 Attention cards, country flags, Timor-Leste next, live in Singapore (15 December 2026) - branch release/v739
+- Attention cards (training slide 9 and the Situation report's Needs attention): the count leads in the card's accent colour, and clubs are whole-name chips (up to 4, then "+N more").
+- Slide 2: the four country flags (Brunei, Indonesia, Malaysia, Timor-Leste) sit in a row under the corner logo. They come from the owner's image, are embedded only via make_v739.py --flags DIR, and no image data is in the repo.
+- Slide 5 and the Community Division G map: Timor-Leste filled orange (#F08A24) with a label; Dili shown as a dashed "Next" pin, with a "Timor-Leste · Next: Dili" row. Counts are unchanged (15 active clubs).
+- The build must include --photos and --flags to keep the team photos and flags; v739 was built from the v738 outputs, which already contain the photos.
+Sonnet: claude/v739-attention 703d2ac, f46c314, d4613fa.
+  - HelloDivisionG_v739.html `faecb99f0a7e70d0be4028e3cfea429eac8af3aac9d5cd2f5cddfc19052f9b2c` (also ~/Downloads)
+  - v739-community.html `66778cd146cb1b13882b346c754da717cf33dea7e31c14c24e2b1cbc0e1e5053` / .gz `3c1d215828af00a434c5cfd185a5ad07dececd3bcc7cff0ab87938216653f27a`
+  - v739-member.html `cb6c305d6a70bba391e1b6f17e0fdea56819c777a0358bc80deccb089067d9dc` / .gz `5303686c67247a515af12c89f8338117c6ff86a9ea102cd39c6e0585e1262e66`
+- Opus checked slides 2, 5 and 9 at 1280x720. Not checked: PPTX, a signed-in Area Director.
+- Released with owner approval ("Release v739", 15 December 2026): nothing newer than v738; files verified by SHA-256; storage-policy-v739.sql applied after a rolled-back dry run; real-account check passed; ACL diff only the four v739 policies. Sign-in page opens v739.
+
 ## v738 Team photos, Dismiss fix, logo on every slide, Export moved, live in Singapore (15 December 2026) - branch release/v738
 Includes v737 (never released on its own):
 - v737: Dismissing a cabinet member now sticks. The v226 and v339 seed lists re-added them on every load; removals are now recorded in db.database.leadershipDismissed, and re-appointing clears the record. Team photos: db.database.leaderPhotos, uploads re-encoded as PNG with alpha (256px max). The Division Director can set anyone's photo; an Area Director only their own and their area team's.
