@@ -1,0 +1,13 @@
+/* v739: attention cards. The count leads (same scale as slide 6), the title is smaller, the clubs are whole-name chips. */
+.v739-att{display:grid !important;grid-template-columns:max-content minmax(0,1fr);column-gap:20px;align-items:center;padding:14px 22px !important}
+#slides#slides#slides .v728-canvas .v739-n{font-size:46px !important;font-weight:800;line-height:1 !important;min-width:44px;text-align:center}
+.v739-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+#slides#slides#slides .v728-canvas .v732-att .v739-t{font-size:22px !important;font-weight:800;line-height:1.15 !important}
+.v739-chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+#slides#slides#slides .v728-canvas .v739-chip{display:inline-block;white-space:nowrap;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px !important;font-weight:600;line-height:1.35 !important;color:#fff}
+#slides#slides#slides .v728-canvas .v739-chip.v739-more{background:transparent;border:1px solid var(--v728-line);color:var(--v728-dim)}
+#slides#slides#slides .v728-canvas .v732-att .v739-none{font-size:14px !important}
+/* Situation report, Needs attention: the count leads there too */
+.v728-kind-t.v739-kt{display:flex;align-items:center;gap:14px}
+#slides#slides#slides .v728-canvas .v728-kind-t.v739-kt .v739-kn{font-size:46px !important;line-height:1 !important;font-weight:800}
+#slides#slides#slides .v728-canvas .v728-kind-t.v739-kt .v739-kl{font-size:20px !important;font-weight:800}
