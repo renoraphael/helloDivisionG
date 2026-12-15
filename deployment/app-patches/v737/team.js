@@ -35,7 +35,21 @@
  };
 
  /* ---- photos ---- */
- window.hdgLeaderPhoto=function(name){const p=photos()[keyOf(name)];return p&&p.dataUrl?p:null;};
+ /* Starting photos (preloaded when the build is made with a photo folder) are defaults, like the cabinet seeds:
+    an uploaded photo overrides one, "Remove photo" on one is remembered, and a dismissed person's default is not shown. */
+ const defaults=()=>window.__hdgDefaultPhotos||{};
+ const removed=()=>{const d=db_();if(!Array.isArray(d.leaderPhotosRemoved))d.leaderPhotosRemoved=[];return d.leaderPhotosRemoved;};
+ const defaultFor=n=>{const d=defaults();return d[normalized(n)]||d[keyOf(n)]||null;};
+ window.hdgLeaderPhoto=function(name){
+  const k=keyOf(name),up=photos()[k];
+  if(up&&up.dataUrl)return up;
+  const def=defaultFor(name);if(!def)return null;
+  const raw=normalized(name);
+  if(removed().some(r=>r.nameKey===k||r.nameKey===raw))return null;
+  const gone=dismissed().some(d=>d.nameKey===k||d.nameKey===raw);
+  if(gone&&!(db_().leadershipTeams||[]).some(r=>normalized(r.name)===raw))return null;
+  return {dataUrl:def,alpha:false,isDefault:true};
+ };
  function canEditPhoto(scopeType,scope){
   const u=activeDashboardUser();
   if(u.role===ROLE_DIV)return scopeType==='division'||scopeType==='area';
@@ -58,6 +72,12 @@
   const canEditDirector=scopeType==='area'&&u.role===ROLE_DIV;
   const actions=scopeType==='area'?`<div class="leadership-director-actions"><span class="leadership-elected-note">Elected position · cannot dismiss</span>${canEditDirector?`<button class="btn ghost" type="button" onclick="updateAreaDirectorRecord('${esc(scope)}')">Update record</button>`:''}</div>`:'';
   return `<div class="leadership-director-card"><div class="leadership-director-main">${avatarHTML(name||'?','community-council-avatar',scopeType,scope)}<div><span>${esc(title)}</span><strong>${esc(name||'Not assigned')}</strong><small>${esc(sub||'')}</small></div>${actions}</div>${leadershipTeamCards(team,{editable:false})}</div>`;
+ };
+
+ window.leadershipFormerDivisionHTML=function(){
+  const rows=ensureLeadershipTeams().filter(x=>x.scopeType==='past-division'&&x.scope==='N');
+  if(!rows.length)return '';
+  return `<div class="leadership-former-wrap"><div class="leadership-former-label"><div><span>LEADERSHIP CONTINUITY</span><strong>Previous division leadership</strong></div><small>Shown separately from the active Division G cabinet</small></div>${rows.map(x=>`<div class="leadership-former-person"><span class="community-council-avatar${hdgLeaderPhoto(x.name)?' has-photo':''}">${avatarInner(x.name)}</span><div><span>${esc(x.role)}</span><strong>${esc(x.name)}</strong></div></div>`).join('')}</div>`;
  };
 
  /* ---- the upload dialog ---- */
@@ -135,12 +155,14 @@
   if(!pending||!canEditPhoto(target.st,target.sc))return;
   const u=activeDashboardUser();
   photos()[keyOf(target.name)]={dataUrl:pending.dataUrl,alpha:pending.alpha,w:pending.w,h:pending.h,bytes:pending.bytes,updatedAt:new Date().toISOString(),by:u.id};
+  db.database.leaderPhotosRemoved=removed().filter(r=>r.nameKey!==keyOf(target.name)&&r.nameKey!==normalized(target.name));
   saveData();try{renderCommunityCouncil();}catch(_){}
   close();
  }
  function remove(){
   if(!canEditPhoto(target.st,target.sc))return;
   delete photos()[keyOf(target.name)];
+  if(defaultFor(target.name)&&!removed().some(r=>r.nameKey===keyOf(target.name)))removed().push({nameKey:keyOf(target.name),at:new Date().toISOString(),by:activeDashboardUser().id});
   saveData();try{renderCommunityCouncil();}catch(_){}
   close();
  }
