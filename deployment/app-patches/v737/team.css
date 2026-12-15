@@ -1,0 +1,21 @@
+/* v737: team photos */
+.community-council-avatar.has-photo,.v732-avatar.has-photo{padding:0;overflow:hidden}
+.hdg-ph,.v737-ph{display:block;width:100%;height:100%}
+.hdg-ph.alpha,.v737-ph.alpha{object-fit:contain}
+.hdg-ph.solid,.v737-ph.solid{object-fit:cover}
+.hdg-av-wrap{position:relative;display:inline-flex;flex:none}
+.community-council-avatar.hdg-av-sm{width:40px!important;height:40px!important;min-width:40px!important;border-radius:12px!important;font-size:14px!important}
+.community-council-avatar.hdg-av-lg{width:96px!important;height:96px!important;min-width:96px!important;border-radius:26px!important;font-size:36px!important}
+.leadership-team-person .hdg-tp-text{flex:1;min-width:0}
+.hdg-cam{position:absolute;right:-7px;bottom:-7px;width:20px!important;height:20px!important;padding:0!important;border-radius:50%;border:1px solid #8fc1ff!important;background:#0b2a52!important;color:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.5)!important;min-width:0!important;min-height:0!important;opacity:1!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:0}
+.hdg-cam:hover,.hdg-cam:focus-visible{background:#1d4f94;color:#fff;outline:2px solid #8fc1ff;outline-offset:1px}
+.hdg-photo-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(3,12,28,.66);padding:16px}
+.hdg-photo-dlg[hidden]{display:none}
+.hdg-photo-card{width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;padding:20px;background:#0f2a52;border:1px solid rgba(166,204,244,.25);color:#fff;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hdg-photo-card h3{margin:0;font-size:17px}
+.hdg-photo-prev{display:flex;justify-content:center}
+.hdg-photo-note{margin:0;font-size:12px;color:#b9cde8;line-height:1.45}
+.hdg-photo-msg{min-height:18px;font-size:12px;color:#9fe0c0}
+.hdg-photo-msg.bad{color:#ff9aa5}
+.hdg-photo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hdg-photo-card input[type=file]{font-size:12px;color:#dbe8fb}
