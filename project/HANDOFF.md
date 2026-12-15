@@ -2,6 +2,20 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v741 Countries slide, readable map labels, two-line cover, live in Singapore (15 December 2026) - branch release/v741
+Includes v740 (never released on its own):
+- v740: training deck cover title is two nowrap lines ("Division G" / "District Officer Training").
+- v741: new training slide 2, "District 87 spans four countries" (the Countries map with callouts and legend), before the divisions slide; the deck is now 13 slides.
+- The legend is alphabetical (Brunei Darussalam, Indonesia, Malaysia, Timor-Leste) with 42px flags and colour dots; the flags appear only on this slide; the app's Countries legend is alphabetical too.
+- Map callouts on the countries slide and the app's Countries and Divisions maps are colour-filled pills with white or navy text, contrast ≥4.5:1 (Division G's pill darkened to #2B74D8).
+- The build needs --flags (and starts from outputs that already contain the photos).
+Sonnet: claude/v740-cover-title 2504214, claude/v741-countries-slide 3153811, 91556b8, 29cf470.
+  - HelloDivisionG_v741.html `dfb28c560d052c97adfdd318964b47143950236f881fafdcfb33f6151e72fe22` (also ~/Downloads)
+  - v741-community.html `26a769db51e359c9aef102f3f7bfa168ac8ab14747c41df2f05968bf3b874aec` / .gz `8f7713409cf8eb640cb0515b641a29755b89fb5cf5a59ec5f8297647eed0e7da`
+  - v741-member.html `1aaf70eaf124169c999d7d00f65aa8dacddb17b0d162d94160700b65c851bb46` / .gz `2543d0052fbe55065cca8ba8f30db9ebac7e11b6b6bfc93413783b1e1fc5c570`
+- Opus checked the cover and slides 2 and 3 at 1280x720. Not checked: PPTX, a signed-in Area Director.
+- Released with owner approval ("Release v741", 15 December 2026): nothing newer than v739; files verified by SHA-256; storage-policy-v741.sql applied after a rolled-back dry run; real-account check passed; ACL diff only the four v741 policies. Sign-in page opens v741.
+
 ## v739 Attention cards, country flags, Timor-Leste next, live in Singapore (15 December 2026) - branch release/v739
 - Attention cards (training slide 9 and the Situation report's Needs attention): the count leads in the card's accent colour, and clubs are whole-name chips (up to 4, then "+N more").
 - Slide 2: the four country flags (Brunei, Indonesia, Malaysia, Timor-Leste) sit in a row under the corner logo. They come from the owner's image, are embedded only via make_v739.py --flags DIR, and no image data is in the repo.
