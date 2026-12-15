@@ -2,6 +2,14 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v736 Training deck tidied and Timor-Leste orange, live in Singapore (15 December 2026) - branch release/v736
+Owner asked Sonnet for: Timor-Leste orange on the country map; fewer words and less empty space on the District Officer Training deck; the "Hello Division G!" and app promo pages merged (deck now 12 slides). Opus then asked for margin fixes after the owner's "check the margins on page 6": slide 6 number column fits its content ("km" small) with natural row height; slide 7 team centred with the five appointees in one row; slide 9 attention cards sized to content; slide 11 Division G footer restored and the sample-data note moved off the controls. Situation report unchanged. Built on the released v735. Sonnet: claude/v736-deck-tidy 410853e, d842277.
+  - HelloDivisionG_v736.html `6e97b87abcc8b7c51ce86475aa6d2ed3cabc454a1deb159bdd0911d78776a9d3` (also ~/Downloads)
+  - v736-community.html `b393ef033e8662b9b4dca4bc9883fb5a9f5fd8715b5a9c79d577de0a4139adad` / .gz `7943455d12ccfe6f53c1839191a2514cb5fbf30a75c07d3c8af18fd8ac81fe6e`
+  - v736-member.html `39aaf225216b364b11f4534588b8e12e4a92ef63cccae1a97cbb62fd508c10c3` / .gz `66154b3e868d880bdb03928743dcaaf3c369c11c605eda43c2b3ef1ea2366ec3`
+- Opus checked slides 6, 7, 9 and 11 at 1280x720, and the Community page at 390 (no overflow; Timor-Leste #F08A24). Not checked: PPTX export of the changed slides.
+- Released with owner approval ("release it when ready", 15 December 2026): nothing newer than v735; files verified by SHA-256; storage-policy-v736.sql applied after a rolled-back dry run; real-account check passed; ACL diff only the four v736 policies. Sign-in page opens v736.
+
 ## v735 Map colours re-chosen, live in Singapore (15 December 2026) - branch release/v735
 Owner asked Sonnet directly for new map colours. Divisions: G in Division G blue (#2F80ED), D a lighter blue (#8DBBEA), M teal (G's old colour, swapped), K red, S yellow, J orange unchanged. Countries: Indonesia red (flag), Malaysia blue (Jalur Gemilang), Brunei yellow; Timor-Leste keeps teal until the owner picks a colour. The G highlight in the Division G view, deck slides 3 and 5 and legends follow the same setting, so G is now blue there too. Only the colour table changed. Sonnet: 9f24b8f on claude/v734-present-button.
   - HelloDivisionG_v735.html `7b5708ee812ebbee5a680cf0bfd0c09a3908b90c29a8d8d4839192d11df2311a` (also ~/Downloads)
