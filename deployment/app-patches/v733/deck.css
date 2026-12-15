@@ -1,0 +1,5 @@
+.v732-legend{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.v732-legend .v732-key{gap:8px;padding:8px 9px;align-items:flex-start}
+.v732-legend .v732-key i{width:16px;height:16px;border-radius:5px;margin-top:2px}
+#slides#slides#slides .v728-canvas .v732-legend .v728-strong{font-size:14px !important}
+#slides#slides#slides .v728-canvas .v732-legend .v728-dim{font-size:11.5px !important;line-height:1.25 !important}
