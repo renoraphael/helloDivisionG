@@ -80,8 +80,8 @@ function trainingDeck(u){
  /* 2. District 87 */
  const key=[['M','Division M','All Sumatra'],['J','Division J','Jakarta · Banten · West Java'],['G','Division G','Rest of Indonesia · Timor-Leste'],['DS','Divisions D & S','Sarawak, one area'],['K','Division K','Sabah · Labuan · Brunei']];
  const swatch=k=>k==='DS'?'background:repeating-linear-gradient(45deg,#8B67BE 0 5px,#D0607C 5px 10px)':`background:${D87_COL[k]}`;
- out.push(slide('District 87','District 87 has five divisions: M, J, G, D & S and K',
-  `<div class="v732-center">${mapImg('division',D87_FULL,1000,'District 87 by division')}</div><div class="v732-legend">${key.map(([k,t,s])=>`<div class="v732-key"><i style="${swatch(k)}"></i><div><div class="v728-strong">${E(t)}</div><div class="v728-dim">${E(s)}</div></div></div>`).join('')}</div>`));
+ out.push(slide('District 87','District 87 has six divisions: M, J, G, D, S and K',
+  `<div class="v732-center">${mapImg('division',D87_FULL,1000,'District 87 by division')}</div><div class="v732-legend">${key.map(([k,t,s])=>`<div class="v732-key"><i style="${swatch(k)}"></i><div><div class="v728-strong">${E(t)}</div><div class="v728-dim">${E(s)}</div></div></div>`).join('')}</div><div class="v732-fine v732-note">D and S share Sarawak; the line between them isn’t drawn yet.</div>`));
 
  /* 3. This is Division G */
  const pctShare=sh?Math.round(sh.share*1000)/10:0;
@@ -106,7 +106,7 @@ function trainingDeck(u){
  const pins=places.pinned.map(g=>{const p=framePct(g.lat,g.lon,G);return `<div class="v732-pt" style="left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%"><i class="v732-dot"></i><span class="v732-pl d-${g.dir||'r'}">${E(g.label)} ${g.clubs.length}</span></div>`;}).join('');
  const rows=regionOrder.map(r=>[r,places.pinned.filter(g=>g.region===r).flatMap(g=>g.clubs)]).filter(([,l])=>l.length);
  if(places.online.length)rows.push(['Online',places.online]);
- out.push(slide('Our clubs and islands',`${places.clubs.length} active clubs across ${geo.regions.length} island regions${places.online.length?` and ${places.online.length} online`:''}`,
+ out.push(slide('Our clubs and islands',`${places.clubs.length} active clubs: ${places.clubs.length-places.online.length} across ${geo.regions.length} island regions${places.online.length?`, ${places.online.length} online`:''}`,
   `<div class="v732-split v732-clubs"><div class="v732-mapbox" style="width:${W5}px;height:${H5}px">${mapImg('g',G,W5,'Division G with club cities')}${pins}</div>
   <div class="v732-islands">${rows.map(([r,l])=>`<div class="v732-island"><div class="v732-island-h"><span class="v728-strong">${E(r)}</span><span class="v732-count">${l.length}</span></div><div class="v728-dim">${E(shortNames(l).join(' · '))}${r==='Online'?' · join link, no pin':''}</div></div>`).join('')}</div></div>`));
 
@@ -147,7 +147,7 @@ function trainingDeck(u){
  const att=attentionRows(''),gap=__v728Attention().d.gap;
  const attHead=att.length?`${plural(att.length,'club')} ${att.length===1?'needs':'need'} attention${gap?`; ${plural(gap,'member')} would close the recovery gap`:''}`:'No club needs urgent attention';
  out.push(slide('Area readiness and attention',best?(best.s.renewal===worst.s.renewal?`All Areas are at ${best.s.renewal}% renewed to March 2027`:`${best.a.code} leads renewals at ${best.s.renewal}%; ${worst.a.code} has the most ground to make up at ${worst.s.renewal}%`):attHead,
-  `<div class="v732-cols v732-readiness"><div class="v732-col">${table('.9fr 1.8fr 1.2fr',['Area','Renewed to Mar 2027','Good standing'],stats.map(({a,s})=>[name(a.code),ratio(s.secured,s.base,toneMar(s.renewal)),`<div class="v728-strong">${s.goodStanding}/${s.clubs.length}</div>`]))}</div>
+  `<div class="v732-cols v732-readiness"><div class="v732-col">${table('.9fr 1.8fr 1.2fr',['Area','Renewed to Mar 2027','Good standing'],stats.map(({a,s})=>[name(a.code),ratio(s.secured,s.base,toneMar(s.renewal)),`<div class="v728-strong">${s.goodStanding}/${s.clubs.length}</div>`]),'v732-fill')}</div>
   <div class="v732-col">${KINDS.map(([kind,label,tone])=>{const l=att.filter(r=>r.kind===kind);return `<div class="v732-att b-${tone}"><div class="v728-strong">${label} <span class="t-${tone}-text">${l.length}</span></div>${l.slice(0,3).map(r=>`<div class="v728-dim">${E(r.name)} · ${E(r.fact)}</div>`).join('')}${l.length>3?`<div class="v728-dim">+${l.length-3} more</div>`:''}</div>`;}).join('')}</div></div>`));
  out.push(keyDatesSlide());
 

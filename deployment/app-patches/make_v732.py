@@ -13,9 +13,9 @@ data = args.source.read_bytes()
 if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
     parser.error('Use a separate private output path')
 if sha256(data).hexdigest() not in {
-    'be46ee30a42b45c5923b29af372ef4cf46ea827ffe2905530b7a16abca43230a',  # offline
-    'c00865b4c14aed66c925dd03c83898490c20e5872925ca4725820d97e1f5bec8',  # community
-    '53e33d140610a0e990be6ae06d1a07d87d7663ed4df6f6b25ffbc19f5ede2e92',  # member
+    '9ea0e879647b07bf652e2f879540149b2163b3759ed94164e7fa3c965e2bbaa5',  # offline
+    '96ce43daed0510c176218601732b6145cc5762be12dcd955788877a7b96e15bd',  # community
+    '5b91684837b12020ac8552086cd37f828dd7c5175baa6434c92c82bb7788dfbb',  # member
 }:
     parser.error('Expected a verified v731 build')
 html = data.decode()

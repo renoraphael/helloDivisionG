@@ -83,3 +83,11 @@
 #slides#slides#slides .v728-canvas .v732-oc .v732-nm{font-size:14.5px !important;line-height:1.2 !important}
 #slides#slides#slides .v728-canvas .v732-oc .v728-label{font-size:10.5px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v732-pn{min-width:0}
+
+.v732-note{text-align:center;margin-top:6px}
+.v732-readiness .v732-col{height:100%}
+.v732-readiness .v732-fill{flex:1;min-height:0}
+.v732-readiness .v732-fill .v728-tr:not(.v728-th){flex:1;padding:0}
+.v732-readiness .v732-att{flex:1;justify-content:center;gap:6px;padding:14px 18px}
+#slides#slides#slides .v728-canvas .v732-att .v728-strong{font-size:22px !important}
+#slides#slides#slides .v728-canvas .v732-att .v728-dim{font-size:16px !important}
