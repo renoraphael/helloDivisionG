@@ -2,6 +2,14 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v734 Presentation button asks which deck, live in Singapore (15 December 2026) - branch release/v734
+Owner noticed the toolbar presentation button was left out of the two-deck update (it still opened the Situation report directly). It now opens a small menu (Situation report / District Officer Training) for leaders; Area Directors still open their area deck directly. The Export menu lists both decks for leaders, and on screens up to 600px it spans the screen with 8px margins (it ran 71px off the left edge at 390 in v733). Decks unchanged. Sonnet: claude/v734-present-button 84ebcb2.
+  - HelloDivisionG_v734.html `a8176bdb968807951971cca39764f932a459431e906bd144fcf4b29861ef5c6a` (also ~/Downloads)
+  - v734-community.html `3d88d7feab407f3ff60ef510a860306b039c5604f21c66eddbc842097560f950` / .gz `1b42a219b51443f3486d698c97b6bca38ae6d2eca37b555ccfc7855a616dc512`
+  - v734-member.html `7eb0198ea946952abb6076770c96b423aa8c4eb7e3cab8b7e61291e2209f739b` / .gz `35bb01fee9d7830e3c06183f25633b69b139bafbaee50e500427b2d0ddd16e00`
+- Opus checked at 1280: menu opens, Esc closes and returns focus, each item starts the right deck; at 390 the Export menu shows both decks with no overflow. Area Director path read in code only.
+- Released with owner approval ("Release v734", 15 December 2026): nothing newer than v733; files verified by SHA-256; storage-policy-v734.sql applied after a rolled-back dry run; real-account check passed; ACL diff only the four v734 policies. Sign-in page opens v734.
+
 ## v733 Sarawak drawn as Division D and Division S, live in Singapore (15 December 2026) - branch release/v733
 Owner gave the Sarawak administrative-division map; Opus fitted it onto the District 87 frame (96% overlap) and the owner chose the grouping on the map: Division S = Sibu, Mukah, Sarikei; Division D = the rest of Sarawak incl. Bintulu and Kapit ("Div D is the bigger brother in Sarawak"). Labels and legends follow the owner's general rule: D "Kuching · Miri", S "Sibu · Bintulu" (owner: "technically not split that cleanly but that is the general rule that we promote"). D and S are separate solid areas (no stripes, no "one area" notes) in Community → District 87 → Divisions and on the training deck's slide 2; divisions listed alphabetically (D, G, J, K, M, S). Only div.D/div.S changed in geo.json. Sonnet: claude/v733-sarawak-split e9de8fb..f584d05.
   - HelloDivisionG_v733.html `88d82bf66bf200c17fa291f8eee7cd75fed33a52244a4db70eab522bcc07567a` (also ~/Downloads)
