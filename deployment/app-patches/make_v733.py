@@ -37,15 +37,15 @@ swap("K:'#C9A23A'}", "K:'#C9A23A',D:'#8B67BE',S:'#D0607C'}")
 # Divisions view: two solid areas, no stripes
 swap("+d87Path('DS','url(#d87-ds)',g.div.D+g.div.S);", "+d87Path('D',D87_COL.D,g.div.D)+d87Path('S',D87_COL.S,g.div.S);")
 swap('<defs><pattern id="d87-ds" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#8B67BE"/><rect width="7" height="14" fill="#D0607C"/></pattern></defs>', '')
-swap("['M','Division M','All Sumatra · HQ Medan',D87_COL.M],['J','Division J','Jakarta · Banten · West Java',D87_COL.J],['G','Division G','Rest of Indonesia · Timor-Leste',D87_COL.G],['DS','Divisions D & S','Sarawak, shown as one area',null],['K','Division K','Sabah · Labuan · Brunei',D87_COL.K]]", "['D','Division D','Kuching · Bintulu · Miri · Kapit',D87_COL.D],['G','Division G','Rest of Indonesia · Timor-Leste',D87_COL.G],['J','Division J','Jakarta · Banten · West Java',D87_COL.J],['K','Division K','Sabah · Labuan · Brunei',D87_COL.K],['M','Division M','All Sumatra · HQ Medan',D87_COL.M],['S','Division S','Sibu · Mukah · Sarikei',D87_COL.S]]")
-#"['D','Division D','Kuching · Bintulu · Miri · Kapit',D87_COL.D],['S','Division S','Sibu · Mukah · Sarikei',D87_COL.S],")
-swap("L(470,110,740,225,'Divisions D &amp; S','Sarawak, shown as one area','#8B67BE')", "L(380,120,665,245,'Division D','Kuching · Bintulu · Miri · Kapit',D87_COL.D)+L(640,45,735,225,'Division S','Sibu · Mukah · Sarikei',D87_COL.S)")
+swap("['M','Division M','All Sumatra · HQ Medan',D87_COL.M],['J','Division J','Jakarta · Banten · West Java',D87_COL.J],['G','Division G','Rest of Indonesia · Timor-Leste',D87_COL.G],['DS','Divisions D & S','Sarawak, shown as one area',null],['K','Division K','Sabah · Labuan · Brunei',D87_COL.K]]", "['D','Division D','Kuching · Miri',D87_COL.D],['G','Division G','Rest of Indonesia · Timor-Leste',D87_COL.G],['J','Division J','Jakarta · Banten · West Java',D87_COL.J],['K','Division K','Sabah · Labuan · Brunei',D87_COL.K],['M','Division M','All Sumatra · HQ Medan',D87_COL.M],['S','Division S','Sibu · Bintulu',D87_COL.S]]")
+#"['D','Division D','Kuching · Miri',D87_COL.D],['S','Division S','Sibu · Bintulu',D87_COL.S],")
+swap("L(470,110,740,225,'Divisions D &amp; S','Sarawak, shown as one area','#8B67BE')", "L(380,120,665,245,'Division D','Kuching · Miri',D87_COL.D)+L(640,45,735,225,'Division S','Sibu · Bintulu',D87_COL.S)")
 swap("<i style=\"${col?`background:${col}`:'background:repeating-linear-gradient(45deg,#8B67BE 0 4px,#D0607C 4px 8px)'}\"></i>", "<i style=\"background:${col}\"></i>")
 swap(" Sarawak is shown as one area, Divisions D &amp; S, because the line between them has not been surveyed.", "")
 # training deck
-swap("['DS','Divisions D & S','Sarawak, one area'],", "['D','Division D','Kuching · Bintulu · Miri · Kapit'],['S','Division S','Sibu · Mukah · Sarikei'],")
+swap("['DS','Divisions D & S','Sarawak, one area'],", "['D','Division D','Kuching · Miri'],['S','Division S','Sibu · Bintulu'],")
 swap("District 87 has six divisions: M, J, G, D, S and K", "District 87 has six divisions: D, G, J, K, M and S")
-_k = {'M': "['M','Division M','All Sumatra']", 'J': "['J','Division J','Jakarta · Banten · West Java']", 'G': "['G','Division G','Rest of Indonesia · Timor-Leste']", 'D': "['D','Division D','Kuching · Bintulu · Miri · Kapit']", 'S': "['S','Division S','Sibu · Mukah · Sarikei']", 'K': "['K','Division K','Sabah · Labuan · Brunei']"}
+_k = {'M': "['M','Division M','All Sumatra']", 'J': "['J','Division J','Jakarta · Banten · West Java']", 'G': "['G','Division G','Rest of Indonesia · Timor-Leste']", 'D': "['D','Division D','Kuching · Miri']", 'S': "['S','Division S','Sibu · Bintulu']", 'K': "['K','Division K','Sabah · Labuan · Brunei']"}
 swap("const key=[" + ",".join(_k[x] for x in 'MJGDSK') + "];", "const key=[" + ",".join(_k[x] for x in 'DGJKMS') + "];")
 swap("const swatch=k=>k==='DS'?'background:repeating-linear-gradient(45deg,#8B67BE 0 5px,#D0607C 5px 10px)':`background:${D87_COL[k]}`;", "const swatch=k=>`background:${D87_COL[k]}`;")
 swap("+path('url(#ds)',g.div.D+g.div.S)", "+path(D87_COL.D,g.div.D)+path(D87_COL.S,g.div.S)")
