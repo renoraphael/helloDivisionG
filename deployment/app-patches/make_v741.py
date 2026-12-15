@@ -26,9 +26,9 @@ def swap(old, new):
 # 1. The training deck's stand-alone map gets a "country" kind: the four countries in their own colours, with the same four callouts as the Community map (a little larger, since the slide is a projection)
 swap("function trainingMapSvg(kind,vb){",
      """const countryCallouts=()=>{
- const k=1.25,lab=(x,y,ax,ay,t,s,col)=>{const w=(Math.max(t.length*17,s.length*11.5)+36)*k,h=(s?62:40)*k,bx=x-w/2;
-  return `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${y}" stroke="#4A5B70" stroke-width="${1.6*k}"/><circle cx="${ax}" cy="${ay}" r="${5*k}" fill="#fff" stroke="#4A5B70" stroke-width="${2*k}"/><rect x="${bx.toFixed(0)}" y="${(y-h/2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="${10*k}" fill="#fff" stroke="${col}" stroke-width="${2.5*k}"/>`+
-   (s?`<text x="${x}" y="${y-5*k}" text-anchor="middle" font-size="${27*k}" font-weight="800" fill="${col}">${t}</text><text x="${x}" y="${y+21*k}" text-anchor="middle" font-size="${19*k}" font-weight="600" fill="#4A5B70">${s}</text>`:`<text x="${x}" y="${y+9*k}" text-anchor="middle" font-size="${27*k}" font-weight="800" fill="${col}">${t}</text>`);};
+ const k=1.25,lab=(x,y,ax,ay,t,s,col)=>{const p=d87Pill(col),w=(Math.max(t.length*17,s.length*11.5)+36)*k,h=(s?62:40)*k,bx=x-w/2;
+  return `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${y}" stroke="#4A5B70" stroke-width="${1.6*k}"/><circle cx="${ax}" cy="${ay}" r="${5*k}" fill="#fff" stroke="#4A5B70" stroke-width="${2*k}"/><rect x="${bx.toFixed(0)}" y="${(y-h/2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="${10*k}" fill="${p.fill}" stroke="#fff" stroke-width="${2*k}"/>`+
+   (s?`<text x="${x}" y="${y-5*k}" text-anchor="middle" font-size="${27*k}" font-weight="800" fill="${p.ink}">${t}</text><text x="${x}" y="${y+21*k}" text-anchor="middle" font-size="${19*k}" font-weight="600" fill="${p.ink}" fill-opacity=".85">${s}</text>`:`<text x="${x}" y="${y+9*k}" text-anchor="middle" font-size="${27*k}" font-weight="800" fill="${p.ink}">${t}</text>`);};
  return `<g font-family="-apple-system,Segoe UI,Roboto,sans-serif">${lab(1330,575,1150,430,'Indonesia','',D87_COL.ID)+lab(560,55,760,215,'Malaysia','Sarawak · Sabah · Labuan',D87_COL.MY)+lab(1130,45,858,128,'Brunei Darussalam','',D87_COL.BN)+lab(1520,752,1350,712,'Timor-Leste','Includes Oecusse',D87_COL.TL)}</g>`;
 };
 function trainingMapSvg(kind,vb){""")
@@ -52,6 +52,25 @@ swap(" out.push(slide('District 87','District 87 has six divisions: D, G, J, K, 
 # 4. Country legend in alphabetical order (Brunei Darussalam, Indonesia, Malaysia, Timor-Leste): the app's Countries map and the new slide both read this list
 swap("country:[['ID','Indonesia','',D87_COL.ID],['MY','Malaysia','Sarawak · Sabah · Labuan',D87_COL.MY],['BN','Brunei Darussalam','',D87_COL.BN],['TL','Timor-Leste','Includes Oecusse',D87_COL.TL]],",
      "country:[['BN','Brunei Darussalam','',D87_COL.BN],['ID','Indonesia','',D87_COL.ID],['MY','Malaysia','Sarawak · Sabah · Labuan',D87_COL.MY],['TL','Timor-Leste','Includes Oecusse',D87_COL.TL]],")
+
+# 5. Map callouts: pill filled with the country (or division) colour, text white or deep navy, whichever reads better (>= 4.5:1; a colour where neither does gets its fill darkened until white does)
+i = html.index("function d87Label(x,y,ax,ay,title,sub,col){")
+j = html.index("const D87_LEGEND={", i)
+html = html[:i] + r"""function d87Lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function d87Contrast(a,b){const x=d87Lum(a),y=d87Lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function d87Pill(col){
+  const NAVY='#0F1E3D',mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+  let fill=col,w=d87Contrast(fill,'#FFFFFF'),n=d87Contrast(fill,NAVY);
+  if(Math.max(w,n)<4.5){for(let t=.04;t<=.6&&d87Contrast(fill,'#FFFFFF')<4.5;t+=.04)fill=mix(col,NAVY,t);return {fill,ink:'#FFFFFF'};}
+  return {fill,ink:w>=n?'#FFFFFF':NAVY};
+}
+function d87Label(x,y,ax,ay,title,sub,col){
+  const p=d87Pill(col),w=Math.max(title.replace('&amp;','&').length*17,sub.length*11.5)+36,h=sub?62:40,bx=x-w/2,cx=x;
+  return `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${y}" stroke="#4A5B70" stroke-width="1.6"/><circle cx="${ax}" cy="${ay}" r="5" fill="#fff" stroke="#4A5B70" stroke-width="2"/><rect x="${bx.toFixed(0)}" y="${(y-h/2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="10" fill="${p.fill}" stroke="#fff" stroke-width="2"/>`+
+    (sub?`<text x="${cx.toFixed(0)}" y="${y-5}" text-anchor="middle" font-size="27" font-weight="800" fill="${p.ink}">${title}</text><text x="${cx.toFixed(0)}" y="${y+21}" text-anchor="middle" font-size="19" font-weight="600" fill="${p.ink}" fill-opacity=".85">${sub}</text>`
+      :`<text x="${cx.toFixed(0)}" y="${y+9}" text-anchor="middle" font-size="27" font-weight="800" fill="${p.ink}">${title}</text>`);
+}
+""" + html[j:]
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
