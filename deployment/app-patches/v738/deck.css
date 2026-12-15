@@ -3,7 +3,7 @@
 #slides#slides#slides .v728-canvas .v728-cover .v728-title{font-size:64px!important}
 .v738-logo{position:absolute;right:56px;top:20px;width:116px;height:auto;display:block;z-index:2}
 
-/* slide 7: portrait cards */
+/* slide 7: portrait cards (the coloured circle with the cut-out is the strongest shape; the text is clearly secondary) */
 .v728-body.v738-bodytop{top:96px}
 .v738-team{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
 .v738-tier{display:grid;justify-content:center;align-items:start;column-gap:14px}
@@ -11,16 +11,19 @@
 .v738-t2,.v738-t3{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .v738-div{display:flex;align-items:center;gap:14px;justify-content:center}
 .v738-div::before,.v738-div::after{content:"";flex:1;height:1px;background:var(--v728-line)}
-.v738-p{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0;padding:0 4px}
-.v738-p.lg{padding:5px 14px 6px;border-radius:12px;background:var(--v728-panel);border:1px solid var(--v728-line);border-top:4px solid var(--tone)}
-.v738-p .v732-avatar{width:var(--d);height:var(--d);background:var(--tone)}
+.v738-p{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;padding:0 4px}
+.v738-p .v732-avatar{width:var(--d);height:var(--d);background:var(--tone);margin-bottom:3px}
 .v738-p .v732-avatar img{width:100%;height:100%;display:block}
 #slides#slides#slides .v728-canvas .v738-p .v732-avatar{font-size:calc(var(--d) * .42) !important;color:#0b2a52}
-#slides#slides#slides .v728-canvas .v738-p .v728-label{font-size:10.5px !important;letter-spacing:.04em;line-height:1.2 !important;min-height:12px}
-#slides#slides#slides .v728-canvas .v738-p .v732-nm{font-size:16px !important;line-height:1.18 !important}
-#slides#slides#slides .v728-canvas .v738-p.lg .v732-nm{font-size:21px !important}
-#slides#slides#slides .v728-canvas .v738-p.lg .v728-label{font-size:11.5px !important}
-#slides#slides#slides .v728-canvas .v738-div{font-size:11.5px !important}
+#slides#slides#slides .v728-canvas .v738-p .v728-label{font-size:10px !important;letter-spacing:.05em;line-height:1.2 !important;min-height:12px;font-weight:600}
+#slides#slides#slides .v728-canvas .v738-p .v732-nm{font-size:15px !important;font-weight:600 !important;line-height:1.18 !important}
+#slides#slides#slides .v728-canvas .v738-p.lg .v732-nm{font-size:18px !important}
+#slides#slides#slides .v728-canvas .v738-p.lg .v728-label{font-size:10.5px !important}
+#slides#slides#slides .v728-canvas .v738-div{font-size:10.5px !important}
+/* the Presentation page in the sidebar */
+.nav-link.nav-present{display:flex;align-items:center;gap:9px}
+.nav-link.nav-present svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.role-member .nav-link.nav-present,body.role-area-director #presentation-tab [onclick*="hdgOpenPromo"]{display:none!important}
 
 /* Database & Imports: export and presentations */
 #data-hub #v699 .v738-ex-card{display:grid;gap:18px}
@@ -34,3 +37,4 @@
 #data-hub #v699 .v738-ex-t small{font-size:12.5px;line-height:1.3;font-weight:600;color:var(--mut)!important}
 @media(max-width:1100px){#data-hub #v699 .v738-ex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#data-hub #v699 .v738-ex-grid{grid-template-columns:1fr}}
+body.ad-simple .nav .nav-link.nav-present{display:flex!important}

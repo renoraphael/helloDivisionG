@@ -44,11 +44,11 @@ b = html.index("\n /* 8. Situation report, short */")
 assert html.count(" const card=(role,nm,cls='')=>{const ph=window.hdgLeaderPhoto?") == 1 and a < b and b - a < 3500
 html = html[:a] + r""" const tone={d:'#f2b94b',a:'var(--v728-accent)',g:'#4fcc97'};
  const pc=(rl,nm,tn,d,cls='')=>{const ph=window.hdgLeaderPhoto?hdgLeaderPhoto(nm):null;return `<div class="v738-p ${cls}" style="--tone:${tn};--d:${d}px"><div class="v732-avatar${ph?' has-photo':''}">${ph?`<img class="v737-ph ${ph.alpha?'alpha':'solid'}" alt="" src="${ph.dataUrl}">`:E(String(nm||'?').trim().charAt(0).toUpperCase()||'?')}</div><div class="v728-label">${E(rl)}</div><div class="v728-strong v732-nm">${E(nm||'Not assigned')}</div></div>`;};
- const nA=divTeam.length,dA=nA<=5?102:nA===6?96:nA===7?86:78;
+ const nA=divTeam.length,dA=nA<=5?118:nA===6?104:nA===7?92:82;
  const team=slide('Leadership team','The Division G team',
-  `<div class="v738-team"><div class="v738-tier v738-t1">${pc(role,director,tone.d,140,'lg')}</div>
+  `<div class="v738-team"><div class="v738-tier v738-t1">${pc(role,director,tone.d,156,'lg')}</div>
   ${nA?`<div class="v738-div v728-label">Appointed by the Division Director</div><div class="v738-tier v738-t2" style="--n:${nA}">${divTeam.map(x=>pc(x.role,x.name,tone.a,dA)).join('')}</div>`:''}
-  <div class="v738-div v728-label">Area Directors</div><div class="v738-tier v738-t3" style="--n:${Math.max(1,areas.length)}">${areas.map(a=>pc(`Area ${a.code} Director`,a.director||'Area Director',tone.g,102)).join('')}</div></div>`);
+  <div class="v738-div v728-label">Area Directors</div><div class="v738-tier v738-t3" style="--n:${Math.max(1,areas.length)}">${areas.map(a=>pc(`Area ${a.code} Director`,a.director||'Area Director',tone.g,118)).join('')}</div></div>`);
  out.push({...team,html:team.html.replace('<div class="v728-body">','<div class="v728-body v738-bodytop">')});
 """ + html[b:]
 # PowerPoint: the portrait goes in as a round picture
@@ -87,6 +87,28 @@ swap("}).filter(Boolean).concat(installItems());\n}",
      "}).filter(Boolean).concat(installItems(),exportItems());\n}\n"
      "function exportItems(){\n const a=document.querySelector('.nav .nav-link[data-tab=\"data-hub\"]');\n if(!a||!a.getClientRects().length)return [];\n"
      " return [{type:'Section',title:'Export & presentations',sub:'Presentations, PowerPoint, backup · Database & Imports',go:()=>{a.click();setTimeout(()=>{const s=document.getElementById('v738Export');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},120);}}];\n}")
+
+# 5. Situation report (and the Area Director's update): no introduction of the Hello Division G app (no promo slide, no "provided by" lines)
+swap("'Provided by Hello Division G!'),glance('')];", "''),glance('')];")
+swap("tliSlide(''),keyDatesSlide(),promo(),cover('thanks','Toastmasters · District 87 · Region 9','Thank you',`${director} · ${u.label||'Division G Director'}`,'Situation report provided by Hello Division G!'));",
+     "tliSlide(''),keyDatesSlide(),cover('thanks','Toastmasters · District 87 · Region 9','Thank you',`${director} · ${u.label||'Division G Director'}`,''));")
+swap("`${director} · Area Director · 2026–2027`,'Provided by Hello Division G!'),glance(code)];", "`${director} · Area Director · 2026–2027`,''),glance(code)];")
+swap("distinguishedSlide(code),tliSlide(code),promo(),cover('thanks',`Area ${code} · Division G · District 87`,'Thank you',`${director} · Area Director`,'Area update provided by Hello Division G!'));",
+     "distinguishedSlide(code),tliSlide(code),cover('thanks',`Area ${code} · Division G · District 87`,'Thank you',`${director} · Area Director`,''));")
+# the app promo slide lives in the training deck now, so "App promo slide" opens that deck
+swap("window.hdgOpenPromo=function(){\n openPresentation();", "window.hdgOpenPromo=function(){\n window.__hdgDeck='training';openPresentation();")
+
+# 6. A Presentation page in the sidebar (and so in the phone More menu), also reachable as #presentation
+PRES_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8 5 3-5 3z"/></svg>'
+swap('<a class="nav-link nav-primary" href="#community" data-tab="community">Community</a>',
+     '<a class="nav-link nav-primary" href="#community" data-tab="community">Community</a>\n        <a class="nav-link nav-primary nav-present" href="#presentation-tab" data-tab="presentation-tab" data-nav-label="Presentation">' + PRES_ICON + '<span>Presentation</span></a>')
+swap("    if(id==='growth'){id='clubs';history.replaceState(null,'','#clubs');}\n",
+     "    if(id==='growth'){id='clubs';history.replaceState(null,'','#clubs');}\n    if(id==='presentation'){id='presentation-tab';history.replaceState(null,'','#presentation-tab');}\n")
+swap("  generic:'<path d=\"M5 12h14M12 5l7 7-7 7\"/>'", "  present:'<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/><path d=\"m10 8 5 3-5 3z\"/>',\n  generic:'<path d=\"M5 12h14M12 5l7 7-7 7\"/>'")
+swap("'data-hub':'data',", "'data-hub':'data','presentation-tab':'present',")
+# Database & Imports: a link to the page, first in the Presentations group
+swap("""+ex('chart','blue','Presentation preview',""", """+ex('chart','blue','Presentation page','Choose a deck, the app promo slide and the PowerPoint download',"location.hash='presentation-tab'",'pres-lead')
+   +ex('chart','blue','Presentation preview',""")
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
