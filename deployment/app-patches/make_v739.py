@@ -7,6 +7,7 @@ from pathlib import Path
 parser = ArgumentParser(description=__doc__)
 parser.add_argument('source', type=Path)
 parser.add_argument('output', type=Path)
+parser.add_argument('--flags', type=Path, help='folder with brunei.png, indonesia.png, malaysia.png, timor-leste.png; embedded in the output only, never in the repository')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 here = Path(__file__).resolve().parent
@@ -41,7 +42,11 @@ swap(" const rows=regionOrder.map(r=>[r,places.pinned.filter(g=>g.region===r).fl
      " const noTL=!places.pinned.some(g=>g.region==='Timor-Leste'),dili=framePct(-8.556,125.578,G);\n"
      " const nextPin=noTL?`<div class=\"v732-pt v739-next\" style=\"left:${dili.x.toFixed(2)}%;top:${dili.y.toFixed(2)}%\"><i class=\"v739-ring\"></i><span class=\"v732-pl d-t\">Dili · Next</span></div>`:'';\n"
      " const nextRow=noTL?`<div class=\"v732-island v739-island-next\"><div class=\"v732-island-h\"><span class=\"v728-strong\">Timor-Leste · Next: Dili</span></div></div>`:'';\n")
-swap("${mapImg('g',G,W5,'Division G with club cities')}${pins}</div>", "${mapImg('g',G,W5,'Division G with club cities')}${pins}${nextPin}</div>")
+swap("${mapImg('g',G,W5,'Division G with club cities')}${pins}</div>", "${mapImg(noTL?'gtl':'g',G,W5,'Division G with club cities')}${pins}${nextPin}${noTL?`<div class=\"v739-tl-label\" style=\"left:${tlLab.x.toFixed(2)}%;top:${tlLab.y.toFixed(2)}%\">Timor-Leste</div>`:''}</div>")
+swap(" const noTL=!places.pinned.some(g=>g.region==='Timor-Leste'),dili=framePct(-8.556,125.578,G);", " const noTL=!places.pinned.some(g=>g.region==='Timor-Leste'),dili=framePct(-8.556,125.578,G),tlLab=framePct(-9.75,126.05,G);")
+# the country shape the Countries map uses (g.cty.TL), filled orange so it reads as its own country next to Indonesian West Timor
+swap(" else fills=`<g opacity=\".5\">${['ID','MY','BN','TL'].map(k=>path('#8C98A8',g.cty[k])).join('')+path('#8C98A8',g.div.D+g.div.S)}</g>`+path(D87_COL.G,g.div.G);",
+     " else fills=`<g opacity=\".5\">${['ID','MY','BN','TL'].filter(k=>!(kind==='gtl'&&k==='TL')).map(k=>path('#8C98A8',g.cty[k])).join('')+path('#8C98A8',g.div.D+g.div.S)}</g>`+path(D87_COL.G,g.div.G)+(kind==='gtl'?path('#F08A24',g.cty.TL,' fill-opacity=\".78\" stroke=\"#F08A24\" stroke-width=\"1.6\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"'):'');")
 swap("</div></div>`).join('')}</div></div>`));\n\n /* 6. Challenges and opportunities */",
      "</div></div>`).join('')}${nextRow}</div></div>`));\n\n /* 6. Challenges and opportunities */")
 # the same marker on Community > Division G map (not in the island views, not counted)
@@ -56,9 +61,23 @@ swap("<strong class=\"dmap-big\">${clubs.length} clubs</strong>${regionRows}", "
 # 4. PPTX: keep dashed borders dashed (the Timor-Leste "next" ring and row)
 swap("line:line&&even?{...line,width:bw*.75}:{color:'000000',transparency:100}", "line:line&&even?{...line,width:bw*.75,...(cs.borderTopStyle==='dashed'?{dashType:'dash'}:{})}:{color:'000000',transparency:100}")
 
+# 5. Slide 2: the four country flags under the corner logo (pictures come in with --flags, never from the repository)
+FLAGS = [('brunei', 'Brunei'), ('indonesia', 'Indonesia'), ('malaysia', 'Malaysia'), ('timor-leste', 'Timor-Leste')]
+swap("</div></div></div>`).join('')}</div>`));\n\n /* 3. This is Division G */",
+     "</div></div></div>`).join('')}</div>`));\n out[out.length-1].html+=window.__hdgFlags?`<div class=\"v739-flags\">${[['brunei','Brunei'],['indonesia','Indonesia'],['malaysia','Malaysia'],['timor-leste','Timor-Leste']].filter(([k])=>window.__hdgFlags[k]).map(([k,n])=>`<img class=\"v739-flag\" alt=\"${n}\" title=\"${n}\" src=\"${window.__hdgFlags[k]}\">`).join('')}</div>`:'';\n\n /* 3. This is Division G */")
+flag_script = ''
+if args.flags:
+    import base64, json
+    found = {}
+    for stem, _ in FLAGS:
+        f = args.flags / (stem + '.png')
+        assert f.is_file(), f
+        found[stem] = 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode()
+    flag_script = '<script id="v739-flags">window.__hdgFlags=' + json.dumps(found, separators=(',', ':')) + ';</script>\n'
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
-html = html[:close] + '<style id="v739-attention-style">\n' + (here / 'v739' / 'attention.css').read_text() + '</style>\n' + html[close:]
+html = html[:close] + '<style id="v739-attention-style">\n' + (here / 'v739' / 'attention.css').read_text() + '</style>\n' + flag_script + html[close:]
 
 for name in ('Hello Division G! v738', 'v738-community', 'v738-member'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v738', 'v739'), html)
