@@ -48,7 +48,7 @@
   if(removed().some(r=>r.nameKey===k||r.nameKey===raw))return null;
   const gone=dismissed().some(d=>d.nameKey===k||d.nameKey===raw);
   if(gone&&!(db_().leadershipTeams||[]).some(r=>normalized(r.name)===raw))return null;
-  return {dataUrl:def,alpha:false,isDefault:true};
+  return {dataUrl:def,alpha:true,isDefault:true};
  };
  function canEditPhoto(scopeType,scope){
   const u=activeDashboardUser();

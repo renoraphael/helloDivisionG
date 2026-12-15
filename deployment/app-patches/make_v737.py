@@ -62,10 +62,10 @@ if args.photos:
         if not f.exists():
             print('no starting photo for', name)
             continue
-        size, colours, png = small.small_png(f)
+        size, colours, png, alpha = small.small_png(f)
         assert len(png) <= 40 * 1024, (name, len(png))
         found[re.sub('[^a-z0-9]', '', name.lower())] = 'data:image/png;base64,' + base64.b64encode(png).decode()
-        print('starting photo', name, size, 'px', colours, 'colours', len(png), 'bytes')
+        print("starting photo", name, size, "px", colours, "colours", "alpha" if alpha else "opaque", len(png), "bytes")
     import json
     DEFAULTS = '<script id="v737-default-photos">window.__hdgDefaultPhotos=' + json.dumps(found, separators=(',', ':')) + ';</script>\n'
 

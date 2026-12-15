@@ -52,25 +52,25 @@ def read_png(path):
     for r in rows:
         for x in range(w):
             if ctype == 2:
-                px.append((r[3 * x], r[3 * x + 1], r[3 * x + 2]))
+                px.append((r[3 * x], r[3 * x + 1], r[3 * x + 2], 255))
             elif ctype == 6:
-                px.append((r[4 * x], r[4 * x + 1], r[4 * x + 2]))  # photos are opaque: alpha ignored
+                px.append((r[4 * x], r[4 * x + 1], r[4 * x + 2], r[4 * x + 3]))
             elif ctype == 0:
-                px.append((r[x],) * 3)
+                px.append((r[x], r[x], r[x], 255))
             else:
                 k = r[x]
-                px.append((plte[3 * k], plte[3 * k + 1], plte[3 * k + 2]))
+                px.append((plte[3 * k], plte[3 * k + 1], plte[3 * k + 2], 255))
     return w, h, px
 
 
 def resize(w, h, px, size):
-    """Area-average resize to size x size (square input expected)."""
+    """Area-average resize to size x size (square input expected); colours are weighted by alpha so edges stay clean."""
     out = []
     for oy in range(size):
         y0, y1 = oy * h / size, (oy + 1) * h / size
         for ox in range(size):
             x0, x1 = ox * w / size, (ox + 1) * w / size
-            r = g = b = tw = 0.0
+            r = g = b = a = tw = 0.0
             for yy in range(int(y0), min(h, int(y1) + 1)):
                 wy = min(y1, yy + 1) - max(y0, yy)
                 if wy <= 0:
@@ -81,32 +81,31 @@ def resize(w, h, px, size):
                         continue
                     ww = wx * wy
                     p = px[yy * w + xx]
-                    r += p[0] * ww; g += p[1] * ww; b += p[2] * ww; tw += ww
-            out.append((round(r / tw), round(g / tw), round(b / tw)))
+                    pa = p[3] / 255.0
+                    r += p[0] * ww * pa; g += p[1] * ww * pa; b += p[2] * ww * pa; a += p[3] * ww; tw += ww
+            aw = a / 255.0
+            al = round(a / tw)
+            out.append((round(r / aw), round(g / aw), round(b / aw), al) if aw > 0 and al > 0 else (0, 0, 0, 0))
     return out
 
 
 def median_cut(px, n):
-    boxes = [list(set(px))] if False else [px[:]]
+    boxes = [px[:]]
     while len(boxes) < n:
         boxes.sort(key=lambda bx: len(bx), reverse=True)
         bx = boxes.pop(0)
         if len(set(bx)) < 2:
             boxes.append(bx)
             break
-        ranges = [max(p[c] for p in bx) - min(p[c] for p in bx) for c in range(3)]
+        ranges = [max(p[c] for p in bx) - min(p[c] for p in bx) for c in range(4)]
         c = ranges.index(max(ranges))
         bx.sort(key=lambda p: p[c])
         m = len(bx) // 2
         boxes += [bx[:m], bx[m:]]
-    pal = []
-    for bx in boxes:
-        pal.append(tuple(round(sum(p[c] for p in bx) / len(bx)) for c in range(3)))
-    return pal
+    return [tuple(round(sum(p[c] for p in bx) / len(bx)) for c in range(4)) for bx in boxes]
 
 
 def png_indexed(size, px, pal):
-    idx = {}
     cache = {}
     rows = bytearray()
     for y in range(size):
@@ -115,25 +114,39 @@ def png_indexed(size, px, pal):
             p = px[y * size + x]
             k = cache.get(p)
             if k is None:
-                k = min(range(len(pal)), key=lambda i: (pal[i][0] - p[0]) ** 2 + (pal[i][1] - p[1]) ** 2 + (pal[i][2] - p[2]) ** 2)
+                k = 0 if p[3] == 0 else min(range(len(pal)), key=lambda i: (pal[i][0] - p[0]) ** 2 + (pal[i][1] - p[1]) ** 2 + (pal[i][2] - p[2]) ** 2 + 2 * (pal[i][3] - p[3]) ** 2)
                 cache[p] = k
             rows.append(k)
     def chunk(kind, body):
         return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body) & 0xffffffff)
-    plte = b''.join(bytes(c) for c in pal)
+    plte = b''.join(bytes(c[:3]) for c in pal)
+    trns = bytes(c[3] for c in pal)
     return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', size, size, 8, 3, 0, 0, 0))
-            + chunk(b'PLTE', plte) + chunk(b'IDAT', zlib.compress(bytes(rows), 9)) + chunk(b'IEND', b''))
+            + chunk(b'PLTE', plte) + chunk(b'tRNS', trns) + chunk(b'IDAT', zlib.compress(bytes(rows), 9)) + chunk(b'IEND', b''))
+
+
+def build_palette(px, colours):
+    """Entry 0 is fully transparent; most entries are opaque colours; a few cover the soft edge (partial alpha)."""
+    solid = [p for p in px if p[3] >= 250]
+    edge = [p for p in px if 0 < p[3] < 250]
+    n_edge = 0 if not edge else max(8, min(colours // 5, 48))
+    pal = [(0, 0, 0, 0)] + [(c[0], c[1], c[2], 255) for c in median_cut([(p[0], p[1], p[2], 0) for p in solid], colours - 1 - n_edge)]
+    if edge:
+        pal += median_cut(edge, n_edge)
+    return pal
 
 
 def small_png(path, limit=40 * 1024):
-    """Re-encode to the largest of the tried settings that fits the limit (opaque, square, indexed PNG)."""
+    """Re-encode to the largest of the tried settings that fits the limit: a square indexed PNG; transparency is kept
+    (palette with alpha). Returns (size, colours, bytes, has_alpha)."""
     w, h, px = read_png(path)
     assert w == h, 'expected a square photo'
+    has_alpha = any(p[3] < 250 for p in px)
     best = None
-    for size, colours in ((192, 256), (192, 128), (192, 96), (192, 64), (160, 96), (160, 64), (128, 64)):
+    for size, colours in ((256, 256), (224, 256), (192, 256), (192, 192), (160, 192), (160, 128), (128, 128)):
         small = resize(w, h, px, size) if size != w else px
-        data = png_indexed(size, small, median_cut(small, colours))
-        best = (size, colours, data)
+        data = png_indexed(size, small, build_palette(small, colours))
+        best = (size, colours, data, has_alpha)
         if len(data) <= limit:
             return best
     return best
