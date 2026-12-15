@@ -1,0 +1,7 @@
+/* v741: District 87 by country slide: four legend cards, a little larger than the six on the divisions slide */
+.v732-legend.v741-legend{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.v732-legend.v741-legend .v732-key{gap:14px;padding:12px 16px;align-items:center}
+.v741-flag{flex:none;height:42px;width:auto;display:block}
+.v732-legend.v741-legend .v732-key i.v741-dot{flex:none;margin:0 0 0 auto;width:10px;height:10px;border-radius:50%}
+#slides#slides#slides .v728-canvas .v741-legend .v728-strong{font-size:16px !important}
+#slides#slides#slides .v728-canvas .v741-legend .v728-dim{font-size:13px !important;line-height:1.25 !important}
