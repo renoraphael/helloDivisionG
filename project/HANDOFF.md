@@ -2,6 +2,14 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v735 Map colours re-chosen, live in Singapore (15 December 2026) - branch release/v735
+Owner asked Sonnet directly for new map colours. Divisions: G in Division G blue (#2F80ED), D a lighter blue (#8DBBEA), M teal (G's old colour, swapped), K red, S yellow, J orange unchanged. Countries: Indonesia red (flag), Malaysia blue (Jalur Gemilang), Brunei yellow; Timor-Leste keeps teal until the owner picks a colour. The G highlight in the Division G view, deck slides 3 and 5 and legends follow the same setting, so G is now blue there too. Only the colour table changed. Sonnet: 9f24b8f on claude/v734-present-button.
+  - HelloDivisionG_v735.html `7b5708ee812ebbee5a680cf0bfd0c09a3908b90c29a8d8d4839192d11df2311a` (also ~/Downloads)
+  - v735-community.html `7a7be1e62616cdf83ae0c4832ce2fab945c820ce54bb76cfbd81f00a0beb9d19` / .gz `ab691c22c5bf8e4e98e94e18db0b3db2c6ac020b8320b72198aede0ca48e546f`
+  - v735-member.html `ab37798d73c40fc51b9d9530814d45d093e6af0dc08b0d2e0da6930aaded06f8` / .gz `9894afc78e550fc54f145a0bce5e9800a65987362a72d3c529c4e82a1620dc12`
+- Opus checked the diff (one colour-table replacement), deck slides 2 and 3 and Community → District 87 → Countries at 1280.
+- Released with owner approval ("release 735", 15 December 2026): nothing newer than v734; files verified by SHA-256; storage-policy-v735.sql applied after a rolled-back dry run; real-account check passed; ACL diff only the four v735 policies. Sign-in page opens v735.
+
 ## v734 Presentation button asks which deck, live in Singapore (15 December 2026) - branch release/v734
 Owner noticed the toolbar presentation button was left out of the two-deck update (it still opened the Situation report directly). It now opens a small menu (Situation report / District Officer Training) for leaders; Area Directors still open their area deck directly. The Export menu lists both decks for leaders, and on screens up to 600px it spans the screen with 8px margins (it ran 71px off the left edge at 390 in v733). Decks unchanged. Sonnet: claude/v734-present-button 84ebcb2.
   - HelloDivisionG_v734.html `a8176bdb968807951971cca39764f932a459431e906bd144fcf4b29861ef5c6a` (also ~/Downloads)
