@@ -2,6 +2,24 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v738 Team photos, Dismiss fix, logo on every slide, Export moved, live in Singapore (15 December 2026) - branch release/v738
+Includes v737 (never released on its own):
+- v737: Dismissing a cabinet member now sticks. The v226 and v339 seed lists re-added them on every load; removals are now recorded in db.database.leadershipDismissed, and re-appointing clears the record. Team photos: db.database.leaderPhotos, uploads re-encoded as PNG with alpha (256px max). The Division Director can set anyone's photo; an Area Director only their own and their area team's.
+- Starting photos: the owner's 11 transparent cut-outs, embedded into the private builds only via make_v737.py --photos (palette PNG with alpha, 20–29 KB each). No image data is committed; the repo is public. Source photos are in the session scratchpad, not the repo.
+- v738: cover wordmark smaller; small Division G logo top right of every slide (also in PPTX); the deck stage letterboxes to fit any window (owner's 16:10 screen cut off slide 2); team slide is portrait-first (director 156px, others 118px; text secondary); toolbar Export menu removed, items now in Database & Imports; Presentation page in the sidebar and the phone More menu (#presentation); the Situation report no longer has the app slide.
+Sonnet: claude/v737-team 50fb7ee..3103d85, claude/v738-deck-export 30eed0b, 865bdeb.
+  - HelloDivisionG_v738.html `576dd621eb7f4d26b6eceb8819f5202c89993a7d1d186a6569ca88cc3310db2c` (also ~/Downloads)
+  - v738-community.html `0f34d4efb771838fa65f7e162f030faa0a2a55d4709a78dcb3656ede67c3b0b5` / .gz `a4cd4adad0f51dacebe7297193ccbe984e337e23c8eaf205e6f97f70f75be6bd`
+  - v738-member.html `5da2fa514695e1372cbaed0941341ed4b1ce6bc669012607cb4bf8d63a246ea1` / .gz `8edb5b8b26e7dd5bc16fa692cc66b0418e089f81448a9c6272538182a3f38ce6`
+- Opus checked:
+  - cover, slide 2 and slide 7 at 1440x900;
+  - Dismiss of Emus survives a reload once the save completes (~1 s);
+  - Export is gone from the toolbar, and its items are in Database & Imports;
+  - Presentation is in the sidebar and the phone More menu; 390 has no overflow;
+  - git grep finds no image data.
+- Not checked: PPTX export, a signed-in Area Director.
+- Released with owner approval ("release it when ready", 15 December 2026): nothing newer than v736; files verified by SHA-256; storage-policy-v738.sql applied after a rolled-back dry run; real-account check passed; ACL diff only the four v738 policies. Sign-in page opens v738.
+
 ## v736 Training deck tidied and Timor-Leste orange, live in Singapore (15 December 2026) - branch release/v736
 Owner asked Sonnet for: Timor-Leste orange on the country map; fewer words and less empty space on the District Officer Training deck; the "Hello Division G!" and app promo pages merged (deck now 12 slides). Opus then asked for margin fixes after the owner's "check the margins on page 6": slide 6 number column fits its content ("km" small) with natural row height; slide 7 team centred with the five appointees in one row; slide 9 attention cards sized to content; slide 11 Division G footer restored and the sample-data note moved off the controls. Situation report unchanged. Built on the released v735. Sonnet: claude/v736-deck-tidy 410853e, d842277.
   - HelloDivisionG_v736.html `6e97b87abcc8b7c51ce86475aa6d2ed3cabc454a1deb159bdd0911d78776a9d3` (also ~/Downloads)
