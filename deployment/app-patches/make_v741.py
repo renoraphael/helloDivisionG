@@ -1,0 +1,59 @@
+"""Build v741 from a verified v740 file (it already contains the photos and the flags): a new District Officer Training slide shows District 87 by country, before the divisions slide; the flags move to it."""
+import re
+from argparse import ArgumentParser
+from hashlib import sha256
+from pathlib import Path
+
+parser = ArgumentParser(description=__doc__)
+parser.add_argument('source', type=Path)
+parser.add_argument('output', type=Path)
+args = parser.parse_args()
+root = Path(__file__).resolve().parents[2]
+here = Path(__file__).resolve().parent
+data = args.source.read_bytes()
+if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
+    parser.error('Use a separate private output path')
+KNOWN = ('fabe930f7aed', '021c83352eeb', '81a924ae7bdf')  # offline, community, member (v740)
+if not sha256(data).hexdigest().startswith(KNOWN):
+    parser.error('Expected a verified v740 build')
+html = data.decode()
+
+def swap(old, new):
+    global html
+    assert html.count(old) == 1, (html.count(old), old[:100])
+    html = html.replace(old, new)
+
+# 1. The training deck's stand-alone map gets a "country" kind: the four countries in their own colours, with the same four callouts as the Community map (a little larger, since the slide is a projection)
+swap("function trainingMapSvg(kind,vb){",
+     """const countryCallouts=()=>{
+ const k=1.25,lab=(x,y,ax,ay,t,s,col)=>{const w=(Math.max(t.length*17,s.length*11.5)+36)*k,h=(s?62:40)*k,bx=x-w/2;
+  return `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${y}" stroke="#4A5B70" stroke-width="${1.6*k}"/><circle cx="${ax}" cy="${ay}" r="${5*k}" fill="#fff" stroke="#4A5B70" stroke-width="${2*k}"/><rect x="${bx.toFixed(0)}" y="${(y-h/2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="${10*k}" fill="#fff" stroke="${col}" stroke-width="${2.5*k}"/>`+
+   (s?`<text x="${x}" y="${y-5*k}" text-anchor="middle" font-size="${27*k}" font-weight="800" fill="${col}">${t}</text><text x="${x}" y="${y+21*k}" text-anchor="middle" font-size="${19*k}" font-weight="600" fill="#4A5B70">${s}</text>`:`<text x="${x}" y="${y+9*k}" text-anchor="middle" font-size="${27*k}" font-weight="800" fill="${col}">${t}</text>`);};
+ return `<g font-family="-apple-system,Segoe UI,Roboto,sans-serif">${lab(1330,575,1150,430,'Indonesia','',D87_COL.ID)+lab(560,55,760,215,'Malaysia','Sarawak · Sabah · Labuan',D87_COL.MY)+lab(1130,45,858,128,'Brunei Darussalam','',D87_COL.BN)+lab(1520,752,1350,712,'Timor-Leste','Includes Oecusse',D87_COL.TL)}</g>`;
+};
+function trainingMapSvg(kind,vb){""")
+swap(" if(kind==='division')fills=['M','J','K','G'].map(k=>path(", " if(kind==='country')fills=['ID','MY','BN','TL'].map(k=>path(D87_COL[k],g.cty[k])).join('');\n else if(kind==='division')fills=['M','J','K','G'].map(k=>path(")
+swap('stroke-opacity=".6" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;',
+     'stroke-opacity=".6" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${kind===\'country\'?countryCallouts():\'\'}</svg>`;')
+
+# 2. The flags leave the divisions slide (same line, taken out whole) and go on the new countries slide
+m = re.search(r"\n out\[out\.length-1\]\.html\+=window\.__hdgFlags\?[^\n]*", html)
+assert m and html.count(m.group(0)) == 1
+flags_line = m.group(0)
+html = html.replace(flags_line, '')
+
+# 3. The new slide, right before the divisions slide
+swap(" out.push(slide('District 87','District 87 has six divisions: D, G, J, K, M and S',",
+     " /* 2. District 87 by country (new in v741) */\n"
+     " out.push(slide('District 87','District 87 spans four countries',\n"
+     "  `<div class=\"v732-center\">${mapImg('country',D87_FULL,1060,'District 87 by country')}</div><div class=\"v732-legend v741-legend\">${D87_LEGEND.country.map(([k,t,s,col])=>`<div class=\"v732-key\"><i style=\"background:${col}\"></i><div><div class=\"v728-strong\">${E(t)}</div><div class=\"v728-dim\">${E(s)}</div></div></div>`).join('')}</div>`));"
+     + flags_line + "\n\n /* 3. District 87 by division */\n out.push(slide('District 87','District 87 has six divisions: D, G, J, K, M and S',")
+
+close = html.rfind('</body>')
+assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
+html = html[:close] + '<style id="v741-countries-style">\n' + (here / 'v741' / 'countries.css').read_text() + '</style>\n' + html[close:]
+
+for name in ('Hello Division G! v740', 'v740-community', 'v740-member'):
+    html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v740', 'v741'), html)
+args.output.write_text(html)
+print(args.output, sha256(args.output.read_bytes()).hexdigest())
