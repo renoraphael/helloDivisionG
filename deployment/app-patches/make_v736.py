@@ -46,6 +46,13 @@ assert html.count(" /* 9. Hello Division G */") == 1 and a < b
 html = html[:a] + html[b:]
 swap(" out.push(promo(),withTagline(", " const access=`<div class=\"v732-getit\"><span class=\"v728-label\">Get access</span><span><b>1</b> Open <strong class=\"v732-url\">${E(HDG_SITE)}</strong></span><span><b>2</b> Create your account</span><span><b>3</b> Opens once approved, by role</span></div>`;\n out.push((p=>({...p,html:p.html.replace('<div class=\"v728-fine\">',access+'<div class=\"v728-fine\">')}))(promo()),withTagline(")
 
+# slide 6: unit ("km") set small so the number column fits its content; slide 7: five appointees in one row
+swap('<div class=\"v732-bn\">${E(x.n)}</div>', '<div class=\"v732-bn\">${E(x.n).replace(/ km$/,\'<small class=\"v732-unit\"> km</small>\')}</div>')
+swap("divTeam.length>6?4:Math.max(1,Math.min(4,divTeam.length))", "divTeam.length>6?4:divTeam.length===6?3:Math.max(1,Math.min(5,divTeam.length))")
+# slide 11: footer strip like the other slides; the sample-data note moves under the laptop, clear of the controls
+swap("${d.kind==='page'?`<img class=\"v732-corner\"", "${d.kind==='page'||d.footer?`<img class=\"v732-corner\"")
+swap("p.html.replace('<div class=\"v728-fine\">',access+'<div class=\"v728-fine\">')", "p.html.replace('<div class=\"v728-fine\">',access+'<div class=\"v728-fine v732-pfine\">'),footer:true")
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = html[:close] + '<style id="v736-tidy">\n' + (Path(__file__).resolve().parent / 'v736' / 'tidy.css').read_text() + '</style>\n' + html[close:]
