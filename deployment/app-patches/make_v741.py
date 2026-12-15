@@ -1,4 +1,4 @@
-"""Build v741 from a verified v740 file (it already contains the photos and the flags): a new District Officer Training slide shows District 87 by country, before the divisions slide; the flags move to it."""
+"""Build v741 from a verified v740 file (it already contains the photos and the flags): a new District Officer Training slide shows District 87 by country, before the divisions slide; the flags sit beside each country in its legend."""
 import re
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -46,8 +46,12 @@ html = html.replace(flags_line, '')
 swap(" out.push(slide('District 87','District 87 has six divisions: D, G, J, K, M and S',",
      " /* 2. District 87 by country (new in v741) */\n"
      " out.push(slide('District 87','District 87 spans four countries',\n"
-     "  `<div class=\"v732-center\">${mapImg('country',D87_FULL,1060,'District 87 by country')}</div><div class=\"v732-legend v741-legend\">${D87_LEGEND.country.map(([k,t,s,col])=>`<div class=\"v732-key\"><i style=\"background:${col}\"></i><div><div class=\"v728-strong\">${E(t)}</div><div class=\"v728-dim\">${E(s)}</div></div></div>`).join('')}</div>`));"
-     + flags_line + "\n\n /* 3. District 87 by division */\n out.push(slide('District 87','District 87 has six divisions: D, G, J, K, M and S',")
+     "  `<div class=\"v732-center\">${mapImg('country',D87_FULL,1000,'District 87 by country')}</div><div class=\"v732-legend v741-legend\">${D87_LEGEND.country.map(([k,t,s,col])=>`<div class=\"v732-key\">${window.__hdgFlags&&window.__hdgFlags[{ID:'indonesia',MY:'malaysia',BN:'brunei',TL:'timor-leste'}[k]]?`<img class=\"v741-flag\" alt=\"${E(t)}\" src=\"${window.__hdgFlags[{ID:'indonesia',MY:'malaysia',BN:'brunei',TL:'timor-leste'}[k]]}\">`:''}<div><div class=\"v728-strong\">${E(t)}</div><div class=\"v728-dim\">${E(s)}</div></div><i class=\"v741-dot\" style=\"background:${col}\"></i></div>`).join('')}</div>`));"
+     + "\n\n /* 3. District 87 by division */\n out.push(slide('District 87','District 87 has six divisions: D, G, J, K, M and S',")
+
+# 4. Country legend in alphabetical order (Brunei Darussalam, Indonesia, Malaysia, Timor-Leste): the app's Countries map and the new slide both read this list
+swap("country:[['ID','Indonesia','',D87_COL.ID],['MY','Malaysia','Sarawak · Sabah · Labuan',D87_COL.MY],['BN','Brunei Darussalam','',D87_COL.BN],['TL','Timor-Leste','Includes Oecusse',D87_COL.TL]],",
+     "country:[['BN','Brunei Darussalam','',D87_COL.BN],['ID','Indonesia','',D87_COL.ID],['MY','Malaysia','Sarawak · Sabah · Labuan',D87_COL.MY],['TL','Timor-Leste','Includes Oecusse',D87_COL.TL]],")
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
