@@ -34,6 +34,28 @@ html = html[:a] + r"""${KINDS.map(([kind,label,tone])=>{const l=att.filter(r=>r.
 swap('<div class="v728-kind-t"><span>${label}</span> <span class="t-${tone}-text">${l.length}</span></div>',
      '<div class="v728-kind-t v739-kt"><span class="v739-kn t-${tone}-text">${l.length}</span><span class="v739-kl">${label}</span></div>')
 
+# 3. Timor-Leste (Dili) as the next target: a dashed orange ring, labelled "Dili · Next", not counted as an active club
+DILI = (-8.556, 125.578)
+swap(" const rows=regionOrder.map(r=>[r,places.pinned.filter(g=>g.region===r).flatMap(g=>g.clubs)]).filter(([,l])=>l.length);\n",
+     " const rows=regionOrder.map(r=>[r,places.pinned.filter(g=>g.region===r).flatMap(g=>g.clubs)]).filter(([,l])=>l.length);\n"
+     " const noTL=!places.pinned.some(g=>g.region==='Timor-Leste'),dili=framePct(-8.556,125.578,G);\n"
+     " const nextPin=noTL?`<div class=\"v732-pt v739-next\" style=\"left:${dili.x.toFixed(2)}%;top:${dili.y.toFixed(2)}%\"><i class=\"v739-ring\"></i><span class=\"v732-pl d-t\">Dili · Next</span></div>`:'';\n"
+     " const nextRow=noTL?`<div class=\"v732-island v739-island-next\"><div class=\"v732-island-h\"><span class=\"v728-strong\">Timor-Leste · Next: Dili</span></div></div>`:'';\n")
+swap("${mapImg('g',G,W5,'Division G with club cities')}${pins}</div>", "${mapImg('g',G,W5,'Division G with club cities')}${pins}${nextPin}</div>")
+swap("</div></div>`).join('')}</div></div>`));\n\n /* 6. Challenges and opportunities */",
+     "</div></div>`).join('')}${nextRow}</div></div>`));\n\n /* 6. Challenges and opportunities */")
+# the same marker on Community > Division G map (not in the island views, not counted)
+swap("  const online=groups.get('online')?.clubs||[];\n  const other=groups.get('other')?.clubs||[];\n",
+     "  const online=groups.get('online')?.clubs||[];\n  const other=groups.get('other')?.clubs||[];\n"
+     "  const noTL=!mapped.some(g=>g.region==='Timor-Leste'),dl=dmapXY(-8.556,125.578),dlf=d87Frame(-8.556,125.578);\n"
+     "  const nextPin=(noTL&&!selected)?`<div class=\"dmap-next\" data-fx=\"${dlf.x.toFixed(2)}\" data-fy=\"${dlf.y.toFixed(2)}\" style=\"left:${dl.x.toFixed(2)}%;top:${dl.y.toFixed(2)}%\" role=\"img\" aria-label=\"Dili, Timor-Leste: next target, not an active club\"><i></i><span>Dili · Next</span></div>`:'';\n"
+     "  const nextRow=(noTL&&!selected)?'<div class=\"dmap-row dmap-row-next\"><span>Timor-Leste · Next: Dili</span></div>':'';\n")
+swap("      ${pins}\n    </div>\n    <aside class=\"dmap-side\">", "      ${pins}${nextPin}\n    </div>\n    <aside class=\"dmap-side\">")
+swap("<strong class=\"dmap-big\">${clubs.length} clubs</strong>${regionRows}", "<strong class=\"dmap-big\">${clubs.length} clubs</strong>${regionRows}${nextRow}")
+
+# 4. PPTX: keep dashed borders dashed (the Timor-Leste "next" ring and row)
+swap("line:line&&even?{...line,width:bw*.75}:{color:'000000',transparency:100}", "line:line&&even?{...line,width:bw*.75,...(cs.borderTopStyle==='dashed'?{dashType:'dash'}:{})}:{color:'000000',transparency:100}")
+
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
 html = html[:close] + '<style id="v739-attention-style">\n' + (here / 'v739' / 'attention.css').read_text() + '</style>\n' + html[close:]

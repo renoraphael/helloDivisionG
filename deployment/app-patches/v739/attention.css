@@ -11,3 +11,14 @@
 .v728-kind-t.v739-kt{display:flex;align-items:center;gap:14px}
 #slides#slides#slides .v728-canvas .v728-kind-t.v739-kt .v739-kn{font-size:46px !important;line-height:1 !important;font-weight:800}
 #slides#slides#slides .v728-canvas .v728-kind-t.v739-kt .v739-kl{font-size:20px !important;font-weight:800}
+
+/* Timor-Leste: next target (dashed ring, not an active club) */
+.v739-next .v739-ring{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:3px dashed #F08A24;background:rgba(11,42,82,.45)}
+.v739-next .v732-pl{border:1px dashed #F08A24}
+#slides#slides#slides .v728-canvas .v739-next .v732-pl{color:#FFB872}
+.v739-island-next{border:2px dashed #F08A24 !important;background:transparent !important}
+#slides#slides#slides .v728-canvas .v739-island-next .v728-strong{color:#FFB872}
+.dmap-next{position:absolute;z-index:4;width:0;height:0;pointer-events:none}
+.dmap-next i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:3px dashed #F08A24;background:rgba(11,42,82,.45)}
+.dmap-next span{position:absolute;right:15px;top:0;transform:translateY(-50%);white-space:nowrap;padding:2px 9px;border-radius:99px;background:rgba(8,28,58,.88);border:1px dashed #F08A24;color:#FFB872;font-size:12px;font-weight:800}
+.dmap-row-next{border-top:1px dashed #F08A24 !important;color:#FFB872 !important}
