@@ -45,6 +45,9 @@ swap("[name(row.entity.replace(/^Area /,''),", "[nameD(row.entity.replace(/^Area
 # 2c. The Area Director visits (R1, R2) were explained earlier in the deck, so the requirements row no longer repeats them
 swap("  if(!row.isDivision)reqs.push(['Visits R1',d.round1Count,t.visitTarget],['Visits R2',d.round2Count,t.visitTarget]);\n", "")
 
+# 2d. Pipeline slide headline fits one line ("3 possible new clubs and 1 planned takeover"; the stage is on each card)
+swap("${moves.length?`, ${plural(moves.length,'planned takeover')}`:''}; ${near} in demo or planning`", "${moves.length?` and ${plural(moves.length,'planned takeover')}`:''}`")
+
 # 3. Area table: one pill per club (only this table; the renewal table counts members, so it keeps its bar)
 i = html.index("table('2.2fr 1.6fr 1.6fr 1.6fr 1.6fr',['Area','Visits")
 j = html.index("'v728-tall')", i)
