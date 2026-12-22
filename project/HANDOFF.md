@@ -2,6 +2,17 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v743 Account menu and Situation deck, live in Singapore for leaders only (22 December 2026) - branch release/v743
+Includes v742 (never released on its own). Community channel only; the member channel stays on v741, because the v741 member build was lost in a scratchpad cleanup and the owner's leader account cannot download it. Rebuild the member build next (planned for 23 December).
+- v742: the top-bar name chip opens an account menu (Profile, Settings, Sign out) and the separate sign-out icon is gone. The menu header shows the signed-in account. Live builds match the session email to the leadership data and lock the Division or Area Director dashboard; "View dashboard as" exists only in the offline file, under Settings > Beta testing.
+- v743: Situation deck KPI cards are content-sized, with top-right icons and one uppercase "RENEWED UNTIL MAR 2027" label; the area table shows one pill per club; recognition table and wording tidied; the Officer training slide is slide 8 and no longer lists the online session; pipeline update (Sidoarjo first meeting 8 Jan; District 87 DOT 8-10 Jan, Kuala Lumpur).
+Sonnet: claude/v742-account-menu 86354cc, f3fbd74; claude/v743-kpi-slide 2dda0d2 to 6c6ff94 (several are direct owner requests to Sonnet).
+  - HelloDivisionG_v743.html `7f8eb4e673abb623258d730fb15224442aa39447d1dbc3384fd9508c736a618d` (also ~/Downloads)
+  - v743-community.html `b2a4db1f03d97fbf86c5911ea1c3b205fa45a5a8f28caa7068cd623d818ca795` / .gz `5a5523b072cd60b8e6f42675c149fb7e31c247cf74b7ec3747f110adae5505d1`
+  - Built from v741-community.html `26a769db51e3...`, restored through the owner's sign-in on 22 Dec and verified by hash.
+- Opus checked the offline file at 1280x720: account menu, Situation slides 2, 3, 4 and 8. Not checked: a real officer sign-in (email matching), the PPTX export.
+- Released with owner approval ("Release v743", 22 December 2026): nothing newer than v741; files verified by SHA-256; storage-policy-v743.sql (community only) applied after a rolled-back dry run; real-account check passed (leader gets v743 community only, member still gets v741 member); policy and grant fingerprints unchanged apart from the two v743 policies. Sign-in page opens v743 for leaders and v741 for members.
+
 ## v741 Countries slide, readable map labels, two-line cover, live in Singapore (15 December 2026) - branch release/v741
 Includes v740 (never released on its own):
 - v740: training deck cover title is two nowrap lines ("Division G" / "District Officer Training").

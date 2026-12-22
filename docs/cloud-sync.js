@@ -521,7 +521,7 @@ async function connect(){
   if(mode!=='leader'){mountPrivacy();throw new Error('Your verified email is not matched to an active membership. Use the email on your Toastmasters record or contact your club.');}
   await readState();
   el('hdg-auth-message').textContent='Opening Hello Division G…';
-  const app=await currentAppFile('community','v741-community.html');
+  const app=await currentAppFile('community','v743-community.html');
   const html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
   if(!html.includes('hdg-cloud-adapter')||!html.includes('window.__HDG_APP_RELEASE__="'+app.release+'";'))throw new Error('The protected app file is not a connected '+app.release.replace('-community','')+' build.');
   global.HDG_ENTRY_LOADER=false;
