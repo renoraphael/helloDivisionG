@@ -13,13 +13,17 @@ here = Path(__file__).resolve().parent
 data = args.source.read_bytes()
 if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
     parser.error('Use a separate private output path')
-KNOWN = ('7f8eb4e673ab', 'b2a4db1f03d9')  # offline, community (released v743); add the member hash once a v743 member build exists
+KNOWN = ('7f8eb4e673ab', 'b2a4db1f03d9', '76d4eeda2453')  # offline, community (released v743), member (v743, rebuilt from the recovered v741 member)
 if not sha256(data).hexdigest().startswith(KNOWN):
     parser.error('Expected a verified v743 build')
 html = data.decode()
+MEMBER = sha256(data).hexdigest().startswith(KNOWN[2])  # the member build ships no leader seed data (prospects, contests): those swaps are skipped and listed
+SKIPPED = []
 
 def swap(old, new):
     global html
+    if MEMBER and html.count(old) == 0:
+        SKIPPED.append(old[:90]); print('SKIPPED (not in member build):', old[:90]); return
     assert html.count(old) == 1, (html.count(old), old[:100])
     html = html.replace(old, new)
 
@@ -186,7 +190,7 @@ swap("  const title=c.level==='Division'?'Division contest':c.level==='Area'?`Ar
 "  const cover=String(c.coverage||c.area||(/g(\\d)g(\\d)/i.exec(String(c.id||''))||[]).slice(1).map(n=>'G'+n).join(' + ')||'').trim();\n  const title=c.level==='Division'?'Division contest':c.level==='Area'?'Area contest':c.title||'Contest';\n  const place=[c.city||c.venue].filter(v=>v&&v!=='TBA').join(''),who=c.level==='Area'?[cover,place].filter(Boolean).join(' · '):[place,c.coverage||c.level||'Division G'].filter(Boolean).join(' · ');\n  const item={title,who,where:'',type:'contest',rank:1};\n  const wd=iso=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)).getDay()];\n  if(inRange(c.date))items.push({...item,date:c.date,label:prettyDate(c.date).replace(/ \\d{4}$/,'')});")
 swap("label:`End ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}","label:`Late ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}")
 # Sidoarjo meets in person (seed only; the live record is already set)
-assert html.count("city:'Sidoarjo', island:'East Java', mode:'TBD'")==2
+assert MEMBER or html.count("city:'Sidoarjo', island:'East Java', mode:'TBD'")==2
 html=html.replace("city:'Sidoarjo', island:'East Java', mode:'TBD'","city:'Sidoarjo', island:'East Java', mode:'In-person'")
 
 
