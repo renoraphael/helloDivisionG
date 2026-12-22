@@ -38,6 +38,10 @@ swap("const body=`<div class=\"v728-tiles v728-3\">${cards.map(c=>tile({label:c.
 # 2. The deck keeps "Renewed until Mar 2027" as one label (the app's two-size caption trick is for the dashboard tiles only)
 swap("el.closest('th,h1,h2,h3,h4,svg,.v723-cap')", "el.closest('th,h1,h2,h3,h4,svg,.v723-cap,.v728-canvas')")
 
+# 2b. Recognition table: the line under each area name ("Out of reach: ...") is a smaller italic description
+swap("const table=(cols,head,rows,cls='')=>", "const nameD=(a,b)=>`<div class=\"v728-strong\">${E(a)}</div>${b?`<div class=\"v728-dim v743-desc\">${E(b)}</div>`:''}`;\nconst table=(cols,head,rows,cls='')=>")
+swap("[name(row.entity.replace(/^Area /,''),", "[nameD(row.entity.replace(/^Area /,''),")
+
 # 3. Area table: one pill per club (only this table; the renewal table counts members, so it keeps its bar)
 i = html.index("table('2.2fr 1.6fr 1.6fr 1.6fr 1.6fr',['Area','Visits")
 j = html.index("'v728-tall')", i)
