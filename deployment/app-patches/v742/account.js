@@ -14,22 +14,71 @@
  const signOutBtn=()=>$('hdgToolbarSignOut')||$('hdgMemberSignOut')||$('hdg-signout');
  const goTab=t=>{const l=document.querySelector('.nav-link[data-tab="'+t+'"]');if(l){l.click();return true;}location.hash='#'+t;return false;};
 
- /* ---- the role preview is a beta tool: in a live build nothing can turn it on (not saved state, not the URL) ---- */
- if(!BETA&&typeof window.switchDashboardUser==='function'){
-  window.switchDashboardUser=function(){};
+ /* ---- who is this account? (live builds) The signed-in email is matched, case-insensitive and trimmed, against the emails stored
+    for the Division Director and each Area Director. A match opens that person's dashboard, locked (no switcher). No match: the Division view. ---- */
+ const norm=x=>String(x||'').trim().toLowerCase();
+ const mails=v=>String(v||'').split(/[;,\s]+/).map(norm).filter(e=>/^[^@\s]+@[^@\s]+$/.test(e));
+ function emailsOf(u){
+  const out=new Set();
+  try{
+   const rec=(db.memberRecords||[]),h=typeof resolveMemberIdentity==='function'?resolveMemberIdentity(u.name):null;
+   const nm=[norm(u.name),h&&norm(h.canonicalName)].filter(Boolean);
+   rec.forEach(m=>{if((h&&((h.key&&m.key===h.key)||(h.memberId&&m.memberId===h.memberId)))||nm.includes(norm(m.name)))mails(m.email).forEach(e=>out.add(e));});
+   /* an email typed straight into the leadership data counts too */
+   const flat=o=>Object.entries(o||{}).forEach(([k,v])=>{if(/mail/i.test(k))mails(v).forEach(e=>out.add(e));});
+   if(u.role==='area-director')(db.areas||[]).filter(a=>a.code===u.area).forEach(flat);
+   else if(u.role==='division-director')flat(db.settings&&{divisionDirectorEmail:db.settings.divisionDirectorEmail,email:db.settings.divisionDirectorEmail});
+   (db.database&&db.database.leadershipTeams||[]).filter(t=>norm(t.name)===norm(u.name)&&((u.role==='area-director'&&t.scope===u.area)||u.role==='division-director'))
+    .forEach(t=>{if(/director$/i.test(String(t.role||'')))flat(t);});
+  }catch(_){}
+  return out;
+ }
+ function resolveLeader(email,fallbackName){
+  const e=norm(email),users=dashboardUserCatalog();
+  if(e)for(const u of Object.values(users)){if(u.role==='member')continue;if(emailsOf(u).has(e))return {name:u.name,role:u.label,area:u.area||'',id:u.id,matched:true};}
+  const local=e?e.split('@')[0]:'';
+  return {name:(fallbackName||'').trim()||local||'Leader',role:'Leader',area:'',id:'division',matched:false};
+ }
+ /* side-effect-free test hook */
+ window.__hdgResolveLeader=function(email){const r=resolveLeader(email,'');return {name:r.name,role:r.role,area:r.area};};
+ const realSwitch=window.switchDashboardUser;
+ let live=!BETA&&typeof realSwitch==='function';
+ const liveIdentity=()=>{const s=session();return resolveLeader(s&&s.email,metaName(s));};
+ function metaName(s){const m=s&&s.user_metadata&&typeof s.user_metadata.display_name==='string'?s.user_metadata.display_name.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,60):'';return m;}
+ function lockIdentity(){
+  if(!live||isMemberBuild()||typeof db==='undefined'||!db||!db.ui)return;
+  const id=liveIdentity().id;
+  if(db.ui.activeDashboardUser!==id&&dashboardUserCatalog()[id]){try{realSwitch(id);}catch(_){}}
+  paintChip();
+ }
+ function paintChip(){
+  if(!live||isMemberBuild())return;
+  const r=liveIdentity();
+  if($('userDisplayName'))$('userDisplayName').textContent=r.name;
+  if($('userDisplayRole'))$('userDisplayRole').textContent=r.role;
+  if($('userAvatar')&&!$('userAvatar').querySelector('img'))$('userAvatar').textContent=(r.name||'?').trim().charAt(0).toUpperCase();
+ }
+ if(live){
+  window.switchDashboardUser=function(){};   /* no switcher in a live build */
   const oldNorm=window.normalizeDashboardRoleState;
   if(typeof oldNorm==='function')window.normalizeDashboardRoleState=function(){
-   if(!isMemberBuild()&&window.db&&db.ui&&db.ui.activeDashboardUser&&db.ui.activeDashboardUser!=='division')db.ui.activeDashboardUser='division';
+   if(!isMemberBuild()&&typeof db!=='undefined'&&db&&db.ui)db.ui.activeDashboardUser=liveIdentity().id;
    return oldNorm.apply(this,arguments);
   };
+  const oldApply=window.applyDashboardUser;
+  if(typeof oldApply==='function')window.applyDashboardUser=function(){const r=oldApply.apply(this,arguments);paintChip();return r;};
  }
 
  /* ---- menu ---- */
  function me(){
-  const u=activeDashboardUser(),s=session();
-  const meta=s&&s.user_metadata&&typeof s.user_metadata.display_name==='string'?s.user_metadata.display_name.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,60):'';
+  const u=activeDashboardUser(),s=session(),email=s&&typeof s.email==='string'?s.email:'';
+  if(live&&!isMemberBuild()){
+   const r=liveIdentity();let photo=null;try{photo=typeof hdgLeaderPhoto==='function'&&r.matched?hdgLeaderPhoto(r.name):null;}catch(_){}
+   return {u,name:r.name,role:r.role,email,photo};
+  }
+  const meta=metaName(s);
   let photo=null;try{photo=typeof hdgLeaderPhoto==='function'?hdgLeaderPhoto(u.name):null;}catch(_){}
-  return {u,name:(!BETA&&meta)||u.name,role:u.label,email:s&&typeof s.email==='string'?s.email:'',photo};
+  return {u,name:(!BETA&&meta)||u.name,role:u.label,email,photo};
  }
  const canSettings=u=>u.role==='division-director'&&!!document.querySelector('.nav-link[data-tab="settings"]');
  function buildMenu(){
@@ -109,10 +158,9 @@
 
  function start(){
   init();betaCard();
-  /* a preview role saved by an earlier build must not survive in a live build */
-  if(!BETA&&!isMemberBuild()&&typeof activeDashboardUser==='function'&&activeDashboardUser().id!=='division'){
-   db.ui.activeDashboardUser='division';try{persistLocalState();applyDashboardUser();render();}catch(_){}
-  }
+  /* identity follows the signed-in account, never saved state or the URL; re-checked while the account's data loads */
+  lockIdentity();
+  if(live){let n=0;const t=setInterval(()=>{lockIdentity();if(++n>40)clearInterval(t);},750);try{if(window.HDGCloud&&Array.isArray(HDGCloud.afterRemoteApply))HDGCloud.afterRemoteApply.push(lockIdentity);}catch(_){}}
   buildMenu();
   const st=$('settings');if(BETA&&st)new MutationObserver(()=>{if(!$('v742Beta'))betaCard();}).observe(st,{childList:true});
  }
