@@ -51,6 +51,12 @@ swap("${moves.length?`, ${plural(moves.length,'planned takeover')}`:''}; ${near}
 # 2e. Officer training headline: the count is the headline, the split goes in the subtitle
 swap("earned TLI credit; ${g.almost.length} almost there, ${g.far.length} still far`,body);", "earned TLI credit`,body,`${g.almost.length} almost there, ${g.far.length} still far`);")
 
+# 2f. Pipeline starting data (new installs) carries the 22 Dec update; existing data is updated by v743/pipeline.js
+html = html.replace("stage:'Planning', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'', lead:'Dyah Noormila Putri', notes:'No meetings started yet. Expected format is in-person or hybrid.'",
+                    "stage:'Meeting planned', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'2027-01-08', lead:'Dyah Noormila Putri', notes:'Concept planning is done and promotion is under way. First meeting on 8 Jan 2027. Expected format is in-person or hybrid.'")
+html = html.replace("stage:'Demo meeting', city:'Pare, Kediri', island:'East Java', mode:'In-person', members:0, date:'', lead:'Dwi Indah Wahyuni (Mam Indah)', notes:'Two demo meetings completed so far.'",
+                    "stage:'Building membership', city:'Pare, Kediri', island:'East Java', mode:'In-person', members:11, date:'', lead:'Dwi Indah Wahyuni (Mam Indah)', notes:'11 people are interested already. They plan to become a prospective club in January. Two demo meetings completed.'")
+
 # 3. Area table: one pill per club (only this table; the renewal table counts members, so it keeps its bar)
 i = html.index("table('2.2fr 1.6fr 1.6fr 1.6fr 1.6fr',['Area','Visits")
 j = html.index("'v728-tall')", i)
@@ -60,7 +66,7 @@ html = html[:i] + seg.replace('ratio(', 'pills(') + html[j:]
 
 close = html.rfind('</body>')
 assert close > 0 and re.fullmatch(r'</body>\s*</html>\s*', html[close:])
-html = html[:close] + '<style id="v743-kpi-style">\n' + (here / 'v743' / 'kpi.css').read_text() + '</style>\n' + html[close:]
+html = html[:close] + '<style id="v743-kpi-style">\n' + (here / 'v743' / 'kpi.css').read_text() + '</style>\n<script id="v743-pipeline-script">\n' + (here / 'v743' / 'pipeline.js').read_text() + '</script>\n' + html[close:]
 
 for name in ('Hello Division G! v742', 'v742-community', 'v742-member'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v742', 'v743'), html)
