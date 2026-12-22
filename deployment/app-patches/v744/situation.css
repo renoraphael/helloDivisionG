@@ -20,3 +20,13 @@
 .v728-tall.v744-s5 .v728-tr:not(.v728-th){padding:13px 0}
 .v728-tall.v744-s5 .v728-tr.v728-th{padding-bottom:10px}
 #slides .v728-body:has(> .v744-s5),#slides .v728-body:has(> .v744-ren){gap:16px}
+.v744-s5 .v728-tr:not(.v728-th){align-items:start}
+#slides#slides#slides .v728-canvas .v744-none{font-size:14px !important;font-style:italic;opacity:.8}
+.v744-lab{display:flex;align-items:center;gap:8px;min-height:26px}
+.v744-lab .v744-ic{position:static;width:22px;height:22px;flex:none;display:block}
+.v744-mem{display:flex;align-items:baseline;gap:10px}
+#slides#slides#slides .v728-canvas .v744-big{font-size:34px !important;font-weight:800;line-height:1.1 !important}
+.v728-canvas .v744-chip{align-self:flex-start;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:#0b1d44;background:#9fb0cc}
+.v728-canvas .v744-chip.t-red{background:#f06b78}.v728-canvas .v744-chip.t-green{background:#4fcc97}
+/* a slide with a subtitle starts its content a little lower, so nothing touches the subtitle */
+.v728-body.v744-hs{top:150px}
