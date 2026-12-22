@@ -51,6 +51,9 @@ swap("${moves.length?`, ${plural(moves.length,'planned takeover')}`:''}; ${near}
 # 2e. Officer training headline: the count is the headline, the split goes in the subtitle
 swap("earned TLI credit; ${g.almost.length} almost there, ${g.far.length} still far`,body);", "earned TLI credit`,body,`${g.almost.length} almost there, ${g.far.length} still far`);")
 
+# 2g. Training slide: the online (District 87) session is not shown in the session rounds
+swap("function tliRounds(sessions){\n const now=today();", "function tliRounds(sessions){\n sessions=sessions.filter(t=>!(t.mode==='Online'&&!t.city));\n const now=today();")
+
 # 2f. Pipeline starting data (new installs) carries the 22 Dec update; existing data is updated by v743/pipeline.js
 html = html.replace("stage:'Planning', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'', lead:'Dyah Noormila Putri', notes:'No meetings started yet. Expected format is in-person or hybrid.'",
                     "stage:'Meeting planned', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'2027-01-08', lead:'Dyah Noormila Putri', notes:'First meeting on 8 Jan 2027; promotion under way.'")
