@@ -53,9 +53,9 @@ swap("earned TLI credit; ${g.almost.length} almost there, ${g.far.length} still 
 
 # 2f. Pipeline starting data (new installs) carries the 22 Dec update; existing data is updated by v743/pipeline.js
 html = html.replace("stage:'Planning', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'', lead:'Dyah Noormila Putri', notes:'No meetings started yet. Expected format is in-person or hybrid.'",
-                    "stage:'Meeting planned', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'2027-01-08', lead:'Dyah Noormila Putri', notes:'Concept planning is done and promotion is under way. First meeting on 8 Jan 2027. Expected format is in-person or hybrid.'")
+                    "stage:'Meeting planned', city:'Sidoarjo', island:'East Java', mode:'TBD', members:0, date:'2027-01-08', lead:'Dyah Noormila Putri', notes:'First meeting on 8 Jan 2027; promotion under way.'")
 html = html.replace("stage:'Demo meeting', city:'Pare, Kediri', island:'East Java', mode:'In-person', members:0, date:'', lead:'Dwi Indah Wahyuni (Mam Indah)', notes:'Two demo meetings completed so far.'",
-                    "stage:'Building membership', city:'Pare, Kediri', island:'East Java', mode:'In-person', members:11, date:'', lead:'Dwi Indah Wahyuni (Mam Indah)', notes:'11 people are interested already. They plan to become a prospective club in January. Two demo meetings completed.'")
+                    "stage:'Building membership', city:'Pare, Kediri', island:'East Java', mode:'In-person', members:11, date:'', lead:'Dwi Indah Wahyuni (Mam Indah)', notes:'11 interested; plans to become a club in January.'")
 
 # 3. Area table: one pill per club (only this table; the renewal table counts members, so it keeps its bar)
 i = html.index("table('2.2fr 1.6fr 1.6fr 1.6fr 1.6fr',['Area','Visits")
