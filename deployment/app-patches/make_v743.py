@@ -48,6 +48,9 @@ swap("  if(!row.isDivision)reqs.push(['Visits R1',d.round1Count,t.visitTarget],[
 # 2d. Pipeline slide headline fits one line ("3 possible new clubs and 1 planned takeover"; the stage is on each card)
 swap("${moves.length?`, ${plural(moves.length,'planned takeover')}`:''}; ${near} in demo or planning`", "${moves.length?` and ${plural(moves.length,'planned takeover')}`:''}`")
 
+# 2e. Officer training headline: the count is the headline, the split goes in the subtitle
+swap("earned TLI credit; ${g.almost.length} almost there, ${g.far.length} still far`,body);", "earned TLI credit`,body,`${g.almost.length} almost there, ${g.far.length} still far`);")
+
 # 3. Area table: one pill per club (only this table; the renewal table counts members, so it keeps its bar)
 i = html.index("table('2.2fr 1.6fr 1.6fr 1.6fr 1.6fr',['Area','Visits")
 j = html.index("'v728-tall')", i)
