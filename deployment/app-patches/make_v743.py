@@ -13,7 +13,7 @@ here = Path(__file__).resolve().parent
 data = args.source.read_bytes()
 if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
     parser.error('Use a separate private output path')
-KNOWN = ('c5154103f357', '322257b830c1')  # offline, community (v742); add the member hash once v742-member is built
+KNOWN = ('86895dfa3458', '50bbe7ef25a2')  # offline, community (v742); add the member hash once v742-member is built
 if not sha256(data).hexdigest().startswith(KNOWN):
     parser.error('Expected a verified v742 build')
 html = data.decode()
