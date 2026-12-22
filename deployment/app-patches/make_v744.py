@@ -13,13 +13,17 @@ here = Path(__file__).resolve().parent
 data = args.source.read_bytes()
 if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
     parser.error('Use a separate private output path')
-KNOWN = ('7f8eb4e673ab', 'b2a4db1f03d9')  # offline, community (released v743); add the member hash once a v743 member build exists
+KNOWN = ('7f8eb4e673ab', 'b2a4db1f03d9', '76d4eeda2453')  # offline, community (released v743), member (v743, rebuilt from the recovered v741 member)
 if not sha256(data).hexdigest().startswith(KNOWN):
     parser.error('Expected a verified v743 build')
 html = data.decode()
+MEMBER = sha256(data).hexdigest().startswith(KNOWN[2])  # the member build ships no leader seed data (prospects, contests): those swaps are skipped and listed
+SKIPPED = []
 
 def swap(old, new):
     global html
+    if MEMBER and html.count(old) == 0:
+        SKIPPED.append(old[:90]); print('SKIPPED (not in member build):', old[:90]); return
     assert html.count(old) == 1, (html.count(old), old[:100])
     html = html.replace(old, new)
 
@@ -186,7 +190,7 @@ swap("  const title=c.level==='Division'?'Division contest':c.level==='Area'?`Ar
 "  const cover=String(c.coverage||c.area||(/g(\\d)g(\\d)/i.exec(String(c.id||''))||[]).slice(1).map(n=>'G'+n).join(' + ')||'').trim();\n  const title=c.level==='Division'?'Division contest':c.level==='Area'?'Area contest':c.title||'Contest';\n  const place=[c.city||c.venue].filter(v=>v&&v!=='TBA').join(''),who=c.level==='Area'?[cover,place].filter(Boolean).join(' · '):[place,c.coverage||c.level||'Division G'].filter(Boolean).join(' · ');\n  const item={title,who,where:'',type:'contest',rank:1};\n  const wd=iso=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)).getDay()];\n  if(inRange(c.date))items.push({...item,date:c.date,label:prettyDate(c.date).replace(/ \\d{4}$/,'')});")
 swap("label:`End ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}","label:`Late ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}")
 # Sidoarjo meets in person (seed only; the live record is already set)
-assert html.count("city:'Sidoarjo', island:'East Java', mode:'TBD'")==2
+assert MEMBER or html.count("city:'Sidoarjo', island:'East Java', mode:'TBD'")==2
 html=html.replace("city:'Sidoarjo', island:'East Java', mode:'TBD'","city:'Sidoarjo', island:'East Java', mode:'In-person'")
 
 
@@ -199,6 +203,18 @@ swap("const s=pptx.addSlide();s.background={color:bg.color};draw(pptx,s,slideEl.
 # Slide 7: before the Distinguished results start, the column says so instead of showing empty pills
 swap("const cell=([have,need,,tone])=>`<div class=\"v744-req${have>=need?' ok':''}\">",
  "const early=new Date().toISOString().slice(0,7)<hdgDeadlines().paidClubs.slice(0,7);\n  const cell=([have,need,,tone])=>tone==='gold'&&early&&have===0?`<div class=\"v744-req\"><div class=\"v728-strong\">${have}/${need}</div><div class=\"v728-dim\">From ${mn(+hdgDeadlines().paidClubs.slice(5,7)-1)}</div></div>`:`<div class=\"v744-req${have>=need?' ok':''}\">")
+
+
+# 16. Member build only: Profile is a read-only card (name, email), not the leadership directory
+if MEMBER:
+    swap("<small>Your leadership card and photo</small>", "<small>Your name and email</small>")
+    swap("if(a==='profile'){goTab('community');setTimeout(()=>{try{showCommunityPanel('council');}catch(_){}},60);}",
+         r"""if(a==='profile'){const m=me(),old=document.getElementById('v744-profile');if(old)old.remove();
+   if(!document.getElementById('v744-profile-style')){const st=document.createElement('style');st.id='v744-profile-style';st.textContent='#v744-profile{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:rgba(5,15,40,.55)}#v744-profile .v744-pf{background:#16336b;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:26px 34px;min-width:300px;max-width:90vw;text-align:center;display:grid;gap:6px;justify-items:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}#v744-profile .v744-pfav{width:64px;height:64px;border-radius:50%;background:#4a7bd8;display:grid;place-items:center;font-size:28px;font-weight:800}#v744-profile .v744-pfn{font-size:20px;font-weight:800;margin-top:6px}#v744-profile .v744-pfm,#v744-profile .v744-pfr{font-size:14px;opacity:.8}#v744-profile .v744-pfx{margin-top:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:10px;padding:8px 18px;font:inherit;cursor:pointer}';document.head.appendChild(st);}
+   const o=document.createElement('div');o.id='v744-profile';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Your profile');
+   o.innerHTML='<div class="v744-pf"><div class="v744-pfav">'+esc2((m.name||'?').trim().charAt(0).toUpperCase())+'</div><div class="v744-pfn">'+esc2(m.name)+'</div><div class="v744-pfm">'+esc2(m.email||'Working offline')+'</div><div class="v744-pfr">'+esc2(m.role)+'</div><button type="button" class="v744-pfx">Close</button></div>';
+   const shut=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o||e.target.classList.contains('v744-pfx'))shut();});document.addEventListener('keydown',function k(e){if(e.key==='Escape'){shut();document.removeEventListener('keydown',k);}});
+   document.body.appendChild(o);}""")
 
 # 7. App-wide plain wording for the short "1 Jul base" strings
 for old, new in (("of 1 Jul base", "of July membership"), ("vs 1 Jul base", "vs July"), ("<p>1 July base compared with", "<p>July membership compared with"), ("of 1 Jul membership base", "of July membership")):
