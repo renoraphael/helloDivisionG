@@ -180,6 +180,15 @@ swap("<div class=\"v729-what\">${E(x.title)}</div>", "<div class=\"v729-what\">$
 assert html.count("[x.where,x.who]") == 2
 html = html.replace("[x.where,x.who]", "[x.where,x.who,x.extra]")
 
+
+# 14. Key dates: contests read their date and place from the Contest Update records
+swap("  const title=c.level==='Division'?'Division contest':c.level==='Area'?`Area contest ${c.coverage||c.area||''}`:c.title||'Contest';\n  const who=c.level==='Area'?`Areas ${c.coverage||c.area||''}`:c.coverage||c.level||'Division G';\n  const item={title,who,where:where(c),type:'contest',rank:1};\n  if(inRange(c.date))items.push({...item,date:c.date,label:prettyDate(c.date).replace(/ \\d{4}$/,'')});",
+"  const cover=String(c.coverage||c.area||(/g(\\d)g(\\d)/i.exec(String(c.id||''))||[]).slice(1).map(n=>'G'+n).join(' + ')||'').trim();\n  const title=c.level==='Division'?'Division contest':c.level==='Area'?'Area contest':c.title||'Contest';\n  const place=[c.city||c.venue].filter(v=>v&&v!=='TBA').join(''),who=c.level==='Area'?[cover,place].filter(Boolean).join(' · '):[place,c.coverage||c.level||'Division G'].filter(Boolean).join(' · ');\n  const item={title,who,where:'',type:'contest',rank:1};\n  const wd=iso=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)).getDay()];\n  if(inRange(c.date))items.push({...item,date:c.date,label:`${wd(c.date)} ${prettyDate(c.date).replace(/ \\d{4}$/,'')}`});")
+swap("label:`End ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}","label:`Late ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}")
+# Sidoarjo meets in person (seed only; the live record is already set)
+assert html.count("city:'Sidoarjo', island:'East Java', mode:'TBD'")==2
+html=html.replace("city:'Sidoarjo', island:'East Java', mode:'TBD'","city:'Sidoarjo', island:'East Java', mode:'In-person'")
+
 # 7. App-wide plain wording for the short "1 Jul base" strings
 for old, new in (("of 1 Jul base", "of July membership"), ("vs 1 Jul base", "vs July"), ("<p>1 July base compared with", "<p>July membership compared with"), ("of 1 Jul membership base", "of July membership")):
     n_ = html.count(old); assert n_ >= 1, old; html = html.replace(old, new); print('replaced', old, n_)
