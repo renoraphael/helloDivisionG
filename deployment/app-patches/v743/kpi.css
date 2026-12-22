@@ -1,0 +1,15 @@
+/* v743: Situation / Area "at a glance" KPI cards: content-sized, centred, equal rhythm, icon beside the label; elongated status pills on the area table */
+#slides .v728-body > .v728-tiles.v743-kpis{flex:none;grid-template-rows:none;gap:16px}
+#slides .v728-body:has(> .v743-kpis){justify-content:center}
+.v743-kpis .v728-tile{justify-content:flex-start;gap:0;padding:30px}
+.v743-kpis .v743-lab{display:flex;align-items:center;gap:10px;height:26px}
+.v743-kpis .v728-tile{position:relative}
+.v743-kpis .v743-ic{position:absolute;top:28px;right:28px;width:28px;height:28px;display:block}
+#slides#slides#slides .v728-canvas .v743-kpis .v728-label{font-size:14px !important;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.2 !important;white-space:nowrap}
+#slides#slides#slides .v728-canvas .v743-kpis .v728-value{margin-top:14px;font-size:56px !important;line-height:1.05 !important}
+#slides#slides#slides .v728-canvas .v743-kpis .v728-sub{margin-top:4px;font-size:13px !important;line-height:18px !important;height:36px}
+.v743-kpis .v728-bar{margin-top:16px}
+#slides#slides#slides .v728-canvas .v743-kpis .v728-foot{margin-top:8px;font-size:13px !important;line-height:18px !important;height:18px;white-space:nowrap}
+.v743-pills{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.v728-canvas .v743-pill{height:11px;border-radius:6px}
+.v728-canvas .v743-pill.off{background-color:rgba(255,255,255,.14)}
