@@ -204,6 +204,18 @@ swap("const s=pptx.addSlide();s.background={color:bg.color};draw(pptx,s,slideEl.
 swap("const cell=([have,need,,tone])=>`<div class=\"v744-req${have>=need?' ok':''}\">",
  "const early=new Date().toISOString().slice(0,7)<hdgDeadlines().paidClubs.slice(0,7);\n  const cell=([have,need,,tone])=>tone==='gold'&&early&&have===0?`<div class=\"v744-req\"><div class=\"v728-strong\">${have}/${need}</div><div class=\"v728-dim\">From ${mn(+hdgDeadlines().paidClubs.slice(5,7)-1)}</div></div>`:`<div class=\"v744-req${have>=need?' ok':''}\">")
 
+
+# 16. Member build only: Profile is a read-only card (name, email), not the leadership directory
+if MEMBER:
+    swap("<small>Your leadership card and photo</small>", "<small>Your name and email</small>")
+    swap("if(a==='profile'){goTab('community');setTimeout(()=>{try{showCommunityPanel('council');}catch(_){}},60);}",
+         r"""if(a==='profile'){const m=me(),old=document.getElementById('v744-profile');if(old)old.remove();
+   if(!document.getElementById('v744-profile-style')){const st=document.createElement('style');st.id='v744-profile-style';st.textContent='#v744-profile{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:rgba(5,15,40,.55)}#v744-profile .v744-pf{background:#16336b;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:26px 34px;min-width:300px;max-width:90vw;text-align:center;display:grid;gap:6px;justify-items:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}#v744-profile .v744-pfav{width:64px;height:64px;border-radius:50%;background:#4a7bd8;display:grid;place-items:center;font-size:28px;font-weight:800}#v744-profile .v744-pfn{font-size:20px;font-weight:800;margin-top:6px}#v744-profile .v744-pfm,#v744-profile .v744-pfr{font-size:14px;opacity:.8}#v744-profile .v744-pfx{margin-top:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:10px;padding:8px 18px;font:inherit;cursor:pointer}';document.head.appendChild(st);}
+   const o=document.createElement('div');o.id='v744-profile';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Your profile');
+   o.innerHTML='<div class="v744-pf"><div class="v744-pfav">'+esc2((m.name||'?').trim().charAt(0).toUpperCase())+'</div><div class="v744-pfn">'+esc2(m.name)+'</div><div class="v744-pfm">'+esc2(m.email||'Working offline')+'</div><div class="v744-pfr">'+esc2(m.role)+'</div><button type="button" class="v744-pfx">Close</button></div>';
+   const shut=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o||e.target.classList.contains('v744-pfx'))shut();});document.addEventListener('keydown',function k(e){if(e.key==='Escape'){shut();document.removeEventListener('keydown',k);}});
+   document.body.appendChild(o);}""")
+
 # 7. App-wide plain wording for the short "1 Jul base" strings
 for old, new in (("of 1 Jul base", "of July membership"), ("vs 1 Jul base", "vs July"), ("<p>1 July base compared with", "<p>July membership compared with"), ("of 1 Jul membership base", "of July membership")):
     n_ = html.count(old); assert n_ >= 1, old; html = html.replace(old, new); print('replaced', old, n_)
