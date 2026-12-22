@@ -100,25 +100,35 @@ new = r"""const NA=__v728Attention(),dirFirst=code=>String(((db.areas||[]).find(
 html = html[:a] + new + html[b:]
 
 # 9. Slide 7 (Recognition progress): two real requirement columns with a pill per club, and plain "still needed" words
-swap("function recognitionTable(rows){", r"""function recogTable744(rows){
- const mon=mn(+hdgDeadlines().paidClubs.slice(5,7)-1);
+swap("function recognitionTable(rows){", r"""function recogNote744(rows){
+ const mon=mn(+hdgDeadlines().paidClubs.slice(5,7)-1),nm={d:'Distinguished',s:'Select',p:'President’s'},tiers=['d','s','p'];
+ const locked=r=>tiers.filter(k=>recognitionRosterLimit(r,k)),sets=rows.map(r=>locked(r).join(''));
+ let out='';
+ if(sets.some(Boolean)){
+  if(sets.every(x=>x===sets[0])){const l=locked(rows[0]).map(k=>nm[k]);out=`${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]} Distinguished ${l.length>1?'are':'is'} out of reach this year. `.replace('Select, ','Select ').replace(/President’s Distinguished Distinguished/,'President’s Distinguished');}
+  else{const g={};rows.forEach(r=>{const ok=tiers.filter(k=>!recognitionRosterLimit(r,k)),top=ok.length?nm[ok[ok.length-1]]:'none';(g[top]=g[top]||[]).push(r.isDivision?'Division G':r.entity.replace(/^Area /,''));});out=Object.keys(g).map(k=>`Up to ${k}: ${g[k].join(', ')}.`).join(' ')+' ';}
+ }
+ return `${out}Distinguished results come in from ${mon}, so 0 is expected for now.`;
+}
+function recogTable744(rows){
+ const dirFirst=code=>String(((db.areas||[]).find(x=>x.code===code)||{}).director||'').split(/\s+/)[0];
  const dots=(have,base,tone)=>`<div class="v743-pills v744-mini${base>8?' dense':''}" style="--n:${Math.max(1,base)}">${Array.from({length:base},(_,i)=>`<i class="v743-pill ${i<have?'t-'+tone:'off'}"></i>`).join('')}</div>`;
  const out=rows.map(row=>{
   const key=recognitionNextTier(row),ready=recognitionCurrentReadiness(row,key),t=recognitionTarget(row,key),d=row.data,met=recognitionTierMet(d,key,row.isDivision),blocked=!!recognitionRosterLimit(row,key);
-  const reqs=[[d.paid,t.paidTarget,'paid club'],[d.dist,t.distTarget,'Distinguished club']];
-  const locked=['d','s','p'].filter(k=>recognitionRosterLimit(row,k)).map(k=>({d:'Distinguished',s:'Select',p:'President’s'})[k]);
-  const cell=([have,need])=>`<div class="v744-req${have>=need?' ok':''}"><div class="v728-num"><span class="v728-strong">${have>=need?'✓ ':''}${have}/${need}</span></div>${dots(have,d.base,have>=need?'green':'accent')}</div>`;
-  const left=reqs.filter(r=>r[0]<r[1]).map(r=>`${r[1]-r[0]} more ${r[2]}${r[1]-r[0]===1?'':'s'}`);
-  return [nameD(row.entity.replace(/^Area /,''),locked.length?`Out of reach: ${locked.join(', ')}`:`${d.base} clubs`),
+  const reqs=[[d.paid,t.paidTarget,'paid club','accent'],[d.dist,t.distTarget,'Distinguished club','gold']];
+  const cell=([have,need,,tone])=>`<div class="v744-req${have>=need?' ok':''}"><div class="v728-num"><span class="v728-strong">${have>=need?'✓ ':''}${have}/${need}</span></div>${dots(have,d.base,have>=need?'green':tone)}</div>`;
+  const left=reqs.filter(r=>r[0]<r[1]).map(r=>`<span class="v744-need n-${r[3]}">+${r[1]-r[0]} ${r[2]}${r[1]-r[0]===1?'':'s'}</span>`);
+  const code=row.entity.replace(/^Area /,'');
+  return [`<div class="v728-strong">${E(code)}</div><div class="v728-dim">${row.isDivision?`${d.base} clubs`:E(dirFirst(code))}</div>`,
    `<div class="v728-strong">${E(TIER[key])}</div><div class="v728-dim">${met?'Target met':blocked?'Out of reach':plural(reqs.filter(r=>r[0]<r[1]).length,'requirement')+' left'}</div>`,
    `<div class="v728-ratio"><div class="v728-num"><span class="v728-strong">${ready}%</span> <span class="v728-dim">ready</span></div>${bar(ready,blocked?'grey':met?'green':'accent')}</div>`,
-   cell(reqs[0]),cell(reqs[1]),left.length?`<div class="v728-strong">${E(left.join(', '))}</div>`:'<div class="v728-strong t-green-text">All met ✓</div>'];
+   cell(reqs[0]),cell(reqs[1]),left.length?`<div class="v744-needs">${left.join('')}</div>`:'<div class="v728-strong t-green-text">All met ✓</div>'];
  });
  const head=['Unit','Next target','Readiness','Paid clubs','Distinguished clubs','Still needed'];
- return `<div class="v728-table v728-recog v744-fit v744-rec" style="--cols:1.15fr 1.1fr .9fr 1.5fr 1.5fr 1.9fr"><div class="v728-tr v728-th">${head.map(h=>`<div>${h}</div>`).join('')}</div>${out.map(r=>`<div class="v728-tr">${r.map(c=>`<div>${c}</div>`).join('')}</div>`).join('')}</div><div class="v728-note v744-note">Distinguished results come in from ${mon}, so 0 is expected for now.</div>`;
+ return `<div class="v728-table v728-recog v744-fit v744-rec" style="--cols:.9fr 1.1fr .9fr 1.5fr 1.5fr 1.7fr"><div class="v728-tr v728-th">${head.map(h=>`<div>${h}</div>`).join('')}</div>${out.map(r=>`<div class="v728-tr">${r.map(c=>`<div>${c}</div>`).join('')}</div>`).join('')}</div>`;
 }
 function recognitionTable(rows){""")
-swap("recognitionTable(recog)+`<div class=\"v728-note\">Clubs with an official award so far", "recogTable744(recog)+`<div class=\"v728-note v744-note\">Clubs with an official award so far")
+swap("recognitionTable(recog)+`<div class=\"v728-note\">Clubs with an official award so far", "recogTable744(recog)+`<div class=\"v728-note v744-note\">${recogNote744(recog)} Clubs with an official award so far")
 
 # 10. Officer training slide: every in-person TLI 1 and TLI 2 session counts (including supplementary ones hosted elsewhere); only online sessions are hidden
 swap("function tliRounds(sessions){\n sessions=sessions.filter(t=>!(t.mode==='Online'&&!t.city));", r"""const tliIsOnline=t=>t.mode==='Online';
