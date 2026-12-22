@@ -14,3 +14,5 @@
 .v728-canvas .v743-pill{height:11px;border-radius:6px}
 .v728-canvas .v743-pill.off{background-color:rgba(255,255,255,.14)}
 #slides#slides#slides .v728-canvas .v743-desc{font-size:12.5px !important;font-style:italic}
+/* explanations (the grey line under a name or figure) are italic in the deck */
+#slides#slides#slides .v728-canvas .v728-item .v728-dim,#slides#slides#slides .v728-canvas .v728-recog .v728-tr > div:nth-child(2) .v728-dim{font-style:italic}
