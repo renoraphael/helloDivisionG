@@ -86,8 +86,92 @@ new = r"""const {rm,t1,t2,s3}=terms(),dirOf=code=>((db.areas||[]).find(x=>x.code
   +`<div class="v728-note v744-note">${t2} renewals usually come in during ${mn(rm-1)} and ${mn(rm)}, so low numbers now are expected. Percentages compare with July membership.</div>`));"""
 html = html[:a] + new + html[b:]
 
+# 8. Slide 6 (Needs attention): one action list instead of three tall cards
+swap("gap?`${gap} more member${gap===1?'':'s'} would close the recovery gap`:''):'No club needs urgent attention'", "gap?`${gap} more member${gap===1?'':'s'} would bring them all to ${__v728Attention().d.min}`:''):'No club needs urgent attention'")
+a = html.index("out.push(slide('Needs attention'")
+b = html.index("right now.')));", a) + len("right now.')));")
+new = r"""const NA=__v728Attention(),dirFirst=code=>String(((db.areas||[]).find(x=>x.code===code)||{}).director||'').split(/\s+/)[0],
+  rdl=(v=>`${+v.slice(8)} ${mn(+v.slice(5,7)-1).slice(0,3)}`)(hdgDeadlines().renewal),needN=x=>Math.max(0,NA.d.min-NA.d.members(x.c)),
+  kindRank={risk:0,recovery:1,renewal:2},tagOf={risk:['Suspension risk','red'],recovery:[`Below ${NA.d.min} members`,'gold'],renewal:['Slow renewals','accent']},
+  sortedNA=[...NA.items].sort((x,y)=>kindRank[x.p.kind]-kindRank[y.p.kind]||(x.p.kind==='recovery'?needN(y)-needN(x):x.p.kind==='renewal'?x.p.renewal.rate-y.p.renewal.rate:y.p.priority-x.p.priority)),
+  fixOf=x=>x.p.kind==='risk'?(/^0 paid/i.test(NA.fact(x))?`No paid members yet: renew by ${rdl}`:NA.fact(x)):x.p.kind==='recovery'?`${NA.d.members(x.c)} member${NA.d.members(x.c)===1?'':'s'} now, ${needN(x)} more needed`:`${x.p.renewal.rate}% of July members renewed`;
+ out.push(slide('Needs attention',rows.length?hd(`${plural(rows.length,'club')} ${rows.length===1?'needs':'need'} attention`,gap?`${gap} more member${gap===1?'':'s'} would bring them all to ${NA.d.min}`:''):'No club needs urgent attention',
+  rows.length?table('2.1fr 1.1fr 1.5fr 3fr',['Club','Area','Issue','What fixes it'],[...sortedNA.slice(0,9).map(x=>[`<div class="v728-strong">${E(x.c.name)}</div>`,`<div class="v728-strong">${E(x.c.area||'')}</div><div class="v728-dim">${E(dirFirst(x.c.area))}</div>`,`<span class="v744-tag t-${tagOf[x.p.kind][1]}">${E(tagOf[x.p.kind][0])}</span>`,`<div class="v744-fix">${E(fixOf(x))}</div>`]),...(sortedNA.length>9?[[`<div class="v728-dim">+ ${sortedNA.length-9} more in the app (Needs attention)</div>`,'','','']]:[])],'v728-tall v744-fit v744-att'):empty('All clear','No suspension risk, recovery or weak renewal position right now.')));"""
+html = html[:a] + new + html[b:]
+
+# 9. Slide 7 (Recognition progress): two real requirement columns with a pill per club, and plain "still needed" words
+swap("function recognitionTable(rows){", r"""function recogTable744(rows){
+ const mon=mn(+hdgDeadlines().paidClubs.slice(5,7)-1);
+ const dots=(have,base,tone)=>`<div class="v743-pills v744-mini${base>8?' dense':''}" style="--n:${Math.max(1,base)}">${Array.from({length:base},(_,i)=>`<i class="v743-pill ${i<have?'t-'+tone:'off'}"></i>`).join('')}</div>`;
+ const out=rows.map(row=>{
+  const key=recognitionNextTier(row),ready=recognitionCurrentReadiness(row,key),t=recognitionTarget(row,key),d=row.data,met=recognitionTierMet(d,key,row.isDivision),blocked=!!recognitionRosterLimit(row,key);
+  const reqs=[[d.paid,t.paidTarget,'paid club'],[d.dist,t.distTarget,'Distinguished club']];
+  const locked=['d','s','p'].filter(k=>recognitionRosterLimit(row,k)).map(k=>({d:'Distinguished',s:'Select',p:'President’s'})[k]);
+  const cell=([have,need])=>`<div class="v744-req${have>=need?' ok':''}"><div class="v728-num"><span class="v728-strong">${have>=need?'✓ ':''}${have}/${need}</span></div>${dots(have,d.base,have>=need?'green':'accent')}</div>`;
+  const left=reqs.filter(r=>r[0]<r[1]).map(r=>`${r[1]-r[0]} more ${r[2]}${r[1]-r[0]===1?'':'s'}`);
+  return [nameD(row.entity.replace(/^Area /,''),locked.length?`Out of reach: ${locked.join(', ')}`:`${d.base} clubs`),
+   `<div class="v728-strong">${E(TIER[key])}</div><div class="v728-dim">${met?'Target met':blocked?'Out of reach':plural(reqs.filter(r=>r[0]<r[1]).length,'requirement')+' left'}</div>`,
+   `<div class="v728-ratio"><div class="v728-num"><span class="v728-strong">${ready}%</span> <span class="v728-dim">ready</span></div>${bar(ready,blocked?'grey':met?'green':'accent')}</div>`,
+   cell(reqs[0]),cell(reqs[1]),left.length?`<div class="v728-strong">${E(left.join(', '))}</div>`:'<div class="v728-strong t-green-text">All met ✓</div>'];
+ });
+ const head=['Unit','Next target','Readiness','Paid clubs','Distinguished clubs','Still needed'];
+ return `<div class="v728-table v728-recog v744-fit v744-rec" style="--cols:1.15fr 1.1fr .9fr 1.5fr 1.5fr 1.9fr"><div class="v728-tr v728-th">${head.map(h=>`<div>${h}</div>`).join('')}</div>${out.map(r=>`<div class="v728-tr">${r.map(c=>`<div>${c}</div>`).join('')}</div>`).join('')}</div><div class="v728-note v744-note">Distinguished results come in from ${mon}, so 0 is expected for now.</div>`;
+}
+function recognitionTable(rows){""")
+swap("recognitionTable(recog)+`<div class=\"v728-note\">Clubs with an official award so far", "recogTable744(recog)+`<div class=\"v728-note v744-note\">Clubs with an official award so far")
+
+# 10. Officer training slide: every in-person TLI 1 and TLI 2 session counts (including supplementary ones hosted elsewhere); only online sessions are hidden
+swap("function tliRounds(sessions){\n sessions=sessions.filter(t=>!(t.mode==='Online'&&!t.city));", r"""const tliIsOnline=t=>t.mode==='Online';
+const tliRoundFor=t=>{const r=tliRoundOf(t);if(r||t.type!=='Supplementary TLI'||!t.date)return r;const m=+String(t.date).slice(5,7);return m>=6&&m<=10?'tli1':m>=11||m<=2?'tli2':'';};
+window.__hdgTliSessions=()=>(db.tlis||[]).map(t=>{const online=tliIsOnline(t),round=tliRoundFor(t);return {round:round||'none',city:t.city||'',date:t.date||'',online,rawRound:t.round||'',type:t.type||'',shown:!online&&!!round,reason:online?'Online session: not listed':!round?'No TLI 1 or TLI 2 round could be worked out: listed under Other sessions (hidden)':'Listed'};});
+function tliRounds(sessions){
+ sessions=sessions.filter(t=>!tliIsOnline(t));""")
+swap("const mine=sessions.filter(t=>tliRoundOf(t)===round);", "const mine=sessions.filter(t=>tliRoundFor(t)===round);")
+
+# 11. Shared line-icon helper (pictures, so the PowerPoint export carries them)
+swap("const iconImg=(icon,tone)=>", r"""const lineIcon=(inner,col,cls='v744-li')=>`<img class="${cls}" data-svg="1" alt="" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`)}">`;
+const LIP=k=>({pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',people:ICON.people,monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',calendar:ICON.calendar,arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',cap:'<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',check:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'})[k];
+const iconImg=(icon,tone)=>""")
+
+# 12. Slide 10 (Potential new clubs): stage stepper, icon rows, key figure and next step, all from the prospects data
+a = html.index("out.push(slide('Potential new clubs'")
+b = html.index("appear here.')));", a) + len("appear here.')));")
+new = r"""const STAGES=['Lead','Contacted','Planning','Meeting planned','Demo meeting','Building membership','Charter preparation'],
+  STAGE_COL={Lead:'#9db4dc',Contacted:'#76afff',Planning:'#f2b94b','Meeting planned':'#c9a7ff','Demo meeting':'#67d4e0','Building membership':'#4fcc97','Charter preparation':'#ff9f6b'},CHARTER_MIN=20;
+ const leadCard=p=>{
+  const stage=STAGES.includes(p.stage)?p.stage:'Lead',idx=STAGES.indexOf(stage),col=STAGE_COL[stage],pos=idx/(STAGES.length-1),mode=String(p.mode||''),online=/^online$/i.test(mode),person=/in.?person/i.test(mode);
+  const place=[p.city,p.island].filter(Boolean).join(' · '),fmt=online?['Online','monitor',col]:person?['In person','people',col]:['Format to be decided','help','#9db4dc'];
+  const notes=String(p.notes||'').split(';').map(v=>v.trim()).filter(Boolean),nextRaw=(notes.length>1?notes[notes.length-1]:notes[0]||'').replace(/\.$/,''),next=nextRaw?nextRaw.charAt(0).toUpperCase()+nextRaw.slice(1):'';
+  const dt=p.date&&/^\d{4}-\d\d-\d\d$/.test(p.date)?p.date:'';
+  const stat=(+p.members>0)?`<div class="v744-stat"><div class="v744-big" style="color:${col}">${+p.members}</div><div class="v744-statt"><div class="v728-strong">${STAGES.indexOf(stage)>=STAGES.indexOf('Charter preparation')?'members':'interested'}</div><div class="v728-bar"><div class="v728-fill" style="width:${Math.min(100,P(+p.members,CHARTER_MIN))}%;background:${col}"></div></div><div class="v728-dim">${+p.members} of ${CHARTER_MIN} to charter</div></div></div>`
+   :dt?`<div class="v744-stat"><div class="v744-cal" style="--c:${col}"><div class="v744-cm">${mn(+dt.slice(5,7)-1).slice(0,3).toUpperCase()}</div><div class="v744-cd">${+dt.slice(8)}</div></div><div class="v744-statt"><div class="v728-strong">${stage==='Meeting planned'?'First meeting':stage==='Demo meeting'?'Demo meeting':'Date'}</div><div class="v728-dim">${E(prettyDate(dt))}</div></div></div>`:'';
+  return `<div class="v728-lead v744-lead" style="--sc:${col}"><div class="v744-track" style="--p:${pos}"><div class="v744-steps">${STAGES.map((st,i)=>`<i class="v744-st ${i<idx?'done':i===idx?'now':'todo'}"></i>`).join('')}</div><div class="v744-stl">${E(stage)}</div></div>
+   ${moveOf(p)?`<div class="v728-takeover">Takeover · ${E(moveOf(p).club.name)} (${E(moveOf(p).club.area||'')})</div>`:''}<div class="v728-mid v744-nm">${E(p.name)}</div>
+   <div class="v744-mid"><div class="v744-rows">${online||!place?'':`<div class="v744-ir">${lineIcon(LIP('pin'),col)}<span>${E(place)}</span></div>`}<div class="v744-ir"><span class="v744-fmt${person||online?'':' mute'}">${lineIcon(LIP(fmt[1]),fmt[2])}${E(fmt[0])}</span></div><div class="v744-ir">${lineIcon(LIP('person'),col)}<span>Lead: ${E(p.lead||'to be named')}</span></div></div>${stat}</div>
+   ${next?`<div class="v744-next">${lineIcon(LIP('arrow'),col)}<span>${E(next)}</span></div>`:''}</div>`;};
+ out.push(slide('Potential new clubs',leads.length?`${plural(fresh.length,'possible new club')}${moves.length?` and ${plural(moves.length,'planned takeover')}`:''}`:'No new club leads recorded yet',
+  leads.length?`<div class="v728-leads v744-leads${leads.length>4?' v728-3':''}">${leads.slice(0,6).map(leadCard).join('')}</div>${leads.length>6?`<div class="v728-note">+ ${leads.length-6} more in Community.</div>`:''}`:empty('Nothing in the pipeline yet','Leads added to the growth pipeline appear here.')));"""
+html = html[:a] + new + html[b:]
+
+# 13. Slide 11 (Key dates): short titles (the extra goes to the detail line), a line icon by type, the TLI window as its own deadline, and "Club contests begin"
+swap("swap_placeholder","swap_placeholder") if False else None
+swap("function keyDatesSlide(){", r"""function keyIcon(x){
+ const col={contest:'#f2b94b',conference:'#c9a7ff',deadline:'#ff8291',event:'#4fcc97',training:'#4fcc97'}[x.type]||'#76afff',t=`${x.title} ${x.extra||''}`;
+ const k=/visit/i.test(t)?'pin':x.type==='contest'||/contest/i.test(t)?'trophy':x.type==='training'||/\bTLI\b|training/i.test(t)?'cap':x.type==='conference'||/\bDOT\b|conference|meeting/i.test(t)?'people':/charter|new club|prospect/i.test(t)?'flag':x.type==='deadline'?'check':'calendar';
+ return lineIcon(LIP(k),col,'v744-ki');
+}
+function keyDatesSlide(){""")
+swap(" const last=items.find(x=>x.type==='training'&&x.date===d.tliEnd);\n if(last){last.title+='; training window (Nov–Feb) closes';last.who='All clubs';}\n else items.push({date:d.tliEnd,title:'Officer training window closes (Nov–Feb)',who:'All clubs',type:'deadline',rank:2});",
+     " items.push({date:d.tliEnd,title:'TLI window closes',who:'All clubs',extra:'Nov–Feb training window',type:'deadline',rank:2},{date:d.clubContests,label:`Late ${mn(+d.clubContests.slice(5,7)-1).slice(0,3)}`,title:'Club contests begin',who:'Division G · All clubs',type:'contest',rank:1});")
+swap("visitR2Start:'2027-02-01', yearEnd:'2027-06-30'}", "visitR2Start:'2027-02-01', clubContests:'2027-01-25', yearEnd:'2027-06-30'}")
+swap(" items.forEach(x=>x.label=x.label||prettyDate(x.date).replace(/ \\d{4}$/,''));", r""" items.forEach(x=>{const parts=String(x.title).split(';').map(v=>v.trim()),tails=parts.slice(1);let h=parts[0];const m=/^(.*?)\s+[—–]\s+(.+)$/.exec(h);if(m){h=m[1];tails.unshift(m[2]);}x.title=h;x.extra=[x.extra,...tails].filter(Boolean).join(' · ');});
+ items.forEach(x=>x.label=x.label||prettyDate(x.date).replace(/ \d{4}$/,''));""")
+swap("<div class=\"v729-what\">${E(x.title)}</div>", "<div class=\"v729-what\">${keyIcon(x)}<span>${E(x.title)}</span></div>")
+assert html.count("[x.where,x.who]") == 2
+html = html.replace("[x.where,x.who]", "[x.where,x.who,x.extra]")
+
 # 7. App-wide plain wording for the short "1 Jul base" strings
-for old, new in (("of 1 Jul base", "of July membership"), ("vs 1 Jul base", "vs July"), ("<p>1 July base compared with", "<p>July membership compared with")):
+for old, new in (("of 1 Jul base", "of July membership"), ("vs 1 Jul base", "vs July"), ("<p>1 July base compared with", "<p>July membership compared with"), ("of 1 Jul membership base", "of July membership")):
     n_ = html.count(old); assert n_ >= 1, old; html = html.replace(old, new); print('replaced', old, n_)
 
 close = html.rfind('</body>')
