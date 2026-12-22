@@ -189,6 +189,17 @@ swap("label:`End ${prettyDate(`${end[2]}-0${m}-01`).split(' ')[1]}`}","label:`La
 assert html.count("city:'Sidoarjo', island:'East Java', mode:'TBD'")==2
 html=html.replace("city:'Sidoarjo', island:'East Java', mode:'TBD'","city:'Sidoarjo', island:'East Java', mode:'In-person'")
 
+
+# 15. No small-print footnotes on the slides: the text moves to the PowerPoint speaker notes (hidden .v744-pnote)
+n1=html.count('<div class="v728-note v744-note">');html=html.replace('<div class="v728-note v744-note">','<div class="v744-pnote" hidden>')
+html,n2=re.subn(r'<div class="v728-note">(?!\+ )','<div class="v744-pnote" hidden>',html)
+print('footnotes moved to speaker notes:',n1,n2)
+swap("const s=pptx.addSlide();s.background={color:bg.color};draw(pptx,s,slideEl.querySelector('.v728-canvas'));}",
+ "const s=pptx.addSlide();s.background={color:bg.color};draw(pptx,s,slideEl.querySelector('.v728-canvas'));const pn=[...slideEl.querySelectorAll('.v744-pnote')].map(x=>x.textContent.trim()).filter(Boolean).join('\\n');if(pn&&s.addNotes)s.addNotes(pn);}")
+# Slide 7: before the Distinguished results start, the column says so instead of showing empty pills
+swap("const cell=([have,need,,tone])=>`<div class=\"v744-req${have>=need?' ok':''}\">",
+ "const early=new Date().toISOString().slice(0,7)<hdgDeadlines().paidClubs.slice(0,7);\n  const cell=([have,need,,tone])=>tone==='gold'&&early&&have===0?`<div class=\"v744-req\"><div class=\"v728-strong\">${have}/${need}</div><div class=\"v728-dim\">From ${mn(+hdgDeadlines().paidClubs.slice(5,7)-1)}</div></div>`:`<div class=\"v744-req${have>=need?' ok':''}\">")
+
 # 7. App-wide plain wording for the short "1 Jul base" strings
 for old, new in (("of 1 Jul base", "of July membership"), ("vs 1 Jul base", "vs July"), ("<p>1 July base compared with", "<p>July membership compared with"), ("of 1 Jul membership base", "of July membership")):
     n_ = html.count(old); assert n_ >= 1, old; html = html.replace(old, new); print('replaced', old, n_)
