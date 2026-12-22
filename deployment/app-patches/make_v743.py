@@ -42,6 +42,9 @@ swap("el.closest('th,h1,h2,h3,h4,svg,.v723-cap')", "el.closest('th,h1,h2,h3,h4,s
 swap("const table=(cols,head,rows,cls='')=>", "const nameD=(a,b)=>`<div class=\"v728-strong\">${E(a)}</div>${b?`<div class=\"v728-dim v743-desc\">${E(b)}</div>`:''}`;\nconst table=(cols,head,rows,cls='')=>")
 swap("[name(row.entity.replace(/^Area /,''),", "[nameD(row.entity.replace(/^Area /,''),")
 
+# 2c. The Area Director visits (R1, R2) were explained earlier in the deck, so the requirements row no longer repeats them
+swap("  if(!row.isDivision)reqs.push(['Visits R1',d.round1Count,t.visitTarget],['Visits R2',d.round2Count,t.visitTarget]);\n", "")
+
 # 3. Area table: one pill per club (only this table; the renewal table counts members, so it keeps its bar)
 i = html.index("table('2.2fr 1.6fr 1.6fr 1.6fr 1.6fr',['Area','Visits")
 j = html.index("'v728-tall')", i)
