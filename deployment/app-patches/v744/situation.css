@@ -1,0 +1,22 @@
+/* v744: Situation report slides 3-5 (Area readiness, Visits and Club Success Plans, Membership and renewal): content-sized and centred between the title and the footer, with a little more air than before */
+#slides .v728-body:has(> .v728-areas){justify-content:center}
+#slides .v728-body > .v728-areas{flex:none;gap:18px}
+.v728-areas .v728-area{padding:26px 24px;gap:8px}
+.v728-areas .v728-rule{margin:16px 0 10px}
+#slides#slides#slides .v728-canvas .v728-areas .v728-area-pct{font-size:60px !important;margin-top:12px}
+#slides#slides#slides .v728-canvas .v728-areas .v728-mid{font-size:20px !important}
+.v728-areas .v728-pips{margin-top:4px}
+.v728-areas .v728-pip{height:10px}
+#slides .v728-body:has(> .v744-fit){justify-content:center;gap:20px}
+.v728-tall.v744-fit .v728-tr:not(.v728-th){padding:24px 0}
+.v728-tall.v744-fit .v728-tr.v728-th{padding-bottom:14px}
+.v744-fit .v743-pill{height:14px;border-radius:7px}
+.v744-fit .v728-ratio{gap:8px}
+#slides#slides#slides .v728-canvas .v744-note{font-size:13px !important;line-height:1.45 !important}
+.v744-ren .v728-tile{padding:18px 26px;gap:4px}
+#slides#slides#slides .v728-canvas .v744-ren .v728-label{font-size:12.5px !important;letter-spacing:.08em;white-space:nowrap}
+#slides#slides#slides .v728-canvas .v744-ren .v728-value{font-size:40px !important}
+#slides#slides#slides .v728-canvas .v744-ren .v728-sub{font-size:14px !important}
+.v728-tall.v744-s5 .v728-tr:not(.v728-th){padding:13px 0}
+.v728-tall.v744-s5 .v728-tr.v728-th{padding-bottom:10px}
+#slides .v728-body:has(> .v744-s5),#slides .v728-body:has(> .v744-ren){gap:16px}
