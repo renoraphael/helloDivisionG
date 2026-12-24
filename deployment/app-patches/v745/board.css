@@ -1,0 +1,49 @@
+/* v745: timer results board (Meeting tools > Timer) and the full-screen Timer's report */
+#communityPanelMeetingTools .v745-board{display:block;margin-top:14px;container:v745/inline-size}
+.v745-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.v745-chips{display:flex;flex-wrap:wrap;gap:6px}
+.v745-chip{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);color:#DCE9F6;font-size:12px;font-weight:700;white-space:nowrap}
+.v745-chip.ok{background:rgba(79,204,151,.2);color:#8ff0c4}.v745-chip.short{background:rgba(242,185,75,.2);color:#ffd98a}.v745-chip.over{background:rgba(255,107,122,.2);color:#ffb0b8}
+.v745-gh{margin:12px 0 5px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9db4dc}
+.v745-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) 86px 64px 104px;grid-template-areas:"name label range time pill" "bar bar bar bar bar";align-items:center;column-gap:10px;row-gap:6px;padding:9px 12px 10px;border-radius:11px;background:rgba(5,43,84,.52);color:#DCE9F6;margin-bottom:5px;cursor:pointer;border:1px solid transparent;text-align:left;width:100%;font:inherit}
+.v745-row:hover,.v745-row:focus-visible{border-color:rgba(255,255,255,.35);outline:none}
+.v745-row.sel{border-color:#76afff}
+.v745-name{grid-area:name;min-width:0}.v745-name strong{color:#fff;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v745-label{grid-area:label;min-width:0;font-size:12px;color:#9db4dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v745-range{grid-area:range;font-size:12px;color:#9db4dc;white-space:nowrap}
+.v745-time{grid-area:time;font-size:15px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;text-align:right}
+.v745-row.st-none .v745-time{color:#7f95bb;font-weight:600}
+.v745-pill{grid-area:pill;justify-self:end;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;color:#0b1d44;background:#9db4dc}
+.st-ok .v745-pill{background:#4fcc97}.st-short .v745-pill{background:#f2b94b}.st-over .v745-pill{background:#ff6b7a}.st-none .v745-pill{background:rgba(255,255,255,.14);color:#c4d3ec}
+.v745-bar{grid-area:bar;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+.v745-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#9db4dc}
+.st-ok .v745-bar i{background:#4fcc97}.st-short .v745-bar i{background:#f2b94b}.st-over .v745-bar i{background:#ff6b7a}
+.v745-bar b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:rgba(255,255,255,.55);border-radius:1px}
+.v745-empty{padding:12px;color:#9db4dc;font-size:13px}
+.v745-sub{display:none;font-size:12px;color:#9db4dc;margin-top:1px}
+@container v745 (max-width:600px){
+ .v745-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name pill" "time bar";column-gap:12px}
+ .v745-label,.v745-range{display:none}
+ .v745-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .v745-time{text-align:left;min-width:48px}
+}
+/* full-screen report */
+#v745-report{position:fixed;inset:0;z-index:100000;background:#0b2150;color:#fff;overflow:auto;padding:4vh 5vw}
+#v745-report .v745-rh{padding-right:130px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:2.5vh}
+#v745-report h2{margin:0;font-size:clamp(28px,4.4vw,56px);font-weight:800}
+#v745-report .v745-sub{font-size:clamp(14px,1.8vw,22px);color:#9db4dc;margin-top:4px}
+#v745-report .v745-chip{font-size:clamp(14px,1.8vw,24px);padding:6px 16px}
+#v745-report .v745-gh{font-size:clamp(13px,1.6vw,20px);margin:2.4vh 0 1vh}
+#v745-report .v745-row{cursor:default;padding:1vh 1.6vw 1.2vh;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) auto auto;grid-template-areas:"name range time pill" "bar bar bar bar";column-gap:2vw;margin-bottom:1vh}
+#v745-report .v745-label{display:none}
+#v745-report .v745-name strong{font-size:clamp(18px,2.6vw,36px)}
+#v745-report .v745-name small{font-size:clamp(12px,1.4vw,18px);color:#9db4dc}
+#v745-report .v745-range{font-size:clamp(13px,1.6vw,22px)}
+#v745-report .v745-time{font-size:clamp(22px,3.2vw,44px);min-width:3.4em}
+#v745-report .v745-pill{font-size:clamp(13px,1.6vw,22px);padding:.25em .9em}
+#v745-report .v745-bar{height:8px}
+#v745-report .v745-x{position:fixed;top:2vh;right:2vw;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:10px 20px;font:inherit;font-size:16px;cursor:pointer}
+@media (max-width:560px){
+ #v745-report .v745-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name pill" "time bar"}
+ #v745-report .v745-range{display:none}
+}
