@@ -36,6 +36,7 @@ assert html.count("renderMeetingTimerLog=function(record){\n    const el=$('meet
 board = r"""  /* v745: timer results board. Reads the existing timerLog; scheduled people come from smartTimerItems. */
   const V745_GROUPS=[['prepared','Prepared speeches'],['evaluation','Evaluations'],['topics','Table Topics'],['other','Other']];
   let v745Rows=[],v745Sel='';
+  const v745T=s=>{s=Math.max(0,Math.round(Number(s)||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
   const v745Mins=s=>String(Math.round(s/6)/10).replace(/\.0$/,'');
   function v745Row(cat,item,log){
     const green=Number(log?.green)||item.green,red=Number(log?.red)||item.red;
@@ -60,7 +61,7 @@ board = r"""  /* v745: timer results board. Reads the existing timerLog; schedul
   }
   const V745_LABEL={ok:'Qualified',short:'Too short',over:'Over time',none:'Not timed'};
   function v745RowHTML(r,i,clickable){
-    return `<div class="v745-row st-${r.state}${clickable&&v745Sel===r.item.id?' sel':''}"${clickable?` role="button" tabindex="0" onclick="v745BoardPick(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v745BoardPick(${i})}"`:''} data-state="${r.state}"><div class="v745-name"><strong>${esc(r.name)}</strong><small class="v745-sub">${esc([r.label,r.range].filter(Boolean).join(' · '))}</small></div><div class="v745-label" title="${esc(r.label)}">${esc(r.label)}</div><div class="v745-range">${esc(r.range)}</div><div class="v745-time">${r.seconds===null?'–':timerFormat(r.seconds)}</div><span class="v745-pill">${V745_LABEL[r.state]}</span><div class="v745-bar" aria-hidden="true"><i style="width:${r.fill.toFixed(1)}%"></i><b style="left:${r.tickMin.toFixed(1)}%"></b><b style="left:${r.tickMax.toFixed(1)}%"></b></div></div>`;
+    return `<div class="v745-row st-${r.state}${clickable&&v745Sel===r.item.id?' sel':''}"${clickable?` role="button" tabindex="0" onclick="v745BoardPick(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v745BoardPick(${i})}"`:''} data-state="${r.state}"><div class="v745-name"><strong>${esc(r.name)}</strong><small class="v745-sub">${esc([r.label,r.range].filter(Boolean).join(' · '))}</small></div><div class="v745-label" title="${esc(r.label)}">${esc(r.label)}</div><div class="v745-range">${esc(r.range)}</div><div class="v745-time">${r.seconds===null?'–':v745T(r.seconds)}</div><span class="v745-pill">${V745_LABEL[r.state]}</span><div class="v745-bar" aria-hidden="true"><i style="width:${r.fill.toFixed(1)}%"></i><b style="left:${r.tickMin.toFixed(1)}%"></b><b style="left:${r.tickMax.toFixed(1)}%"></b></div></div>`;
   }
   function v745Chips(rows){
     const n=s=>rows.filter(r=>r.state===s).length,timed=rows.filter(r=>r.state!=='none').length;

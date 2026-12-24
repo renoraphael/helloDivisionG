@@ -22,13 +22,21 @@
 .v745-empty{padding:12px;color:#9db4dc;font-size:13px}
 .v745-sub{display:none;font-size:12px;color:#9db4dc;margin-top:1px}
 @container v745 (max-width:600px){
- .v745-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name pill" "time bar";column-gap:12px}
+ .v745-row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name time pill" "bar bar bar";column-gap:12px;row-gap:8px}
  .v745-label,.v745-range{display:none}
  .v745-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .v745-time{text-align:left;min-width:48px}
+ .v745-time{text-align:right;min-width:42px}
+ .v745-bar{height:6px}
+}
+/* desktop: with the Timer tab open the board fills the right column beside the controls */
+@media (min-width:1024px){
+ #communityPanelMeetingTools .timer-tool-panel{max-width:none;width:100%;grid-column:1 / -1}
+ [data-v725-view="timer"] #communityPanelMeetingTools .timer-tool-panel{display:grid;grid-template-columns:minmax(360px,.8fr) minmax(0,1.2fr);column-gap:24px;align-items:start}
+ [data-v725-view="timer"] #communityPanelMeetingTools .timer-tool-panel > *{grid-column:1}
+ [data-v725-view="timer"] #communityPanelMeetingTools .timer-tool-panel > .v745-board{grid-column:2;grid-row:1 / span 40;margin-top:0;position:sticky;top:12px}
 }
 /* full-screen report */
-#v745-report{position:fixed;inset:0;z-index:100000;background:#0b2150;color:#fff;overflow:auto;padding:4vh 5vw}
+#v745-report{position:fixed;inset:0;z-index:2147483300;background:#0b2150;color:#fff;overflow:auto;padding:4vh 5vw}
 #v745-report .v745-rh{padding-right:130px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:2.5vh}
 #v745-report h2{margin:0;font-size:clamp(28px,4.4vw,56px);font-weight:800}
 #v745-report .v745-sub{font-size:clamp(14px,1.8vw,22px);color:#9db4dc;margin-top:4px}
@@ -44,6 +52,8 @@
 #v745-report .v745-bar{height:8px}
 #v745-report .v745-x{position:fixed;top:2vh;right:2vw;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:10px 20px;font:inherit;font-size:16px;cursor:pointer}
 @media (max-width:560px){
- #v745-report .v745-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name pill" "time bar"}
+ #v745-report .v745-row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name time pill" "bar bar bar"}
  #v745-report .v745-range{display:none}
+ #v745-report .v745-rh{padding-right:0;margin-top:48px}
+ #v745-report .v745-time{min-width:0}
 }
