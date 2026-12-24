@@ -2,6 +2,13 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v745 live (24 Dec 2026), leaders and members, owner approved
+
+- Timer results board in Meeting tools: one row per timed person (Prepared speeches, Evaluations, Table Topics), range, time as M:SS, Qualified / Too short / Over time pill from smartTimerQualification with a matching bar, summary chips, full-screen Timer's report. Reads the existing timerLog; no new storage.
+- Files: v745-community.html d7c5aa8aebb7807554fe8a2ef978d97cfd0947ce3b78bb92b688fd54ab5aac11; v745-member.html 08bbe635ce8fde063ebf904f3477556016d26f685b85b31e4062c837292c28c0; offline HelloDivisionG_v745.html 1f721f49a5b55c6b9fed98e6a385a31346f3d4afd136fa35c58ba271a17d9a3f.
+- Policies: deployment/storage-policy-v745.sql (4). hdg_releases: v745 current for both channels. Other policy and grant fingerprints unchanged.
+- Not tested live: real fullscreen and wake lock on the report.
+
 ## v744 member live (23 Dec 2026), owner approved
 
 - The lost v741 member build was recovered from storage with the service key (sha256 1aaf70eaf124…, matches the release) and run through make_v742 → make_v743 → make_v744 (branch claude/v744-member).
