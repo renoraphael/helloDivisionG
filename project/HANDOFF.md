@@ -2,6 +2,23 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v744 member live (23 Dec 2026), owner approved
+
+- The lost v741 member build was recovered from storage with the service key (sha256 1aaf70eaf124…, matches the release) and run through make_v742 → make_v743 → make_v744 (branch claude/v744-member).
+- Member account menu shows the member's own name and email; Profile opens a read-only card (no writes).
+- Files: v744-member.html sha256 5f9213a23de606200438ea6c93a0ada6149f7141aa42dfe4eceb2cb841f78516; .gz 7022c15b36f7e2efd093518068d3852d4d61e4ff394a7044b72702f970bc5ff6.
+- Policies: deployment/storage-policy-v744-member.sql. hdg_releases: member v744 is current. Other policy and grant fingerprints unchanged.
+- Release step to remember: insert the hdg_releases row and flip is_current; the sign-in page reads hdg_current_release().
+- Live data edit (owner approved): conference note "Fri 21 May" → "21 May", sync revision 128.
+
+## v744 live (22 Dec 2026), community only, owner approved
+
+- Situation report deck: headline + subtitle system; slide 3 plain-words members block; slide 4 date-aware Round 2 ("Opens Feb"); slide 5 rewritten; slide 6 action list; slide 7 recognition with STILL NEEDED chips and "From April"; slide 8 TLI keeps Makassar (online session only excluded, `window.__hdgTliSessions()`); slide 10 new-club cards with stage stepper; slide 11 key dates read Contest Update dates (date only, no weekday), plus "Club contests begin" Late Jan. Footnotes moved to PowerPoint speaker notes.
+- Files: v744-community.html sha256 604dee8a38980fdd87570038c1c5910782bbf45278af9a4b287e4c66ad363dd3; .gz 4f3894d4c77dbcc8c6d26fb86cb76e020847b93d7cdd1a1190fccc228afc0316; offline HelloDivisionG_v744.html 65de26002d025a3889fff4fa53245c70b1bd59151d49a7e4d402c231a2782896.
+- Policies: deployment/storage-policy-v744.sql (2 community policies). Other policy and grant fingerprints unchanged.
+- Member channel stays on v741 member (build still to be rebuilt).
+- Live data edit (owner approved): Sidoarjo Speaking Club prospect mode TBD -> In-person, sync revision 127.
+
 ## v743 Account menu and Situation deck, live in Singapore for leaders only (22 December 2026) - branch release/v743
 Includes v742 (never released on its own). Community channel only; the member channel stays on v741, because the v741 member build was lost in a scratchpad cleanup and the owner's leader account cannot download it. Rebuild the member build next (planned for 23 December).
 - v742: the top-bar name chip opens an account menu (Profile, Settings, Sign out) and the separate sign-out icon is gone. The menu header shows the signed-in account. Live builds match the session email to the leadership data and lock the Division or Area Director dashboard; "View dashboard as" exists only in the offline file, under Settings > Beta testing.
