@@ -2,6 +2,13 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v747 live (24 Dec 2026), leaders only, owner approved
+
+- Built by the Sonnet coder (make_v747.py, v747/identity.js): the signed-in leader is matched by email against Division and Area Directors and now also Division and Area support-team members (leadershipTeams). Team members are greeted by their own first name and team role; an unmatched officer by their sign-in name (or "Hello!") with role "Leader". Only the Director's own account sees the Director's name and title. Views and permissions unchanged.
+- Files: v747-community.html 00f992fd927ea0539a5782f38404f66839d3e969e4f2f7f5ca7c769ff3c1dde5; offline HelloDivisionG_v747.html cbb55cbde29c821fced497d64d96a81a0524de92470e91e0a4e0c1ba62078d0e (a code comment label was corrected from v748 to v747 after the build; same fix in identity.js). Members stay on v746-member.html.
+- Policies: deployment/storage-policy-v747.sql (2). hdg_releases: v747 current for community; member channel unchanged (v746).
+- Parked, not released: claude/v747-shared-photos (one-time copy of starting team photos into shared data), deferred by the owner; it needs a new version number if revived.
+
 ## v746 live (24 Dec 2026), leaders and members, owner approved
 
 - Built by the Haiku helper (make_v746.py): icons on the six meeting stage tool buttons (Agenda, Prepare Table Topics, Review deck, Present / Resume, Timer, Open voting); under 520px short labels (Agenda, Table Topics, Deck, Present, Timer, Voting) with aria-label keeping the full names.

@@ -1,4 +1,4 @@
- /* ---- v748: who the page says you are. The Director's name and title are shown only to the Director's own account. ---- */
+ /* ---- v747: who the page says you are. The Director's name and title are shown only to the Director's own account. ---- */
  let viewer=null,viewerSig='';
  const firstWord=s=>String(s||'').trim().split(/\s+/)[0]||'';
  function refreshViewer(){
