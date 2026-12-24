@@ -2,6 +2,12 @@
 
 Updated 15 December 2026 (Asia/Makassar).
 
+## v746 live (24 Dec 2026), leaders and members, owner approved
+
+- Built by the Haiku helper (make_v746.py): icons on the six meeting stage tool buttons (Agenda, Prepare Table Topics, Review deck, Present / Resume, Timer, Open voting); under 520px short labels (Agenda, Table Topics, Deck, Present, Timer, Voting) with aria-label keeping the full names.
+- Files: v746-community.html ff3ff7534c13d8c18812dfe145319e3bb84c339c658c2c3a6af31728cece43f4; v746-member.html e2f3f116a0e460ce9279f9e8ef4e9d3f91104ca7af37f320d2855a9a7b7ac196; offline HelloDivisionG_v746.html 8234af3f981efcf0ee1f96708b46ee7e735545c7987c2c7e7f1569f0d5c76368.
+- Policies: deployment/storage-policy-v746.sql (4). hdg_releases: v746 current for both channels. Other policy and grant fingerprints unchanged.
+
 ## v745 live (24 Dec 2026), leaders and members, owner approved
 
 - Timer results board in Meeting tools: one row per timed person (Prepared speeches, Evaluations, Table Topics), range, time as M:SS, Qualified / Too short / Over time pill from smartTimerQualification with a matching bar, summary chips, full-screen Timer's report. Reads the existing timerLog; no new storage.
