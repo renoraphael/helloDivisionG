@@ -40,14 +40,16 @@ ICONS = {
     # square with a tick (check-in box)
     'vote': '<path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/>',
 }
+# (long label, short label for phones under 520px). aria-label keeps the long text for screen readers.
 LABELS = {
-    'agenda': 'Agenda', 'ttm': 'Prepare Table Topics', 'deck': 'Review deck',
-    'present': 'Present / Resume', 'timer': 'Timer', 'vote': 'Open voting',
+    'agenda': ('Agenda', 'Agenda'), 'ttm': ('Prepare Table Topics', 'Table Topics'), 'deck': ('Review deck', 'Deck'),
+    'present': ('Present / Resume', 'Present'), 'timer': ('Timer', 'Timer'), 'vote': ('Open voting', 'Voting'),
 }
-for action, label in LABELS.items():
-    # 1. The icon goes before the label; the label text and the action do not change
-    swap(f'<button type="button" data-v725-action="{action}">{label}</button>',
-         f'<button type="button" data-v725-action="{action}">' + SVG.format(ICONS[action]) + f'{label}</button>')
+for action, (long_label, short_label) in LABELS.items():
+    # 1. The icon goes before the label; the action does not change. Long and short labels are shown by CSS.
+    swap(f'<button type="button" data-v725-action="{action}">{long_label}</button>',
+         f'<button type="button" data-v725-action="{action}" aria-label="{long_label}">' + SVG.format(ICONS[action])
+         + f'<span class="v746-long">{long_label}</span><span class="v746-short">{short_label}</span></button>')
 
 # 2. Styles, then the version label
 close = html.rfind('</body>')

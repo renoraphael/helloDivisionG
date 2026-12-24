@@ -1,3 +1,10 @@
 /* v746: icons on the meeting stage tool buttons. The icon takes the button's colour, so the selected (yellow) state colours it too. */
 .v725-tools button:not([hidden]) {display: inline-flex; align-items: center; justify-content: center; gap: 7px;}
 .v725-tools .v746-ic {flex: none; width: 16px; height: 16px;}
+.v746-short {display: none;}
+/* Phones: short labels on one line (the full names stay in aria-label) */
+@media (max-width: 520px) {
+  .v725-tools button {white-space: nowrap;}
+  .v746-long {display: none;}
+  .v746-short {display: inline;}
+}
