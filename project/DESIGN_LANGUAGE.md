@@ -25,9 +25,11 @@ From now on, old screens are **rebuilt**, not patched (section 9). Rebuilt scree
 
 All values are CSS custom properties with the `--ds-` prefix, defined once in `<style id="ds-tokens">`. Screens never hard-code a colour, size or radius that exists here. Themes override the same tokens and never add new ones.
 
-### Colour (navy theme, the default)
+### Colour (four themes)
 
-**Deep navy shell (owner-approved mockups, 29 Dec 2026; ships with the sidebar rebuild, v751).** Every approved rebuild mockup (Data, Overview, Directory, Community) uses a deeper navy than the old royal blue. The surface and accent tokens below change to it in v751, so every screen that uses the tokens follows at once. Status and type tokens do not change.
+**Owner, 29 Dec 2026: "keep those 3 color for the app intact, you can make the current color as the 4th options."** Division G blue (the default), Loyal Blue and True Maroon keep their colours. Deep navy is a fourth theme in Settings (`html.theme-navy`, v751). The table below is the deep navy theme; the values marked "was" are Division G blue's, which stay. Components use the tokens, so each one takes whichever theme is on. Older screens keep their hard-coded blues in the three older themes and are pointed at the tokens only under deep navy.
+
+**Deep navy (owner-approved mockups, 29 Dec 2026).** Every approved rebuild mockup (Data, Overview, Directory, Community) uses a deeper navy than the old royal blue. Status and type tokens do not change between themes.
 
 | Token | Value | Use |
 |---|---|---|
@@ -219,7 +221,7 @@ Each component has one look. A screen that needs something new adds it here firs
 | Component | Spec |
 |---|---|
 | **Sidebar** | 232px, `--ds-sidebar`, full height, scrolls inside. Top: the app tile (32px, `--ds-maroon`, white "G") with "Hello Division G" and the tagline "One Big Family"; not clickable. Then a search field that opens the ⌘K palette, then **Overview**, then labelled groups: **Division** (Directory, Tasks & projects, Area Directors), **Programmes** (Community, TLI training, Contests), **Tools** (Presentations, IG calendar), **Recent** (the last 3 clubs opened, each with its club colour dot). Bottom, under a hairline: **Data** with a freshness dot only when not green, then the account row. Item: 36px tall, 20px icon, 15px text, `--ds-radius-inner`; selected = `--ds-panel-pressed` fill with `--ds-text`; count badge on the right (red pill for overdue, neutral otherwise). Group labels 13px `--ds-text-2`. |
-| **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only. |
+| **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only (and "Back to my own view" while previewing). |
 | **Top bar** | 56px, hairline below, no fill. Left: breadcrumb ("Division G / Overview", the last part in `--ds-text`). Right: that page's own controls (filters, period, one primary action), then the notifications bell. The account, search and theme switch are not in the top bar. |
 | **Phone shell** | No sidebar. The bottom tab bar stays (Overview, Clubs, Members, Community, More); Data, Settings and the account live under More. When Directory is rebuilt, Clubs and Members become one Directory tab. |
 
@@ -316,6 +318,6 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| Sidebar and top bar shell | v751 | planned | To the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings. Deep navy tokens. |
+| Sidebar and top bar shell | v751 | 29 Dec 2026 | Built to the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings; 232px; only the groups scroll on a short window. Deep navy added as a fourth theme. Until Directory is rebuilt the Division group lists Clubs, Officers and Members. |
 | Overview | v752 | planned | To the approved decorated mockup (v3b): hero with health dial, summary note, KPI grid, trend chart, term-goal rings, clubs to watch with tick meters, member status donut, area goals, this week / AD visits / coming up. |
 | Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. | Advanced and the import options rebuilt the same day. Still old: the Guided import wizard and the Erase confirmation.

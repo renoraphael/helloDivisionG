@@ -2,6 +2,17 @@
 
 Updated 29 December 2026 (Asia/Makassar).
 
+## v751 built, not released (29 Dec 2026): new sidebar and top bar, deep navy as a 4th theme
+
+- Sonnet coder, branch claude/v751-shell (from origin/main 2ddd4d8, the released v750): make_v751.py + v751/ (sidebar.html, topbar.html, shell.css, shell.js, tokens.css, data.html, data.css, data.js), applied to the released v750 offline (a175dbef) and community (72254c99) builds. Members stay on v746. Waiting for the coordinator's review.
+- Data: names and records became rows that open (20 at a time; search covers every record and every member) and tool actions became rows. v750/ stays as released.
+- Owner, mid-build: Division G blue, Loyal Blue and True Maroon stay intact; deep navy is a fourth theme and Division G blue stays the default. This replaces the brief's "navy in the Classic theme". Checked at 1280: background, gradient and border colours on all 14 screens match v750 in all three older themes; the only new ones are the fourth theme's swatch in Settings.
+- Sidebar: Overview; Division (Clubs, Officers, Members, Tasks & projects, Area Directors); Programmes; Tools; Recent (last 3 clubs, localStorage hdgRecentClubs, UI only); Data with a dot when not up to date; account menu. Settings left the list and the theme switch is in Settings. ⌘K, the bell and the simplified view toggle still work. Phone tabs unchanged; Data, Settings and the account are under More; extra bottom padding keeps the search button off the last card.
+- Removed: the old sidebar and top bar markup, the v734 presentation launcher and its menu (Presentations is in the sidebar), most of the v742 account styles, the top-bar theme button and search field, and 68 KB of shell rules in shared style blocks. The "Dashboard updated" line under the page title is no longer shown.
+- Not there: "Viewing Division G · Change" (the app has no division switching). "Switch account" does the same as Sign out. In the offline build Profile left the account menu.
+- Not tested: signed-in community app, a real phone or Safari. Old and unchanged: the members list chips run 15px past a 390 screen and the Officers table is wider than a 1024 window, in v750 too.
+- Changelog line for the release: "v751: new sidebar and top bar; Deep navy added as a fourth colour theme."
+
 ## v750 live (29 Dec 2026), leaders only, owner approved ("Release v748–v750 now"): Data screen rebuilt to the approved mockup
 
 - Release: includes v748 (import tidy) and v749 (presentation launcher). Files: v750-community.html 72254c99136e0eb32ff1bb9d7afce4095500c0a2f29128b987f8b699c385db0f (+ .gz 59c6e82ac90bca6cc53f437f84ed64b6f6a2a0959dcaaa3b9b7eefc55b7bdc94); offline HelloDivisionG_v750.html a175dbeff643e667094deeea347f1139f888875402d9590a372bde0d38aa9bf8. Members stay on v746-member.html.

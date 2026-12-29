@@ -1,0 +1,17 @@
+<header class="hs-top no-print" id="hdgTop">
+      <div class="hs-crumb"><span>Division G</span><i aria-hidden="true">/</i><h1 id="pageTitle">Overview</h1></div>
+      <div id="lastUpdated" hidden></div>
+      <div class="hs-controls" aria-label="Page controls">
+        <div class="emy-view-toggle hs-seg" id="emyViewToggle" role="group" aria-label="Dashboard view" hidden>
+          <button type="button" id="emyViewSimpleBtn" onclick="setAdViewMode('simple')" aria-pressed="false">Simplified</button>
+          <button type="button" id="emyViewFullBtn" onclick="setAdViewMode('full')" aria-pressed="false">Full</button>
+        </div>
+        <details class="hs-bell" id="taskBellDropdown">
+          <summary title="Tasks" aria-label="Task notifications"><svg class="hs-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="hs-simple-label">Tasks</span><span class="hs-count" id="taskBellBadge" hidden>0</span></summary>
+          <div class="task-bell-menu">
+            <div class="task-bell-head"><div><strong>Tasks</strong><span id="taskBellSummary">No urgent tasks</span></div><button type="button" onclick="openTasksFromBell()">Open all</button></div>
+            <div class="task-bell-list" id="taskBellList"></div>
+          </div>
+        </details>
+      </div>
+    </header>
