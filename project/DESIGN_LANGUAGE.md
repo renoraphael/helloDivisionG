@@ -200,7 +200,19 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
    - the same inputs give the same stored results as the previous version.
 6. **Update this file** if the rebuild added or changed a component.
 
-**Rebuild order** (most used first): Data hub → Overview → Members → Clubs → Tasks → Community and Meetings → Contests and TLI → IG schedule → Settings.
+**Rebuild order** (owner, 29 Dec 2026). Every screen is rewritten from the ground up, one screen per release. No old markup is kept, and the old code is deleted.
+1. Data hub (v750)
+2. Overview
+3. Directory: Clubs, Officers / Exco and Members become one screen with three tabs, as on the iPhone
+4. Tasks and Projects
+5. Area Director home and AD visit reports
+6. Contest Tracker
+7. IG Calendar Generator
+8. TLI Training Center
+9. Community: events, calendar and meetings
+10. Settings
+
+Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+), the club profile sheet (v723), the slides and Table Topics tool, and the Presentation page (v749).
 
 **Rebuild log**
 
