@@ -14,7 +14,8 @@ Updated 29 December 2026 (Asia/Makassar).
 - Deleted: the old data-hub section markup; v699-data-hub-style, v699-data-hub, v703-importers-style, v703-importers, v704-details-style, v704-data-details, v748-import-style, v748-import-tidy; the hub relabel code in v290 and v316; the old-screen code in v700-settings; old-screen-only rules in the shared styles. The offline file is 86 KB smaller than v749.
 - Adapted to the new markup: v706 drop-anywhere, v700 settings, v705 change-report links, Cmd+K "Export & backup". The v629 text normaliser and the shared heading size skip `.ds-screen`.
 - Removed ids, all writes null-safe: dataHubOnboardingCoverage, databaseControlCenter, dbControlHealthBadge, dbControlStats, dbControlSources, centralDbStats, centralDbIntegrity, dataPortabilityAuditCard, dataPortabilityAuditBadge, dataPortabilityAuditGrid, dataPortabilityAuditNote, dataHubMembershipDate, dataHubOfficerDate, dataHubVisitCount.
-- Hashes: offline HelloDivisionG_v750.html cdf72a61a4d58e6083074b94163adba179359edd6c643f75e01329f1a3c9a964; community c56d45b13bcff23ffdde32813dbfa668482eefbe42be09c4b7f66dc22131f3b0.
+- Owner feedback on the first build ("this is old UI"): Advanced is now one card of closed tool rows (district dashboard, saved on this computer, browse records, names & aliases, sample data and erase), and the import "More options" is a list of setting lines. Ids and app code are the same; the Names member picker sits behind "Add names". Still old, not rebuilt: the Guided import wizard and the Erase confirmation pop-ups.
+- Hashes: offline HelloDivisionG_v750.html a175dbeff643e667094deeea347f1139f888875402d9590a372bde0d38aa9bf8; community 72254c99136e0eb32ff1bb9d7afce4095500c0a2f29128b987f8b699c385db0f.
 - Not tested: signed-in community app, Excel imports, a real phone or Safari.
 
 ## v747 live (24 Dec 2026), leaders only, owner approved

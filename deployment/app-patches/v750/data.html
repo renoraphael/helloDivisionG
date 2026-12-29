@@ -54,19 +54,25 @@
             <button class="ds-btn ds-primary dh-act" type="button" onclick="applyMembershipImport()">Import members</button>
             <details class="ds-more" id="dhMemMore">
               <summary>More options</summary>
-              <div class="dh-fields">
-                <label class="ds-field dh-wide">Members missing from the file
-                  <select id="membershipSyncMode"><option value="snapshot">Mark them inactive</option><option value="update">Keep them as they are</option></select></label>
-                <label class="ds-field dh-wide" data-sheet="membershipSheet" hidden>Sheet<select id="membershipSheet"><option>—</option></select></label>
-                <label class="ds-field">Member name<select id="mapMemberName"></select></label>
-                <label class="ds-field">Member number / ID<select id="mapMemberId"></select></label>
-                <label class="ds-field">Club number<select id="mapClubNumber"></select></label>
-                <label class="ds-field">Club name<select id="mapClubName"></select></label>
-                <label class="ds-field">Renew through / paid until<select id="mapRenewThrough"></select></label>
-                <label class="ds-field">Area (optional)<select id="mapArea"></select></label>
-                <label class="ds-field">Member status (optional)<select id="mapMemberStatus"></select></label>
-                <label class="ds-field">Import date<input id="membershipImportDate" type="date"></label>
-                <p class="ds-sub dh-wide" id="membershipPreviewInfo"></p>
+              <div class="dh-opts">
+                <div class="dh-opt">
+                  <span id="dhSyncLabel">Members not in the file</span>
+                  <div class="dh-seg" role="radiogroup" aria-labelledby="dhSyncLabel" data-seg="membershipSyncMode"><button type="button" role="radio" data-v="snapshot">Mark inactive</button><button type="button" role="radio" data-v="update">Keep as they are</button></div>
+                  <select id="membershipSyncMode" class="dh-gone" tabindex="-1" aria-hidden="true"><option value="snapshot">Mark them inactive</option><option value="update">Keep them as they are</option></select>
+                </div>
+                <label class="dh-opt"><span>Import date</span><input id="membershipImportDate" type="date"></label>
+                <label class="dh-opt dh-pick" data-sheet="membershipSheet" hidden><span>Sheet</span><select id="membershipSheet"><option>—</option></select></label>
+                <p class="dh-cap">Columns in your file</p>
+                <div class="dh-map">
+                  <label class="dh-opt dh-pick"><span>Member name</span><select id="mapMemberName"></select></label>
+                  <label class="dh-opt dh-pick"><span>Member ID</span><select id="mapMemberId"></select></label>
+                  <label class="dh-opt dh-pick"><span>Club number</span><select id="mapClubNumber"></select></label>
+                  <label class="dh-opt dh-pick"><span>Club name</span><select id="mapClubName"></select></label>
+                  <label class="dh-opt dh-pick"><span>Paid until</span><select id="mapRenewThrough"></select></label>
+                  <label class="dh-opt dh-pick"><span>Member status</span><select id="mapMemberStatus"></select></label>
+                  <label class="dh-opt dh-pick"><span>Area</span><select id="mapArea"></select></label>
+                </div>
+                <p class="ds-sub" id="membershipPreviewInfo"></p>
               </div>
             </details>
           </div>
@@ -93,16 +99,19 @@
             <button class="ds-btn ds-primary dh-act" type="button" onclick="applyOfficerImport()">Import officers</button>
             <details class="ds-more" id="dhOffMore">
               <summary>More options</summary>
-              <div class="dh-fields">
-                <label class="ds-field dh-wide" data-sheet="officerSheet" hidden>Sheet<select id="officerSheet"><option>—</option></select></label>
-                <label class="ds-field">Officer name<select id="mapOfficerName"></select></label>
-                <label class="ds-field">Role<select id="mapOfficerRole"></select></label>
-                <label class="ds-field">Club number<select id="mapOfficerClubNumber"></select></label>
-                <label class="ds-field">Club name<select id="mapOfficerClubName"></select></label>
-                <label class="ds-field">Term<select id="mapOfficerTerm"></select></label>
-                <label class="ds-field">Email / contact<select id="mapOfficerContact"></select></label>
-                <label class="ds-field dh-wide">Date of the list<input id="officerImportDate" type="date"></label>
-                <p class="ds-sub dh-wide" id="officerPreviewInfo"></p>
+              <div class="dh-opts">
+                <label class="dh-opt"><span>Date of the list</span><input id="officerImportDate" type="date"></label>
+                <label class="dh-opt dh-pick" data-sheet="officerSheet" hidden><span>Sheet</span><select id="officerSheet"><option>—</option></select></label>
+                <p class="dh-cap">Columns in your file</p>
+                <div class="dh-map">
+                  <label class="dh-opt dh-pick"><span>Officer name</span><select id="mapOfficerName"></select></label>
+                  <label class="dh-opt dh-pick"><span>Role</span><select id="mapOfficerRole"></select></label>
+                  <label class="dh-opt dh-pick"><span>Club number</span><select id="mapOfficerClubNumber"></select></label>
+                  <label class="dh-opt dh-pick"><span>Club name</span><select id="mapOfficerClubName"></select></label>
+                  <label class="dh-opt dh-pick"><span>Term</span><select id="mapOfficerTerm"></select></label>
+                  <label class="dh-opt dh-pick"><span>Email / contact</span><select id="mapOfficerContact"></select></label>
+                </div>
+                <p class="ds-sub" id="officerPreviewInfo"></p>
               </div>
             </details>
           </div>
@@ -143,31 +152,57 @@
 
       <details class="dh-adv" id="dhAdvanced">
         <summary><span class="ds-tile dh-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="dh-adv-t"><span class="dh-adv-h">Advanced</span><span class="ds-sub">Dashboard sync · checks · browse records · names &amp; aliases · sample data · erase</span></span></summary>
-        <div class="dh-adv-body">
-          <article class="ds-card" id="dhStorage">
-            <div class="dh-between"><h3>Saved on this computer</h3><span class="badge neutral" id="storageHealthBadge">Initializing</span></div>
-            <dl class="dh-facts">
-              <div><dt>Kept in</dt><dd id="storageHealthBackend">Checking…</dd></div>
-              <div><dt>Main copy</dt><dd id="storageHealthPrimary">Checking…</dd></div>
-              <div><dt>Safety copy</dt><dd id="storageHealthBackup">Checking…</dd></div>
-              <div><dt>Last saved</dt><dd id="storageHealthSaved">—</dd></div>
-              <div><dt>Space used</dt><dd id="storageHealthQuota">Checking…</dd></div>
-            </dl>
-            <div class="dh-btns">
-              <button type="button" class="ds-btn" onclick="verifyDurableStorageHealth(true)">Check saved copy</button>
-              <button type="button" class="ds-btn" onclick="runDatabaseIntegrityCheckV316(true)">Check my data</button>
-              <button type="button" class="ds-btn" onclick="openDatabaseSettingsV316()">Data settings</button>
-              <button type="button" class="ds-btn" onclick="openDataOnboarding()">Guided import</button>
+        <div class="ds-card dh-adv-body">
+          <details class="dh-sec" id="dhDashboard">
+            <summary><span class="ds-tile dh-small t-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><span class="dh-sec-t"><b>District dashboard (manual)</b><small>Only if the automatic club figures are out of date</small></span><span class="badge neutral" id="tiSyncFreshnessBadge">Not checked in app</span></summary>
+            <div class="dh-sec-body">
+              <p class="ds-sub">Last import: <span id="tiSyncLastImport">Never</span> · <span id="tiSyncSourceDate">Source date: —</span></p>
+              <div class="dh-btns">
+                <button type="button" class="ds-btn" onclick="location.href='https://dashboards.toastmasters.org/District.aspx?id=87'">Open official dashboard</button>
+                <button type="button" class="ds-btn" onclick="openOnboardingPasteFromHub()">Paste dashboard table</button>
+                <button type="button" class="ds-btn" data-pick="hubDashboardCsv">Upload dashboard CSV</button>
+                <input id="hubDashboardCsv" type="file" accept=".csv,text/csv" hidden>
+              </div>
+              <div id="tiSyncImportPanel" class="dh-paste">
+                <div class="dh-fields">
+                  <label class="ds-field">Date of the dashboard<input id="tiSyncReportingDate" type="date"></label>
+                  <label class="ds-field">Division (leave blank for all)<input id="tiSyncDivision" placeholder="G"></label>
+                  <label class="ds-field dh-wide">Paste the dashboard table here<textarea id="tiSyncDashboardText" rows="5"></textarea></label>
+                </div>
+                <div class="dh-btns">
+                  <button type="button" class="ds-btn ds-primary" onclick="previewTiDashboardSync()">Preview</button>
+                  <button type="button" class="ds-btn" onclick="$('tiSyncImportPanel').classList.remove('show')">Cancel</button>
+                </div>
+                <div id="tiSyncPreview"></div>
+              </div>
             </div>
-          </article>
+          </details>
 
-          <article class="ds-card">
-            <details class="ds-more database-explorer">
-              <summary>Browse records</summary>
-              <div class="dh-explore">
-                <label class="ds-field">Table
-                  <select id="databaseExplorerDataset" onchange="renderDatabaseExplorer()">
-                    <option value="clubs">Clubs</option>
+          <details class="dh-sec" id="dhStorage">
+            <summary><span class="ds-tile dh-small"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 13h16M8 16h.01M11 16h.01"/></svg></span><span class="dh-sec-t"><b>Saved on this computer</b><small id="dhStorageSub">Safety copy, space used and data checks</small></span><span class="badge neutral" id="storageHealthBadge">Initializing</span></summary>
+            <div class="dh-sec-body">
+              <dl class="dh-facts">
+                <div><dt>Kept in</dt><dd id="storageHealthBackend">Checking…</dd></div>
+                <div><dt>Main copy</dt><dd id="storageHealthPrimary">Checking…</dd></div>
+                <div><dt>Safety copy</dt><dd id="storageHealthBackup">Checking…</dd></div>
+                <div><dt>Last saved</dt><dd id="storageHealthSaved">—</dd></div>
+                <div><dt>Space used</dt><dd id="storageHealthQuota">Checking…</dd></div>
+              </dl>
+              <div class="dh-btns">
+                <button type="button" class="ds-btn" onclick="verifyDurableStorageHealth(true)">Check saved copy</button>
+                <button type="button" class="ds-btn" onclick="runDatabaseIntegrityCheckV316(true)">Check my data</button>
+                <button type="button" class="ds-link" onclick="openDatabaseSettingsV316()">Data settings</button>
+                <button type="button" class="ds-link" onclick="openDataOnboarding()">Guided import</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="dh-sec database-explorer">
+            <summary><span class="ds-tile dh-small"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 10v9"/></svg></span><span class="dh-sec-t"><b>Browse records</b><small>Clubs, members, officers and the other tables</small></span></summary>
+            <div class="dh-sec-body">
+              <div class="dh-toolbar">
+                <select id="databaseExplorerDataset" aria-label="Table" onchange="renderDatabaseExplorer()">
+                  <option value="clubs">Clubs</option>
                     <option value="memberships">Memberships</option>
                     <option value="exco">Officers</option>
                     <option value="areas">Areas</option>
@@ -181,62 +216,44 @@
                     <option value="agendaRecords">Agendas</option>
                     <option value="district87Clubs">District 87 directory</option>
                     <option value="district87Profiles">District 87 club profiles</option>
-                  </select></label>
-                <label class="ds-field">Search this table<input type="search" id="dhExploreSearch"></label>
+                  
+                </select>
+                <input type="search" id="dhExploreSearch" aria-label="Search this table" placeholder="Search this table">
               </div>
               <p class="ds-sub" id="databaseExplorerMeta"></p>
-              <div id="databaseExplorerTable" class="dh-table"></div>
-            </details>
-          </article>
+              <div id="databaseExplorerTable" class="dh-table no-cards"></div>
+            </div>
+          </details>
 
-          <article class="ds-card" id="dhNames">
-            <div class="dh-between"><h3>Names &amp; aliases</h3><span class="ds-pill" id="memberAliasCount">—</span></div>
-            <p class="ds-sub">Chinese names and nicknames belong to the person, in every club. The Toastmasters name is never changed.</p>
-            <div class="dh-fields dh-names">
-              <label class="ds-field">Member<select id="memberAliasMemberSelect" onchange="syncMemberAliasManagerEditor()"></select></label>
-              <label class="ds-field">Chinese name / 中文名<input id="memberChineseNameManagerInput" placeholder="e.g. 王小明"></label>
-              <label class="ds-field">Nicknames<input id="memberAliasEditorInput" placeholder="Separate with commas"></label>
-              <button type="button" class="ds-btn" onclick="saveMemberAliasFromManager()">Save names</button>
-            </div>
-            <div class="dh-fields dh-filters">
-              <label class="ds-field">Search<input id="memberAliasSearch" placeholder="Name, 中文名, nickname, ID or club" oninput="renderMemberAliasManagerTable()"></label>
-              <label class="ds-field">Show<select id="memberAliasScope" onchange="renderMemberAliasManagerTable()"><option value="aliases">Members with names saved</option><option value="all">All members</option></select></label>
-            </div>
-            <div id="memberAliasManagerTable" class="dh-table"></div>
-          </article>
-
-          <article class="ds-card" id="dhDashboard">
-            <div class="dh-between"><div class="dh-title t-dashboard"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><h3>District dashboard (manual)</h3></div><span class="badge neutral" id="tiSyncFreshnessBadge">Not checked in app</span></div>
-            <p class="ds-sub">The club figures refresh automatically. Use this only if they are out of date.</p>
-            <p class="ds-sub">Last import: <span id="tiSyncLastImport">Never</span> · <span id="tiSyncSourceDate">Source date: —</span></p>
-            <div class="dh-btns">
-              <button type="button" class="ds-btn" onclick="location.href='https://dashboards.toastmasters.org/District.aspx?id=87'">Open official dashboard</button>
-              <button type="button" class="ds-btn" onclick="openOnboardingPasteFromHub()">Paste dashboard table</button>
-              <button type="button" class="ds-btn" data-pick="hubDashboardCsv">Upload dashboard CSV</button>
-              <input id="hubDashboardCsv" type="file" accept=".csv,text/csv" hidden>
-            </div>
-            <div id="tiSyncImportPanel" class="dh-paste">
-              <div class="dh-fields">
-                <label class="ds-field">Date of the dashboard<input id="tiSyncReportingDate" type="date"></label>
-                <label class="ds-field">Division (leave blank for all)<input id="tiSyncDivision" placeholder="G"></label>
-                <label class="ds-field dh-wide">Paste the dashboard table here<textarea id="tiSyncDashboardText" rows="5"></textarea></label>
+          <details class="dh-sec" id="dhNames">
+            <summary><span class="ds-tile dh-small"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span><span class="dh-sec-t"><b>Names &amp; aliases</b><small>Chinese names and nicknames, in every club</small></span><span class="ds-pill" id="memberAliasCount">—</span></summary>
+            <div class="dh-sec-body">
+              <div class="dh-toolbar">
+                <input type="search" id="memberAliasSearch" aria-label="Search names" placeholder="Name, 中文名, nickname, ID or club" oninput="renderMemberAliasManagerTable()">
+                <select id="memberAliasScope" aria-label="Show" onchange="renderMemberAliasManagerTable()"><option value="aliases">With names saved</option><option value="all">All members</option></select>
+                <button type="button" class="ds-btn" id="dhAddName" aria-expanded="false" aria-controls="dhAddNames">Add names</button>
               </div>
-              <div class="dh-btns">
-                <button type="button" class="ds-btn ds-primary" onclick="previewTiDashboardSync()">Preview</button>
-                <button type="button" class="ds-btn" onclick="$('tiSyncImportPanel').classList.remove('show')">Cancel</button>
+              <div class="dh-add" id="dhAddNames" hidden>
+                <label class="ds-field">Member<select id="memberAliasMemberSelect" onchange="syncMemberAliasManagerEditor()"></select></label>
+                <label class="ds-field">Chinese name / 中文名<input id="memberChineseNameManagerInput" placeholder="e.g. 王小明"></label>
+                <label class="ds-field">Nicknames<input id="memberAliasEditorInput" placeholder="Separate with commas"></label>
+                <button type="button" class="ds-btn ds-primary" onclick="saveMemberAliasFromManager()">Save names</button>
               </div>
-              <div id="tiSyncPreview"></div>
+              <div id="memberAliasManagerTable" class="dh-table no-cards"></div>
+              <p class="ds-sub">The Toastmasters name is never changed.</p>
             </div>
-          </article>
+          </details>
 
-          <article class="ds-card">
-            <h3>Replace or erase</h3>
-            <p class="ds-sub">Download a backup first. Both ask you to confirm.</p>
-            <div class="dh-rows">
-              <div class="dh-row"><div><b>Sample data</b><small>Replaces everything with example data.</small></div><button type="button" class="ds-btn ds-danger" onclick="loadSampleData(true)">Use sample data</button></div>
-              <div class="dh-row"><div><b>Erase everything</b><small>Deletes all saved data on this computer.</small></div><button type="button" class="ds-btn ds-danger" onclick="openResetConfirmation()">Erase all data</button></div>
+          <details class="dh-sec" id="dhErase">
+            <summary><span class="ds-tile dh-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></span><span class="dh-sec-t"><b>Sample data and erase</b><small>Replace or erase everything on this computer</small></span></summary>
+            <div class="dh-sec-body">
+              <p class="ds-sub">Download a backup first. Both ask you to confirm.</p>
+              <div class="dh-rows">
+                <div class="dh-row"><div><b>Sample data</b><small>Replaces everything with example data.</small></div><button type="button" class="ds-btn ds-danger" onclick="loadSampleData(true)">Use sample data</button></div>
+                <div class="dh-row"><div><b>Erase everything</b><small>Deletes all saved data on this computer.</small></div><button type="button" class="ds-btn ds-danger" onclick="openResetConfirmation()">Erase all data</button></div>
+              </div>
             </div>
-          </article>
+          </details>
         </div>
       </details>
     </section>

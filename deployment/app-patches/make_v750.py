@@ -133,7 +133,7 @@ def drop_anywhere(js):
         ("document.querySelector('#v699Tiles .v699-tile')", "document.querySelector('#data-hub .dh-cards')"),
         ("const tile=document.querySelector(`#v699Tiles .v699-tile[data-key=\"${L.key}\"]`),panel=$('v699p-'+L.key),input=$(L.input);",
          "const card=$(L.card),input=$(L.input);"),
-        ("if(panel&&panel.hidden&&tile)tile.click();", "if(type==='dashboard'){$('dhAdvanced').open=true;$('tiSyncImportPanel').classList.add('show');}"),
+        ("if(panel&&panel.hidden&&tile)tile.click();", "if(type==='dashboard'){$('dhAdvanced').open=true;$('dhDashboard').open=true;$('tiSyncImportPanel').classList.add('show');}"),
         ("const target=panel||input;", "const target=card||input;"),
         ("const b=$('v699Backup');", "window.hdgDataOpen&&window.hdgDataOpen('dhBackup');const b=$('dhBackup');"),
         ("document.querySelector('label.btn:has(#importFile)')", "document.querySelector('#data-hub [data-restore]')"),

@@ -112,7 +112,14 @@ function officers(){
   clash?'Opened because the officer name uses the same column as the role or club. Please check the columns.'
    :miss.length?'Opened because this file has no recognised '+miss.join(', ')+' column. Please choose it below.':'');
 }
-$('dhMemChange').addEventListener('click',()=>{$('dhMemMore').open=true;const s=$('membershipSyncMode');s.scrollIntoView({block:'center'});s.focus();});
+/* More options: a choice between two shows both, and an unused column reads muted. The engine's selects hold the values. */
+function options(){
+ hub.querySelectorAll('[data-seg]').forEach(seg=>{const v=$(seg.dataset.seg).value;seg.querySelectorAll('[data-v]').forEach(b=>{const on=String(b.dataset.v===v);if(b.getAttribute('aria-checked')!==on){b.setAttribute('aria-checked',on);b.tabIndex=on==='true'?0:-1;}});});
+ hub.querySelectorAll('.dh-map select').forEach(x=>x.classList.toggle('dh-unused',!x.value));
+}
+hub.addEventListener('click',e=>{const b=e.target.closest('[data-seg] [data-v]');if(!b)return;const x=$(b.closest('[data-seg]').dataset.seg);x.value=b.dataset.v;x.dispatchEvent(new Event('change',{bubbles:true}));options();});
+hub.addEventListener('keydown',e=>{const b=e.target.closest('[data-seg] [data-v]');if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();const o=[...b.parentNode.children].find(c=>c!==b);o.click();o.focus();});
+$('dhMemChange').addEventListener('click',()=>{$('dhMemMore').open=true;options();const b=hub.querySelector('[data-seg="membershipSyncMode"] [aria-checked="true"]');b.scrollIntoView({block:'center'});b.focus();});
 
 /* ---- one panel open at a time, below the tiles ---- */
 let openId='';
@@ -245,6 +252,8 @@ function status(){
  if(typeof db==='undefined'||!db)return;
  if(typeof renderDataHubStatus==='function')renderDataHubStatus();
  stats();history();
+ const saved=$('storageHealthSaved').textContent.trim();
+ setText($('dhStorageSub'),saved&&saved!=='—'?'Last saved '+saved:'Safety copy, space used and data checks');
  const meta=(db.database&&db.database.meta)||{};
  setText($('dhBackupDate'),'Everything, including agendas and images. Last backup: '+(fmt(meta.lastFullBackupAt)||'never')+'.');
 }
@@ -253,11 +262,12 @@ function status(){
 const CLUBNO=/^(number|club number|club no\.?|club #)$/i;
 function explorer(){
  const table=$('databaseExplorerTable').querySelector('table');if(!table)return;
- const club=[...table.querySelectorAll('thead th')].map(th=>CLUBNO.test(th.textContent.trim()));
+ const heads=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim()),club=heads.map(h=>CLUBNO.test(h));
  const q=$('dhExploreSearch').value.trim().toLowerCase();
  table.querySelectorAll('tbody tr').forEach(tr=>{
   [...tr.children].forEach((td,i)=>{
    const t=td.textContent.trim();
+   td.dataset.label=heads[i]||'';
    if(club[i]&&/^0+\d{4,}$/.test(t))td.textContent=t.replace(/^0+/,'');
    td.classList.toggle('dh-num',/^[\d.,]+%?$/.test(td.textContent.trim()));
   });
@@ -269,6 +279,26 @@ window.renderDatabaseExplorer=function(){const r=renderExplorer.apply(this,argum
 $('dhExploreSearch').addEventListener('input',explorer);
 $('databaseExplorerDataset').addEventListener('change',()=>{$('dhExploreSearch').value='';explorer();});
 
+/* ---- Names & aliases: the engine's table, one row per person (its inputs and buttons stay) ---- */
+function names(){
+ $('memberAliasManagerTable').querySelectorAll('tbody tr').forEach(tr=>{
+  const c=tr.children;if(c.length<6||tr.querySelector('.dh-who'))return;
+  const who=(c[0].textContent||'').trim(),sub=document.createElement('small');
+  sub.className='dh-who';sub.textContent=[c[2].textContent,c[3].textContent].map(x=>x.trim()).filter(x=>x&&x!=='—').join(' · ');
+  c[0].appendChild(sub);
+  const zh=c[1].querySelector('input'),nick=c[4].querySelector('input');
+  if(zh)zh.setAttribute('aria-label','Chinese name for '+who);
+  if(nick){nick.setAttribute('aria-label','Nicknames for '+who);nick.placeholder='Add nickname';}
+  const clear=tr.querySelector('[data-alias-clear-key]');
+  if(clear){clear.hidden=!(nick&&nick.value);clear.title='Clear nicknames';clear.setAttribute('aria-label','Clear nicknames for '+who);}
+ });
+}
+const renderNames=window.renderMemberAliasManagerTable;
+window.renderMemberAliasManagerTable=function(){const r=renderNames.apply(this,arguments);names();return r;};
+/* Save shows only on a row that has been edited */
+$('memberAliasManagerTable').addEventListener('input',e=>{const tr=e.target.closest('tr');if(tr)tr.classList.add('dh-dirty');});
+$('dhAddName').addEventListener('click',()=>{const f=$('dhAddNames');f.hidden=!f.hidden;$('dhAddName').setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)$('memberAliasMemberSelect').focus();});
+
 /* ---- Advanced: draw its lists when it is opened ---- */
 function advanced(){
  if(!$('dhAdvanced').open)return;
@@ -276,12 +306,12 @@ function advanced(){
 }
 $('dhAdvanced').addEventListener('toggle',advanced);
 const openExplorer=window.openDatabaseExplorerV316;
-if(typeof openExplorer==='function')window.openDatabaseExplorerV316=function(){$('dhAdvanced').open=true;return openExplorer.apply(this,arguments);};
+if(typeof openExplorer==='function')window.openDatabaseExplorerV316=function(){$('dhAdvanced').open=true;hub.querySelector('.database-explorer').open=true;return openExplorer.apply(this,arguments);};
 
 /* ---- run while the screen is shown ---- */
 function tick(){
  if(hub.hidden||document.hidden)return;
- try{hub.querySelectorAll('.dh-file').forEach(fileRow);members();officers();status();}catch(e){console.error('v750',e);}
+ try{hub.querySelectorAll('.dh-file').forEach(fileRow);members();officers();options();status();}catch(e){console.error('v750',e);}
 }
 setInterval(tick,600);
 document.addEventListener('change',e=>{const id=(e.target&&e.target.id)||'';if(/^(membershipFile|membershipSyncMode|membershipSheet|membershipImportDate|officerFile|officerSheet|officerImportDate)$|^map/.test(id))setTimeout(tick,150);});
