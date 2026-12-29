@@ -1,0 +1,22 @@
+/* v749: readable Tasks pop-up */
+html body .task-bell-menu{width:min(460px,calc(100vw - 32px))!important;padding:12px!important}
+html body .task-bell-head{gap:12px}
+html body .task-bell-head strong{font-size:18px!important;line-height:1.3}
+html body .task-bell-head span{font-size:14px!important}
+html body .task-bell-head button{font-size:15px!important;font-weight:700!important;line-height:1.3;cursor:pointer;min-height:36px;white-space:nowrap}
+html body .task-bell-list{gap:6px!important;max-height:min(70vh,calc(100dvh - 190px));overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content}
+html body .task-bell-item{grid-template-columns:76px minmax(0,1fr)!important;gap:3px 12px!important;align-content:center;min-height:58px;padding:10px 12px!important}
+html body .task-bell-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px!important;font-weight:600!important;line-height:1.3!important}
+html body .task-bell-item small{grid-column:2;font-size:14px!important;line-height:1.3}
+html body .task-bell-item small.v749-past{color:#ff8f84!important;font-weight:600}
+html body .task-bell-item small.v749-soon{color:#f2b94b!important;font-weight:600}
+html body .task-bell-priority{display:grid!important;place-items:center;align-self:center;min-width:0;min-height:24px;padding:0 6px!important;font-size:12px!important;font-weight:700!important;background:rgba(185,198,218,.16)!important;color:#c5d3e6!important}
+html body .task-bell-priority.urgent,html body .task-bell-priority.high{background:rgba(240,107,120,.24)!important;color:#ffc9ce!important}
+html body .task-bell-priority.medium{background:rgba(242,185,75,.22)!important;color:#ffd98a!important}
+html body .task-bell-empty{font-size:14px!important}
+/* phone: 16px each side, a narrower pill column, and the list stops above the floating search button */
+@media(max-width:760px){
+ html body .task-bell-menu{position:fixed!important;left:16px!important;right:16px!important;width:auto!important}
+ html body .task-bell-list{max-height:min(70vh,calc(100dvh - 300px))}
+ html body .task-bell-item{grid-template-columns:66px minmax(0,1fr)!important;column-gap:10px!important}
+}

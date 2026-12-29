@@ -27,27 +27,75 @@ All values are CSS custom properties with the `--ds-` prefix, defined once in `<
 
 ### Colour (navy theme, the default)
 
+**Deep navy shell (owner-approved mockups, 29 Dec 2026; ships with the sidebar rebuild, v751).** Every approved rebuild mockup (Data, Overview, Directory, Community) uses a deeper navy than the old royal blue. The surface and accent tokens below change to it in v751, so every screen that uses the tokens follows at once. Status and type tokens do not change.
+
 | Token | Value | Use |
 |---|---|---|
-| `--ds-canvas` | `#002A63` | Page background |
-| `--ds-panel` | `#063B78` | Cards |
-| `--ds-panel-2` | `#073F80` | Card inside a card, fields, rows on hover |
-| `--ds-panel-pressed` | `#0A4688` | Pressed or selected row |
-| `--ds-border` | `rgba(255,255,255,.14)` | 1px card and field borders, separators |
-| `--ds-text` | `#FFFFFF` | Primary text |
-| `--ds-text-2` | `#BDD0EA` | Secondary text: detail lines, captions, meta |
-| `--ds-accent` | `#76AFFF` | Links, actions, focus ring, eyebrows |
-| `--ds-primary` | `#2A5FB0` | Primary button fill, selected segment |
-| `--ds-highlight` | `#F2DF74` | TI Happy Yellow: "you are here" only (current step, selected tab outline) |
+| `--ds-canvas` | `#0D1B2E` (was `#002A63`) | Page background |
+| `--ds-sidebar` | `#0B1828` | Sidebar |
+| `--ds-panel` | `#14263D` (was `#063B78`) | Cards |
+| `--ds-panel-2` | `#172B44` (was `#073F80`) | Card inside a card, fields, rows on hover, empty chart tracks |
+| `--ds-panel-pressed` | `#1C3350` (was `#0A4688`) | Pressed or selected row, selected sidebar item |
+| `--ds-border` | `#22385A` (was `rgba(255,255,255,.14)`) | 1px card and field borders |
+| `--ds-hairline` | `#1E3150` | Separators between rows |
+| `--ds-text` | `#E8EDF2` (was `#FFFFFF`) | Primary text |
+| `--ds-text-2` | `#9AA8B6` (was `#BDD0EA`) | Secondary text: detail lines, captions, meta |
+| `--ds-accent` | `#3D8BBD` (was `#76AFFF`) | Light Loyal Blue: actions, "you", the current month, focus ring |
+| `--ds-accent-2` | `#7CC0EA` | Light Loyal Blue tint: eyebrows, links on dark, gauge ticks |
+| `--ds-primary` | `#3D8BBD` (was `#2A5FB0`) | Primary button fill, selected segment |
+| `--ds-neutral-mark` | `#2A3D57` | Chart bars and lines that are not the highlight |
+| `--ds-maroon` | `#772432` | TI True Maroon: the app logo tile and the hero glow only |
+
+**Light Loyal Blue `#3D8BBD`** is an owner-approved exception to the TI palette ("pretty good", 29 Dec 2026): TI Loyal Blue `#004165` is too dark to read on navy, so the lighter step is used for actions and highlights. It is the only blue used for "this one" (current month, selected item, you).
+| `--ds-highlight` | `#F2DF74` | TI Happy Yellow: "you are here" (current step, selected tab outline) |
+| `--ds-soon` | `#F2DF74` | TI Happy Yellow: freshness "Check soon" pill and dot only |
 | `--ds-good` | `#4FCC97` | Done, paid, qualified, good standing |
 | `--ds-warn` | `#FBB315` | Needs you: due soon, missing, check this |
 | `--ds-bad` | `#EB6263` | Late, lapsed, over time, failed, destructive |
 
 **Meaning rules**
 - **Amber** means "needs you" and nothing else. **Red** means late, lapsed, over or destructive. **Green** means done or fine. **Blue** means an action or a link.
-- **Happy Yellow** is never a warning. It marks where you are: the current step or the selected tab.
+- **Happy Yellow** marks where you are (the current step or the selected tab) and, on freshness pills and dots only, "Check soon". It is never used for any other warning.
 - **Status colours on text** are for short words and figures only, never paragraphs.
 - **Contrast:** at least 4.5:1 for body text. No white text on light fills.
+
+### Colour map
+
+**Colour means data type or status, nothing else.** Data type goes on icon tiles only. Status goes on freshness pills and dots (and on warnings and destructive actions). Everything else is neutral: counts and titles white, secondary text muted grey, change pills and buttons neutral, no colour on backgrounds or headings. The map is the same on every screen. Use the tokens, never a raw hex value.
+
+**Status**
+
+| Meaning | Token | Value | Words |
+|---|---|---|---|
+| Good | `--ds-good` | `#4FCC97` | Up to date |
+| Check soon | `--ds-soon` | `#F2DF74` (TI Happy Yellow) | Check soon |
+| Bad | `--ds-bad` | `#EB6263` | Needs update, Not imported yet |
+| Needs you (not freshness) | `--ds-warn` | `#FBB315` | Due soon, missing, check this |
+
+**Data type** (what something is). Each has an icon colour `--ds-tint-<type>` and an icon-tile fill `--ds-tint-<type>-bg`.
+
+| Data | Token | Icon | Tile |
+|---|---|---|---|
+| Members (Loyal Blue) | `--ds-tint-members` | `#7CC0EA` | `#12405F` |
+| Officers (True Maroon) | `--ds-tint-officers` | `#E58A99` | `#3D1820` |
+| Visit reports (Cool Gray) | `--ds-tint-visits` | `#C3CCD3` | `#253240` |
+| Dashboard and club goals | `--ds-tint-dashboard` | `#E8A87C` | `#43281A` |
+| Export and backup | `--ds-tint-export` | `#7FCFC4` | `#133F3D` |
+| Clubs (later rebuild) | `--ds-tint-clubs` | `#C9B79C` | `#3A3325` |
+| Events and Community (later) | `--ds-tint-events` | `#D9A0D0` | `#3E2140` |
+| Tasks (later) | `--ds-tint-tasks` | `#A9B4F0` | `#262C55` |
+| Contests (later) | `--ds-tint-contests` | `#B9CC8A` | `#2C3A1C` |
+| TLI (later) | `--ds-tint-tli` | `#D2C0E8` | `#35294A` |
+
+- **A type colour goes on the icon tile only**, never on counts, titles, backgrounds or buttons. The one exception: a stat tile whose import is open takes its type colour as its border.
+- Members, Officers and Visit reports are the owner's choices. The others are proposals, to confirm when their screen is rebuilt.
+- Types are too many to tell apart by colour alone, so a type always has its icon and name too.
+- **Freshness** (one shared constant, `FRESH` in the Data script, so it can be tuned): green up to 31 days since the last import, yellow 32 to 62 days, red after 62 days or never.
+
+**Change pills** (the small "+12", "1 empty", "7 due"):
+- **On the Data page they stay neutral grey.** No arrow, no green or red.
+- **Green-up / red-down change pills, with an arrow and "from <period>", are only for Overview**, where up is good and down is bad.
+- If the data for a pill isn't available, leave the pill out. Never invent a value.
 
 **Club colours.** Club colours and curated short names exist only for Division G clubs. They are used only to identify a club (badge, calendar block, left bar), never to show status.
 
@@ -61,18 +109,19 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 
 | Token | Desktop | Phone (<640px) | Family / weight | Use |
 |---|---|---|---|---|
-| `--ds-type-page` | 40px / 1.1 | 30px | Montserrat 800 | One page title |
+| `--ds-type-page` | 22px / 1.2 | 22px | Montserrat 600 | One page title (from the v750 Data design) |
 | `--ds-type-section` | 24px / 1.25 | 20px | Montserrat 700 | Section and big-card titles |
 | `--ds-type-card` | 18px / 1.3 | 17px | Montserrat 700 | Card titles, club names in rows |
 | `--ds-type-metric` | 32px / 1.1 | 28px | Montserrat 800, tabular | KPI figures |
 | `--ds-type-body` | 16px / 1.5 | 16px | Source Sans 400 | Body text, row titles (600) |
 | `--ds-type-2` | 14px / 1.45 | 14px | Source Sans 400 | Detail lines, meta, captions |
 | `--ds-type-button` | 15px | 15px | Source Sans 600 | Buttons, segments, menu rows |
-| `--ds-type-eyebrow` | 12px, +0.08em, uppercase | 12px | Montserrat 700 | Eyebrows above titles |
-| `--ds-type-pill` | 12px | 12px | Source Sans 700 | Pills and badges |
+| `--ds-type-eyebrow` | 13px, +0.08em, uppercase | 13px | Montserrat 700 | Eyebrows above titles |
+| `--ds-type-pill` | 13px | 13px | Source Sans 700 | Pills and badges |
+| `--ds-type-stat` | 26px | 26px | Montserrat 600, tabular | Stat tile number |
 
 **Type rules**
-- **Minimum size.** Nothing is smaller than 13px, except eyebrows and pills at 12px bold. The sizes 11px, 11.5px, 12.5px and 13.5px are retired.
+- **Minimum size.** Nothing is smaller than 13px. The sizes 11px, 11.5px, 12px, 12.5px and 13.5px are retired.
 - **Figures.** All figures use tabular digits.
 - **Titles.** A title wraps rather than shrinks. Never use `letter-spacing` below 0 on Montserrat, because that is what clips the first letter.
 
@@ -92,6 +141,18 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 - **Shadows.** Only pop-ups and sheets get a shadow.
 - **No glass.** There is no glass or blur on content; glass is reserved for the iPhone control layer.
 
+### Decoration (owner, 29 Dec 2026)
+
+How much decoration a screen may have depends on what it is for:
+
+| Screen | Decoration | What that means |
+|---|---|---|
+| Working screens (Data, Directory, Tasks, Settings, imports, tables) | None | Flat cards, colour only for type or status. |
+| Overview | A bit | One hero banner at the top (see Components) with a soft True Maroon glow top left, a soft Light Loyal Blue glow bottom right and faint rings; a gradient on the one highlighted chart mark; the health dial. Everything below the hero follows the working-screen rules. |
+| Presentations and slides | Very allowed | Gradients, photos, big type, illustrations and brand shapes, within the TI brand rules. |
+
+Decoration never carries meaning: status still comes only from the status colours with a word or icon.
+
 ### Icons
 
 - **Style:** outline SVG with a 1.75 stroke and round caps and joins, in `currentColor`.
@@ -104,11 +165,11 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 
 ## 3. Layout
 
-- **Content width.** Content is at most 1280px wide, inside the sidebar shell.
+- **Content width.** Content is at most 1280px wide, inside the sidebar shell (232px sidebar on desktop).
 - **Page padding.** 32px on desktop, 16px on phone.
 - **Test sizes.** Every screen is checked at 1024, 1280, 1440 and 390×844.
-- **Page structure:** a page title, then one grey meta line (for example "Updated 29 Dec 2026 · Membership snapshot 29 Dec 2026"), then content. Don't repeat the page title in a card below it.
-- **Grids** collapse to one column under 640px. Cards in a row are the same height.
+- **Page structure:** a page title, then one summary pill line (or one grey meta line on screens with nothing to summarise), then content. Don't repeat the page title in a card below it.
+- **Grids** collapse to one column under 640px. Cards in a row are the same height. Stat tiles stack in one column on phone.
 - **Phone reach.** On phone, touch targets are at least 44px. Primary actions sit at the bottom of a card, full width.
 - **No overflow.** Nothing may be wider than its parent: long text wraps, and file names and IDs get an ellipsis with the full value in a tooltip.
 
@@ -121,26 +182,60 @@ Each component has one look. A screen that needs something new adds it here firs
 | Component | Spec |
 |---|---|
 | **Card** | `--ds-panel`, 1px `--ds-border`, `--ds-radius-card`. Padding 24px desktop, 16px phone. Title `--ds-type-card` or `--ds-type-section`, then an optional one-line `--ds-text-2` subtitle. One card style per page. |
+| **Summary pill line** | Under the page title: one pill with a 7px dot and the counts joined by " · " (for example "16 clubs · 195 members · 111 officer roles · last import today"). The dot takes the worst freshness among the page's stat tiles. It wraps on phone. |
+| **Stat tile** | A card (`--ds-radius-inner`, 14px padding): icon tile in the type colour top left, freshness pill with a dot top right, muted label, big `--ds-type-stat` number with a muted total ("195 / 239"), a neutral change pill with a muted "· when", and one full-width outline button. Three across, one column on phone. While its import or detail is open, the border takes the type colour; otherwise it is neutral. |
+| **Icon-led history row** | 30px type-tinted icon tile, a title ("Members imported"), one muted summary line, the time on the right, and a small outline "What changed" button only where the detail exists (otherwise the space stays empty so times line up). On phone the time moves under the title and the button stays at the right. Rows are separated by hairlines inside one card headed by a neutral icon tile and the card title. |
+| **Collapsed Advanced row** | One closed card row: neutral icon tile, "Advanced", one muted line listing what is inside, chevron on the right. Rarely used tools live here. It opens into one card of **tool rows**, never a stack of boxes. |
+| **Tool row** | A closed row inside that card: 30px icon tile, title, one muted line, its status pill, chevron. Its content opens below it, with no card inside the card. On narrow widths the pill goes under the title. |
+| **Setting line** | One setting per line, hairlines between: muted label on the left, the value on the right. A pick from a list is the value with a chevron and no box; an unused one is muted. A choice between two is a segmented control showing both. Used for column matching and read-only facts. Two columns when wide, one when narrow. |
+| **Name row** | Name and one muted "club · ID" line, then its inputs. "Save" appears only once the row is edited. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
 | **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
 | **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
 | **Text action** | `--ds-accent` text with no underline. For "Change", "Open all", "Show more". |
 | **Destructive** | Secondary style with `--ds-bad` text. It always asks to confirm and says what is lost. |
 | **Pill** | `--ds-type-pill`, at least 22px tall, padding 0 9px, `--ds-radius-pill`. Fill is the tone at 16%, text the tone at full strength. Tones: amber = needs you, green = done, red = late/lapsed, grey (`--ds-text-2`) = information, blue outline = action. Pills are short and never cut off. |
-| **Icon tile** | 36px (rows) or 44px (cards). Fill is the tone at 14%, border the tone at 32%, `--ds-radius-chip`, with a 20 or 24px icon in the tone. |
+| **Icon tile** | 36px (rows) or 44px (cards); 30px in history rows and 34px in stat tiles with a 9px radius. A data type uses its `-bg` fill and icon colour; a neutral tile uses white at 6% with a border. |
 | **Row** | At least 56px tall, padding 12px 16px: icon tile or club badge, title (`--ds-type-body` 600, one line with an ellipsis or at most two), one grey detail line, value or pill on the right, chevron if it opens something. Separated by a 1px hairline, not separate boxes. |
 | **KPI tile** | Eyebrow label, `--ds-type-metric` figure, optional 4px progress line in the tone, one grey detail line. |
 | **Segmented control** | `--ds-panel-2` track with 4px padding and 14px radius. The selected segment is `--ds-primary` with a 10px radius. 15px 600 text. Two to four options; more becomes a menu. |
 | **Stepper** | Numbered circles joined by a line. Done is a green tick, current is a `--ds-highlight` ring, upcoming is grey. Labels sit under the circles on phone. It stays inside its card at every width. |
-| **Field** | Label above (14px 600 `--ds-text-2`), 44px tall input, `--ds-panel-2` fill, 1px `--ds-border`, `--ds-radius-inner`, `--ds-accent` focus ring. Helper or error text below, 14px. |
+| **Field** | Label above (14px 600 `--ds-text-2`), input 36px tall on desktop and 44px on phone with regular-weight text, `--ds-panel-2` fill, 1px `--ds-border`, `--ds-radius-inner`, `--ds-accent` focus ring. Helper or error text below, 14px. |
 | **Drop zone** | Dashed 1.5px `--ds-border`, `--ds-radius-inner`, 24px padding, an import icon tile, "Drop the file here" and a text action "or choose a file". Wraps; never wider than its card. |
 | **Disclosure ("More options")** | A text action with a chevron, closed by default. It holds settings most people never change. It opens by itself only when something inside needs attention, and then says why in one amber line. |
-| **Summary card** | Shown after a choice or upload instead of a form: one line of counts ("195 members · 14 clubs · file from 29 Dec 2026"), a green "✓ ready" line or one amber line, the one primary action, then "More options". |
+| **Summary card** | Shown after a choice or upload instead of a form, as one card with no boxes inside: the file row (icon tile, file name with an ellipsis, size, "Replace" as a secondary button), a hairline, one line of counts ("195 members · 14 clubs · file from 29 Dec 2026"), a green "✓ Columns recognised" line or one amber line, the one primary action, then "More options". |
 | **Menu / pop-up** | At least 320px wide (460px for lists of work), `--ds-radius-card`, `--ds-shadow-pop`, rows at least 48px tall. Header with a title and one text action. Scrolls inside at most 70vh. Keyboard: arrows, Enter, Esc. On phone, full width minus 16px each side. |
+| **Deck card** | A card with the deck's cover slide as a 16:9 thumbnail (an icon tile until it is drawn), the card title, one grey line, meta lines with 16px icons (slide count and time, data date), then "Present" (primary) and "PPTX" (secondary) pinned to the bottom. The deck menu uses the same list: thumbnail, title, line, meta. |
 | **Sheet / drawer** | From the right on desktop (480px) and from the bottom on phone. Title, content, and actions pinned at the bottom. |
 | **Warning** | One amber line with an icon, never a box. Errors that stop an action are one red line next to the action. |
 | **Empty state** | A 24px icon, one sentence saying what will appear here, and the one action that fills it. |
-| **Table** | Sticky header, fixed column widths, figures right-aligned and tabular. On phone, tables become rows. |
+| **Table** | Sticky header, fixed column widths, figures right-aligned and tabular, no wrapping inside a cell. On phone, tables become rows. |
+| **Avatar stack** | Up to 4 round initials avatars (28px, overlapping by 8px, 2px `--ds-panel` ring), then a "+N" chip in the same size with "+N people" as its label. Initials on `--ds-tint-members-bg` with `--ds-tint-members` text; no photos unless the owner approves a screen for photos. |
+
+### Shell (sidebar and top bar, v751)
+
+| Component | Spec |
+|---|---|
+| **Sidebar** | 232px, `--ds-sidebar`, full height, scrolls inside. Top: the app tile (32px, `--ds-maroon`, white "G") with "Hello Division G" and the tagline "One Big Family"; not clickable. Then a search field that opens the ⌘K palette, then **Overview**, then labelled groups: **Division** (Directory, Tasks & projects, Area Directors), **Programmes** (Community, TLI training, Contests), **Tools** (Presentations, IG calendar), **Recent** (the last 3 clubs opened, each with its club colour dot). Bottom, under a hairline: **Data** with a freshness dot only when not green, then the account row. Item: 36px tall, 20px icon, 15px text, `--ds-radius-inner`; selected = `--ds-panel-pressed` fill with `--ds-text`; count badge on the right (red pill for overdue, neutral otherwise). Group labels 13px `--ds-text-2`. |
+| **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only. |
+| **Top bar** | 56px, hairline below, no fill. Left: breadcrumb ("Division G / Overview", the last part in `--ds-text`). Right: that page's own controls (filters, period, one primary action), then the notifications bell. The account, search and theme switch are not in the top bar. |
+| **Phone shell** | No sidebar. The bottom tab bar stays (Overview, Clubs, Members, Community, More); Data, Settings and the account live under More. When Directory is rebuilt, Clubs and Members become one Directory tab. |
+
+### Overview components (v752)
+
+| Component | Spec |
+|---|---|
+| **Hero banner** | The only decorated card (see Decoration). `--ds-radius-card`, 26px 30px padding. Left: date and term week (14px muted), greeting (32px Montserrat 700), one plain sentence, then 3–4 headline numbers (22px figure, 13px muted label). Right: the health dial. On phone the dial goes under the text at 220px. |
+| **Health dial** | Half-circle gauge: 61 tick marks (every 5th longer), lit ticks in `--ds-accent-2`, a 12px arc with a Light Loyal Blue gradient, the score (34px) and "Division health · ▲ N from <month>" under it. Tapping it opens the five parts with their scores. Built as one self-contained widget so it can be removed without touching the page. Formula in `OVERVIEW_HEALTH.md`. |
+| **Summary note** | One card under the hero with a sparkle icon, a title ("Division summary") and at most two sentences written by rules from the data (never AI-generated), naming the weakest part first. Can be closed for the day. |
+| **KPI grid** | One card split into equal cells by hairlines (4 across, 2 across under 1024px, 1 on phone). Cell: 30px neutral icon tile, label, "…" menu, `--ds-type-metric` figure with a muted total, a change pill, and a 90×28 sparkline in `--ds-accent` on the right. |
+| **Change pill (Overview)** | Green up / red down with ▲ ▼ and "from <period>" or "vs last term". Neutral grey for counts with no good or bad direction ("7 due 15 Jan"). Left out when the data isn't there. |
+| **Bar chart with tracks** | Every period has a full-height `--ds-panel-2` track behind its bar; bars `--ds-neutral-mark`; the current period in `--ds-accent` (Overview may use a gradient); future periods show the track only; an optional dashed comparison line ("Last term"); a value bubble above the current bar. Segmented control top right for the grouping. |
+| **Progress ring** | 76px ring, 8px stroke, in the status colour of the goal (green on track, Happy Yellow check soon, red behind), the % inside, then the title, a change pill, one muted line and a 6px bar. |
+| **Tick meter** | 12 small 3×14px bars in a row, lit in the row's status colour, followed by "a / b". Used in tables for "how full" values (renewed, roles filled). |
+| **Status donut** | Ring split into status colours (Paid green, Due Happy Yellow, Lapsed red) with the total inside, a legend with bars on the right, and one row of per-area figures (a figure turns red only when it is the worst and below target). |
+| **Goals table** | Table with a progress bar (90px, 6px, status colour) plus %, and a status pill on the right (On track / Done green, In progress yellow, Needs attention red). |
+| **Funnel bars** | 3–5 vertical bars of falling height in steps of Light Loyal Blue (lightest first), each with its figure and label below. Only shown when the data for every step exists. |
 
 ---
 
@@ -190,7 +285,8 @@ Each component has one look. A screen that needs something new adds it here firs
 Old screens (markup from about v500 and earlier, kept alive by later patch layers) are replaced one at a time. Each rebuild is a normal numbered release.
 
 1. **Inventory.** List what the old screen does (every button, field, handler and setting), what later layers changed, and which wording is newest. Nothing the owner uses may be lost.
-2. **Rebuild.** Write new markup for the whole screen in one `<section>`, styled only with `ds-` tokens and the components above, in `<style id="vNNN-<screen>">`. Call the existing engine functions directly. Keep element ids only where other code depends on them.
+2. **Rebuild.** A rebuild covers everything the screen can show: collapsed sections, "More options", Advanced and the pop-ups it opens. Nothing is carried over in its old layout. Write new markup for the whole screen in one `<section>`, styled only with `ds-` tokens and the components above, in `<style id="vNNN-<screen>">`. Call the existing engine functions directly. Keep element ids only where other code depends on them.
+   Keep the screen's existing look unless the owner asks for a new one or approves a mockup; colour follows the colour map. A rebuild replaces the code, not the design.
 3. **Delete.** Remove the old section markup and every style or script layer that existed only to rename, hide or restyle that screen. List what was removed in the HANDOFF entry.
 4. **Engine untouched.** Data shapes, database keys, sync, permissions, and the slide, agenda, poster and PPTX renderers do not change in a UI rebuild.
 5. **Check:**
@@ -202,7 +298,7 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 
 **Rebuild order** (owner, 29 Dec 2026). Every screen is rewritten from the ground up, one screen per release. No old markup is kept, and the old code is deleted.
 1. Data hub (v750)
-2. Overview
+2. Sidebar and top bar shell (v751), then Overview (v752), to the approved `overview-target-mockup.html`
 3. Directory: Clubs, Officers / Exco and Members become one screen with three tabs, as on the iPhone
 4. Tasks and Projects
 5. Area Director home and AD visit reports
@@ -218,4 +314,6 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| — | — | — | — |
+| Sidebar and top bar shell | v751 | planned | To the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings. Deep navy tokens. |
+| Overview | v752 | planned | To the approved decorated mockup (v3b): hero with health dial, summary note, KPI grid, trend chart, term-goal rings, clubs to watch with tick meters, member status donut, area goals, this week / AD visits / coming up. |
+| Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. | Advanced and the import options rebuilt the same day. Still old: the Guided import wizard and the Erase confirmation.

@@ -1,0 +1,63 @@
+/* v748: Members list import. Nothing in these panels is clipped any more: the panel cards are transparent with no padding,
+   so the old overflow clip cut the first letter of each heading and the stepper ran to the edge. */
+#data-hub #v699 .v699-panel>.card{overflow:visible!important;padding-inline:2px!important}
+#data-hub #v699 .v699-panel .section-title h2,#data-hub #v699 .v699-panel .section-title h3,#data-hub #v699 .v699-panel>.card h2,#data-hub #v699 .v699-panel>.card h3{overflow:visible;padding-inline:3px;letter-spacing:0;margin-left:0;text-indent:0;min-width:0;overflow-wrap:anywhere}
+#data-hub #v699 .v699-panel>.card .section-title .small{padding-inline:3px}
+#data-hub #v699 .v699-panel>ol.v699-steps{padding-inline:3px;box-sizing:border-box;max-width:100%}
+#data-hub #v699 .v699-panel>ol.v699-steps li:last-child{padding-right:3px}
+@media(max-width:700px){#data-hub #v699 .v699-panel{padding-inline:12px}}
+
+/* drop zones (dashboard, Members, Officers, Visit reports): one column that cannot grow past its card; long text wraps */
+#data-hub #v699 .v703-dz-wrap{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;box-sizing:border-box}
+#data-hub #v699 .v703-card .form-grid,#data-hub #v699 .v703-filefield{min-width:0;max-width:100%}
+#data-hub #v699 .v703-dz,#data-hub #v699 .v703-file{box-sizing:border-box;min-width:0;max-width:100%}
+#data-hub #v699 .v703-dz-t{flex:1 1 0;min-width:0}
+#data-hub #v699 .v703-dz-t>*{white-space:normal!important;overflow-wrap:anywhere;min-width:0}
+
+#data-hub #v699 .v703-dz-wrap+.flex{margin-top:10px}
+
+/* the Members and Officers cards after a file is chosen, sized and laid out per project/DESIGN_LANGUAGE.md */
+#data-hub #v699 .v748-card{--v748-line:rgba(255,255,255,.14);--v748-2:#BDD0EA;--v748-accent:#76AFFF}
+#data-hub #v699 .v748-card .section-title h2{font-size:18px!important;line-height:1.3!important}
+#data-hub #v699 .v748-card .section-title .small{font-size:14px!important;line-height:1.45!important;color:var(--v748-2)!important}
+#data-hub #v699 .v748-card:has(.v703-dz-wrap.has-file)>.section-title .small{display:none}
+#data-hub #v699 .v748-card .v703-file{border:0!important;background:none!important;padding:0!important;box-shadow:none!important;gap:12px}
+#data-hub #v699 .v748-card .v703-file-t{min-width:0;flex:1 1 0}
+#data-hub #v699 .v748-card .v703-file-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px!important;font-weight:600}
+#data-hub #v699 .v748-card .v703-file-t small{font-size:14px!important;color:var(--v748-2)!important}
+#data-hub #v699 .v748-card .v703-replace{flex:none;background:transparent!important;border:1px solid var(--v748-line)!important;border-radius:12px!important;color:#fff!important;font-size:15px!important;font-weight:600!important;min-height:40px;padding:0 18px!important}
+#data-hub #v699 .v748-sum{display:grid;gap:8px;border-top:1px solid var(--v748-line);padding-top:16px}
+#data-hub #v699 .v748-sum[hidden]{display:none}
+#data-hub #v699 .v748-line{font-size:16px!important;color:#fff;font-weight:600;line-height:1.5}
+#data-hub #v699 .v748-ok{font-size:14px!important;font-weight:600;color:#4FCC97}
+#data-hub #v699 .v748-ok.bad{color:#FBB315}
+#data-hub #v699 .v748-why{font-size:14px!important;color:#FBB315}
+#data-hub #v699 .v748-miss{font-size:14px!important;color:var(--v748-2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#data-hub #v699 .v748-miss span{font-size:14px!important}
+#data-hub #v699 .v748-card .v703-link{background:none!important;border:0!important;box-shadow:none!important;color:var(--v748-accent)!important;font-size:15px!important;font-weight:600!important;padding:4px 0!important;min-height:32px}
+#data-hub #v699 .v748-card #membershipMappingWarning{border:0!important;background:none!important;padding:0!important;color:#FBB315!important;font-size:14px!important}
+#data-hub #v699 .v748-act{margin-top:16px!important}
+#data-hub #v699 .v748-act>.small{display:none}
+#data-hub #v699 .v748-act>.btn{font-size:15px!important;font-weight:600!important;min-height:40px;border-radius:12px!important;padding:0 18px!important}
+#data-hub #v699 .v748-more{margin-top:8px}
+#data-hub #v699 .v748-more>summary{cursor:pointer;min-height:44px;width:max-content;max-width:100%;font-weight:600;font-size:15px!important;color:var(--v748-accent);list-style:none;display:flex;align-items:center;gap:10px}
+#data-hub #v699 .v748-more>summary::-webkit-details-marker{display:none}
+#data-hub #v699 .v748-more>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+#data-hub #v699 .v748-more[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+#data-hub #v699 .v748-more>summary:focus-visible{outline:2px solid var(--v748-accent);outline-offset:2px;border-radius:12px}
+#data-hub #v699 .v748-body{padding-top:8px;display:grid;gap:14px}
+#data-hub #v699 .v748-body .section-title{margin:0}
+#data-hub #v699 .v748-body label{font-size:14px!important;font-weight:600!important;color:var(--v748-2)!important;text-transform:none!important;letter-spacing:0!important}
+#data-hub #v699 .v748-body select{font-size:16px!important;min-height:44px;text-overflow:ellipsis}
+#data-hub #v699 .v748-body .v703-datesum,#data-hub #v699 .v748-body .v703-datesum *{font-size:14px!important}
+#data-hub #v699 .v748-body .v703-datesum .v703-link{font-size:15px!important}
+@media(max-width:639px){
+ #data-hub #v699 .v748-card .v703-replace,#data-hub #v699 .v748-act>.btn{min-height:44px}
+ #data-hub #v699 .v748-act>.btn{width:100%}
+ #data-hub #v699 .v748-body select{padding-inline:10px!important}
+}
+/* stepper text above the cards: nothing under 13px */
+#data-hub #v699 .v699-panel>ol.v699-steps li>i{font-size:13px!important}
+#data-hub #v699 .v699-panel>ol.v699-steps li>.v703-lb{font-size:14px!important}
+#data-hub #v699 .v748-card .v703-segwrap,#data-hub #v699 .v748-card .v703-segwrap *{font-size:14px!important}
+#data-hub #v699 .v748-card .v703-segwrap button{font-size:15px!important}

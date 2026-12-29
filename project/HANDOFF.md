@@ -1,6 +1,27 @@
 # Current handoff
 
-Updated 15 December 2026 (Asia/Makassar).
+Updated 29 December 2026 (Asia/Makassar).
+
+## v750 live (29 Dec 2026), leaders only, owner approved ("Release v748–v750 now"): Data screen rebuilt to the approved mockup
+
+- Release: includes v748 (import tidy) and v749 (presentation launcher). Files: v750-community.html 72254c99136e0eb32ff1bb9d7afce4095500c0a2f29128b987f8b699c385db0f (+ .gz 59c6e82ac90bca6cc53f437f84ed64b6f6a2a0959dcaaa3b9b7eefc55b7bdc94); offline HelloDivisionG_v750.html a175dbeff643e667094deeea347f1139f888875402d9590a372bde0d38aa9bf8. Members stay on v746-member.html.
+- Policies: deployment/storage-policy-v750.sql (2). hdg_releases: v750 current for community; member channel unchanged (v746). Policy and grant fingerprints unchanged apart from the two new policies; a leader test account resolves to v750 and can read it, a member test account resolves to v746 and cannot.
+- Also in this release: the UI constitution update (DESIGN_LANGUAGE.md deep navy shell tokens, decoration rule, sidebar/top bar and Overview components; OVERVIEW_HEALTH.md; brand exceptions in TI_BRAND_CONSTITUTION.md). The tokens apply from v751.
+- Next: v751 sidebar and top bar shell, v752 Overview (Sonnet coder; branch from release/v750).
+
+- Sonnet coder, branch claude/v750-data-hub-rebuild: make_v750.py + v750/ (data.html, data.css, tokens.css, data.js, about.html), applied to the v749 offline and community builds. Members stay on v746. Reviewed and released; was: do not release before it.
+- The screen, top to bottom: "Data" with one summary pill (dot = worst freshness) and "Export & backup"; three stat tiles (Members, Officers, Visit reports) whose Import button opens that import under the tiles; History (last 5 log entries); Advanced as one closed row. The sidebar entry and Cmd+K section are "Data". "About this data" is in Settings.
+- Freshness: green up to 31 days since the last import, yellow 32 to 62, red after 62 or never (`FRESH` in v750/data.js).
+- Colour map and the new components (summary pill line, stat tile, icon-led history row, collapsed Advanced row) are in DESIGN_LANGUAGE.md; change pills are neutral on Data.
+- Left out when the data isn't there: the Members "+N since last import" pill needs this device's change report for the latest import; History has no "unchanged" count and no per-batch visit count, because the log records neither.
+- No longer on top of this screen: the old status tiles (daily dashboard, club goals, saved on this computer, last backup). A failing save shows only inside Advanced.
+- Named engine exception (owner, approved): a members import now counts Paid Status "paid" as active, next to "yes" and "active", any case. Real Toastmasters exports say "Yes". No other change to data shapes, keys, sync, exports or renderers.
+- Deleted: the old data-hub section markup; v699-data-hub-style, v699-data-hub, v703-importers-style, v703-importers, v704-details-style, v704-data-details, v748-import-style, v748-import-tidy; the hub relabel code in v290 and v316; the old-screen code in v700-settings; old-screen-only rules in the shared styles. The offline file is 86 KB smaller than v749.
+- Adapted to the new markup: v706 drop-anywhere, v700 settings, v705 change-report links, Cmd+K "Export & backup". The v629 text normaliser and the shared heading size skip `.ds-screen`.
+- Removed ids, all writes null-safe: dataHubOnboardingCoverage, databaseControlCenter, dbControlHealthBadge, dbControlStats, dbControlSources, centralDbStats, centralDbIntegrity, dataPortabilityAuditCard, dataPortabilityAuditBadge, dataPortabilityAuditGrid, dataPortabilityAuditNote, dataHubMembershipDate, dataHubOfficerDate, dataHubVisitCount.
+- Owner feedback on the first build ("this is old UI"): Advanced is now one card of closed tool rows (district dashboard, saved on this computer, browse records, names & aliases, sample data and erase), and the import "More options" is a list of setting lines. Ids and app code are the same; the Names member picker sits behind "Add names". Still old, not rebuilt: the Guided import wizard and the Erase confirmation pop-ups.
+- Hashes: offline HelloDivisionG_v750.html a175dbeff643e667094deeea347f1139f888875402d9590a372bde0d38aa9bf8; community 72254c99136e0eb32ff1bb9d7afce4095500c0a2f29128b987f8b699c385db0f.
+- Not tested: signed-in community app, Excel imports, a real phone or Safari.
 
 ## v747 live (24 Dec 2026), leaders only, owner approved
 

@@ -1,0 +1,19 @@
+/* Design tokens (project/DESIGN_LANGUAGE.md section 2). Defined once; themes override the same names. */
+:root{
+--ds-canvas:#002A63;--ds-panel:#063B78;--ds-panel-2:#073F80;--ds-panel-pressed:#0A4688;--ds-border:rgba(255,255,255,.14);
+--ds-text:#FFFFFF;--ds-text-2:#BDD0EA;--ds-accent:#76AFFF;--ds-primary:#2A5FB0;--ds-highlight:#F2DF74;
+--ds-good:#4FCC97;--ds-warn:#FBB315;--ds-bad:#EB6263;
+--ds-soon:#F2DF74;
+--ds-tint-members:#7CC0EA;--ds-tint-members-bg:#12405F;--ds-tint-officers:#E58A99;--ds-tint-officers-bg:#3D1820;--ds-tint-visits:#C3CCD3;--ds-tint-visits-bg:#253240;
+--ds-tint-dashboard:#E8A87C;--ds-tint-dashboard-bg:#43281A;--ds-tint-export:#7FCFC4;--ds-tint-export-bg:#133F3D;--ds-tint-clubs:#C9B79C;--ds-tint-clubs-bg:#3A3325;
+--ds-tint-events:#D9A0D0;--ds-tint-events-bg:#3E2140;--ds-tint-tasks:#A9B4F0;--ds-tint-tasks-bg:#262C55;--ds-tint-contests:#B9CC8A;--ds-tint-contests-bg:#2C3A1C;--ds-tint-tli:#D2C0E8;--ds-tint-tli-bg:#35294A;
+--ds-font-display:"AgendaMontserratV415",Montserrat,"Segoe UI",system-ui,sans-serif;
+--ds-font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+--ds-type-page:22px;--ds-type-section:24px;--ds-type-card:18px;--ds-type-body:16px;--ds-type-2:14px;--ds-type-button:15px;--ds-type-eyebrow:13px;--ds-type-pill:13px;--ds-type-stat:26px;
+--ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:24px;--ds-6:32px;--ds-7:48px;
+--ds-radius-card:18px;--ds-radius-inner:12px;--ds-radius-chip:30%;--ds-radius-pill:999px;
+--ds-shadow-pop:0 18px 50px rgba(0,0,0,.45);
+}
+html.theme-ti{--ds-canvas:#003d63;--ds-panel:#064c78;--ds-panel-2:#075280;--ds-panel-pressed:#0a5888}
+html.theme-maroon{--ds-canvas:#4d161f;--ds-panel:#5e202a;--ds-panel-2:#65222d;--ds-panel-pressed:#6c2632}
+@media(max-width:639px){:root{--ds-type-section:20px;--ds-type-card:17px}}

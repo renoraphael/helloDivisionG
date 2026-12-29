@@ -44,6 +44,9 @@ Gradients use two stops each. Linear gradients run top to bottom, bottom to top,
 - Toastmasters themes: sidebar uses the Loyal Blue or True Maroon gradient (dark at top, light at bottom), the page background uses the radial gradient, Happy Yellow is the accent, headings, titles, big numbers and small uppercase eyebrow labels use Montserrat (embedded); body text, tables, forms and buttons use Source Sans 3 (embedded; stack Myriad Pro, Source Sans 3, Segoe UI, Arial). The app tags heading-like text automatically.
 - Agendas, posters, slides and print layouts keep their own designs and are not recoloured by the app theme.
 - Status colours (red, green, amber) are kept for meaning and are not part of the brand palette.
+- From v751 the default theme (Classic) uses the deep navy shell from the approved rebuild mockups (`#0D1B2E` page, `#14263D` cards); values are in `DESIGN_LANGUAGE.md`.
+- **Approved exception (owner, 29 Dec 2026):** a lighter Loyal Blue, `#3D8BBD`, is used on navy for actions, the selected item and the current period, because Loyal Blue `#004165` is too dark to read there. True Maroon `#772432` stays for the app logo tile and the Overview hero glow.
+- **Decoration (owner, 29 Dec 2026):** none on working screens, a little on Overview (one hero banner), and freely on presentations and slides, within this document's colours and fonts.
 
 ## 6. Colour and type hierarchy in the app (owner rules)
 
