@@ -215,7 +215,7 @@ Each component has one look. A screen that needs something new adds it here firs
 
 ### Buttons (v2, from the template references)
 
-Fully rounded pills, filled instead of outlined, with the icon in a round bubble. Mockup: buttons-v2 in the notes folder.
+**Owner approved 29 Dec 2026** (mockup: buttons-v2-mockup.html in the coder's notes folder). Fully rounded pills, filled instead of outlined, with the icon in a round bubble. Applies from v751: the shell and the Data page first, every other screen when it is rebuilt.
 
 **Three sizes only.** Height, text, bubble, icon and padding always change together. Buttons in one row are the same size.
 
