@@ -1,0 +1,25 @@
+/* v749: Presentation launcher and deck menu */
+#presentation-tab .v749-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#presentation-tab .v749-card{display:flex;flex-direction:column;gap:10px;margin:0!important;padding:14px!important;min-width:0}
+#presentation-tab .v749-card h3{margin:2px 0 0;font-size:18px;line-height:1.25}
+#presentation-tab .v749-desc{margin:0;font-size:14px!important;line-height:1.45}
+#presentation-tab .v749-meta{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--hdg-mut,#b7c6da)}
+#presentation-tab .v749-meta li{display:flex;align-items:center;gap:8px}
+#presentation-tab .v749-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+#presentation-tab .v749-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 0;margin:0!important;font-size:15px!important;font-weight:600}
+@media(max-width:900px){#presentation-tab .v749-grid{grid-template-columns:minmax(0,1fr)}}
+.v749-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v749-blue{--tone:var(--hdg-accent,#8fbcff)}.v749-green{--tone:#4fcc97}.v749-gold{--tone:#f2b94b}
+.v749-thumb{position:relative;display:grid!important;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.2));background:rgba(255,255,255,.06)}
+.v749-thumb .v749-ic.big{width:40px;height:40px;color:var(--tone);stroke-width:1.8}
+.v749-thumb .v749-shot{position:absolute;inset:0}
+.v749-thumb.has .v749-ic.big{visibility:hidden}
+
+.present-menu{padding:8px!important;overflow-y:auto;overscroll-behavior:contain}
+.present-menu button.v749-row{display:grid!important;grid-template-columns:96px minmax(0,1fr)!important;gap:12px!important;align-items:center!important;width:100%!important;height:auto!important;padding:8px!important;text-align:left!important;white-space:normal!important;border-radius:12px}
+.present-menu .v749-row .v749-thumb{border-radius:8px}
+.present-menu .v749-row .v749-thumb .v749-ic.big{width:26px;height:26px}
+.present-menu .v749-row .v749-txt{display:grid!important;gap:2px;min-width:0}
+.present-menu .v749-row .v749-txt strong{font-size:16px!important;font-weight:600;line-height:1.25}
+.present-menu .v749-row .v749-txt>span{font-size:14px!important;opacity:.9}
+.present-menu .v749-row .v749-txt>small{font-size:14px!important;color:var(--hdg-mut,#b7c6da);display:block}
