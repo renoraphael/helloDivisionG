@@ -158,10 +158,10 @@ Decoration never carries meaning: status still comes only from the status colour
 ### Icons
 
 - **Style:** outline SVG with a 1.75 stroke and round caps and joins, in `currentColor`.
-- **Sizes:** 16px inside buttons and pills, 20px in rows and menus, 24px in icon tiles and empty states.
+- **Sizes:** in buttons the icon follows the button size (L 16px, M 14px, S 12px, plus 2px when it has no bubble); 20px in rows and menus, 24px in icon tiles and empty states.
 - **Placement:** one icon set, inline, with the icon always on the left of its label.
-- **Words come first.** An icon never replaces a word unless the button also has an `aria-label` and a tooltip.
-- **Same thing, same icon:** agenda = clipboard, timer = stopwatch, vote = ballot, present = play, download = arrow-down-to-tray, import = arrow-up-from-tray, members = people, club = building, task = check-circle, date = calendar.
+- **Icons first (owner, 29 Dec 2026): "using icons only or with minimal text whenever possible".** Secondary, toolbar and row actions are icon-only round buttons. The one main action on a card keeps one or two words ("Import", "Upload CSV"). Words stay where an icon can't carry the meaning: menu values ("This term"), filter chips, segmented choices and invitations ("Sign up"). Every icon-only button has an `aria-label` and a hover/long-press tooltip with the same words.
+- **Same thing, same icon** (the icon dictionary; add an icon here before using it): paste table = clipboard-text, upload CSV = file-spreadsheet, what changed = history, open / view = arrow-up-right, official site = external-link, replace = arrows-exchange, edit = pencil, add = plus, refresh = refresh, filter = adjustments-horizontal, more = dots, close = x, erase = trash, agenda = clipboard, timer = stopwatch, vote = ballot, present = play, download = arrow-down-to-tray, import = arrow-up-from-tray, members = people, club = building, task = check-circle, date = calendar.
 
 ---
 
@@ -193,11 +193,8 @@ Each component has one look. A screen that needs something new adds it here firs
 | **List row that opens** | Long lists (names, records) are closed rows: title, one muted line, the saved value on the right, chevron. Tapping opens the inputs or the details under it. 20 at a time, then "Show more". Never a wall of empty inputs or labelled values. |
 | **Action row** | A tool's actions are full-width rows with hairlines (title, optional muted line, chevron), not a cluster of buttons. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
-| **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
-| **Button style, open** | 29 Dec 2026: the owner finds the large outlined button old. A replacement is being chosen; the Data page uses a soft fill until then. |
-| **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
+| **Primary / secondary button** | See *Buttons (v2)* below: sizes L/M/S, pill shape, icons first. |
 | **Text action** | `--ds-accent` text with no underline. For "Change", "Open all", "Show more". |
-| **Destructive** | Secondary style with `--ds-bad` text. It always asks to confirm and says what is lost. |
 | **Pill** | `--ds-type-pill`, at least 22px tall, padding 0 9px, `--ds-radius-pill`. Fill is the tone at 16%, text the tone at full strength. Tones: amber = needs you, green = done, red = late/lapsed, grey (`--ds-text-2`) = information, blue outline = action. Pills are short and never cut off. |
 | **Icon tile** | 36px (rows) or 44px (cards); 30px in history rows and 34px in stat tiles with a 9px radius. A data type uses its `-bg` fill and icon colour; a neutral tile uses white at 6% with a border. |
 | **Row** | At least 56px tall, padding 12px 16px: icon tile or club badge, title (`--ds-type-body` 600, one line with an ellipsis or at most two), one grey detail line, value or pill on the right, chevron if it opens something. Separated by a 1px hairline, not separate boxes. |
@@ -215,6 +212,36 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Empty state** | A 24px icon, one sentence saying what will appear here, and the one action that fills it. |
 | **Table** | Sticky header, fixed column widths, figures right-aligned and tabular, no wrapping inside a cell. On phone, tables become rows. |
 | **Avatar stack** | Up to 4 round initials avatars (28px, overlapping by 8px, 2px `--ds-panel` ring), then a "+N" chip in the same size with "+N people" as its label. Initials on `--ds-tint-members-bg` with `--ds-tint-members` text; no photos unless the owner approves a screen for photos. |
+
+### Buttons (v2, from the template references)
+
+Fully rounded pills, filled instead of outlined, with the icon in a round bubble. Mockup: buttons-v2 in the notes folder.
+
+**Three sizes only.** Height, text, bubble, icon and padding always change together. Buttons in one row are the same size.
+
+| Size | Desktop | Phone | Text | Bubble / icon | Padding | Use |
+|---|---|---|---|---|---|---|
+| **L** | 40px | 44px | 15px 600 | 28 / 16px | 0 18px | Card and form actions, split buttons, destructive |
+| **M** | 34px | 38px | 14px 600 | 24 / 14px | 0 14px | Top bar, card headers, menu pills, segmented controls, chips |
+| **S** | 28px | 30px | 13px 700 | 20 / 12px | 0 11px | Inside list and table rows only |
+
+- A bubble sits the same distance from the top, side and bottom of its pill: the padding on its side is (height − bubble) / 2.
+- An icon-only button is a circle exactly as wide as its height.
+- On phone every button also gets a 44px tap area, even S.
+- The phone floating search (52px circle) is the one fixed exception.
+
+| Kind | Look |
+|---|---|
+| **Primary** | `--ds-primary` pill, white text, icon in a white-20% bubble. One per card. |
+| **Secondary** | Dark filled (`#1F3654`) circle or pill, no outline, `--ds-accent-2` icon. |
+| **Quiet** | Transparent with a 1px `#2F4A6E` inset line. For Close and Add filter. |
+| **Menu pill** | `#0F1F33` with a 1px `--ds-border` inset; the value, then the chevron in its own bubble on the right. |
+| **Arrow button** | Primary pill with a white arrow-up-right bubble on the right, or the arrow circle alone. Means "go and see more". |
+| **Hero** | White pill with a blue bubble. Overview hero and Presentations only (decoration rule). |
+| **Destructive** | `#3D1C1C` circle with `--ds-bad`-tinted trash icon. Always confirms and says what is lost. |
+| **Segmented** | M-height pill track; the choice is a pill that slides. Blue for page filters, grey inside charts. |
+| **Filter chip** | M-height pill; selected turns light (`--ds-text`) with its count in a blue bubble. |
+| **Action tile** | Soft filled tile (16px radius, no border): coloured icon tile, one-word name, arrow circle. For tool menus. |
 
 ### Shell (sidebar and top bar, v751)
 
@@ -277,7 +304,7 @@ Each component has one look. A screen that needs something new adds it here firs
 ## 8. Accessibility
 
 - **Keyboard.** Every control can be reached and used with a keyboard, with a visible `--ds-accent` focus ring (2px, 2px offset).
-- **Icon-only controls** have an `aria-label`.
+- **Icon-only controls** have an `aria-label` and a tooltip with the same words, shown on hover, keyboard focus and long press.
 - **Short labels.** Where a phone label is shortened, `aria-label` keeps the full text.
 - **Text size.** Text can be zoomed to 200% without content being cut off.
 - **Colour** is never the only signal: pair it with a word or icon.
