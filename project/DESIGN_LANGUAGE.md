@@ -27,17 +27,26 @@ All values are CSS custom properties with the `--ds-` prefix, defined once in `<
 
 ### Colour (navy theme, the default)
 
+**Deep navy shell (owner-approved mockups, 29 Dec 2026; ships with the sidebar rebuild, v751).** Every approved rebuild mockup (Data, Overview, Directory, Community) uses a deeper navy than the old royal blue. The surface and accent tokens below change to it in v751, so every screen that uses the tokens follows at once. Status and type tokens do not change.
+
 | Token | Value | Use |
 |---|---|---|
-| `--ds-canvas` | `#002A63` | Page background |
-| `--ds-panel` | `#063B78` | Cards |
-| `--ds-panel-2` | `#073F80` | Card inside a card, fields, rows on hover |
-| `--ds-panel-pressed` | `#0A4688` | Pressed or selected row |
-| `--ds-border` | `rgba(255,255,255,.14)` | 1px card and field borders, separators |
-| `--ds-text` | `#FFFFFF` | Primary text |
-| `--ds-text-2` | `#BDD0EA` | Secondary text: detail lines, captions, meta |
-| `--ds-accent` | `#76AFFF` | Links, actions, focus ring, eyebrows |
-| `--ds-primary` | `#2A5FB0` | Primary button fill, selected segment |
+| `--ds-canvas` | `#0D1B2E` (was `#002A63`) | Page background |
+| `--ds-sidebar` | `#0B1828` | Sidebar |
+| `--ds-panel` | `#14263D` (was `#063B78`) | Cards |
+| `--ds-panel-2` | `#172B44` (was `#073F80`) | Card inside a card, fields, rows on hover, empty chart tracks |
+| `--ds-panel-pressed` | `#1C3350` (was `#0A4688`) | Pressed or selected row, selected sidebar item |
+| `--ds-border` | `#22385A` (was `rgba(255,255,255,.14)`) | 1px card and field borders |
+| `--ds-hairline` | `#1E3150` | Separators between rows |
+| `--ds-text` | `#E8EDF2` (was `#FFFFFF`) | Primary text |
+| `--ds-text-2` | `#9AA8B6` (was `#BDD0EA`) | Secondary text: detail lines, captions, meta |
+| `--ds-accent` | `#3D8BBD` (was `#76AFFF`) | Light Loyal Blue: actions, "you", the current month, focus ring |
+| `--ds-accent-2` | `#7CC0EA` | Light Loyal Blue tint: eyebrows, links on dark, gauge ticks |
+| `--ds-primary` | `#3D8BBD` (was `#2A5FB0`) | Primary button fill, selected segment |
+| `--ds-neutral-mark` | `#2A3D57` | Chart bars and lines that are not the highlight |
+| `--ds-maroon` | `#772432` | TI True Maroon: the app logo tile and the hero glow only |
+
+**Light Loyal Blue `#3D8BBD`** is an owner-approved exception to the TI palette ("pretty good", 29 Dec 2026): TI Loyal Blue `#004165` is too dark to read on navy, so the lighter step is used for actions and highlights. It is the only blue used for "this one" (current month, selected item, you).
 | `--ds-highlight` | `#F2DF74` | TI Happy Yellow: "you are here" (current step, selected tab outline) |
 | `--ds-soon` | `#F2DF74` | TI Happy Yellow: freshness "Check soon" pill and dot only |
 | `--ds-good` | `#4FCC97` | Done, paid, qualified, good standing |
@@ -132,6 +141,18 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 - **Shadows.** Only pop-ups and sheets get a shadow.
 - **No glass.** There is no glass or blur on content; glass is reserved for the iPhone control layer.
 
+### Decoration (owner, 29 Dec 2026)
+
+How much decoration a screen may have depends on what it is for:
+
+| Screen | Decoration | What that means |
+|---|---|---|
+| Working screens (Data, Directory, Tasks, Settings, imports, tables) | None | Flat cards, colour only for type or status. |
+| Overview | A bit | One hero banner at the top (see Components) with a soft True Maroon glow top left, a soft Light Loyal Blue glow bottom right and faint rings; a gradient on the one highlighted chart mark; the health dial. Everything below the hero follows the working-screen rules. |
+| Presentations and slides | Very allowed | Gradients, photos, big type, illustrations and brand shapes, within the TI brand rules. |
+
+Decoration never carries meaning: status still comes only from the status colours with a word or icon.
+
 ### Icons
 
 - **Style:** outline SVG with a 1.75 stroke and round caps and joins, in `currentColor`.
@@ -144,7 +165,7 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 
 ## 3. Layout
 
-- **Content width.** Content is at most 1280px wide, inside the sidebar shell.
+- **Content width.** Content is at most 1280px wide, inside the sidebar shell (232px sidebar on desktop).
 - **Page padding.** 32px on desktop, 16px on phone.
 - **Test sizes.** Every screen is checked at 1024, 1280, 1440 and 390×844.
 - **Page structure:** a page title, then one summary pill line (or one grey meta line on screens with nothing to summarise), then content. Don't repeat the page title in a card below it.
@@ -185,7 +206,33 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Sheet / drawer** | From the right on desktop (480px) and from the bottom on phone. Title, content, and actions pinned at the bottom. |
 | **Warning** | One amber line with an icon, never a box. Errors that stop an action are one red line next to the action. |
 | **Empty state** | A 24px icon, one sentence saying what will appear here, and the one action that fills it. |
-| **Table** | Sticky header, fixed column widths, figures right-aligned and tabular. On phone, tables become rows. |
+| **Table** | Sticky header, fixed column widths, figures right-aligned and tabular, no wrapping inside a cell. On phone, tables become rows. |
+| **Avatar stack** | Up to 4 round initials avatars (28px, overlapping by 8px, 2px `--ds-panel` ring), then a "+N" chip in the same size with "+N people" as its label. Initials on `--ds-tint-members-bg` with `--ds-tint-members` text; no photos unless the owner approves a screen for photos. |
+
+### Shell (sidebar and top bar, v751)
+
+| Component | Spec |
+|---|---|
+| **Sidebar** | 232px, `--ds-sidebar`, full height, scrolls inside. Top: the app tile (32px, `--ds-maroon`, white "G") with "Hello Division G" and the tagline "One Big Family"; not clickable. Then a search field that opens the ⌘K palette, then **Overview**, then labelled groups: **Division** (Directory, Tasks & projects, Area Directors), **Programmes** (Community, TLI training, Contests), **Tools** (Presentations, IG calendar), **Recent** (the last 3 clubs opened, each with its club colour dot). Bottom, under a hairline: **Data** with a freshness dot only when not green, then the account row. Item: 36px tall, 20px icon, 15px text, `--ds-radius-inner`; selected = `--ds-panel-pressed` fill with `--ds-text`; count badge on the right (red pill for overdue, neutral otherwise). Group labels 13px `--ds-text-2`. |
+| **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only. |
+| **Top bar** | 56px, hairline below, no fill. Left: breadcrumb ("Division G / Overview", the last part in `--ds-text`). Right: that page's own controls (filters, period, one primary action), then the notifications bell. The account, search and theme switch are not in the top bar. |
+| **Phone shell** | No sidebar. The bottom tab bar stays (Overview, Clubs, Members, Community, More); Data, Settings and the account live under More. When Directory is rebuilt, Clubs and Members become one Directory tab. |
+
+### Overview components (v752)
+
+| Component | Spec |
+|---|---|
+| **Hero banner** | The only decorated card (see Decoration). `--ds-radius-card`, 26px 30px padding. Left: date and term week (14px muted), greeting (32px Montserrat 700), one plain sentence, then 3–4 headline numbers (22px figure, 13px muted label). Right: the health dial. On phone the dial goes under the text at 220px. |
+| **Health dial** | Half-circle gauge: 61 tick marks (every 5th longer), lit ticks in `--ds-accent-2`, a 12px arc with a Light Loyal Blue gradient, the score (34px) and "Division health · ▲ N from <month>" under it. Tapping it opens the five parts with their scores. Built as one self-contained widget so it can be removed without touching the page. Formula in `OVERVIEW_HEALTH.md`. |
+| **Summary note** | One card under the hero with a sparkle icon, a title ("Division summary") and at most two sentences written by rules from the data (never AI-generated), naming the weakest part first. Can be closed for the day. |
+| **KPI grid** | One card split into equal cells by hairlines (4 across, 2 across under 1024px, 1 on phone). Cell: 30px neutral icon tile, label, "…" menu, `--ds-type-metric` figure with a muted total, a change pill, and a 90×28 sparkline in `--ds-accent` on the right. |
+| **Change pill (Overview)** | Green up / red down with ▲ ▼ and "from <period>" or "vs last term". Neutral grey for counts with no good or bad direction ("7 due 15 Jan"). Left out when the data isn't there. |
+| **Bar chart with tracks** | Every period has a full-height `--ds-panel-2` track behind its bar; bars `--ds-neutral-mark`; the current period in `--ds-accent` (Overview may use a gradient); future periods show the track only; an optional dashed comparison line ("Last term"); a value bubble above the current bar. Segmented control top right for the grouping. |
+| **Progress ring** | 76px ring, 8px stroke, in the status colour of the goal (green on track, Happy Yellow check soon, red behind), the % inside, then the title, a change pill, one muted line and a 6px bar. |
+| **Tick meter** | 12 small 3×14px bars in a row, lit in the row's status colour, followed by "a / b". Used in tables for "how full" values (renewed, roles filled). |
+| **Status donut** | Ring split into status colours (Paid green, Due Happy Yellow, Lapsed red) with the total inside, a legend with bars on the right, and one row of per-area figures (a figure turns red only when it is the worst and below target). |
+| **Goals table** | Table with a progress bar (90px, 6px, status colour) plus %, and a status pill on the right (On track / Done green, In progress yellow, Needs attention red). |
+| **Funnel bars** | 3–5 vertical bars of falling height in steps of Light Loyal Blue (lightest first), each with its figure and label below. Only shown when the data for every step exists. |
 
 ---
 
@@ -248,7 +295,7 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 
 **Rebuild order** (owner, 29 Dec 2026). Every screen is rewritten from the ground up, one screen per release. No old markup is kept, and the old code is deleted.
 1. Data hub (v750)
-2. Overview
+2. Sidebar and top bar shell (v751), then Overview (v752), to the approved `overview-target-mockup.html`
 3. Directory: Clubs, Officers / Exco and Members become one screen with three tabs, as on the iPhone
 4. Tasks and Projects
 5. Area Director home and AD visit reports
@@ -264,4 +311,6 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
+| Sidebar and top bar shell | v751 | planned | To the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings. Deep navy tokens. |
+| Overview | v752 | planned | To the approved decorated mockup (v3b): hero with health dial, summary note, KPI grid, trend chart, term-goal rings, clubs to watch with tick meters, member status donut, area goals, this week / AD visits / coming up. |
 | Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. |
