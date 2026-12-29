@@ -11,7 +11,9 @@ Updated 29 December 2026 (Asia/Makassar).
 - Removed: the old sidebar and top bar markup, the v734 presentation launcher and its menu (Presentations is in the sidebar), most of the v742 account styles, the top-bar theme button and search field, and 68 KB of shell rules in shared style blocks. The "Dashboard updated" line under the page title is no longer shown.
 - Not there: "Viewing Division G · Change" (the app has no division switching). "Switch account" does the same as Sign out. In the offline build Profile left the account menu.
 - Not tested: signed-in community app, a real phone or Safari. Old and unchanged: the members list chips run 15px past a 390 screen and the Officers table is wider than a 1024 window, in v750 too.
-- Changelog line for the release: "v751: new sidebar and top bar; Deep navy added as a fourth colour theme."
+- Buttons v2 (owner approved 29 Dec): shared tokens and classes in v751/tokens.css (L/M/S 40/34/28, phone 44/38/30, 44px tap area), hover labels on every icon-only button, applied to the shell and the whole Data page (Import primary, District dashboard = Upload CSV + paste and official-site icons, tool menus as action tiles). Clearing a member's nicknames now asks first. Each theme keeps its own colours; the three bright blues left in deep navy (IG week stepper, "Central calendar" badge, Tasks Grouped/Individual) now use navy tokens.
+- Checked with made-up people: button heights 28/34/40 at 1280 and 30/38/44 at 390, every icon-only button has a label, no sideways scroll, WhatsApp parser 25/0. Not restyled: Guided import and Erase pop-ups, meeting workspace, Presentation buttons.
+- Changelog lines for the release: "v751: new sidebar and top bar; Deep navy added as a fourth colour theme." · "Data: rows that open replace forms and button clusters." · "New buttons on the sidebar, top bar and Data: icons first, with hover labels."
 
 ## v750 live (29 Dec 2026), leaders only, owner approved ("Release v748–v750 now"): Data screen rebuilt to the approved mockup
 

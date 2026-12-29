@@ -226,6 +226,9 @@ function stamp(v){
  if(n===1)return 'Yesterday';
  return d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear());
 }
+const HISTORY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4M3 20v-5h5"/></svg>';
+/* a history row with a report is one target */
+$('dataUpdateHistory').addEventListener('click',e=>{if(e.target.closest('button'))return;const row=e.target.closest('.dh-hrow'),b=row&&row.querySelector('button');if(b)b.click();});
 let drawn='';
 function history(){
  const used={};
@@ -237,7 +240,7 @@ function history(){
    if(rep&&String(r.sourceDate||r.when).slice(0,10)===rep.date){
     used[type]=true;
     line=SAY[type].filter(([k])=>rep.counts[k]).map(([k,w])=>rep.counts[k]+' '+w).join(' · ')||'No changes';
-    button='<button type="button" class="ds-btn v705-link" data-t="'+type+'">What changed</button>';
+    button='<button type="button" class="ds-btn ds-s ds-ico v705-link" data-t="'+type+'" aria-label="What changed">'+HISTORY+'</button>';
    }
   }
   return '<div class="dh-hrow"><span class="ds-tile dh-small'+(type==='data'?'':' t-'+type)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[type]+'</svg></span>'
@@ -255,7 +258,7 @@ function status(){
  const saved=$('storageHealthSaved').textContent.trim();
  setText($('dhStorageSub'),saved&&saved!=='—'?'Last saved '+saved:'Safety copy, space used and data checks');
  const meta=(db.database&&db.database.meta)||{};
- setText($('dhBackupDate'),'Everything, including agendas and images. Last backup: '+(fmt(meta.lastFullBackupAt)||'never')+'.');
+ setText($('dhBackupDate'),'Everything · last '+(fmt(meta.lastFullBackupAt)||'never'));
 }
 
 /* ---- record browser: search, numbers to the right, club numbers without leading zeros (display only) ---- */
@@ -302,6 +305,11 @@ window.renderDatabaseExplorer=explorer;
 $('dhExploreSearch').addEventListener('input',()=>{shownRecords=PAGE;explorer();});
 $('databaseExplorerDataset').addEventListener('change',()=>{$('dhExploreSearch').value='';shownRecords=PAGE;explorer();});
 
+const ICHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
+const ITRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+/* deleting always asks first and says what goes (runs before the engine's own handler) */
+$('memberAliasManagerTable').addEventListener('click',e=>{const b=e.target.closest('[data-alias-clear-key]');if(b&&!confirm('Clear the nicknames of '+(b.dataset.who||'this member')+'?'))e.stopPropagation();},true);
+
 /* names: the engine's table, one closed row per person; its inputs and Save stay the engine's */
 let shownNames=PAGE;
 function names(){
@@ -316,8 +324,10 @@ function names(){
   btn.addEventListener('click',()=>{const open=tr.classList.toggle('dh-open');btn.setAttribute('aria-expanded',String(open));if(open&&nick)nick.focus({preventScroll:true});});
   if(zh){zh.setAttribute('aria-label','Chinese name for '+who);zh.placeholder='Chinese name 中文名';}
   if(nick){nick.setAttribute('aria-label','Nicknames for '+who);nick.placeholder='Nicknames, separated by commas';}
+  const save=tr.querySelector('[data-alias-save-key]');
+  if(save){save.className='ds-btn ds-s ds-pri';save.innerHTML='<span class="ds-bub">'+ICHECK+'</span>Save';}
   const clear=tr.querySelector('[data-alias-clear-key]');
-  if(clear){clear.hidden=!(nick&&nick.value);clear.textContent='Clear nicknames';clear.setAttribute('aria-label','Clear nicknames for '+who);}
+  if(clear){clear.hidden=!(nick&&nick.value);clear.className='ds-btn ds-s ds-ico ds-danger';clear.innerHTML=ITRASH;clear.dataset.who=who;clear.setAttribute('aria-label','Clear nicknames');}
  });
  const old=host.querySelector('.dh-more');if(old)old.remove();
  more(host,rows.length-shownNames,()=>{shownNames+=PAGE;rows.forEach((tr,i)=>tr.hidden=i>=shownNames);names();});

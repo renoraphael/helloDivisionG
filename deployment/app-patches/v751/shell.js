@@ -59,6 +59,37 @@ const bell=$('taskBellDropdown');
 document.addEventListener('click',e=>{if(bell.open&&!bell.contains(e.target))bell.open=false;},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bell.open){bell.open=false;bell.querySelector('summary').focus();}});
 
+/* hover labels: every icon-only button shows its aria-label after .35s of hover, on keyboard focus, or on a long press */
+const tip=document.createElement('div');tip.id='dsTip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+const TIPPED='.ds-ico[aria-label],#hdgFindFab';
+const tipped=t=>t&&t.closest?t.closest(TIPPED):null;
+let tipFor=null,tipTimer=0,pressTimer=0,longPress=false;
+function hideTip(){clearTimeout(tipTimer);tipFor=null;tip.classList.remove('show');}
+function showTip(el){
+ if(!el.isConnected||!el.getClientRects().length)return;
+ tip.textContent=el.getAttribute('aria-label');
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ /* above the button, pulled inward at a screen edge; below it when there is no room above */
+ tip.style.left=Math.round(Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8)))+'px';
+ tip.style.top=Math.round(r.top-h-8>=4?r.top-h-8:r.bottom+8)+'px';
+ tip.classList.add('show');
+}
+function waitTip(el,ms){if(tipFor===el)return;hideTip();tipFor=el;tipTimer=setTimeout(()=>showTip(el),ms);}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=tipped(e.target);if(el)waitTip(el,350);else hideTip();});
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget&&e.pointerType!=='touch')hideTip();});
+document.addEventListener('focusin',e=>{const el=tipped(e.target);if(el&&el.matches(':focus-visible'))waitTip(el,0);});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('pointerdown',e=>{
+ hideTip();longPress=false;clearTimeout(pressTimer);
+ const el=tipped(e.target);
+ if(el&&e.pointerType==='touch')pressTimer=setTimeout(()=>{longPress=true;tipFor=el;showTip(el);},500);
+});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(pressTimer);if(longPress)setTimeout(hideTip,1500);}));
+/* a long press only reads the label; it does not press the button */
+window.addEventListener('click',e=>{if(longPress&&tipped(e.target)){e.preventDefault();e.stopImmediatePropagation();}longPress=false;},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();});
+window.addEventListener('scroll',hideTip,true);
+
 function paint(){if(document.hidden)return;try{recent();dot();}catch(e){console.error('v751',e);}}
 setInterval(paint,3000);
 window.addEventListener('hashchange',()=>setTimeout(paint,50));
