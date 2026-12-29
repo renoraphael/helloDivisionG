@@ -240,7 +240,7 @@ Fully rounded pills, filled instead of outlined, with the icon in a round bubble
 | **Arrow button** | Primary pill with a white arrow-up-right bubble on the right, or the arrow circle alone. Means "go and see more". |
 | **Hero** | White pill with a blue bubble. Overview hero and Presentations only (decoration rule). |
 | **Destructive** | `#3D1C1C` circle with `--ds-bad`-tinted trash icon. Always confirms and says what is lost. |
-| **Segmented** | M-height pill track; the choice is a pill that slides. Blue for page filters, grey inside charts. |
+| **Segmented** | M-height pill track; the choice is a pill that slides. Blue for page filters, grey inside charts. Every choice keeps its word ("Months", "Areas", "Clubs"), with an optional icon in front; never icons alone (owner, 29 Dec 2026). |
 | **Filter chip** | M-height pill; selected turns light (`--ds-text`) with its count in a blue bubble. |
 | **Action tile** | Soft filled tile (16px radius, no border): coloured icon tile, one-word name, arrow circle. For tool menus. |
 
