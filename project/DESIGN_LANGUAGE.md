@@ -188,9 +188,11 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Collapsed Advanced row** | One closed card row: neutral icon tile, "Advanced", one muted line listing what is inside, chevron on the right. Rarely used tools live here. It opens into one card of **tool rows**, never a stack of boxes. |
 | **Tool row** | A closed row inside that card: 30px icon tile, title, one muted line, its status pill, chevron. Its content opens below it, with no card inside the card. On narrow widths the pill goes under the title. |
 | **Setting line** | One setting per line, hairlines between: muted label on the left, the value on the right. A pick from a list is the value with a chevron and no box; an unused one is muted. A choice between two is a segmented control showing both. Used for column matching and read-only facts. Two columns when wide, one when narrow. |
-| **Name row** | Name and one muted "club · ID" line, then its inputs. "Save" appears only once the row is edited. |
+| **List row that opens** | Long lists (names, records) are closed rows: title, one muted line, the saved value on the right, chevron. Tapping opens the inputs or the details under it. 20 at a time, then "Show more". Never a wall of empty inputs or labelled values. |
+| **Action row** | A tool's actions are full-width rows with hairlines (title, optional muted line, chevron), not a cluster of buttons. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
 | **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
+| **Button style, open** | 29 Dec 2026: the owner finds the large outlined button old. A replacement is being chosen; the Data page uses a soft fill until then. |
 | **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
 | **Text action** | `--ds-accent` text with no underline. For "Change", "Open all", "Show more". |
 | **Destructive** | Secondary style with `--ds-bad` text. It always asks to confirm and says what is lost. |
