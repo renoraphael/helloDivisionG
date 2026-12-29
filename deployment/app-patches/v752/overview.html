@@ -1,7 +1,7 @@
 <section id="overview" class="tab ds-screen active">
       <div class="ov-tools" id="ovTools">
-        <div class="ov-seg" id="ovAreaSeg" role="group" aria-label="Area"></div>
-        <button type="button" class="ov-btn primary" id="ovReport" onclick="hdgStartDeck('situation')">Situation report</button>
+        <div class="ds-seg" id="ovAreaSeg" role="group" aria-label="Area"></div>
+        <button type="button" class="ds-btn ds-m ds-pri" id="ovReport" onclick="hdgStartDeck('situation')"><span class="ds-bub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Situation report</button>
       </div>
       <div class="ov-hero">
         <div class="ov-hero-text">
@@ -22,7 +22,7 @@
         <section class="ov-card" id="ovWatch" aria-label="Clubs to watch">
           <header class="ov-head"><h3>Clubs to watch</h3>
             <input type="search" id="ovSearch" placeholder="Search clubs" aria-label="Search clubs" autocomplete="off">
-            <button type="button" class="ov-btn" id="ovAll">View all</button></header>
+            <button type="button" class="ds-btn ds-m ds-ico" id="ovAll" aria-label="View all clubs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></button></header>
           <div id="ovWatchBody"></div>
         </section>
         <section class="ov-card" id="ovStatus" aria-label="Member status"></section>

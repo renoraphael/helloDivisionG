@@ -70,7 +70,7 @@ function render(area){
  const sorted=h.parts.slice().sort((a,b)=>(a.missing-b.missing)||a.score-b.score);
  const rows=sorted.map(p=>`<li class="${p.missing?'st-none':p.score>=75?'st-good':p.score>=50?'st-soon':'st-bad'}"><div><b>${p.label}</b><span>${p.missing?'Left out':p.score}</span></div><i><i style="width:${p.missing?0:p.score}%"></i></i><small>${esc(p.detail)} · weight ${p.weight}%</small></li>`).join('');
  const html=`<button type="button" class="hh-dial" aria-haspopup="dialog" aria-label="${name}: ${h.score} out of 100. Show the five parts">${gauge(h.score)}<span class="hh-cap">${name}</span></button>
- <dialog class="hh-sheet" aria-labelledby="hhTitle"><header><h3 id="hhTitle">${name}: ${h.score} / 100</h3><button type="button" class="hh-x" aria-label="Close">×</button></header>
+ <dialog class="hh-sheet" aria-labelledby="hhTitle"><header><h3 id="hhTitle">${name}: ${h.score} / 100</h3><button type="button" class="hh-x ds-btn ds-m ds-quiet ds-ico" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
  <p>Our own score, not a Toastmasters figure. Each part is measured against where it should be by now; a part with no data is left out.</p><ul>${rows}</ul></dialog>`;
  if(host._h===html)return;
  host.innerHTML=html;host._h=html;

@@ -17,7 +17,6 @@
 #hdgHealth .hh-sheet header{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-3);margin:0;padding:0;border:0;background:none;box-shadow:none}
 #hdgHealth .hh-sheet h3{margin:0;font:600 var(--ds-type-card)/1.3 var(--ds-font-display);color:var(--ds-text)}
 #hdgHealth .hh-sheet p{margin:var(--ds-2) 0 var(--ds-4);font-size:var(--ds-type-2);color:var(--ds-text-2)}
-#hdgHealth .hh-x{display:grid;place-items:center;width:36px;height:36px;min-height:36px;margin:0;padding:0;border:1px solid var(--ds-border);border-radius:50%;background:none;box-shadow:none;color:var(--ds-text);font-size:20px;cursor:pointer}
 #hdgHealth .hh-sheet ul{display:grid;gap:var(--ds-4);margin:0;padding:0;list-style:none}
 #hdgHealth .hh-sheet li{--state:var(--ds-good);margin:0;padding:0}
 #hdgHealth .hh-sheet li.st-soon{--state:var(--ds-soon)}

@@ -125,7 +125,7 @@ function summary(f){
  const weak=parts.filter(p=>p.score<90).slice(0,2);
  const lines=weak.map(p=>text[p.key](p));
  if(!lines.length)lines.push(`${f.good} of ${f.list.length} clubs are in good standing and renewals are on track.`);
- host.innerHTML=`<div class="ov-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M18 3v4M20 5h-4M19 17v3M20.5 18.5h-3"/></svg><div><h3>${area?`Area ${area}`:'Division'} summary</h3><p>${esc(lines.join(' '))}</p></div><button type="button" id="ovNoteClose" aria-label="Close for today" title="Close for today">×</button></div>`;
+ host.innerHTML=`<div class="ov-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M18 3v4M20 5h-4M19 17v3M20.5 18.5h-3"/></svg><div><h3>${area?`Area ${area}`:'Division'} summary</h3><p>${esc(lines.join(' '))}</p></div><button type="button" id="ovNoteClose" class="ds-btn ds-s ds-quiet ds-ico" aria-label="Close for today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
 }
 
 function kpis(f){
@@ -156,7 +156,7 @@ function trend(){
  const rows=by==='areas'?areas().map(a=>{const l=(db.clubs||[]).filter(c=>c.area===a.code);return {label:a.code,now:sum(l,currentClubMemberCount),base:sum(l,baseOf)};})
   :clubs().map(c=>({label:clubShort(c),now:currentClubMemberCount(c),base:baseOf(c),no:num(c)})).sort((a,b)=>b.now-a.now);
  const max=Math.max(8,...rows.flatMap(r=>[r.now,r.base]))*1.12;
- const seg=`<div class="ov-seg" role="group" aria-label="Group by">${[['areas','Areas'],['clubs','Clubs']].map(([k,l])=>`<button type="button" data-trend="${k}" aria-pressed="${by===k}">${l}</button>`).join('')}</div>`;
+ const seg=`<div class="ds-seg ds-grey" role="group" aria-label="Group by">${[['areas','Areas'],['clubs','Clubs']].map(([k,l])=>`<button type="button" data-trend="${k}" aria-pressed="${by===k}">${l}</button>`).join('')}</div>`;
  const change=r=>{const d=r.now-r.base;return `<em class="${d<0?'st-bad':d>0?'st-good':''}">${d>0?'▲ '+d:d<0?'▼ '+(-d):'±0'}</em>`;};
  const body=!rows.length?'<p class="ov-empty">No membership records yet.</p>':by==='areas'
   ?`<div class="ov-cols">${rows.map(r=>`<div class="ov-col" title="${r.label}: ${r.now} now, ${r.base} on 1 July"><div class="ov-track"><i class="ov-fill" style="height:${r.now/max*100}%"></i><i class="ov-mark" style="bottom:${r.base/max*100}%"></i><span class="ov-bubble" style="bottom:calc(${Math.max(r.now,r.base)/max*100}% + 6px)">${r.now} ${change(r)}</span></div><b>${esc(r.label)}</b></div>`).join('')}</div>`
@@ -192,7 +192,7 @@ function watch(){
   return `<li><span class="ov-club" title="${esc(c.name)}">${dot(c)}<b>${esc(clubShort(c))}</b></span><span class="ov-area">${esc(c.area||'')}</span><span>${pill(st[0],st[1])}</span>
   <span class="ov-meter st-${tone}" data-label="Renewed"><i aria-hidden="true">${Array.from({length:12},(_,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}</i>${r.secured} / ${r.base}</span>
   <span data-label="Goals">${hdgDcpGoals(c)} / 10</span><span>${pill(esc(x.p.kind==='stable'?'Stable':fact(x).replace(' of base renewed',' renewed')))}</span>
-  <button type="button" class="ov-btn" data-club="${esc(c.number)}" aria-label="Open ${esc(c.name)}">Open</button></li>`;}).join('');
+  <button type="button" class="ds-btn ds-s ds-ico" data-club="${esc(c.number)}" aria-label="Open ${esc(c.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></button></li>`;}).join('');
  $('ovWatchBody').innerHTML=(shown.length?`<ul class="ov-watch"><li class="ov-th" aria-hidden="true"><span>Club</span><span>Area</span><span>Status</span><span>Renewed</span><span>Goals</span><span>Signal</span><span></span></li>${html}</ul>`
   :`<p class="ov-empty">${q?'No club matches.':list.length?'No urgent club issues right now.':'No clubs yet.'}</p>`)
   +(!q&&items.length>5?`<button type="button" class="ov-link" data-more="watch">${allWatch?'Show fewer':'Show all '+items.length}</button>`:'');
@@ -235,7 +235,7 @@ function week(){
  const all=events(),end=iso(new Date(Date.now()+7*864e5)),soon=all.filter(e=>e.date<end);
  const shown=(soon.length?soon:all).slice(0,4);
  const rows=shown.map(e=>`<li><span class="ov-date-box"><small>${DAY[day(e.date).getDay()].slice(0,3)}</small><b>${day(e.date).getDate()}</b></span><div><strong>${esc(e.title||e.kind)}</strong><small>${esc([e.time?`${e.time} ${e.timezone||''}`.trim():'',e.mode,soon.length?'':MON[day(e.date).getMonth()]].filter(Boolean).join(' · '))}</small></div></li>`).join('');
- $('ovWeek').innerHTML=head('This week',soon.length?(soon.length>4?`${soon.length} events in the next 7 days`:''):'Nothing in the next 7 days. Next up:',`<button type="button" class="ov-link" data-go="community">Calendar ›</button>`)
+ $('ovWeek').innerHTML=head('This week',soon.length?(soon.length>4?`${soon.length} events in the next 7 days`:''):'Nothing in the next 7 days. Next up:',`<button type="button" class="ds-btn ds-m ds-ico" data-go="community" aria-label="Open calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></button>`)
   +(rows?`<ul class="ov-list">${rows}</ul>`:'<p class="ov-empty">No events on the calendar.</p>');
 }
 function visits(f){

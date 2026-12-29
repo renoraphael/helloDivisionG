@@ -17,7 +17,7 @@ here = Path(__file__).resolve().parent / 'v752'
 data = args.source.read_bytes()
 if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
     parser.error('Use a separate private output path')
-KNOWN = ('7b11598f6da9', 'acc632cae13b')  # offline, community
+KNOWN = ('2c2ff35a263f', '773771e5fb43')  # offline, community
 if not sha256(data).hexdigest().startswith(KNOWN):
     parser.error('Expected a verified v751 offline or community build')
 html = data.decode()
@@ -233,6 +233,10 @@ added = ''.join('<%s id="%s">\n%s</%s>\n' % (tag, ident, part(name), tag) for ta
     ('style', 'v752-health', 'health.css'), ('script', 'v752-health-js', 'health.js'),
     ('style', 'v752-overview', 'overview.css'), ('script', 'v752-overview-js', 'overview.js')))
 html = html[:close] + added + html[close:]
+# the health sheet is a modal dialog, which sits above the page: a hover label has to live inside it
+swap(" tip.textContent=el.getAttribute('aria-label');\n",
+     " (el.closest('dialog[open]')||document.body).appendChild(tip);\n tip.textContent=el.getAttribute('aria-label');\n")
+
 for name in ('Hello Division G! v751', 'v751-community'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v751', 'v752'), html)
 args.output.write_text(html)

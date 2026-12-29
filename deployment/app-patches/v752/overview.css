@@ -17,12 +17,11 @@ html.browser-ios #overview{font-family:-apple-system,system-ui,sans-serif}
 #overview>#ovTools{justify-content:space-between;margin-bottom:var(--ds-3)}
 body:not(:has(#overview.active)) #ovTools{display:none}
 body.role-member #ovTools{display:none}
-:is(#overview,#ovTools) .ov-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);background:var(--ds-panel)}
-:is(#overview,#ovTools) .ov-seg button{min-height:30px;height:30px;width:auto;margin:0;padding:0 11px;border:0;border-radius:9px;background:none;box-shadow:none;color:var(--ds-text-2);font:600 var(--ds-type-eyebrow)/1 var(--ds-font-body);white-space:nowrap;cursor:pointer}
-:is(#overview,#ovTools) .ov-seg button[aria-pressed="true"]{background:var(--ds-panel-pressed);color:var(--ds-text)}
-:is(#overview,#ovTools) .ov-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:34px;height:34px;margin:0;padding:0 14px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);background:transparent;box-shadow:none;color:var(--ds-text);font:600 var(--ds-type-2)/1 var(--ds-font-body);white-space:nowrap;cursor:pointer}
-:is(#overview,#ovTools) .ov-btn:hover{background:var(--ds-panel-2)}
-:is(#overview,#ovTools) .ov-btn.primary{background:var(--ds-primary);border-color:var(--ds-primary);color:#fff}
+
+/* buttons are v751's .ds-btn and .ds-seg; here only where they sit */
+#ovAreaSeg{max-width:100%;overflow-x:auto;flex:none}
+html body .ds-seg.ds-grey>button:not(#_):not(#_):not(#_)[aria-pressed="true"]{background:var(--ds-btn-fill-hover)!important;color:var(--ds-text)!important}
+#overview .ov-head input[type="search"]{box-sizing:border-box;height:var(--ds-btn-m);min-height:var(--ds-btn-m)}
 
 /* hero: the one decorated card */
 #overview .ov-hero{position:relative;display:flex;flex-wrap:wrap;gap:var(--ds-5);align-items:center;justify-content:space-between;overflow:hidden;padding:26px 30px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);
@@ -45,7 +44,6 @@ body.role-member #ovTools{display:none}
 #overview .ov-note>div{flex:1}
 #overview .ov-note h3{font-size:var(--ds-type-body)}
 #overview .ov-note p{font-size:var(--ds-type-2)}
-#overview .ov-note button{flex:none;width:32px;height:32px;min-height:32px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text-2);font-size:20px;cursor:pointer}
 
 /* one card of figures split by hairlines */
 #overview .ov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:var(--ds-4);overflow:hidden;border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);background:var(--ds-hairline)}
@@ -125,14 +123,13 @@ body.role-member #ovTools{display:none}
 #overview .ov-meter>i>i{width:2px;height:14px;border-radius:2px;background:var(--ds-neutral-mark)}
 #overview .ov-meter>i>i.on{background:var(--state)}
 #overview .ov-watch .ov-pill{white-space:normal;line-height:1.35}
-#overview .ov-watch .ov-btn{height:30px;min-height:30px;padding:0 8px}
 #overview .ov-watch .ov-pill{padding-inline:7px}
 @container (max-width:599px){
  #overview .ov-watch li.ov-th{display:none}
  #overview .ov-watch li{display:flex;flex-wrap:wrap;gap:6px var(--ds-3);padding:var(--ds-3) 0}
  #overview .ov-watch .ov-club{flex:1 1 calc(100% - 90px)}
+ html body #overview .ov-watch .ds-btn:not(#_):not(#_):not(#_){margin-left:auto!important}
  #overview .ov-watch [data-label="Goals"]::before{content:"Goals ";color:var(--ds-text-2)}
- #overview .ov-watch .ov-btn{margin-left:auto}
 }
 
 #overview .ov-status{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-4)}
