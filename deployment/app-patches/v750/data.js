@@ -1,7 +1,7 @@
 <script id="v750-data">
 /* v750: behaviour of the rebuilt Data screen. The markup is static and calls the engine directly; this script only
-   handles the drop zones, the summary after a file is chosen, the status tiles and counts, History and the record browser.
-   No import, export or storage logic lives here. */
+   handles the drop zones, the summary after a file is chosen, the three stat tiles, the panels they open, History and the
+   record browser. No import, export or storage logic lives here: the figures are read from the saved data as it is. */
 (function(){
 'use strict';
 if(window.__hdgV750)return;window.__hdgV750=true;
@@ -42,7 +42,6 @@ function fileRow(row){
  const input=$(row.dataset.file),has=!!(input&&input.files&&input.files.length);
  const dz=hub.querySelector('.ds-drop[data-input="'+row.dataset.file+'"]');
  row.hidden=!has;if(dz)dz.hidden=has;
- row.closest('.dh-import').classList.toggle('dh-active',has);
  if(!has)return;
  const f=input.files[0],b=row.querySelector('b');
  setText(b,f.name);b.title=f.name;setText(row.querySelector('small'),size(f.size));
@@ -115,101 +114,140 @@ function officers(){
 }
 $('dhMemChange').addEventListener('click',()=>{$('dhMemMore').open=true;const s=$('membershipSyncMode');s.scrollIntoView({block:'center'});s.focus();});
 
-/* ---- Data status tiles and card counts ---- */
+/* ---- one panel open at a time, below the tiles ---- */
+let openId='';
+function panel(id){
+ openId=id||'';
+ hub.querySelectorAll('[data-panel]').forEach(p=>{p.hidden=p.id!==openId;});
+ hub.querySelectorAll('[data-open]').forEach(btn=>{
+  const on=btn.dataset.open===openId;btn.setAttribute('aria-expanded',String(on));
+  const tile=btn.closest('.dh-stat');if(tile)tile.classList.toggle('dh-open',on);
+ });
+}
+window.hdgDataOpen=panel;
+hub.addEventListener('click',e=>{
+ const open=e.target.closest('[data-open]'),close=e.target.closest('[data-close]');
+ if(open){
+  panel(openId===open.dataset.open?'':open.dataset.open);
+  if(openId)$(openId).scrollIntoView({behavior:'smooth',block:'nearest'});
+ }else if(close){
+  const was=openId;panel('');
+  const btn=hub.querySelector('[data-open="'+was+'"]');if(btn)btn.focus();
+ }
+});
+/* a file chosen or dropped anywhere opens its own panel */
+const PANEL={membershipFile:'dhMembers',officerFile:'dhOfficers',adVisitEmailInput:'dhVisits'};
+document.addEventListener('change',e=>{const t=e.target;if(t&&PANEL[t.id]&&t.files&&t.files.length)panel(PANEL[t.id]);},true);
+
+/* ---- stat tiles and the summary line ---- */
+/* days since the last import: up to upToDate is green, up to checkSoon is yellow, later or never is red */
+const FRESH={upToDate:31,checkSoon:62};
 const days=d=>Math.round((dayOf(today())-d)/86400000);
 function age(n){
  if(n<=0)return 'today';if(n===1)return 'yesterday';if(n<31)return n+' days ago';
  if(n<365){const m=Math.round(n/30);return m+(m===1?' month ago':' months ago');}
  const y=Math.round(n/365);return y+(y===1?' year ago':' years ago');
 }
-/* green within a week, amber within a month, red when older or never */
-const state=n=>n==null?'bad':n<=7?'good':n<=30?'warn':'bad';
-function updated(card,value){
- const d=dayOf(value),pill=$(card).querySelector('[data-pill]');
- setText($(card).querySelector('[data-date]'),d?fmt(value):'never');
- const fresh=!!d&&days(d)<=7;
- setText(pill,fresh?'Up to date':'Update due');
- pill.classList.toggle('good',fresh);pill.classList.toggle('warn',!fresh);
-}
+const level=n=>n==null?'bad':n<=FRESH.upToDate?'good':n<=FRESH.checkSoon?'soon':'bad';
+const WORD={good:'Up to date',soon:'Check soon',bad:'Needs update'};
+const RANK={good:0,soon:1,bad:2};
+const imports=key=>db[key]||[];
 function lastVisitImport(){
- const s=((db.database&&db.database.sources)||[]).find(x=>x.dataset==='reports');
- if(s)return s.recordedAt;
- return (db.reports||[]).filter(r=>r.type==='clubVisit').map(r=>r.date||'').sort().pop()||'';
+ const logged=((db.database&&db.database.sources)||[]).filter(s=>s.dataset==='reports').map(s=>s.recordedAt||'').sort().pop();
+ /* the source log is capped, so an old import can drop off it: the newest report date stands in */
+ return logged||(db.reports||[]).filter(r=>r.type==='clubVisit').map(r=>r.date||'').sort().pop()||'';
 }
-function goalsDate(){
- try{
-  const n=(db.clubs||[]).map(c=>String(c.number).padStart(8,'0')).find(x=>window.hdgOfficialCsp&&window.hdgOfficialCsp(x,'2026-2027'));
-  const o=n&&window.hdgOfficialCsp(n,'2026-2027');
-  return (o&&o.date)||'';
- }catch(_){return '';}
-}
-function tile(key,value,never,note,broken){
- const el=hub.querySelector('[data-fr="'+key+'"]'),d=dayOf(value),n=d?days(d):null;
- const s='s-'+(broken?'bad':state(n));
- ['s-good','s-warn','s-bad'].forEach(c=>el.classList.toggle(c,c===s));
- setText(el.querySelector('b'),d?fmt(value):never);
- setText(el.querySelector('small'),[note&&d?note:'',d?age(n):''].filter(Boolean).join(' · '));
-}
-function tiles(){
- const sync=(db.ui&&db.ui.tiDashboardSync)||{},meta=(db.database&&db.database.meta)||{};
- const save=window.__HELLO_DIVISION_G_LAST_SAVE__||{},stored=(typeof DURABLE_STORAGE!=='undefined'&&DURABLE_STORAGE.lastMeta)||{};
- const badge=$('storageHealthBadge');
- tile('sync',sync.sourceDate||sync.importedAt,'Not yet');
- tile('members',((db.membershipImports||[])[0]||{}).date,'Not yet');
- tile('officers',((db.officerImports||[])[0]||{}).date,'Not yet');
- tile('goals',goalsDate(),'Not yet');
- tile('saved',save.savedAt||stored.savedAt,'Not yet',badge.textContent.trim(),!badge.classList.contains('good')&&!badge.classList.contains('neutral'));
- tile('backup',meta.lastFullBackupAt,'Never');
-}
-function counts(){
- const set=(k,t)=>setText(hub.querySelector('[data-count="'+k+'"]'),t);
- set('members',count((db.memberRecords||[]).filter(m=>m.active!==false).length,'member'));
- set('officers',count((db.officerRecords||[]).length,'officer'));
- set('visits',(db.reports||[]).filter(r=>r.type==='clubVisit').length===1?'report':'reports');
-}
-/* a status tile jumps to the part it reports on */
-hub.querySelector('.dh-fresh').addEventListener('click',e=>{
- const b=e.target.closest('.dh-fr');if(!b)return;
- const id=b.dataset.go,target=$(id);
- if(id==='dhDashboard'||id==='dhStorage')$('dhAdvanced').open=true;
- /* Advanced draws its lists as it opens, so scroll once they are in place */
- setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),200);
-});
-
-/* ---- History: an icon per kind of change ---- */
-const KINDS={Membership:['members','people'],Exco:['officers','crown'],'TI Dashboard':['dashboard','sync'],'AD Visits':['visits','mail'],Data:['','db'],'All data':['','db']};
-const ICONS={"people": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14.2c2.9.3 5 2.6 5 5.8\"/>", "crown": "<path d=\"M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z\"/>", "sync": "<path d=\"M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M3.5 7.5l8.5 6 8.5-6\"/>", "db": "<ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"3\"/><path d=\"M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6\"/>"};
-function timeline(){
- $('dataUpdateHistory').querySelectorAll('.data-update-row').forEach(row=>{
-  const slot=row.querySelector('.data-update-icon');if(!slot||slot.dataset.done)return;
-  const tag=row.querySelector('.data-update-kind'),pick=KINDS[((tag||{}).textContent||'').trim()]||['','db'];
-  slot.dataset.done='1';
-  if(pick[0]){slot.classList.add('t-'+pick[0]);if(tag)tag.classList.add('t-'+pick[0]);}
-  slot.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[pick[1]]+'</svg>';
+const bare=v=>String(v||'').replace(/\D/g,'').replace(/^0+/,'');
+function officerRoles(){
+ const clubs=db.clubs||[],ours=new Set(clubs.map(c=>bare(c.number))),held=new Set();
+ (db.officerRecords||[]).forEach(o=>{
+  const rank=excoPositionRank(o.role),club=bare(o.clubNumber);
+  if(rank<=7&&ours.has(club)&&String(o.name||'').trim()&&!officerIsPast(o)&&!excoNameIsRolePlaceholderV365(o))held.add(club+'|'+rank);
  });
+ return {filled:held.size,expected:clubs.length*7};
 }
-const renderHistory=window.renderDataUpdateHistory;
-window.renderDataUpdateHistory=function(){const r=renderHistory.apply(this,arguments);timeline();return r;};
+/* the change report kept on this device, only when it belongs to the newest import of that list */
+function report(type){
+ const last=imports(type==='members'?'membershipImports':'officerImports')[0];
+ if(!last)return null;
+ try{
+  const r=JSON.parse(localStorage.getItem('hdgV705LastReport_'+type));
+  return r&&r.counts&&r.date===last.date&&(r.file||'')===(last.source||'')?r:null;
+ }catch(_){return null;}
+}
+function tile(kind,n,of,when,change,after){
+ const el=hub.querySelector('[data-stat="'+kind+'"]'),d=dayOf(when),old=d?days(d):null,lv=level(old);
+ const pill=el.querySelector('.dh-fresh');
+ ['good','soon','bad'].forEach(x=>pill.classList.toggle('s-'+x,x===lv));
+ setText(el.querySelector('[data-fresh]'),old==null?'Not imported yet':WORD[lv]);
+ setText(el.querySelector('[data-n]'),String(n));
+ setText(el.querySelector('[data-of]'),of);
+ const c=el.querySelector('[data-change]');c.hidden=change==null;setText(c,change||'');
+ setText(el.querySelector('[data-when]'),old==null?'':change==null?'Last import '+age(old):(after||'· ')+age(old));
+ return lv;
+}
+function stats(){
+ const clubs=db.clubs||[],records=db.memberRecords||[],active=records.filter(m=>m.active!==false).length,roles=officerRoles();
+ const covered=clubs.filter(c=>clubVisitReport(c,1)||clubVisitReport(c,2)).length;
+ const when=[(imports('membershipImports')[0]||{}).date,(imports('officerImports')[0]||{}).date,lastVisitImport()];
+ const fresh=report('members');
+ const levels=[
+  tile('members',active,'/ '+records.length,when[0],fresh?'+'+(fresh.counts.new||0):null,'since last import · '),
+  tile('officers',roles.filled,'/ '+roles.expected+' roles',when[1],(roles.expected-roles.filled)+' empty'),
+  tile('visits',covered,'/ '+count(clubs.length,'club'),when[2],(clubs.length-covered)+' due')
+ ];
+ const worst=levels.reduce((a,b)=>RANK[b]>RANK[a]?b:a,'good');
+ const line=$('dhSummary'),latest=when.map(dayOf).filter(Boolean).sort((a,b)=>b-a)[0];
+ ['good','soon','bad'].forEach(x=>line.classList.toggle('s-'+x,x===worst));
+ setText(line.querySelector('span'),[count(clubs.length,'club'),count(active,'member'),count(roles.filled,'officer role'),latest?'last import '+age(days(latest)):'no import yet'].join(' · '));
+}
 
-let historySig='';
+/* ---- History: the last five log entries ---- */
+const ICON={members:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>',
+ officers:'<rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="11" r="2.4"/><path d="M8.5 18c.6-1.8 1.9-2.7 3.5-2.7s2.9.9 3.5 2.7M10 6.5h4"/>',
+ visits:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M9 12h6M9 16h6"/>',
+ dashboard:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'};
+const KIND={Membership:['members','Members imported'],Exco:['officers','Officers imported'],'AD Visits':['visits','Visit reports imported'],'TI Dashboard':['dashboard','Dashboard updated']};
+const SAY={members:[['new','new'],['lapsed','lapsed'],['left','left the file'],['renewed','renewed'],['moved','moved club'],['details','details changed']],
+ officers:[['new','new'],['left','left office'],['changed','role changed'],['vacant','now vacant']]};
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stamp(v){
+ const d=dayOf(v);if(!d)return '';
+ const n=days(d),t=new Date(v);
+ if(n===0)return /T(?!00:00)/.test(String(v))?'Today '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'Today';
+ if(n===1)return 'Yesterday';
+ return d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear());
+}
+let drawn='';
+function history(){
+ const used={};
+ const html=dataUpdateHistoryRows().slice(0,5).map(r=>{
+  const [type,title]=KIND[r.kind]||['data',r.title];
+  let line=r.detail||'',button='';
+  if((type==='members'||type==='officers')&&!used[type]){
+   const rep=report(type);
+   if(rep&&String(r.sourceDate||r.when).slice(0,10)===rep.date){
+    used[type]=true;
+    line=SAY[type].filter(([k])=>rep.counts[k]).map(([k,w])=>rep.counts[k]+' '+w).join(' · ')||'No changes';
+    button='<button type="button" class="ds-btn v705-link" data-t="'+type+'">What changed</button>';
+   }
+  }
+  return '<div class="dh-hrow"><span class="ds-tile dh-small'+(type==='data'?'':' t-'+type)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[type]+'</svg></span>'
+   +'<b>'+esc(title)+'</b><p>'+esc(line)+'</p><time>'+esc(stamp(r.when||r.sourceDate))+'</time>'+button+'</div>';
+ }).join('')||'<p class="ds-sub">Nothing imported yet.</p>';
+ const host=$('dataUpdateHistory');
+ if(html!==drawn||!host.firstElementChild){drawn=html;host.innerHTML=html;}
+}
+window.renderDataUpdateHistory=history;   /* same log (dataUpdateHistoryRows), drawn as the new rows */
+
 function status(){
  if(typeof db==='undefined'||!db)return;
  if(typeof renderDataHubStatus==='function')renderDataHubStatus();
- tiles();counts();
- updated('dhMembers',((db.membershipImports||[])[0]||{}).date);
- updated('dhOfficers',((db.officerImports||[])[0]||{}).date);
- updated('dhVisits',lastVisitImport());
+ stats();history();
  const meta=(db.database&&db.database.meta)||{};
  setText($('dhBackupDate'),'Everything, including agendas and images. Last backup: '+(fmt(meta.lastFullBackupAt)||'never')+'.');
- const sources=(db.database&&db.database.sources)||[];
- const sig=sources.length+'|'+((sources[0]||{}).id||'')+'|'+((db.membershipImports||[])[0]||{}).id+'|'+((db.officerImports||[])[0]||{}).id;
- if(sig!==historySig||!$('dataUpdateHistory').firstElementChild){historySig=sig;renderDataUpdateHistory();}
- timeline();
- const rows=$('dataUpdateHistory').querySelectorAll('.data-update-row').length,all=$('dhHistoryAll');
- all.hidden=rows<=5;
- setText(all,$('dataUpdateHistory').classList.contains('dh-all')?'Show fewer':'Open all');
 }
-$('dhHistoryAll').addEventListener('click',()=>{$('dataUpdateHistory').classList.toggle('dh-all');status();});
 
 /* ---- record browser: search, numbers to the right, club numbers without leading zeros (display only) ---- */
 const CLUBNO=/^(number|club number|club no\.?|club #)$/i;

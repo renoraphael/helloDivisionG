@@ -135,7 +135,7 @@ def drop_anywhere(js):
          "const card=$(L.card),input=$(L.input);"),
         ("if(panel&&panel.hidden&&tile)tile.click();", "if(type==='dashboard'){$('dhAdvanced').open=true;$('tiSyncImportPanel').classList.add('show');}"),
         ("const target=panel||input;", "const target=card||input;"),
-        ("const b=$('v699Backup');", "const b=$('dhBackup');"),
+        ("const b=$('v699Backup');", "window.hdgDataOpen&&window.hdgDataOpen('dhBackup');const b=$('dhBackup');"),
         ("document.querySelector('label.btn:has(#importFile)')", "document.querySelector('#data-hub [data-restore]')"),
         ('Use “Choose JSON Backup” under Backup & Restore.', 'Use “Choose file” under Export & backup.'),
         ("e.target.closest('.v703-dz')", "e.target.closest('.ds-drop')"),
@@ -162,7 +162,7 @@ def change_report(js):
 script('v706-drop-import', drop_anywhere)
 script('v705-change-report', change_report)
 swap("return [{type:'Section',title:'Export & presentations',sub:'Presentations, PowerPoint, backup · Database & Imports',go:()=>{a.click();setTimeout(()=>{const s=document.getElementById('v738Export');",
-     "return [{type:'Section',title:'Export & backup',sub:'Backup, spreadsheet, PowerPoint · Data',go:()=>{a.click();setTimeout(()=>{const s=document.getElementById('dhBackup');")
+     "return [{type:'Section',title:'Export & backup',sub:'Backup, spreadsheet, PowerPoint · Data',go:()=>{a.click();setTimeout(()=>{window.hdgDataOpen&&window.hdgDataOpen('dhBackup');const s=document.getElementById('dhBackup');")
 # the small-text normaliser must leave rebuilt screens alone (they are already at guide sizes)
 swap("closest('.agenda-a4-page,.presentation,svg')", "closest('.agenda-a4-page,.presentation,svg,.ds-screen')", 3)
 

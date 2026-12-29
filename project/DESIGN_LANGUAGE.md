@@ -38,51 +38,55 @@ All values are CSS custom properties with the `--ds-` prefix, defined once in `<
 | `--ds-text-2` | `#BDD0EA` | Secondary text: detail lines, captions, meta |
 | `--ds-accent` | `#76AFFF` | Links, actions, focus ring, eyebrows |
 | `--ds-primary` | `#2A5FB0` | Primary button fill, selected segment |
-| `--ds-highlight` | `#F2DF74` | TI Happy Yellow: "you are here" only (current step, selected tab outline) |
+| `--ds-highlight` | `#F2DF74` | TI Happy Yellow: "you are here" (current step, selected tab outline) |
+| `--ds-soon` | `#F2DF74` | TI Happy Yellow: freshness "Check soon" pill and dot only |
 | `--ds-good` | `#4FCC97` | Done, paid, qualified, good standing |
 | `--ds-warn` | `#FBB315` | Needs you: due soon, missing, check this |
 | `--ds-bad` | `#EB6263` | Late, lapsed, over time, failed, destructive |
 
 **Meaning rules**
 - **Amber** means "needs you" and nothing else. **Red** means late, lapsed, over or destructive. **Green** means done or fine. **Blue** means an action or a link.
-- **Happy Yellow** is never a warning. It marks where you are: the current step or the selected tab.
+- **Happy Yellow** marks where you are (the current step or the selected tab) and, on freshness pills and dots only, "Check soon". It is never used for any other warning.
 - **Status colours on text** are for short words and figures only, never paragraphs.
 - **Contrast:** at least 4.5:1 for body text. No white text on light fills.
 
 ### Colour map
 
-**Colour has a job: status or data type, nothing else.** Everything that is neither stays neutral navy and white. No colour for decoration: not on backgrounds, headings or counts, and buttons only use the primary and secondary looks. The map is the same on every screen. Use the tokens, never a raw hex value.
+**Colour means data type or status, nothing else.** Data type goes on icon tiles only. Status goes on freshness pills and dots (and on warnings and destructive actions). Everything else is neutral: counts and titles white, secondary text muted grey, change pills and buttons neutral, no colour on backgrounds or headings. The map is the same on every screen. Use the tokens, never a raw hex value.
 
-**Status** (how something is doing)
+**Status**
 
-| Meaning | Token | Value |
-|---|---|---|
-| Good | `--ds-good` | `#4FCC97` |
-| Warning | `--ds-warn` | `#FBB315` |
-| Bad | `--ds-bad` | `#EB6263` |
-| Info and action | `--ds-accent` | `#76AFFF` |
-| You are here | `--ds-highlight` | `#F2DF74` |
+| Meaning | Token | Value | Words |
+|---|---|---|---|
+| Good | `--ds-good` | `#4FCC97` | Up to date |
+| Check soon | `--ds-soon` | `#F2DF74` (TI Happy Yellow) | Check soon |
+| Bad | `--ds-bad` | `#EB6263` | Needs update, Not imported yet |
+| Needs you (not freshness) | `--ds-warn` | `#FBB315` | Due soon, missing, check this |
 
-**Data type** (what something is). One fixed colour each. None is a status colour or close enough to be taken for one.
+**Data type** (what something is). Each has an icon colour `--ds-tint-<type>` and an icon-tile fill `--ds-tint-<type>-bg`.
 
-| Data | Token | Value |
-|---|---|---|
-| Members | `--ds-tint-members` | `#4FE3DC` turquoise |
-| Officers | `--ds-tint-officers` | `#FF9EF0` orchid |
-| Visit reports | `--ds-tint-visits` | `#CBC0FF` lavender |
-| Dashboard and club goals | `--ds-tint-dashboard` | `#FFAD85` peach |
-| Export and backup | `--ds-tint-export` | `#6AD4FA` cyan |
-| Clubs | `--ds-tint-clubs` | `#E6CFB8` sand |
-| Events and Community | `--ds-tint-events` | `#FFA3C4` pink |
-| Tasks | `--ds-tint-tasks` | `#C3D3E6` steel (pale; look again when Tasks is rebuilt) |
-| Contests | `--ds-tint-contests` | `#E0B4B4` dusty rose |
-| TLI | `--ds-tint-tli` | `#CBE4B4` sage |
+| Data | Token | Icon | Tile |
+|---|---|---|---|
+| Members (Loyal Blue) | `--ds-tint-members` | `#7CC0EA` | `#12405F` |
+| Officers (True Maroon) | `--ds-tint-officers` | `#E58A99` | `#3D1820` |
+| Visit reports (Cool Gray) | `--ds-tint-visits` | `#C3CCD3` | `#253240` |
+| Dashboard and club goals | `--ds-tint-dashboard` | `#E8A87C` | `#43281A` |
+| Export and backup | `--ds-tint-export` | `#7FCFC4` | `#133F3D` |
+| Clubs (later rebuild) | `--ds-tint-clubs` | `#C9B79C` | `#3A3325` |
+| Events and Community (later) | `--ds-tint-events` | `#D9A0D0` | `#3E2140` |
+| Tasks (later) | `--ds-tint-tasks` | `#A9B4F0` | `#262C55` |
+| Contests (later) | `--ds-tint-contests` | `#B9CC8A` | `#2C3A1C` |
+| TLI (later) | `--ds-tint-tli` | `#D2C0E8` | `#35294A` |
 
-- **A type colour goes on the icon tile** (and on that type's History tag and icon). Counts and titles stay white.
-- **A card with an open file** takes its type colour as a border. Other cards stay neutral.
-- **Status colour appears only where it shows status:** the freshness border and date line on status tiles, status pills, warnings and destructive actions.
-- **Freshness:** green within 7 days, amber within 30, red when older or never.
-- Ten types are too many to tell apart by colour alone, so a type always has its icon and name too.
+- **A type colour goes on the icon tile only**, never on counts, titles, backgrounds or buttons. The one exception: a stat tile whose import is open takes its type colour as its border.
+- Members, Officers and Visit reports are the owner's choices. The others are proposals, to confirm when their screen is rebuilt.
+- Types are too many to tell apart by colour alone, so a type always has its icon and name too.
+- **Freshness** (one shared constant, `FRESH` in the Data script, so it can be tuned): green up to 31 days since the last import, yellow 32 to 62 days, red after 62 days or never.
+
+**Change pills** (the small "+12", "1 empty", "7 due"):
+- **On the Data page they stay neutral grey.** No arrow, no green or red.
+- **Green-up / red-down change pills, with an arrow and "from <period>", are only for Overview**, where up is good and down is bad.
+- If the data for a pill isn't available, leave the pill out. Never invent a value.
 
 **Club colours.** Club colours and curated short names exist only for Division G clubs. They are used only to identify a club (badge, calendar block, left bar), never to show status.
 
@@ -96,18 +100,19 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 
 | Token | Desktop | Phone (<640px) | Family / weight | Use |
 |---|---|---|---|---|
-| `--ds-type-page` | 40px / 1.1 | 30px | Montserrat 800 | One page title |
+| `--ds-type-page` | 22px / 1.2 | 22px | Montserrat 600 | One page title (from the v750 Data design) |
 | `--ds-type-section` | 24px / 1.25 | 20px | Montserrat 700 | Section and big-card titles |
 | `--ds-type-card` | 18px / 1.3 | 17px | Montserrat 700 | Card titles, club names in rows |
 | `--ds-type-metric` | 32px / 1.1 | 28px | Montserrat 800, tabular | KPI figures |
 | `--ds-type-body` | 16px / 1.5 | 16px | Source Sans 400 | Body text, row titles (600) |
 | `--ds-type-2` | 14px / 1.45 | 14px | Source Sans 400 | Detail lines, meta, captions |
 | `--ds-type-button` | 15px | 15px | Source Sans 600 | Buttons, segments, menu rows |
-| `--ds-type-eyebrow` | 12px, +0.08em, uppercase | 12px | Montserrat 700 | Eyebrows above titles |
-| `--ds-type-pill` | 12px | 12px | Source Sans 700 | Pills and badges |
+| `--ds-type-eyebrow` | 13px, +0.08em, uppercase | 13px | Montserrat 700 | Eyebrows above titles |
+| `--ds-type-pill` | 13px | 13px | Source Sans 700 | Pills and badges |
+| `--ds-type-stat` | 26px | 26px | Montserrat 600, tabular | Stat tile number |
 
 **Type rules**
-- **Minimum size.** Nothing is smaller than 13px, except eyebrows and pills at 12px bold. The sizes 11px, 11.5px, 12.5px and 13.5px are retired.
+- **Minimum size.** Nothing is smaller than 13px. The sizes 11px, 11.5px, 12px, 12.5px and 13.5px are retired.
 - **Figures.** All figures use tabular digits.
 - **Titles.** A title wraps rather than shrinks. Never use `letter-spacing` below 0 on Montserrat, because that is what clips the first letter.
 
@@ -142,8 +147,8 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 - **Content width.** Content is at most 1280px wide, inside the sidebar shell.
 - **Page padding.** 32px on desktop, 16px on phone.
 - **Test sizes.** Every screen is checked at 1024, 1280, 1440 and 390×844.
-- **Page structure:** a page title, then one grey meta line (for example "Updated 29 Dec 2026 · Membership snapshot 29 Dec 2026"), then content. Don't repeat the page title in a card below it. A screen with status tiles (Data) shows those instead of the meta line.
-- **Grids** collapse to one column under 640px. Cards in a row are the same height. Status tiles stay two across on phone.
+- **Page structure:** a page title, then one summary pill line (or one grey meta line on screens with nothing to summarise), then content. Don't repeat the page title in a card below it.
+- **Grids** collapse to one column under 640px. Cards in a row are the same height. Stat tiles stack in one column on phone.
 - **Phone reach.** On phone, touch targets are at least 44px. Primary actions sit at the bottom of a card, full width.
 - **No overflow.** Nothing may be wider than its parent: long text wraps, and file names and IDs get an ellipsis with the full value in a tooltip.
 
@@ -156,15 +161,17 @@ Each component has one look. A screen that needs something new adds it here firs
 | Component | Spec |
 |---|---|
 | **Card** | `--ds-panel`, 1px `--ds-border`, `--ds-radius-card`. Padding 24px desktop, 16px phone. Title `--ds-type-card` or `--ds-type-section`, then an optional one-line `--ds-text-2` subtitle. One card style per page. |
-| **Section header** | A 44px icon tile (neutral unless the section is one data type), the title in `--ds-type-section` and one grey line, above the section's cards. |
-| **Status tile** | A button with a type-tinted icon tile (neutral if it reports on no data type), an eyebrow label, a date in 15px 700 and an age line in `--ds-type-2`. Border and a 3px left bar take the freshness colour. It jumps to the part it reports on. Six across when wide, three, then two. |
+| **Summary pill line** | Under the page title: one pill with a 7px dot and the counts joined by " · " (for example "16 clubs · 195 members · 111 officer roles · last import today"). The dot takes the worst freshness among the page's stat tiles. It wraps on phone. |
+| **Stat tile** | A card (`--ds-radius-inner`, 14px padding): icon tile in the type colour top left, freshness pill with a dot top right, muted label, big `--ds-type-stat` number with a muted total ("195 / 239"), a neutral change pill with a muted "· when", and one full-width outline button. Three across, one column on phone. While its import or detail is open, the border takes the type colour; otherwise it is neutral. |
+| **Icon-led history row** | 30px type-tinted icon tile, a title ("Members imported"), one muted summary line, the time on the right, and a small outline "What changed" button only where the detail exists (otherwise the space stays empty so times line up). On phone the time moves under the title and the button stays at the right. Rows are separated by hairlines inside one card headed by a neutral icon tile and the card title. |
+| **Collapsed Advanced row** | One closed card row: neutral icon tile, "Advanced", one muted line listing what is inside, chevron on the right. Rarely used tools live here. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
 | **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
 | **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
 | **Text action** | `--ds-accent` text with no underline. For "Change", "Open all", "Show more". |
 | **Destructive** | Secondary style with `--ds-bad` text. It always asks to confirm and says what is lost. |
 | **Pill** | `--ds-type-pill`, at least 22px tall, padding 0 9px, `--ds-radius-pill`. Fill is the tone at 16%, text the tone at full strength. Tones: amber = needs you, green = done, red = late/lapsed, grey (`--ds-text-2`) = information, blue outline = action. Pills are short and never cut off. |
-| **Icon tile** | 36px (rows) or 44px (cards). Fill is the tone at 14%, border the tone at 32%, `--ds-radius-chip`, with a 20 or 24px icon in the tone. |
+| **Icon tile** | 36px (rows) or 44px (cards); 30px in history rows and 34px in stat tiles with a 9px radius. A data type uses its `-bg` fill and icon colour; a neutral tile uses white at 6% with a border. |
 | **Row** | At least 56px tall, padding 12px 16px: icon tile or club badge, title (`--ds-type-body` 600, one line with an ellipsis or at most two), one grey detail line, value or pill on the right, chevron if it opens something. Separated by a 1px hairline, not separate boxes. |
 | **KPI tile** | Eyebrow label, `--ds-type-metric` figure, optional 4px progress line in the tone, one grey detail line. |
 | **Segmented control** | `--ds-panel-2` track with 4px padding and 14px radius. The selected segment is `--ds-primary` with a 10px radius. 15px 600 text. Two to four options; more becomes a menu. |
@@ -229,7 +236,7 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 
 1. **Inventory.** List what the old screen does (every button, field, handler and setting), what later layers changed, and which wording is newest. Nothing the owner uses may be lost.
 2. **Rebuild.** Write new markup for the whole screen in one `<section>`, styled only with `ds-` tokens and the components above, in `<style id="vNNN-<screen>">`. Call the existing engine functions directly. Keep element ids only where other code depends on them.
-   Keep the screen's existing look (icon tiles, tiles and section headers; colour follows the colour map) unless the owner asks for a new one: a rebuild replaces the code, not the design.
+   Keep the screen's existing look unless the owner asks for a new one or approves a mockup; colour follows the colour map. A rebuild replaces the code, not the design.
 3. **Delete.** Remove the old section markup and every style or script layer that existed only to rename, hide or restyle that screen. List what was removed in the HANDOFF entry.
 4. **Engine untouched.** Data shapes, database keys, sync, permissions, and the slide, agenda, poster and PPTX renderers do not change in a UI rebuild.
 5. **Check:**
@@ -257,4 +264,4 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| Data | v750 | 29 Dec 2026 | First rebuild. Keeps the v749 layout look: Data status tiles and section headers with icon tiles. Colour follows the colour map: the import card with an open file gets a type-colour border. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. |
+| Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. |

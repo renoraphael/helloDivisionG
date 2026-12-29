@@ -2,17 +2,19 @@
 
 Updated 29 December 2026 (Asia/Makassar).
 
-## v750 built, not released (29 Dec 2026): Data screen rebuilt
+## v750 built, not released (29 Dec 2026): Data screen rebuilt to the approved mockup
 
-- Sonnet coder, branch claude/v750-data-hub-rebuild: make_v750.py + v750/ (data.html, data.css, tokens.css, data.js, about.html), applied to the v749 offline and community builds. Members stay on v746.
-- New screen "Data": Data status tiles (dashboard, members, officers, club goals, saved, backup; each jumps to its part), three import cards (Members, Officers, Visit reports), Export & backup, History, and Advanced (storage, records, Names & aliases, manual district dashboard, sample data, erase). "About this data" moved to Settings. The hub's presentation buttons are gone; the Presentation page covers them.
-- Owner review 1: "fix the visuals back to what it was more or less". Status tiles, section headers with icon tiles and the history timeline are back on the new structure. Owner review 2: colour is assigned on purpose. Status colours only show status; each data type has one colour on its icon tile and History tag; a card with an open file takes that colour as its border; everything else is neutral. The colour map is in DESIGN_LANGUAGE.md for the whole app; other screens follow it at their own rebuild. Each import card shows "Last updated" with an Up to date / Update due pill. PAUSED, work in progress, not final (do not release): the owner is reviewing design references and the visual direction may change. Wait for a new brief.
+- Sonnet coder, branch claude/v750-data-hub-rebuild: make_v750.py + v750/ (data.html, data.css, tokens.css, data.js, about.html), applied to the v749 offline and community builds. Members stay on v746. Waiting for the coordinator's review; do not release before it.
+- The screen, top to bottom: "Data" with one summary pill (dot = worst freshness) and "Export & backup"; three stat tiles (Members, Officers, Visit reports) whose Import button opens that import under the tiles; History (last 5 log entries); Advanced as one closed row. The sidebar entry and Cmd+K section are "Data". "About this data" is in Settings.
+- Freshness: green up to 31 days since the last import, yellow 32 to 62, red after 62 or never (`FRESH` in v750/data.js).
+- Colour map and the new components (summary pill line, stat tile, icon-led history row, collapsed Advanced row) are in DESIGN_LANGUAGE.md; change pills are neutral on Data.
+- Left out when the data isn't there: the Members "+N since last import" pill needs this device's change report for the latest import; History has no "unchanged" count and no per-batch visit count, because the log records neither.
+- No longer on top of this screen: the old status tiles (daily dashboard, club goals, saved on this computer, last backup). A failing save shows only inside Advanced.
 - Named engine exception (owner, approved): a members import now counts Paid Status "paid" as active, next to "yes" and "active", any case. Real Toastmasters exports say "Yes". No other change to data shapes, keys, sync, exports or renderers.
-- Deleted (143.1 KB, 57.4 KB added): the old data-hub section markup; v699-data-hub-style, v699-data-hub, v703-importers-style, v703-importers, v704-details-style, v704-data-details, v748-import-style, v748-import-tidy; the hub relabel code in v290 and v316; the old-screen code in v700-settings; old-screen-only rules in the shared styles.
-- Adapted to the new markup: v706 drop-anywhere, v700 settings, v705 change-report links, Cmd+K "Export & backup". The v629 text normaliser and the shared heading size now skip `.ds-screen`.
-- Review fix: the sidebar entry and its Cmd+K section are now "Data" (same icon), and the "Export & backup" search result says "· Data".
-- Removed ids, all writes null-safe: dataHubOnboardingCoverage, databaseControlCenter, dbControlHealthBadge, dbControlStats, dbControlSources, centralDbStats, centralDbIntegrity, dataPortabilityAuditCard, dataPortabilityAuditBadge, dataPortabilityAuditGrid, dataPortabilityAuditNote, dataHubMembershipDate, dataHubOfficerDate. No old id is kept hidden.
-- Hashes: offline HelloDivisionG_v750.html 11c6bef99a7d86b44f633f2118ba5e97fe9f3817e5d7f7674f9287f863ea25fe; community b5dc9ef15e5317a7df451fedfb18c59f1473f98c0da9c53c27573bec139b98e4.
+- Deleted: the old data-hub section markup; v699-data-hub-style, v699-data-hub, v703-importers-style, v703-importers, v704-details-style, v704-data-details, v748-import-style, v748-import-tidy; the hub relabel code in v290 and v316; the old-screen code in v700-settings; old-screen-only rules in the shared styles. The offline file is 86 KB smaller than v749.
+- Adapted to the new markup: v706 drop-anywhere, v700 settings, v705 change-report links, Cmd+K "Export & backup". The v629 text normaliser and the shared heading size skip `.ds-screen`.
+- Removed ids, all writes null-safe: dataHubOnboardingCoverage, databaseControlCenter, dbControlHealthBadge, dbControlStats, dbControlSources, centralDbStats, centralDbIntegrity, dataPortabilityAuditCard, dataPortabilityAuditBadge, dataPortabilityAuditGrid, dataPortabilityAuditNote, dataHubMembershipDate, dataHubOfficerDate, dataHubVisitCount.
+- Hashes: offline HelloDivisionG_v750.html cdf72a61a4d58e6083074b94163adba179359edd6c643f75e01329f1a3c9a964; community c56d45b13bcff23ffdde32813dbfa668482eefbe42be09c4b7f66dc22131f3b0.
 - Not tested: signed-in community app, Excel imports, a real phone or Safari.
 
 ## v747 live (24 Dec 2026), leaders only, owner approved

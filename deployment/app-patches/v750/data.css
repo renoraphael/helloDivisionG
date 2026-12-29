@@ -1,24 +1,31 @@
 /* v750 Data screen. Only ds- tokens; scoped to #data-hub (and #aboutData in Settings). */
-#data-hub{max-width:1280px;color:var(--ds-text);font-family:var(--ds-font-body);font-size:var(--ds-type-body);line-height:1.5;font-variant-numeric:tabular-nums}
+#data-hub{max-width:900px;margin-inline:auto;color:var(--ds-text);font-family:var(--ds-font-body);font-size:var(--ds-type-body);line-height:1.5;font-variant-numeric:tabular-nums}
 html.browser-ios #data-hub{font-family:-apple-system,system-ui,sans-serif}
 #data-hub *{box-sizing:border-box;min-width:0;letter-spacing:0}
 #data-hub [hidden]{display:none!important}
 #data-hub h2,#data-hub h3,#data-hub p,#data-hub dl,#data-hub dd{margin:0;padding:0}
-#data-hub h2{font:800 var(--ds-type-page)/1.1 var(--ds-font-display);color:var(--ds-text)}
-#data-hub h3{font:700 var(--ds-type-card)/1.3 var(--ds-font-display);color:var(--ds-text)}
+#data-hub h2{font:600 var(--ds-type-page)/1.2 var(--ds-font-display);color:var(--ds-text)}
+#data-hub h3{font:600 var(--ds-type-body)/1.3 var(--ds-font-display);color:var(--ds-text)}
 #data-hub svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #data-hub .ds-sub{font-size:var(--ds-type-2);line-height:1.45;color:var(--ds-text-2)}
-#data-hub .dh-head{margin:0 0 var(--ds-5)}
+#data-hub .dh-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--ds-3);margin:0 0 18px}
+#data-hub .dh-summary{display:inline-flex;align-items:center;gap:6px;margin-top:var(--ds-2);padding:3px 12px;border-radius:var(--ds-radius-card);background:color-mix(in srgb,var(--ds-text) 8%,transparent);font-size:var(--ds-type-pill);line-height:1.4;color:var(--ds-text)}
+#data-hub :is(.dh-summary,.dh-fresh)>i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--state)}
+#data-hub .s-good{--state:var(--ds-good);--state-text:var(--ds-good)}
+#data-hub .s-soon{--state:var(--ds-soon);--state-text:var(--ds-soon)}
+#data-hub .s-bad{--state:var(--ds-bad);--state-text:color-mix(in srgb,var(--ds-bad) 60%,var(--ds-text))}
 /* this screen has its own title and meta line, so the shell's title block is not repeated above it */
 body:has(#data-hub:not([hidden])) .app-title-block{display:none!important}
 body:has(#data-hub:not([hidden])) .app-header{justify-content:flex-end!important}
-#data-hub .dh-cards,#data-hub .dh-pair{display:grid;gap:var(--ds-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:var(--ds-4)}
-#data-hub .dh-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-/* when only two import cards fit side by side, the third takes the whole row */
 #data-hub{container-type:inline-size}
-@container (max-width:931px){#data-hub #dhVisits{grid-column:1/-1}}
-#data-hub .ds-card{background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);padding:var(--ds-5);box-shadow:none;margin:0;display:flex;flex-direction:column;gap:var(--ds-3)}
-#data-hub .ds-tile{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:var(--ds-radius-chip);color:var(--ds-text);background:color-mix(in srgb,var(--ds-text) 6%,transparent);border:1px solid var(--ds-border)}
+#data-hub .dh-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ds-3);margin-bottom:14px}
+@container (max-width:600px){#data-hub .dh-cards{grid-template-columns:minmax(0,1fr)}}
+#data-hub .ds-card{background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);padding:14px;box-shadow:none;margin:0;display:flex;flex-direction:column;gap:var(--ds-3)}
+#data-hub .ds-tile{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;color:var(--ds-text);background:color-mix(in srgb,var(--ds-text) 6%,transparent);border:1px solid var(--ds-border)}
+#data-hub .ds-tile svg{width:19px;height:19px}
+#data-hub .dh-small{width:30px;height:30px}
+#data-hub .dh-small svg{width:17px;height:17px}
+#data-hub .ds-btn svg{width:17px;height:17px}
 #data-hub .dh-title{display:flex;gap:var(--ds-3);align-items:center}
 #data-hub .dh-between{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-2);justify-content:space-between}
 #data-hub .ds-pill{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:var(--ds-radius-pill);font:700 var(--ds-type-pill)/1.2 var(--ds-font-body);color:var(--ds-text-2);background:color-mix(in srgb,var(--ds-text-2) 16%,transparent);border:0;white-space:nowrap}
@@ -74,66 +81,50 @@ body:has(#data-hub:not([hidden])) .app-header{justify-content:flex-end!important
 #data-hub .dh-rows{display:flex;flex-direction:column}
 #data-hub .dh-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ds-3);min-height:56px;padding:var(--ds-3) 0;border-top:1px solid var(--ds-border)}
 #data-hub .dh-row>div{display:grid;flex:1 1 160px}
-#data-hub .dh-row:first-child,#data-hub .data-update-row:first-child{border-top:0;padding-top:0}
+#data-hub .dh-row:first-child{border-top:0;padding-top:0}
 #data-hub .dh-row b{font-weight:600}
 #data-hub .dh-row small{font-size:var(--ds-type-2);color:var(--ds-text-2)}
-/* colour has a job: status or data type. A type tint goes on the icon tile (and the History tag) only */
-#data-hub .t-members{--tint:var(--ds-tint-members)}
-#data-hub .t-officers{--tint:var(--ds-tint-officers)}
-#data-hub .t-visits{--tint:var(--ds-tint-visits)}
-#data-hub .t-dashboard{--tint:var(--ds-tint-dashboard)}
-#data-hub .t-export{--tint:var(--ds-tint-export)}
-#data-hub .dh-import>.dh-title>.ds-tile,#data-hub .dh-title[class*="t-"]>.ds-tile,#data-hub .ds-tile[class*="t-"],#data-hub .dh-sec.t-export .ds-tile{color:var(--tint);background:color-mix(in srgb,var(--tint) 16%,transparent);border-color:color-mix(in srgb,var(--tint) 32%,transparent)}
-/* section headers */
-#data-hub .dh-sec{margin-bottom:var(--ds-5)}
-#data-hub .dh-sh{display:flex;align-items:center;gap:var(--ds-3);margin-bottom:var(--ds-3)}
-#data-hub .dh-updated{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ds-2);font-size:var(--ds-type-2);color:var(--ds-text-2)}
-#data-hub .dh-updated b{color:var(--ds-text);font-weight:600}
-#data-hub .dh-sh h3{font:800 var(--ds-type-section)/1.2 var(--ds-font-display)}
-/* Data status: freshness colours the border and the age line */
-#data-hub .dh-fresh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-2)}
-@container (min-width:520px){#data-hub .dh-fresh{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
-@container (min-width:900px){#data-hub .dh-fresh{grid-template-columns:repeat(6,minmax(0,1fr))}}
-#data-hub .s-good{--state:var(--ds-good);--state-text:var(--ds-good)}
-#data-hub .s-warn{--state:var(--ds-warn);--state-text:var(--ds-warn)}
-#data-hub .s-bad{--state:var(--ds-bad);--state-text:color-mix(in srgb,var(--ds-bad) 70%,var(--ds-text))}
-#data-hub#data-hub .dh-fr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--ds-2);align-content:center;align-items:center;min-height:112px;padding:var(--ds-3) 10px var(--ds-3) var(--ds-3);border-radius:16px;border:1px solid color-mix(in srgb,var(--state) 42%,transparent);background:var(--ds-panel);box-shadow:inset 3px 0 0 var(--state);color:var(--ds-text);font-family:var(--ds-font-body);text-align:left;cursor:pointer}
-#data-hub#data-hub .dh-fr:hover{background:var(--ds-panel-2)}
-#data-hub#data-hub .dh-fr:focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px}
-#data-hub .dh-fr .ds-tile{grid-row:1/span 3;width:32px;height:32px}
-#data-hub .dh-fr .ds-tile svg{width:19px;height:19px}
-#data-hub .dh-fr-l{font:800 var(--ds-type-eyebrow)/1.3 var(--ds-font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ds-text-2)}
-#data-hub .dh-fr b{font:700 15px/1.35 var(--ds-font-body);color:var(--ds-text)}
-#data-hub .dh-fr small{font:700 var(--ds-type-2)/1.35 var(--ds-font-body);color:var(--state-text)}
-@container (max-width:519px){
-#data-hub#data-hub .dh-fr{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2px}
-#data-hub .dh-fr .ds-tile{grid-row:auto;margin-bottom:var(--ds-1)}
+/* colour has a job: status or data type. A type tint goes on the icon tile only */
+#data-hub .t-members{--tint:var(--ds-tint-members);--tint-bg:var(--ds-tint-members-bg)}
+#data-hub .t-officers{--tint:var(--ds-tint-officers);--tint-bg:var(--ds-tint-officers-bg)}
+#data-hub .t-visits{--tint:var(--ds-tint-visits);--tint-bg:var(--ds-tint-visits-bg)}
+#data-hub .t-dashboard{--tint:var(--ds-tint-dashboard);--tint-bg:var(--ds-tint-dashboard-bg)}
+#data-hub .dh-stat>.dh-stat-top>.ds-tile,#data-hub .dh-title[class*="t-"]>.ds-tile,#data-hub .ds-tile[class*="t-"]{color:var(--tint);background:var(--tint-bg);border-color:transparent}
+/* stat tile */
+#data-hub .ds-card.dh-stat{gap:0}
+#data-hub .ds-card.dh-stat.dh-open{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
+#data-hub .dh-stat-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ds-2)}
+#data-hub .dh-fresh{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--ds-radius-pill);font:600 var(--ds-type-pill)/1.5 var(--ds-font-body);color:var(--state-text);background:color-mix(in srgb,var(--state) 16%,transparent)}
+#data-hub .dh-stat-l{margin-top:var(--ds-3);font-size:var(--ds-type-pill);color:var(--ds-text-2)}
+#data-hub .dh-stat-n{font-size:var(--ds-type-button);line-height:1.3;color:var(--ds-text-2)}
+#data-hub .dh-stat-n b{font:600 var(--ds-type-stat)/1.3 var(--ds-font-display);color:var(--ds-text)}
+#data-hub .dh-stat-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:var(--ds-1) 0 var(--ds-3);font-size:var(--ds-type-pill);color:var(--ds-text-2)}
+#data-hub .dh-change{padding:1px 8px;border-radius:var(--ds-radius-pill);background:color-mix(in srgb,var(--ds-text) 10%,transparent);color:var(--ds-text)}
+#data-hub .dh-stat>.ds-btn{width:100%;margin-top:auto}
+/* the panel a tile (or Export & backup) opens */
+#data-hub .dh-panels:not(:has(>:not([hidden]))){display:none}
+#data-hub .dh-panels{margin-bottom:14px}
+#data-hub .ds-btn.dh-close{width:40px;flex:none;padding:0}
+#data-hub .dh-row>.ds-tile{width:34px;height:34px}
+/* History: icon, title over summary, time, action */
+#data-hub #dhHistory{gap:var(--ds-1);margin-bottom:14px}
+#data-hub .dh-hrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto 116px;grid-template-areas:"icon title time act" "icon sum time act";column-gap:var(--ds-3);align-content:center;align-items:center;min-height:56px;padding:10px 0;border-top:1px solid var(--ds-border)}
+#data-hub .dh-hrow>.ds-tile{grid-area:icon}
+#data-hub .dh-hrow>b{grid-area:title;font-weight:400;font-size:var(--ds-type-button)}
+#data-hub .dh-hrow>p{grid-area:sum;font-size:var(--ds-type-pill);color:var(--ds-text-2);overflow-wrap:anywhere}
+#data-hub .dh-hrow>time{grid-area:time;font-size:var(--ds-type-pill);color:var(--ds-text-2);white-space:nowrap}
+#data-hub .dh-hrow>.ds-btn{grid-area:act;justify-self:end;min-height:34px;padding:0 var(--ds-3);border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);color:var(--ds-text);white-space:nowrap}
+#data-hub #dataUpdateHistory>.ds-sub{padding:var(--ds-3) 0}
+@container (max-width:600px){
+#data-hub .dh-hrow{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"icon title act" "icon time act" "icon sum sum";align-items:start}
 }
-/* import cards are neutral; one with an open file takes its type colour as a border */
-#data-hub .ds-card.dh-import.dh-active{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
-#data-hub .dh-count{font-weight:700}
-#data-hub .dh-row>.ds-tile{width:36px;height:36px}
-#data-hub .dh-row>.ds-tile svg{width:20px;height:20px}
-/* History: the engine's update rows, as a timeline with one icon per kind */
-#data-hub .data-update-list{display:flex;flex-direction:column}
-#data-hub .data-update-row{position:relative;display:grid;grid-template-columns:96px 34px minmax(0,1fr) auto;align-items:start;gap:var(--ds-3);min-height:56px;padding:var(--ds-3) 0;border:0;border-top:1px solid var(--ds-border);border-radius:0;background:none}
-#data-hub #dataUpdateHistory:not(.dh-all) .data-update-row:nth-child(n+6){display:none}
-#data-hub .data-update-row::before{content:"";position:absolute;left:calc(96px + var(--ds-3) + 16px);top:0;bottom:0;width:2px;background:var(--ds-border)}
-#data-hub .data-update-row:first-child::before{top:18px}
-#data-hub .data-update-icon{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--tint,var(--ds-text)) 14%,var(--ds-panel));color:var(--tint,var(--ds-text));border:0;font-size:0}
-#data-hub .data-update-kind[class*="t-"]{color:var(--tint);background:color-mix(in srgb,var(--tint) 16%,transparent)}
-#data-hub .data-update-icon svg{width:19px;height:19px}
-#data-hub .data-update-date{display:grid;font-size:var(--ds-type-2);color:var(--ds-text-2)}
-#data-hub .data-update-date :is(strong,small){font-size:var(--ds-type-2);font-weight:400;color:var(--ds-text-2)}
-#data-hub .data-update-main{display:grid;justify-items:start;overflow-wrap:anywhere}
-#data-hub .data-update-main strong{font-size:var(--ds-type-body);font-weight:600;color:var(--ds-text)}
-#data-hub .data-update-main span{font-size:var(--ds-type-2);color:var(--ds-text-2)}
-#data-hub .data-update-kind{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:var(--ds-radius-pill);font:700 var(--ds-type-pill)/1.2 var(--ds-font-body);text-transform:none;color:var(--ds-text-2);background:color-mix(in srgb,var(--ds-text-2) 16%,transparent);border:0}
-#data-hub #dataUpdateHistory .empty{padding:var(--ds-4) 0;color:var(--ds-text-2);font-size:var(--ds-type-2);background:none;border:0;text-align:left}
-#data-hub #dhHistoryAll{align-self:flex-start}
-/* Advanced */
+/* Advanced: one closed row */
 #data-hub .dh-adv{margin:0;padding:0;border:0;background:none;box-shadow:none}
-#data-hub .dh-adv>summary{display:inline-flex;align-items:center;gap:var(--ds-2);min-height:44px;padding:0;list-style:none;color:var(--ds-accent);font:600 var(--ds-type-button)/1.3 var(--ds-font-body);cursor:pointer;background:none;border:0}
+#data-hub .dh-adv>summary{display:flex;align-items:center;gap:var(--ds-3);min-height:56px;padding:var(--ds-3) 14px;list-style:none;border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);background:var(--ds-panel);color:var(--ds-text);cursor:pointer}
+#data-hub .dh-adv>summary::after{margin-left:auto;margin-right:var(--ds-1);flex:none;color:var(--ds-text-2)}
+#data-hub .dh-adv-t{display:grid;flex:1}
+#data-hub .dh-adv-h{font:600 var(--ds-type-body)/1.3 var(--ds-font-display)}
+#data-hub .dh-adv-t .ds-sub{font-size:var(--ds-type-pill)}
 #data-hub .dh-adv-body{display:flex;flex-direction:column;gap:var(--ds-4);margin-top:var(--ds-3)}
 #data-hub .dh-btns{display:flex;flex-wrap:wrap;gap:var(--ds-2)}
 #data-hub .dh-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--ds-3)}
@@ -162,14 +153,13 @@ body:has(#data-hub:not([hidden])) .app-header{justify-content:flex-end!important
 #data-hub #tiSyncPreview .notice{margin:0;padding:0;border:0;background:none;color:var(--ds-text)}
 #data-hub #tiSyncPreview .notice.danger{color:var(--ds-bad)}
 @media(max-width:639px){
-#data-hub .ds-card{padding:var(--ds-4)}
+#data-hub .dh-adv>summary{min-height:56px}
+/* the app-wide phone rule for buttons is stronger than one id */
+#data-hub#data-hub#data-hub :is(.dh-hrow>.ds-btn,.dh-head>.ds-btn,.dh-stat>.ds-btn,.ds-btn.dh-close){min-height:44px}
+#data-hub#data-hub#data-hub .ds-btn.dh-close{min-width:44px}
 #data-hub :is(.ds-btn,.btn,.ds-link,.v705-link),#data-hub .ds-more>summary{min-height:44px}
 #data-hub .dh-act{align-self:stretch}
 #data-hub .dh-row>.ds-btn{width:100%}
-#data-hub .data-update-row{grid-template-columns:34px minmax(0,1fr);row-gap:var(--ds-1)}
-#data-hub .data-update-row::before{left:16px}
-#data-hub .data-update-icon{grid-column:1;grid-row:1/span 3}
-#data-hub .data-update-date,#data-hub .data-update-main,#data-hub .data-update-kind{grid-column:2;justify-self:start}
 #data-hub #memberAliasManagerTable :is(table,tbody,tr,td){display:block;width:100%;max-width:none}
 #data-hub #memberAliasManagerTable thead{display:none}
 #data-hub #memberAliasManagerTable tr{padding:var(--ds-3) 0;border-bottom:1px solid var(--ds-border)}
