@@ -49,6 +49,18 @@ All values are CSS custom properties with the `--ds-` prefix, defined once in `<
 - **Status colours on text** are for short words and figures only, never paragraphs.
 - **Contrast:** at least 4.5:1 for body text. No white text on light fills.
 
+**Type tint.** Each kind of data has one fixed icon colour, used on its icon tile, its count line and the edge of its card. A tint says what something is, never how it is doing: status keeps green, amber and red.
+
+| Token | Value | Data |
+|---|---|---|
+| `--ds-tint-members` | `#4FCC97` | Members |
+| `--ds-tint-officers` | `#F2B94B` | Officers |
+| `--ds-tint-visits` | `#C4A2FF` | Visit reports |
+| `--ds-tint-dashboard` | `#FF9478` | Dashboard and club goals |
+| `--ds-tint-export` | `#5AC8FA` | Export and backup |
+
+**Freshness** borders and age lines use the status colours: green within 7 days, amber within 30, red when older or never.
+
 **Club colours.** Club colours and curated short names exist only for Division G clubs. They are used only to identify a club (badge, calendar block, left bar), never to show status.
 
 ### Type
@@ -107,8 +119,8 @@ On iPhone, body text uses the system font so Dynamic Type works. On desktop it i
 - **Content width.** Content is at most 1280px wide, inside the sidebar shell.
 - **Page padding.** 32px on desktop, 16px on phone.
 - **Test sizes.** Every screen is checked at 1024, 1280, 1440 and 390×844.
-- **Page structure:** a page title, then one grey meta line (for example "Updated 29 Dec 2026 · Membership snapshot 29 Dec 2026"), then content. Don't repeat the page title in a card below it.
-- **Grids** collapse to one column under 640px. Cards in a row are the same height.
+- **Page structure:** a page title, then one grey meta line (for example "Updated 29 Dec 2026 · Membership snapshot 29 Dec 2026"), then content. Don't repeat the page title in a card below it. A screen with status tiles (Data) shows those instead of the meta line.
+- **Grids** collapse to one column under 640px. Cards in a row are the same height. Status tiles stay two across on phone.
 - **Phone reach.** On phone, touch targets are at least 44px. Primary actions sit at the bottom of a card, full width.
 - **No overflow.** Nothing may be wider than its parent: long text wraps, and file names and IDs get an ellipsis with the full value in a tooltip.
 
@@ -121,6 +133,8 @@ Each component has one look. A screen that needs something new adds it here firs
 | Component | Spec |
 |---|---|
 | **Card** | `--ds-panel`, 1px `--ds-border`, `--ds-radius-card`. Padding 24px desktop, 16px phone. Title `--ds-type-card` or `--ds-type-section`, then an optional one-line `--ds-text-2` subtitle. One card style per page. |
+| **Section header** | A 44px icon tile, the title in `--ds-type-section` and one grey line, above the section's cards. |
+| **Status tile** | A button with a tinted icon tile, an eyebrow label, a date in 15px 700 and an age line in `--ds-type-2`. Border and a 3px left bar take the freshness colour. It jumps to the part it reports on. Six across when wide, three, then two. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
 | **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
 | **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
@@ -192,6 +206,7 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 
 1. **Inventory.** List what the old screen does (every button, field, handler and setting), what later layers changed, and which wording is newest. Nothing the owner uses may be lost.
 2. **Rebuild.** Write new markup for the whole screen in one `<section>`, styled only with `ds-` tokens and the components above, in `<style id="vNNN-<screen>">`. Call the existing engine functions directly. Keep element ids only where other code depends on them.
+   Keep the screen's existing look (colours, icon tiles, tiles and section headers) unless the owner asks for a new one: a rebuild replaces the code, not the design.
 3. **Delete.** Remove the old section markup and every style or script layer that existed only to rename, hide or restyle that screen. List what was removed in the HANDOFF entry.
 4. **Engine untouched.** Data shapes, database keys, sync, permissions, and the slide, agenda, poster and PPTX renderers do not change in a UI rebuild.
 5. **Check:**
@@ -219,4 +234,4 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| Data hub | v750 | 29 Dec 2026 | First rebuild. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. Three equal import cards; when only two fit, the third takes the full row. The page title replaces the shell header title. |
+| Data | v750 | 29 Dec 2026 | First rebuild. Keeps the v749 look: Data status tiles, section headers, type tints; the import card in use is filled with its tint. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. |

@@ -1,6 +1,6 @@
 <script id="v750-data">
 /* v750: behaviour of the rebuilt Data screen. The markup is static and calls the engine directly; this script only
-   handles the drop zones, the summary after a file is chosen, the dates and pills, History and the record browser.
+   handles the drop zones, the summary after a file is chosen, the status tiles and counts, History and the record browser.
    No import, export or storage logic lives here. */
 (function(){
 'use strict';
@@ -114,40 +114,84 @@ function officers(){
 }
 $('dhMemChange').addEventListener('click',()=>{$('dhMemMore').open=true;const s=$('membershipSyncMode');s.scrollIntoView({block:'center'});s.focus();});
 
-/* ---- dates and pills ---- */
-function updated(card,value){
- const d=dayOf(value),pill=$(card).querySelector('[data-pill]');
- setText($(card).querySelector('[data-date]'),d?fmt(value):'never');
- const fresh=!!d&&Math.round((dayOf(today())-d)/86400000)<=7;
- setText(pill,fresh?'Up to date':'Update due');
- pill.classList.toggle('good',fresh);pill.classList.toggle('warn',!fresh);
+/* ---- Data status tiles and card counts ---- */
+const days=d=>Math.round((dayOf(today())-d)/86400000);
+function age(n){
+ if(n<=0)return 'today';if(n===1)return 'yesterday';if(n<31)return n+' days ago';
+ if(n<365){const m=Math.round(n/30);return m+(m===1?' month ago':' months ago');}
+ const y=Math.round(n/365);return y+(y===1?' year ago':' years ago');
 }
-function lastVisitImport(){
- const s=((db.database&&db.database.sources)||[]).find(x=>x.dataset==='reports');
- if(s)return s.recordedAt;
- return (db.reports||[]).filter(r=>r.type==='clubVisit').map(r=>r.date||'').sort().pop()||'';
+/* green within a week, amber within a month, red when older or never */
+const state=n=>n==null?'bad':n<=7?'good':n<=30?'warn':'bad';
+function goalsDate(){
+ try{
+  const n=(db.clubs||[]).map(c=>String(c.number).padStart(8,'0')).find(x=>window.hdgOfficialCsp&&window.hdgOfficialCsp(x,'2026-2027'));
+  const o=n&&window.hdgOfficialCsp(n,'2026-2027');
+  return (o&&o.date)||'';
+ }catch(_){return '';}
 }
-function lastReportDate(){
- let out='';
- ['members','officers'].forEach(t=>{try{const r=JSON.parse(localStorage.getItem('hdgV705LastReport_'+t)||'null');if(r&&r.date&&r.date>out)out=r.date;}catch(_){}});
- return out;
+function tile(key,value,never,note,broken){
+ const el=hub.querySelector('[data-fr="'+key+'"]'),d=dayOf(value),n=d?days(d):null;
+ const s='s-'+(broken?'bad':state(n));
+ ['s-good','s-warn','s-bad'].forEach(c=>el.classList.toggle(c,c===s));
+ setText(el.querySelector('b'),d?fmt(value):never);
+ setText(el.querySelector('small'),[note&&d?note:'',d?age(n):''].filter(Boolean).join(' · '));
 }
-function metaPart(id,value){const el=$(id);el.hidden=!value;setText(el.querySelector('span'),fmt(value));}
+function tiles(){
+ const sync=(db.ui&&db.ui.tiDashboardSync)||{},meta=(db.database&&db.database.meta)||{};
+ const save=window.__HELLO_DIVISION_G_LAST_SAVE__||{},stored=(typeof DURABLE_STORAGE!=='undefined'&&DURABLE_STORAGE.lastMeta)||{};
+ const badge=$('storageHealthBadge');
+ tile('sync',sync.sourceDate||sync.importedAt,'Not yet');
+ tile('members',((db.membershipImports||[])[0]||{}).date,'Not yet');
+ tile('officers',((db.officerImports||[])[0]||{}).date,'Not yet');
+ tile('goals',goalsDate(),'Not yet');
+ tile('saved',save.savedAt||stored.savedAt,'Not yet',badge.textContent.trim(),!badge.classList.contains('good')&&!badge.classList.contains('neutral'));
+ tile('backup',meta.lastFullBackupAt,'Never');
+}
+function counts(){
+ const set=(k,t)=>setText(hub.querySelector('[data-count="'+k+'"]'),t);
+ set('members',count((db.memberRecords||[]).filter(m=>m.active!==false).length,'member'));
+ set('officers',count((db.officerRecords||[]).length,'officer'));
+ set('visits',(db.reports||[]).filter(r=>r.type==='clubVisit').length===1?'report':'reports');
+}
+/* the card in use is filled with its type colour */
+function activate(card){hub.querySelectorAll('.dh-import').forEach(c=>c.classList.toggle('dh-active',c===card));}
+['pointerdown','focusin','change','drop'].forEach(t=>hub.addEventListener(t,e=>{const c=e.target.closest&&e.target.closest('.dh-import');if(c)activate(c);},true));
+/* a status tile jumps to the part it reports on */
+hub.querySelector('.dh-fresh').addEventListener('click',e=>{
+ const b=e.target.closest('.dh-fr');if(!b)return;
+ const id=b.dataset.go,target=$(id);
+ if(id==='dhDashboard'||id==='dhStorage')$('dhAdvanced').open=true;
+ if(target.classList.contains('dh-import'))activate(target);
+ /* Advanced draws its lists as it opens, so scroll once they are in place */
+ setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),200);
+});
+
+/* ---- History: an icon per kind of change ---- */
+const KINDS={Membership:['members','people'],Exco:['officers','crown'],'TI Dashboard':['dashboard','sync'],'AD Visits':['visits','mail'],Data:['status','db'],'All data':['export','db']};
+const ICONS={"people": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14.2c2.9.3 5 2.6 5 5.8\"/>", "crown": "<path d=\"M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z\"/>", "sync": "<path d=\"M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M3.5 7.5l8.5 6 8.5-6\"/>", "db": "<ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"3\"/><path d=\"M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6\"/>"};
+function timeline(){
+ $('dataUpdateHistory').querySelectorAll('.data-update-row').forEach(row=>{
+  const slot=row.querySelector('.data-update-icon');if(!slot||slot.dataset.done)return;
+  const kind=((row.querySelector('.data-update-kind')||{}).textContent||'').trim(),pick=KINDS[kind]||['status','db'];
+  slot.dataset.done='1';slot.classList.add('t-'+pick[0]);
+  slot.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[pick[1]]+'</svg>';
+ });
+}
+const renderHistory=window.renderDataUpdateHistory;
+window.renderDataUpdateHistory=function(){const r=renderHistory.apply(this,arguments);timeline();return r;};
+
 let historySig='';
 function status(){
  if(typeof db==='undefined'||!db)return;
  if(typeof renderDataHubStatus==='function')renderDataHubStatus();
- updated('dhMembers',((db.membershipImports||[])[0]||{}).date);
- updated('dhOfficers',((db.officerImports||[])[0]||{}).date);
- updated('dhVisits',lastVisitImport());
- const sync=(db.ui&&db.ui.tiDashboardSync)||{};
- metaPart('dhMetaDash',sync.sourceDate||sync.importedAt);
- metaPart('dhMetaReport',lastReportDate());
+ tiles();counts();
  const meta=(db.database&&db.database.meta)||{};
  setText($('dhBackupDate'),'Everything, including agendas and images. Last backup: '+(fmt(meta.lastFullBackupAt)||'never')+'.');
  const sources=(db.database&&db.database.sources)||[];
  const sig=sources.length+'|'+((sources[0]||{}).id||'')+'|'+((db.membershipImports||[])[0]||{}).id+'|'+((db.officerImports||[])[0]||{}).id;
  if(sig!==historySig||!$('dataUpdateHistory').firstElementChild){historySig=sig;renderDataUpdateHistory();}
+ timeline();
  const rows=$('dataUpdateHistory').querySelectorAll('.data-update-row').length,all=$('dhHistoryAll');
  all.hidden=rows<=5;
  setText(all,$('dataUpdateHistory').classList.contains('dh-all')?'Show fewer':'Open all');
