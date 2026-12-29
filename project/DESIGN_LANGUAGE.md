@@ -219,4 +219,4 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| — | — | — | — |
+| Data hub | v750 | 29 Dec 2026 | First rebuild. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. Three equal import cards; when only two fit, the third takes the full row. The page title replaces the shell header title. |
