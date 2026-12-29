@@ -229,6 +229,7 @@ Fully rounded pills, filled instead of outlined, with the icon in a round bubble
 - An icon-only button is a circle exactly as wide as its height.
 - On phone every button also gets a 44px tap area, even S.
 - The phone floating search (52px circle) is the one fixed exception.
+- **Hover labels (owner, 29 Dec 2026).** Hovering the mouse over any icon-only button shows its label: a small light pill (`--ds-text` fill, `--ds-canvas` text, 12px 600) above the icon, after about 0.35 s. The same label appears on keyboard focus and on long press on phone. Near a screen or card edge the label lines up inward so it is never cut off.
 
 | Kind | Look |
 |---|---|
