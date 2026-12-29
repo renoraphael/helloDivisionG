@@ -1,0 +1,41 @@
+<section id="overview" class="tab ds-screen active">
+      <div class="ov-tools" id="ovTools">
+        <div class="ov-seg" id="ovAreaSeg" role="group" aria-label="Area"></div>
+        <button type="button" class="ov-btn primary" id="ovReport" onclick="hdgStartDeck('situation')">Situation report</button>
+      </div>
+      <div class="ov-hero">
+        <div class="ov-hero-text">
+          <p class="ov-date" id="ovDate"></p>
+          <h2 class="ov-hello" id="ovHello"></h2>
+          <p class="ov-lead" id="ovLead"></p>
+          <dl class="ov-nums" id="ovNums"></dl>
+        </div>
+        <div id="hdgHealth"></div>
+      </div>
+      <div id="ovSummary"></div>
+      <div class="ov-kpis" id="ovKpis"></div>
+      <div class="ov-row">
+        <section class="ov-card" id="ovTrend" aria-label="Membership"></section>
+        <section class="ov-card" id="ovGoals" aria-label="Term goals"></section>
+      </div>
+      <div class="ov-row">
+        <section class="ov-card" id="ovWatch" aria-label="Clubs to watch">
+          <header class="ov-head"><h3>Clubs to watch</h3>
+            <input type="search" id="ovSearch" placeholder="Search clubs" aria-label="Search clubs" autocomplete="off">
+            <button type="button" class="ov-btn" id="ovAll">View all</button></header>
+          <div id="ovWatchBody"></div>
+        </section>
+        <section class="ov-card" id="ovStatus" aria-label="Member status"></section>
+      </div>
+      <section class="ov-card" id="ovAreas" aria-label="Area goals"></section>
+      <div class="ov-row ov-three">
+        <section class="ov-card" id="ovWeek" aria-label="This week"></section>
+        <section class="ov-card" id="ovVisits" aria-label="Area Director visits"></section>
+        <section class="ov-card" id="ovNext" aria-label="Coming up"></section>
+      </div>
+      <details class="ov-card ov-more" id="ovMore">
+        <summary>More<span>Renewals paid ahead and recognition progress</span></summary>
+        <div id="ovMoreBody"></div>
+      </details>
+      <p class="ov-foot">Figures use the current member roster, the fixed 1 Jul 2026 club base, renewals to Mar 2027 and the latest Distinguished program records.</p>
+    </section>

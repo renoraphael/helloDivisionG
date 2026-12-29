@@ -2,6 +2,16 @@
 
 Updated 29 December 2026 (Asia/Makassar).
 
+## v752 built, not released (29 Dec 2026): Overview rebuilt
+
+- Sonnet coder, branch claude/v752-overview (from claude/v751-shell e5ec341): make_v752.py + v752/ (overview.html, overview.css, overview.js, health.css, health.js), applied to the v751 offline and community builds. Members stay on v746. Waiting for the coordinator's review.
+- Page: hero with the Division health dial, summary note, figure cards, membership by area or club, term goals, clubs to watch, member status, area goals, this week, AD visits, coming up, and a closed More row (renewals paid ahead, recognition progress). The area buttons filter the whole page. Takes all four colour themes.
+- Division health (project/OVERVIEW_HEALTH.md) is its own style and script (v752-health, v752-health-js, mount #hdgHealth): delete those and the page works without it.
+- Removed: the old Overview markup; v708-overview-lower, v710-renewal-outlook and v711-recognition-compact (style and script each); renderKpis, renderRenewalPerformance, renderAreaChart, renderHealthDonut, renderAreaProgress, renderAttentionList and renderAnalysis; the v742 greeting painter; 41 KB of Overview rules in shared style blocks. The situation report still gets its attention and renewal figures (window.__v728Attention and __v728Renewal, now in overview.js).
+- No engine, database or renderer change. The same synthetic imports store the same records and officers as v751.
+- Not tested: signed-in community app, a real phone or Safari.
+- Changelog line for the release: "v752: new Overview with a Division health score, area filter and a phone layout."
+
 ## v751 built, not released (29 Dec 2026): new sidebar and top bar, deep navy as a 4th theme
 
 - Sonnet coder, branch claude/v751-shell (from origin/main 2ddd4d8, the released v750): make_v751.py + v751/ (sidebar.html, topbar.html, shell.css, shell.js, tokens.css, data.html, data.css, data.js), applied to the released v750 offline (a175dbef) and community (72254c99) builds. Members stay on v746. Waiting for the coordinator's review.
