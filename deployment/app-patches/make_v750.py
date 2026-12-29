@@ -162,7 +162,7 @@ def change_report(js):
 script('v706-drop-import', drop_anywhere)
 script('v705-change-report', change_report)
 swap("return [{type:'Section',title:'Export & presentations',sub:'Presentations, PowerPoint, backup · Database & Imports',go:()=>{a.click();setTimeout(()=>{const s=document.getElementById('v738Export');",
-     "return [{type:'Section',title:'Export & backup',sub:'Backup, spreadsheet, PowerPoint · Database & Imports',go:()=>{a.click();setTimeout(()=>{const s=document.getElementById('dhBackup');")
+     "return [{type:'Section',title:'Export & backup',sub:'Backup, spreadsheet, PowerPoint · Data',go:()=>{a.click();setTimeout(()=>{const s=document.getElementById('dhBackup');")
 # the small-text normaliser must leave rebuilt screens alone (they are already at guide sizes)
 swap("closest('.agenda-a4-page,.presentation,svg')", "closest('.agenda-a4-page,.presentation,svg,.ds-screen')", 3)
 
@@ -285,6 +285,11 @@ def prune(css):
     out.append(css[start:])
     return ''.join(out)
 
+
+# the sidebar entry (and the Cmd+K section read from it) carries the screen's own name
+swap('data-tab="data-hub" data-nav-label="Database & Imports">', 'data-tab="data-hub" data-nav-label="Data">')
+swap('<span class="nav-utility-icon" aria-hidden="true">⇧</span>\n          <span>Database & Imports</span>',
+     '<span class="nav-utility-icon" aria-hidden="true">⇧</span>\n          <span>Data</span>')
 
 # the one all-pages heading size would override the rebuilt screen's own title
 swap('body .main section.tab:not(#overview) h2', 'body .main section.tab:not(#overview):not(:where(.ds-screen)) h2')

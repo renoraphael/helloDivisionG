@@ -9,8 +9,9 @@ Updated 29 December 2026 (Asia/Makassar).
 - Named engine exception (owner, approved): a members import now counts Paid Status "paid" as active, next to "yes" and "active", any case. Real Toastmasters exports say "Yes". No other change to data shapes, keys, sync, exports or renderers.
 - Deleted (143.1 KB, 45.7 KB added): the old data-hub section markup; v699-data-hub-style, v699-data-hub, v703-importers-style, v703-importers, v704-details-style, v704-data-details, v748-import-style, v748-import-tidy; the hub relabel code in v290 and v316; the old-screen code in v700-settings; old-screen-only rules in the shared styles.
 - Adapted to the new markup: v706 drop-anywhere, v700 settings, v705 change-report links, Cmd+K "Export & backup". The v629 text normaliser and the shared heading size now skip `.ds-screen`.
+- Review fix: the sidebar entry and its Cmd+K section are now "Data" (same icon), and the "Export & backup" search result says "· Data".
 - Removed ids, all writes null-safe: dataHubOnboardingCoverage, databaseControlCenter, dbControlHealthBadge, dbControlStats, dbControlSources, centralDbStats, centralDbIntegrity, dataPortabilityAuditCard, dataPortabilityAuditBadge, dataPortabilityAuditGrid, dataPortabilityAuditNote. No old id is kept hidden.
-- Hashes: offline HelloDivisionG_v750.html 428cc746d19f9cdc444655f651be1c20a200b460fec94d93b35f77aa1eec9de2; community 879c83843aff51ff5c0483729e3438b6ca5b2c39b925286200f492497a37a0ba.
+- Hashes: offline HelloDivisionG_v750.html 62e38190415979a37a001e2cc16cd5423c6410a3d06807a4a845551d89e01278; community 048d0182dae46b9a91195e7ca2d1d864defc17e7de019e027cce58d1b102f663.
 - Not tested: signed-in community app, Excel imports, a real phone or Safari.
 
 ## v747 live (24 Dec 2026), leaders only, owner approved
