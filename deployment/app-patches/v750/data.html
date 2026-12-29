@@ -2,19 +2,19 @@
       <header class="dh-head"><h2>Data</h2></header>
 
       <section class="dh-sec" id="dhStatus">
-        <div class="dh-sh t-status"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><div><h3>Data status</h3><p class="ds-sub">When each part was last updated</p></div></div>
+        <div class="dh-sh"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><div><h3>Data status</h3><p class="ds-sub">When each part was last updated</p></div></div>
         <div class="dh-fresh">
           <button type="button" class="dh-fr s-bad" data-fr="sync" data-go="dhDashboard"><span class="ds-tile t-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><span class="dh-fr-l">Daily dashboard</span><b>Not yet</b><small></small></button>
           <button type="button" class="dh-fr s-bad" data-fr="members" data-go="dhMembers"><span class="ds-tile t-members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg></span><span class="dh-fr-l">Members list</span><b>Not yet</b><small></small></button>
           <button type="button" class="dh-fr s-bad" data-fr="officers" data-go="dhOfficers"><span class="ds-tile t-officers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><span class="dh-fr-l">Officers list</span><b>Not yet</b><small></small></button>
           <button type="button" class="dh-fr s-bad" data-fr="goals" data-go="dhDashboard"><span class="ds-tile t-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="dh-fr-l">Club goals report</span><b>Not yet</b><small></small></button>
-          <button type="button" class="dh-fr s-bad" data-fr="saved" data-go="dhStorage"><span class="ds-tile t-export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="dh-fr-l">Saved on this computer</span><b>Not yet</b><small></small></button>
+          <button type="button" class="dh-fr s-bad" data-fr="saved" data-go="dhStorage"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="dh-fr-l">Saved on this computer</span><b>Not yet</b><small></small></button>
           <button type="button" class="dh-fr s-bad" data-fr="backup" data-go="dhBackup"><span class="ds-tile t-export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span><span class="dh-fr-l">Last backup file</span><b>Never</b><small></small></button>
         </div>
       </section>
 
       <section class="dh-sec" id="dhImport">
-        <div class="dh-sh t-export"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><div><h3>Import</h3><p class="ds-sub">Bring in new data. Nothing changes until you confirm.</p></div></div>
+        <div class="dh-sh"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><div><h3>Import</h3><p class="ds-sub">Bring in new data. Nothing changes until you confirm.</p></div></div>
       <div class="dh-cards">
         <article class="ds-card dh-import t-members" id="dhMembers">
           <div class="dh-title">
@@ -22,6 +22,7 @@
             <h3>Members</h3>
           </div>
           <div class="dh-intro"><p class="dh-count"><span data-count="members">0 members</span></p><p class="ds-sub">Who is in each club and their paid status.</p></div>
+          <p class="dh-updated"><span>Last updated <b data-date>never</b></span><span class="ds-pill" data-pill></span></p>
           <input id="membershipFile" type="file" accept=".csv,.xlsx,.xls" hidden>
           <div class="ds-drop" role="button" tabindex="0" data-input="membershipFile">
             <span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span>
@@ -66,6 +67,7 @@
             <h3>Officers</h3>
           </div>
           <div class="dh-intro"><p class="dh-count"><span data-count="officers">0 officers</span></p><p class="ds-sub">Each club's officers and their contacts.</p></div>
+          <p class="dh-updated"><span>Last updated <b data-date>never</b></span><span class="ds-pill" data-pill></span></p>
           <input id="officerFile" type="file" accept=".csv,.xlsx,.xls" hidden>
           <div class="ds-drop" role="button" tabindex="0" data-input="officerFile">
             <span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span>
@@ -105,6 +107,7 @@
             <h3>Visit reports</h3>
           </div>
           <div class="dh-intro"><p class="dh-count"><span id="dataHubVisitCount">0</span> <span data-count="visits">reports</span></p><p class="ds-sub">Area Director club visits from Toastmasters emails.</p></div>
+          <p class="dh-updated"><span>Last updated <b data-date>never</b></span><span class="ds-pill" data-pill></span></p>
           <div class="ds-drop" role="button" tabindex="0" data-input="adVisitEmailInput">
             <span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span>
             <strong>Drop the files here</strong><span class="ds-link">or choose files</span><small>Emails (.eml), several at once</small>
@@ -134,7 +137,7 @@
         </section>
 
         <section class="dh-sec" id="dhHistory">
-        <div class="dh-sh t-officers"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><div><h3>History</h3><p class="ds-sub">Recent changes, newest first.</p></div></div>
+        <div class="dh-sh"><span class="ds-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><div><h3>History</h3><p class="ds-sub">Recent changes, newest first.</p></div></div>
         <article class="ds-card">
           <div id="dataUpdateHistory"></div>
           <button type="button" class="ds-link" id="dhHistoryAll" hidden>Open all</button>

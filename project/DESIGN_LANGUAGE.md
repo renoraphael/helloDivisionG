@@ -49,17 +49,40 @@ All values are CSS custom properties with the `--ds-` prefix, defined once in `<
 - **Status colours on text** are for short words and figures only, never paragraphs.
 - **Contrast:** at least 4.5:1 for body text. No white text on light fills.
 
-**Type tint.** Each kind of data has one fixed icon colour, used on its icon tile, its count line and the edge of its card. A tint says what something is, never how it is doing: status keeps green, amber and red.
+### Colour map
 
-| Token | Value | Data |
+**Colour has a job: status or data type, nothing else.** Everything that is neither stays neutral navy and white. No colour for decoration: not on backgrounds, headings or counts, and buttons only use the primary and secondary looks. The map is the same on every screen. Use the tokens, never a raw hex value.
+
+**Status** (how something is doing)
+
+| Meaning | Token | Value |
 |---|---|---|
-| `--ds-tint-members` | `#4FCC97` | Members |
-| `--ds-tint-officers` | `#F2B94B` | Officers |
-| `--ds-tint-visits` | `#C4A2FF` | Visit reports |
-| `--ds-tint-dashboard` | `#FF9478` | Dashboard and club goals |
-| `--ds-tint-export` | `#5AC8FA` | Export and backup |
+| Good | `--ds-good` | `#4FCC97` |
+| Warning | `--ds-warn` | `#FBB315` |
+| Bad | `--ds-bad` | `#EB6263` |
+| Info and action | `--ds-accent` | `#76AFFF` |
+| You are here | `--ds-highlight` | `#F2DF74` |
 
-**Freshness** borders and age lines use the status colours: green within 7 days, amber within 30, red when older or never.
+**Data type** (what something is). One fixed colour each. None is a status colour or close enough to be taken for one.
+
+| Data | Token | Value |
+|---|---|---|
+| Members | `--ds-tint-members` | `#4FE3DC` turquoise |
+| Officers | `--ds-tint-officers` | `#FF9EF0` orchid |
+| Visit reports | `--ds-tint-visits` | `#CBC0FF` lavender |
+| Dashboard and club goals | `--ds-tint-dashboard` | `#FFAD85` peach |
+| Export and backup | `--ds-tint-export` | `#6AD4FA` cyan |
+| Clubs | `--ds-tint-clubs` | `#E6CFB8` sand |
+| Events and Community | `--ds-tint-events` | `#FFA3C4` pink |
+| Tasks | `--ds-tint-tasks` | `#C3D3E6` steel (pale; look again when Tasks is rebuilt) |
+| Contests | `--ds-tint-contests` | `#E0B4B4` dusty rose |
+| TLI | `--ds-tint-tli` | `#CBE4B4` sage |
+
+- **A type colour goes on the icon tile** (and on that type's History tag and icon). Counts and titles stay white.
+- **A card with an open file** takes its type colour as a border. Other cards stay neutral.
+- **Status colour appears only where it shows status:** the freshness border and date line on status tiles, status pills, warnings and destructive actions.
+- **Freshness:** green within 7 days, amber within 30, red when older or never.
+- Ten types are too many to tell apart by colour alone, so a type always has its icon and name too.
 
 **Club colours.** Club colours and curated short names exist only for Division G clubs. They are used only to identify a club (badge, calendar block, left bar), never to show status.
 
@@ -133,8 +156,8 @@ Each component has one look. A screen that needs something new adds it here firs
 | Component | Spec |
 |---|---|
 | **Card** | `--ds-panel`, 1px `--ds-border`, `--ds-radius-card`. Padding 24px desktop, 16px phone. Title `--ds-type-card` or `--ds-type-section`, then an optional one-line `--ds-text-2` subtitle. One card style per page. |
-| **Section header** | A 44px icon tile, the title in `--ds-type-section` and one grey line, above the section's cards. |
-| **Status tile** | A button with a tinted icon tile, an eyebrow label, a date in 15px 700 and an age line in `--ds-type-2`. Border and a 3px left bar take the freshness colour. It jumps to the part it reports on. Six across when wide, three, then two. |
+| **Section header** | A 44px icon tile (neutral unless the section is one data type), the title in `--ds-type-section` and one grey line, above the section's cards. |
+| **Status tile** | A button with a type-tinted icon tile (neutral if it reports on no data type), an eyebrow label, a date in 15px 700 and an age line in `--ds-type-2`. Border and a 3px left bar take the freshness colour. It jumps to the part it reports on. Six across when wide, three, then two. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
 | **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
 | **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
@@ -206,7 +229,7 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 
 1. **Inventory.** List what the old screen does (every button, field, handler and setting), what later layers changed, and which wording is newest. Nothing the owner uses may be lost.
 2. **Rebuild.** Write new markup for the whole screen in one `<section>`, styled only with `ds-` tokens and the components above, in `<style id="vNNN-<screen>">`. Call the existing engine functions directly. Keep element ids only where other code depends on them.
-   Keep the screen's existing look (colours, icon tiles, tiles and section headers) unless the owner asks for a new one: a rebuild replaces the code, not the design.
+   Keep the screen's existing look (icon tiles, tiles and section headers; colour follows the colour map) unless the owner asks for a new one: a rebuild replaces the code, not the design.
 3. **Delete.** Remove the old section markup and every style or script layer that existed only to rename, hide or restyle that screen. List what was removed in the HANDOFF entry.
 4. **Engine untouched.** Data shapes, database keys, sync, permissions, and the slide, agenda, poster and PPTX renderers do not change in a UI rebuild.
 5. **Check:**
@@ -234,4 +257,4 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| Data | v750 | 29 Dec 2026 | First rebuild. Keeps the v749 look: Data status tiles, section headers, type tints; the import card in use is filled with its tint. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. |
+| Data | v750 | 29 Dec 2026 | First rebuild. Keeps the v749 layout look: Data status tiles and section headers with icon tiles. Colour follows the colour map: the import card with an open file gets a type-colour border. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. |
