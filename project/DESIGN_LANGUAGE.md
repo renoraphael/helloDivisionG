@@ -251,7 +251,7 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Sidebar** | 232px, `--ds-sidebar`, full height, scrolls inside. Top: the app tile (32px, `--ds-maroon`, white "G") with "Hello Division G" and the tagline "One Big Family"; not clickable. Then a search field that opens the ⌘K palette, then **Overview**, then labelled groups: **Division** (Directory, Tasks & projects, Area Directors), **Programmes** (Community, TLI training, Contests), **Tools** (Presentations, IG calendar), **Recent** (the last 3 clubs opened, each with its club colour dot). Bottom, under a hairline: **Data** with a freshness dot only when not green, then the account row. Item: 36px tall, 20px icon, 15px text, `--ds-radius-inner`; selected = `--ds-panel-pressed` fill with `--ds-text`; count badge on the right (red pill for overdue, neutral otherwise). Group labels 13px `--ds-text-2`. |
 | **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only (and "Back to my own view" while previewing). |
 | **Top bar** | 56px, hairline below, no fill. Left: breadcrumb ("Division G / Overview", the last part in `--ds-text`). Right: that page's own controls (filters, period, one primary action), then the notifications bell. The account, search and theme switch are not in the top bar. |
-| **Phone shell** | No sidebar. The bottom tab bar stays (Overview, Clubs, Members, Community, More); Data, Settings and the account live under More. When Directory is rebuilt, Clubs and Members become one Directory tab. |
+| **Phone shell** | No sidebar. The bottom tab bar stays (Overview, Clubs, Members, Community, More); Data, Settings and the account live under More. From v753 the Clubs and Members tabs open the Directory on that tab; merging them into one Directory tab is not decided. |
 
 ### Overview components (v752)
 
@@ -268,6 +268,19 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Status donut** | Ring split into status colours (Paid green, Due Happy Yellow, Lapsed red) with the total inside, a legend with bars on the right, and one row of per-area figures (a figure turns red only when it is the worst and below target). |
 | **Goals table** | Table with a progress bar (90px, 6px, status colour) plus %, and a status pill on the right (On track / Done green, In progress yellow, Needs attention red). |
 | **Funnel bars** | 3–5 vertical bars of falling height in steps of Light Loyal Blue (lightest first), each with its figure and label below. Only shown when the data for every step exists. |
+
+---
+
+### Directory components (v753)
+
+| Component | Spec |
+|---|---|
+| **List and panel** | 360px list card beside a detail panel (300px list when the screen is narrow). The list card holds, top down: search pill with a blue "+" circle, filter chips with counts, menu pills, rows, and a muted footer line. The selected row has a 3px accent bar on the left and a raised fill. Phone (820px and under): the list fills the screen; a row opens the panel full screen with a back button. |
+| **Summary line** | One row of figures above the list in place of summary tiles. The figure is 18px Montserrat in its status colour, the words muted. Longer explanations sit behind an ⓘ hover label. |
+| **Row marks** | Small square-cornered labels (DCP n, CSP, R1, TLI1 x/y) in status colours; a warning in words under the name ("below 8", "no President"). Club rows lead with the club colour dot, member rows with an initials circle and end with a status dot. |
+| **Detail header** | Icon or initials tile (hidden when the panel is narrow), name, one muted line, status pill, then pencil and ⋯ circles. Destructive actions sit inside ⋯. |
+| **Facts and tiles** | Up to four icon facts between hairlines (2 across when narrow), then up to three tiles (1 across when narrow). |
+| **Avatar stack** (shared) | Initials only, never photos. Three circles then "+N" (four show all), grey, a lighter Loyal Blue circle marks "you", the total in words beside it. Tapping opens the full list with roles. |
 
 ---
 

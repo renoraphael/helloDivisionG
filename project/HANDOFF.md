@@ -1,6 +1,18 @@
 # Current handoff
 
-Updated 29 December 2026 (Asia/Makassar).
+Updated 30 December 2026 (Asia/Makassar).
+
+## v753 built, not released (30 Dec 2026): one Directory screen
+
+- Sonnet coder, branch claude/v753-directory (from claude/v752-overview 2652397): make_v753.py + v753/ (directory.js, directory.css), applied to the v752 offline and community builds. Waiting for the coordinator's review.
+- Clubs, Officers and Members are three tabs of one Directory screen: list on the left, details on the right; on phone the list fills the screen and a row opens full screen. The area buttons apply to all three. #clubs, #officers, #members, #growth, search and task links still land in the right place. The phone tab bar is unchanged.
+- "+" is back for adding a club (Division Director only) and a member; the brief asked for it, although v663 had removed manual add. To confirm.
+- Edit and add forms are still today's forms inside the right panel (same fields, saving and checks). No mockup exists for them yet; the owner asked about this on 30 Dec. Do not restyle them without one.
+- Removed: the old Clubs, Officers and Members tables and their folding, past-record and payment-card code. No engine, database or import change.
+- Checked with made-up data: the same club, officer and member edit stores identical records in v752 and v753; summary figures match; Director and Area Director views keep their edit rights and members get no Directory; no sideways overflow at 1280, 1024 and 390; WhatsApp parser 25/25; the community build reaches sign-in.
+- Lapsed now counts people (a person with any current membership is Active). The old "past/lapsed" line counted membership records, so its number was larger.
+- Not tested: signed-in community app, a real phone or Safari, the Area Director simple view.
+- Changelog line for the release: "v753: Clubs, Officers and Members are now one Directory screen with a list and a details panel."
 
 ## v752 live (30 Dec 2026), leaders only, owner approved ("Release both now"): Overview rebuilt, with v751
 
