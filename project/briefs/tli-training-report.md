@@ -1,3 +1,13 @@
+# Claude review handoff · v769 Input sheets
+
+[Review codex/v769-input-sheets](https://github.com/renoraphael/helloDivisionG/commit/6bca398ebf7c0c49e606d6b10c7c9cd1a854d3f6) · based on 9b31e5d. Built early at Reno’s request. No release.
+
+All 18 sheets passed at 1280 and 375 using synthetic records. Save changed in-memory records and closed each sheet. Cancel and close preserved the records. All 12 available delete or remove actions asked first. The 36 screenshots had no visible real names. The patch applied to v766 and the separate v768 desktop and community builds.
+
+**Still untested** — integration with v767 Meetings, native IndexedDB persistence after reload, cloud sync, live browser/device behavior and completing destructive deletes. Hidden WebKit reported IndexedDB initialization failure. Tests used isolated data, synthetic picker options and a synthetic photo with a test encoder fallback. Photo validation keeps the current 8 MB limit. Please check these items before release.
+
+---
+
 # Claude review handoff · v768 Club posters
 
 30 December 2026 · Opus, please review [codex/v768-club-posters](https://github.com/renoraphael/helloDivisionG/tree/codex/v768-club-posters) at [b43db3f](https://github.com/renoraphael/helloDivisionG/commit/b43db3f7b9925a70cba10c6feb9e2f7b3dcfada9) against v766 (3e0fef0). Only the builder, CSS and JS changed. No deployment.
@@ -6,7 +16,6 @@
 - Tools → Club posters reuses the live editor. Community → Posters, openClubPosterGenerator() and openCurrentMeetingPosterV725() route through the poster renderer. Members retain the Community entry. The IG background render stays on its current screen.
 - Desktop 1280 and phone 375 passed width checks. The synthetic screenshots had zero visible real names. The same 1080 × 1350 poster exported byte for byte identically on v766 and v768. No caption or alternate ratio exists in the active renderer.
 - Hidden WebKit reported IndexedDB initialization failure on both builds. Compatibility storage saved the edited title. A separate offline shortcut test logged two blocked dictionary requests. Please verify native persistence during integration.
-- Reno also requested v769 now. I am using the early-start provision in the input sheets brief and keeping that patch separate.
 
 ---
 
