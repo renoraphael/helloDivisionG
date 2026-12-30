@@ -121,7 +121,7 @@ function segment(sel){
  const kind=sel.dataset.seg,opts=[...sel.options];
  const box=ui(sel,kind==='grid'?'hds-grid':'hds-seg',opts.map((o,i)=>{
   const word=kind==='values'?(o.value||'Not set'):(o.dataset.short||o.textContent);
-  return `<button type="button" role="radio" data-i="${i}" aria-checked="${i===sel.selectedIndex}"${o.dataset.tone?` data-tone="${o.dataset.tone}"`:''}${word!==o.textContent?` title="${H(o.textContent)}"`:''}>${H(word)}</button>`;
+  return `<button type="button" role="radio" data-i="${i}" aria-checked="${i===sel.selectedIndex}"${o.dataset.tone?` data-tone="${o.dataset.tone}"`:''}${word!==o.textContent?` title="${H(o.textContent)}"`:''}>${H(word)}${kind==='grid'&&word!==o.textContent?`<small>${H(o.dataset.sub||o.textContent)}</small>`:''}</button>`;
  }).join(''));
  box.setAttribute('role','radiogroup');box.setAttribute('aria-label',nameOf(sel));
  box.addEventListener('click',e=>{

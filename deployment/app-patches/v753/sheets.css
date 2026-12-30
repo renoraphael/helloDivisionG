@@ -120,3 +120,9 @@ html body .hds .hds-err:not(#_){padding:10px 12px;border-radius:var(--ds-radius-
 @keyframes hds-up{from{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){dialog.hds[open]{animation:none}}
 @media print{dialog.hds{display:none!important}}
+
+/* v753 polish (Opus): role tiles show the full role under the short one, as in the mockup; club name gets the wider column */
+html body .hds .hds-grid>button:not(#_):not(#_):not(#_){flex-direction:column;gap:2px;height:46px!important}
+.hds .hds-grid>button small{font:400 11px/1.1 var(--ds-font-body);color:inherit;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px){.hds .hds-g3.hds-wide1{grid-template-columns:1.6fr 1fr 1fr}}
+html body .hds .hds-grid>button:not(#_):not(#_):not(#_):not(#_){border-radius:12px!important}

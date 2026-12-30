@@ -182,3 +182,8 @@ html body .hd .hd-check input{width:18px!important;height:18px!important;min-hei
 }
 @media(max-width:420px){.hd-marks{flex-direction:column;align-items:flex-end;gap:2px}}
 @media print{#hdTop{display:none}}
+
+/* v753 polish (Opus): panel titles one line at the mockup size; contact links not underlined */
+html body .hd .hd-ph h2:not(#_){font-size:22px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.hd a[href^="mailto:"],.hd a[href^="tel:"]{text-decoration:none}
+.hd a[href^="mailto:"]:hover,.hd a[href^="tel:"]:hover{text-decoration:underline}

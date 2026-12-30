@@ -117,7 +117,7 @@ function clubsList(){
  }
  const sorters=hdgSorters,shown=data.scoped.filter(r=>(st.chip!=='needs'||r.needsAction)&&(!q||normalized([r.name,r.city,r.region,hdgClubNo(r.number),r.area].join(' ')).includes(q)))
   .sort((a,b)=>(sorters[st.sort](a,b)||sorters.name(a,b))*(st.down?-1:1));
- const rows=shown.map(r=>({id:r.id,r,html:`${dot(r.club)}<span class="hd-t"><b>${esc(r.name)}</b><small>${esc(clubSub(r))} ${clubWarn(r)}</small></span><span class="hd-marks">${mark('DCP '+r.goals,r.level?'good':r.group==='out'?'bad':'',r.outlook)}${cspMark(r)}${visitMark(r)}</span>`}));
+ const rows=shown.map(r=>({id:r.id,r,html:`${dot(r.club)}<span class="hd-t" title="${attr(r.name)}"><b>${esc(brand(r.club).name)}</b><small>${esc(clubSub(r))} ${clubWarn(r)}</small></span><span class="hd-marks">${mark('DCP '+r.goals,r.level?'good':r.group==='out'?'bad':'',r.outlook)}${cspMark(r)}${visitMark(r)}</span>`}));
  const menus=menu('sort','Sort by',[['name','Sort: Name'],['members','Sort: Members'],['renewed','Sort: Renewed'],['goals','Sort: DCP']],st.sort)
   +ico('order','Reverse the order','order',` aria-pressed="${st.down}"`,'ds-m ds-quiet')
   +menu('col','Extra column shown on each row',[['','Columns'],['mar','Renewed to Mar'],['sep','Renewed to Sep'],['dcp','What DCP needs'],['r2','Round 2 visit'],['place','Location and format']],st.col);
@@ -167,7 +167,7 @@ function clubPanel(r){
  const change=r.change>0?`+${r.change}`:r.change<0?`−${-r.change}`:'±0';
  return `<header class="hd-ph">
    <span class="hd-tile-ic"${b.colour?` style="background:${b.colour}"`:''} aria-hidden="true">${esc(initials(b.name))}</span>
-   <div class="hd-who"><h2>${esc(r.name)}</h2><p>Club ${esc(hdgClubNo(r.number)||'—')}${charter?' · chartered '+esc(String(charter).slice(0,4)):''}</p></div>
+   <div class="hd-who"><h2 title="${attr(r.name)}">${esc(b.name)}</h2><p>${normalized(b.name)!==normalized(r.name)?esc(r.name)+' · ':''}Club ${esc(hdgClubNo(r.number)||'—')}${charter?' · chartered '+esc(String(charter).slice(0,4)):''}</p></div>
    ${standing}${ico('edit-club','Edit club','edit',` data-id="${attr(c.id)}"`)}
    <span class="hd-pop-host">${ico('menu','More','more')}<span class="hd-pop" hidden>${btn('del-club','Delete club','trash',` data-id="${attr(c.id)}"`,'ds-danger')}</span></span>
   </header>
@@ -229,7 +229,7 @@ function officersList(){
   return !q||normalized(x.c.name+' '+x.rows.map(o=>o.name).join(' ')).includes(q);
  });
  const score=(x,k,label)=>mark(`${label} ${attendance(x.att,k)}`,x.att[k==='tli1'?'qualify1':'qualify2']?'good':x.att[k]?'soon':'',`${label}: ${x.att[k]} officer roles trained; ${TLI_QUALIFY_PEOPLE_V617} qualify the club`);
- const rows=shown.map(x=>({id:x.id,x,html:`${dot(x.c)}<span class="hd-t"><b>${esc(x.c.name)}</b><small>${esc(x.c.area||'Unassigned')} · ${plural(x.current.length,'officer')}${q&&!normalized(x.c.name).includes(q)?' · '+esc(x.rows.filter(o=>normalized(o.name).includes(q)).map(o=>o.name).join(', ')):''} ${x.president?'':'<em class="st-bad">no President</em>'}</small></span><span class="hd-marks">${score(x,'tli1','TLI1')}${score(x,'tli2','TLI2')}</span>`}));
+ const rows=shown.map(x=>({id:x.id,x,html:`${dot(x.c)}<span class="hd-t" title="${attr(x.c.name)}"><b>${esc(brand(x.c).name)}</b><small>${esc(x.c.area||'Unassigned')} · ${plural(x.current.length,'officer')}${q&&!normalized(x.c.name).includes(q)?' · '+esc(x.rows.filter(o=>normalized(o.name).includes(q)).map(o=>o.name).join(', ')):''} ${x.president?'':'<em class="st-bad">no President</em>'}</small></span><span class="hd-marks">${score(x,'tli1','TLI1')}${score(x,'tli2','TLI2')}</span>`}));
  return {chips,menus:ro?'':TLI_MENU('tli1','TLI 1')+TLI_MENU('tli2','TLI 2'),rows,add:ro?'':ico('add-officer','Add an officer','plus','','ds-pri ds-l'),empty:'No clubs match these filters.',foot:''};
 }
 function officersSummary(){
@@ -255,7 +255,7 @@ function officerPanel(x){
  const me=normalized(user().name||'');
  const score=(k,label)=>pill(`${label} ${attendance(x.att,k)}`,x.att[k==='tli1'?'qualify1':'qualify2']?'good':'soon');
  return `<header class="hd-ph"><span class="hd-tile-ic"${b.colour?` style="background:${b.colour}"`:''} aria-hidden="true">${esc(initials(b.name))}</span>
-   <div class="hd-who"><h2>${esc(c.name)} Exco</h2><p>${esc(c.area||'Unassigned')}${term?' · term '+esc(dates(term)):''}</p></div><span class="hd-scores">${score('tli1','TLI 1')}${score('tli2','TLI 2')}</span></header>
+   <div class="hd-who"><h2 title="${attr(c.name)}">${esc(brand(c).name)} Exco</h2><p>${esc(c.area||'Unassigned')}${term?' · term '+esc(dates(term)):''}</p></div><span class="hd-scores">${score('tli1','TLI 1')}${score('tli2','TLI 2')}</span></header>
   <div class="hd-officers">${x.rows.length?'<div class="hd-or hd-orh" aria-hidden="true"><span></span><span>Officer</span><span>TLI 1</span><span>TLI 2</span><span></span></div>'+x.rows.map(o=>`<div class="hd-or${officerIsPast(o)?' past':''}">
     <i class="hd-av${me&&normalized(o.name)===me?' me':''}" aria-hidden="true">${esc(initials(o.name))}</i>
     <span class="hd-t" title="${attr([o.name,excoPositionLabel(o.role),o.contact].filter(Boolean).join(' · '))}"><b>${esc(o.name)}${officerIsPast(o)?' <em class="hd-pill">Past</em>':''}</b><small>${esc([excoPositionLabel(o.role),o.contact,o.term&&o.term!==term?dates(o.term):''].filter(Boolean).join(' · '))}</small></span>
