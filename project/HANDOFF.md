@@ -2,6 +2,30 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v762 live (30 Dec 2026), leaders only, owner approved ("Polish, then release"): Contests, TLI training and IG calendar rebuilt
+
+- Codex built the three screens as v760 (Contests), v761 (TLI training) and v762 (IG calendar) on separate branches; all three are merged here and ship together as v762. Opus reviewed them against the approved mockups with made-up data (desktop 1280 and phone 390, no sideways scroll, Area Director scope on Contests checked).
+- Built by deployment/app-patches/make_v762_release.py: runs make_v761.py, make_v760.py --integration-test and make_v762.py in that order, then adds Opus polish (v762-release/polish.css): Division G short club names on the Contests board (full name in the hover label); solid Area colour badges on the TLI goal board; TLI detail panel shows date, place, Areas and lead as one row of icon facts, with the tools beside the status pill. Then speed_build.py.
+- Files: v762-community.html 31139bb85e1d2d2b0f0be29386da30826eb91c0090552bfb27a2745358cdec33 (+ .gz 783c5c7444888fc380f37513fc040b54ec4b49d0701c74fd40a5e9d364c5df37). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v762.html in Downloads.
+- Policies: deployment/storage-policy-v762.sql (2). hdg_releases: v762 current for community; member channel unchanged (v746).
+- Not checked by Codex or Opus: saving while signed in on the website, browser downloads and clipboard on a real device, a physical iPhone. Check these on the live site first.
+- The Codex entries below (v760, v761, v762 review notes) are kept as written.
+
+## v761 built, not released · TLI training · 30 Dec 2026
+
+- Built offline and pre-speed community files from v759 with deployment/app-patches/make_v761.py and v761/. The member channel, docs and Supabase are unchanged. v760 is reserved.
+- Replaced the v252 screen, legacy submit handler, KPI and session card renderers, old hero and v702/v726 screen layers. Kept the slide credit helper, round functions and v716 attendance editor. Adopted hdSheet with the shared programme/ adapter, 24-hour times, wrapping phone controls, capacity, registered club count and readiness fields.
+- See project/briefs/tli-training-report.md for the control map, SHA-256 values, WebKit checks, database assessment and limits. Review privately before release.
+
+## v760 Contest Tracker — review only, 30 Dec 2026
+
+- codex/v760-contest-tracker builds from private v759 offline and pre-speed community inputs. See [Claude review note](briefs/contest-tracker-report.md) for controls, checks, limitations and the v761 TLI integration procedure.
+- Podium editors now use hdSheet with staged changes, availability switches and Save. The event editor also uses hdSheet. Keep one shared programme/ directory when integrating with v761. All mockup proposals included. Existing advancement engine retained. Synthetic WebKit checks passed at four widths and parser fixtures passed 25/25. Authenticated staging and device checks remain.
+- No deployment or database changes. The separate TLI branch also starts at v759. Combine the changes before shipping both.
+## v762 IG calendar · built for review, unreleased
+
+The private combined build contains corrected v760 and v761 plus IG calendar. This branch contains the IG patch only. See [review note](briefs/ig-calendar-report.md) for integration order, test coverage and SHA-256 values. WebKit tests used synthetic records. Authenticated staging and device checks remain. No production changes.
+
 ## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758
 
 - v758 plus Sonnet's e16af77 (cherry-picked as a8f6f84): Area colours are tokens --ds-area-1..4 (board column edge, Area badge outline, left edge on list rows; the Overview Area goals card reads the same ones); small text on the visit screen and its form at least 13px; "Exceptional ↗ R1" no longer wraps at 1280.

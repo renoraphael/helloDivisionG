@@ -1,0 +1,9 @@
+/* v762 Opus polish: solid Area colour badges and a facts row on TLI, as in the approved mockup */
+#tr761 .area761 strong,#phone761 .area761 strong{background:var(--area);color:#0d1b2e;font-weight:700}
+.facts762{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ds-3,12px);padding:var(--ds-3,12px) 0;border-bottom:1px solid var(--ds-line,rgba(255,255,255,.12));margin-bottom:var(--ds-2,8px)}
+.facts762>div{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;align-items:start;min-width:0}
+.facts762 svg{grid-row:span 2;margin-top:2px;opacity:.8}
+.facts762 b{font-weight:600;overflow-wrap:anywhere}
+.facts762 small{grid-column:2;font-size:13px;color:var(--ds-text-2,#9aa8b6)}
+.ct-chip[data-ct=club]{max-width:100%}
+@media (max-width:820px){.facts762{grid-template-columns:repeat(2,minmax(0,1fr))}}
