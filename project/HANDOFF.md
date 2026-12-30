@@ -2,6 +2,15 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v766 live (30 Dec 2026), leaders only, owner approved ("release v766 first as limit will be reached soon"): Community rebuilt
+
+- make_v766.py (Sonnet, three commits up to 30b3b15): Community tabs become Calendar (Month / Week / List / Division Map, WIB or WITA), Find a club, Recognition and Leaders; Meetings and Posters stay at the end unchanged. Ranged meeting times ("7:00-9:00 PM") are read from the start time in every v766 view. Special meetings keep Delete on the event pop-up (same role limits as v765, browser confirm).
+- Opus checked it with made-up data at 1280: all six tabs and four calendar views open with no errors, no sideways scroll, leak 0. WhatsApp parser 25/25.
+- Not checked: phone 375, the four themes, .ics and slide exports, upgrading over saved v765 data, the Meetings and Posters features (unchanged code). IG calendar and monthly slides still use the old time reader.
+- Not in v766: the approved meeting details sheet (mockup in the Sonnet notes folder, meeting-sheet/), which replaces the event pop-up and its browser confirm. It goes into a later version.
+- Files: v766-community.html fa25cf135c92fcb2ebd54d35ed2035573a64d7efa1825016d0d4d84431ec658b (+ .gz 4a1601ac0d4dc1969fbce587acaef4194cf4933963d6c10f133b73a5cbf2acdc). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v766.html in Downloads.
+- Policies: deployment/storage-policy-v766.sql (2). hdg_releases: v766 current for community; member channel unchanged (v746).
+
 ## v765 live (30 Dec 2026), leaders only, owner approved ("after sonnet done, release till v765"): club results, Overview More, Area Directors home
 
 - One leader file carries three builds in order: v763 (make_v763.py: club contest result sheet, TLI shows both rounds, outlined Area badges, Overview icons top right, sidebar keyboard focus ring drawn inside the link), v764 (make_v764.py: Overview "More" becomes Renewals above the Areas board plus the division part; Area goals badges outlined) and v765 (make_v765.py: Area Directors home with status bar, Area board, needs-action list and chosen-club panel).
