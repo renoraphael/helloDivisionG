@@ -101,6 +101,10 @@ All values are CSS custom properties with the `--ds-` prefix, defined once in `<
 
 **Club colours.** Club colours and curated short names exist only for Division G clubs. They are used only to identify a club (badge, calendar block, left bar), never to show status.
 
+**Area colours.** Each Area has one identifying colour, taken by its place in the Area list (first Area = 1, and so on): 1 `#7CC0EA`, 2 `#E58A99`, 3 `#9FD3B8`, 4 `#F2C48D`. Today they are defined only in the Overview Area goals card (`--ag-a1` to `--ag-a4`); a screen that needs them moves them to `--ds-area-1` to `--ds-area-4` in `ds-tokens` and uses those. Like club colours, they only say which Area something belongs to: a 3px left edge, an Area badge outline, a board column edge. Never status, never a fill behind text. The badge always shows the Area code (G1) too.
+
+**Renewal colours** (owner, 12 Dec 2026). For a member paid through month M (any month, never hard-coded): green before M; yellow for the whole of M and M+1 (the renewal window); red (lapsed) from the 1st of M+2. They change pill colours and labels only; membership counts come from the official reports.
+
 ### Type
 
 There are two families:
@@ -161,7 +165,7 @@ Decoration never carries meaning: status still comes only from the status colour
 - **Sizes:** in buttons the icon follows the button size (L 16px, M 14px, S 12px, plus 2px when it has no bubble); 20px in rows and menus, 24px in icon tiles and empty states.
 - **Placement:** one icon set, inline, with the icon always on the left of its label.
 - **Icons first (owner, 29 Dec 2026): "using icons only or with minimal text whenever possible".** Secondary, toolbar and row actions are icon-only round buttons. The one main action on a card keeps one or two words ("Import", "Upload CSV"). Words stay where an icon can't carry the meaning: menu values ("This term"), filter chips, segmented choices and invitations ("Sign up"). Every icon-only button has an `aria-label` and a hover/long-press tooltip with the same words.
-- **Same thing, same icon** (the icon dictionary; add an icon here before using it): paste table = clipboard-text, upload CSV = file-spreadsheet, what changed = history, open / view = arrow-up-right, official site = external-link, replace = arrows-exchange, edit = pencil, add = plus, refresh = refresh, filter = adjustments-horizontal, more = dots, close = x, erase = trash, agenda = clipboard, timer = stopwatch, vote = ballot, present = play, download = arrow-down-to-tray, import = arrow-up-from-tray, members = people, club = building, task = check-circle, date = calendar, save / confirm = check, notifications (top bar tasks) = bell, settings = gear (settings), export = arrow-down-to-tray.
+- **Same thing, same icon** (the icon dictionary; add an icon here before using it): paste table = clipboard-text, upload CSV = file-spreadsheet, what changed = history, open / view = arrow-up-right, official site = external-link, replace = arrows-exchange, edit = pencil, add = plus, refresh = refresh, filter = adjustments-horizontal, more = dots, close = x, erase = trash, agenda = clipboard, timer = stopwatch, vote = ballot, present = play, download = arrow-down-to-tray, import = arrow-up-from-tray, members = people, club = building, task = check-circle, date = calendar, save / confirm = check, notifications (top bar tasks) = bell, settings = gear (settings), export = arrow-down-to-tray. From v757: dismiss = eye-off (asks for a reason), from the dashboard = bolt, added by hand = pencil, from a meeting = calendar, remind later = clock, done = check. A source icon says where a record came from (email = mail, by hand = pencil).
 
 ---
 
@@ -285,6 +289,15 @@ Each component has one look. A screen that needs something new adds it here firs
 
 | **Officer row** | One line per officer: initials, name over the role, a TLI 1 and a TLI 2 mark under one column heading (icon and word; round icon marks when narrow), then the ⋯ menu. |
 
+### Tasks & projects components (v757)
+
+| Component | Spec |
+|---|---|
+| **Full-window list and panel** | On desktop (821px and wider) the list card and the detail panel fill the window height under the top bar; only the list rows and the panel scroll, so the page itself never scrolls. Use this for every list-and-panel screen. |
+| **Grouped list** | Group headings in capitals (Overdue, This week, This month, Later), with a count. "Later" and "Past" start closed with "Show". Group by due date, by club or by type with a segmented control. |
+| **Due pill** | Red when late, yellow within 7 days, neutral later, green when done. A late due date in the panel is also red. |
+| **Short history** | A list of `[icon, text]` lines (icons from the dictionary), newest first, never dots. |
+
 ### Edit sheet (v753)
 
 Every add and edit form is this one sheet. A screen rebuild includes its forms.
@@ -383,8 +396,46 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 |---|---|---|---|
 | Sidebar and top bar shell | v751 | 29 Dec 2026 | Built to the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings; 232px; only the groups scroll on a short window. Deep navy added as a fourth theme. Until Directory is rebuilt the Division group lists Clubs, Officers and Members. |
 | Overview | v752 | 29 Dec 2026 | Built to the decorated mockup (v3b) with the figures the app records. Left out until the data exists: Term and Compare menus, sparklines and "from Nov" pills, monthly and last-term trend (the chart shows areas or clubs now against 1 July), guest-to-member funnel, Club contests card (TI payments takes its place), health arrow. A closed More row keeps renewals paid ahead and recognition progress. Page controls sit in the top bar, and at the top of the page on a phone. State classes are `st-good`, `st-soon`, `st-warn`, `st-bad`: plain `good`, `warn` and `bad` are restyled by old global rules. |
-| Tasks & projects | v755 | 30 Dec 2026 | Built to the approved Tasks & projects mockup: one screen with Tasks, Projects and Meetings; list with a panel on the right, full screen on a phone; per-type tile colours and due pills. Built, not released. |
-| AD visit reports | v758 | 30 Dec 2026 | Built to the approved visit reports mockup: round switch and area filter in the top bar, a visit board with one tile per club, report list, and the report beside it (full screen on a phone). Draft tiles are yellow (status colour), not the mockup's blue. Built, not released. |
-| Settings | v754 | 30 Dec 2026 | Built to the approved settings mockup: cards with a tinted icon tile each, rows with the control on the right, theme picture tiles, a switch, a storage meter; a list of sections first on a phone. Controls save as they are changed. Built, not released. |
+| Tasks & projects | v757 | 30 Dec 2026 | Built (as v755) to the approved Tasks & projects mockup: one screen with Tasks, Projects and Meetings; list with a panel on the right, full screen on a phone; per-type tile colours and due pills. Opus review added the full-window panels, icon history and the late due date. Released 30 Dec 2026. Notes and "Remind me later" on dashboard tasks work offline only until the database gets a private kind for them. |
+| AD visit reports | v758 | 30 Dec 2026 | Built to the approved visit reports mockup: round switch and area filter in the top bar, a visit board with one tile per club, report list, and the report beside it (full screen on a phone). Draft tiles are yellow (status colour), not the mockup's blue. Released (v758; area colours as tokens and 13px text in v759). |
+| Settings | v754 | 30 Dec 2026 | Built to the approved settings mockup: cards with a tinted icon tile each, rows with the control on the right, theme picture tiles, a switch, a storage meter; a list of sections first on a phone. Controls save as they are changed. Released. |
 | Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. | Advanced and the import options rebuilt the same day. Still old: the Guided import wizard and the Erase confirmation.
-| Directory | v753 | 30 Dec 2026 | Built to the Directory and edit-sheet mockups: Clubs, Officers and Members on one screen, list and panel, and one edit sheet for every add and edit form. The member edit sheet waits for its own mockup. Built, not released. |
+| Directory | v753 | 30 Dec 2026 | Built to the Directory and edit-sheet mockups: Clubs, Officers and Members on one screen, list and panel, and one edit sheet for every add and edit form. The member edit sheet waits for its own mockup. Released. |
+| Website sign-in | v756 | 30 Dec 2026 | Sign-in page in the app's dark colours, a "Welcome back" screen until the dashboard is ready, faster opening (stages 1 and 2 of the approved speed plan). Released. |
+
+---
+
+## 10. Checklist for whoever builds a screen
+
+This applies to every assistant (Claude, Codex or another). Reviews of v750–v757 kept finding the same misses, so check each one before saying a screen is done.
+
+**Before you start**
+- Read this whole file, the screen's approved mockup (in `project/mockups/` or the path the brief gives) and its brief. The mockup is the target; where the mockup and this file differ, ask.
+- Inventory the old screen first (section 9, step 1). Every button, field and pop-up the owner uses must have a new home. Put the table in your report.
+- Build on the newest released version: check origin/main, `project/HANDOFF.md` and the current release before you take a version number. One version number per build, with a changelog line.
+
+**Look**
+- The mockup's dashed yellow outlines are proposals; they are part of the target once the owner approved the mockup. `?clean` hides the outlines.
+- Keep the screen's colours, and give each one a meaning from the colour map (status, data type, club, Area). No other colour, no plain all-blue restyle.
+- Icon-only buttons for secondary actions, each with an `aria-label` and a hover label (also on focus and long press). Segmented choices and filter chips keep their words.
+- One summary line under the top bar instead of KPI tiles. No hero banners on working screens.
+- The top bar holds the screen's switches, filters and "+" (section 4, Shell); the page has no second title.
+- Desktop list-and-panel screens fill the window (Tasks & projects components). Nothing scrolls sideways at 1024 or 390.
+- No text under 13px except pills and eyebrows. No "null", "NaN", "undefined" or empty brackets.
+- Club numbers without leading zeros. Online clubs show their link, never a venue or map. Dates day first, times 24-hour with the time zone.
+- Every add or edit form is the Edit sheet.
+
+**Behaviour**
+- Call the existing engine functions; don't rewrite the rules, data shapes, keys or sync. The same inputs must give deep-equal stored data before and after.
+- Role scope stays exactly as today: Area Directors see their own Area; read-only users get no edit controls, and the functions behind those controls refuse too, not only the hidden buttons.
+- Every old link into the screen (Overview, Tasks "Opens", the bell, the calendar, slides) still lands on the right place.
+- Delete the old markup and its patch layers; don't hide them.
+- Anything that needs a database or website change is built behind a flag that stays off, and the report says exactly what is needed. Nobody changes Supabase, `docs/` or a release without the owner's approval.
+
+**Checking**
+- Test at 1024, 1280, 1440 and 390×844, in all four themes (at least Division G blue and deep navy in screenshots), with empty data, saved data and fresh data.
+- Screenshots use the synthetic seed only. Built app files hold real member records: import the made-up data first, and never put real names in a screenshot, test or log.
+- Test in a headless browser or the built-in browser pane; don't open windows on the owner's screen.
+- Run the WhatsApp parser tests (0 failed), and run `git grep 'iVBORw0K''Ggo'` (the start of base64 PNG data, split in two so this line doesn't match itself). It must find nothing: no pictures in the repo.
+- Report what you could not test, plainly.
+

@@ -27,6 +27,7 @@ Save District 87 club exports in `local-data/imports/clubs/` as `district87-club
 ## Brand
 - Follow project/TI_BRAND_CONSTITUTION.md (Toastmasters International colours, gradients, transparencies and fonts) for visual design. Notes on the rest of the brand manual are in project/TI_BRAND_MANUAL_NOTES.md.
 - Follow project/DESIGN_LANGUAGE.md for every screen: tokens, components, words and the rules for rebuilding old (pre-v500) screens. Update it in the same commit as any UI change.
+- Approved screen mockups are in project/mockups/ (made-up data; add `?clean` to hide the proposal outlines) and screen briefs in project/briefs/. Before saying a screen is done, go through the checklist in DESIGN_LANGUAGE.md section 10.
 
 ## Verification and deployment
 - Check relevant desktop/mobile browser behavior for website edits. Report whether an iPhone build was actually verified.
