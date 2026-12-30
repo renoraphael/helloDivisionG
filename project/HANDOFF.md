@@ -2,7 +2,12 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
-## v754 built, not released (30 Dec 2026): Settings rebuilt
+## v754 live (30 Dec 2026), leaders only, owner approved ("release v754"): Settings rebuilt
+
+- Release: Sonnet's v754 (db6b570) released as built, at the owner's word; Opus smoke-tested it with made-up data at 1280 and phone width (no console errors, no sideways overflow on Overview, Directory and Settings) but did not polish it against the mockup. Files: v754-community.html 665ea0ed2149bc7e158dd0b132cb5990c70b190bb382b3ecfedb33d36e3c226e (+ .gz ce82ffe44c84db2a5e4e8ab5cbf3f8c670611d89882f3de63c166ffdfaca4b50); offline HelloDivisionG_v754.html 63d74e38f6ebe9302aa1890e0d3747850a5168fd79d604bffa8588fcf9b224e1. Members stay on v746-member.html.
+- Policies: deployment/storage-policy-v754.sql (2). hdg_releases: v754 current for community; member channel unchanged (v746). A leader test account resolves to v754 and can read it; a member test account resolves to v746 and cannot.
+- Next: v755 Tasks & projects (Sonnet's brief v754-tasks-projects-brief.md, renumbered).
+
 
 - Sonnet coder, branch claude/v754-settings from origin/main 81fed14: make_v754.py + v754/ (settings.js, settings.css, erase.html), applied to the released v753 offline and community builds. Opus checks it against the settings mockup and polishes before any release.
 - Seven cards in two columns: Account & sync (website only), Appearance, Database, Backups & moving data, Leader access (maintainers only), Reset (offline only), About your data. No side menu on desktop; a phone shows the list of sections first. Search box, summary line, storage meter, Recent backups.
