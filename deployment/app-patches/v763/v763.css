@@ -1,0 +1,58 @@
+/* v763: Contests club result sheet (approved mockup club-result-sheet-mockup.html) */
+#podium760{display:flex;flex-direction:column;gap:var(--ds-4,16px)}
+#podium760 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#podium760 h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-text-2);margin:0 0 8px}
+.goal763{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--area) 40%,transparent);background:color-mix(in srgb,var(--area) 12%,transparent)}
+.goal763>svg{color:var(--area);width:20px!important;height:20px!important}
+.goal763 div{display:flex;flex-direction:column}
+.goal763 small{color:var(--ds-text-2);font-size:14px}
+.ab763{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border:2px solid var(--area);border-radius:7px;color:var(--ds-text);font:600 13px var(--ds-font-display);vertical-align:middle}
+.row763{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row763>.hds-ui{flex:1 1 280px}
+.row763 input[type=date]{flex:0 0 170px;height:44px;border-radius:12px}
+.row763 input[type=date][hidden]{display:none}
+.pod763{display:flex;flex-direction:column;gap:8px}
+.pr763{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--ds-border);border-radius:14px;background:var(--ds-panel-2,transparent)}
+.pr763.adv763{box-shadow:inset 4px 0 0 var(--ds-area-1)}
+.md763{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--ds-font-display);color:var(--ds-canvas)}
+.md763.m1{background:var(--ds-warn)}.md763.m2{background:#c9d4de}.md763.m3{background:#d79a62}
+.who763{position:relative;min-width:0}
+.got763{display:flex;align-items:center;gap:10px;min-width:0}
+.got763[hidden],.find763[hidden],.ct-can[hidden],.res763[hidden]{display:none!important}
+.av763{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--ds-panel-pressed,#2a4a6e);color:var(--ds-text)}
+.nm763{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1}
+.nm763 b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag763{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:1px 9px;border-radius:999px;max-width:100%;line-height:1.35}
+.tag763 svg{width:13px!important;height:13px!important}
+.tag763.go{background:color-mix(in srgb,var(--ds-good) 18%,transparent);color:color-mix(in srgb,var(--ds-good) 72%,#fff)}
+.tag763.out{background:color-mix(in srgb,var(--ds-bad) 18%,transparent);color:color-mix(in srgb,var(--ds-bad) 72%,#fff)}
+.tag763.nx{background:var(--ds-panel-pressed,#1c2f48);color:var(--ds-text-2)}
+html body #hdSheet .find763 input[type=search]:not(#_):not(#_){width:100%;height:44px!important;border-radius:10px!important;border:1.5px dashed var(--ds-btn-line)!important;padding:0 12px!important}
+.list763{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;max-height:260px;overflow:auto;background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:12px;box-shadow:var(--ds-shadow-pop,0 10px 30px rgba(0,0,0,.35));padding:4px}
+.list763[hidden]{display:none}
+html body #hdSheet .list763 button:not(#_):not(#_):not(#_){display:flex!important;align-items:center;gap:10px;width:100%!important;min-height:44px!important;height:auto!important;padding:4px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--ds-text)!important;text-align:left;font-weight:400}
+html body #hdSheet .list763 button[data-active]:not(#_):not(#_):not(#_),html body #hdSheet .list763 button:not(#_):not(#_):not(#_):hover:not(:disabled){background:var(--ds-panel-pressed,#1a3150)!important}
+.list763 button:disabled{opacity:.5}
+.list763 small{margin-left:auto;color:var(--ds-text-2);font-size:13px}
+.none763{display:block;padding:10px;color:var(--ds-text-2)}
+#podium760 .ct-can{align-self:center}
+#podium760 .ct-can .hds-sw>button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.help763{display:flex;gap:8px;font-size:14px;color:var(--ds-text-2);margin:10px 0 0}
+.help763 svg{color:var(--ds-accent);margin-top:2px}
+.help763 b{color:var(--ds-text)}
+.ct-chip.ct-none763{opacity:.6;text-decoration:none;border-style:dotted}
+@media(max-width:820px){.row763 input[type=date]{flex:1 1 100%}.pr763{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:10px}.md763{width:34px;height:34px}}
+
+/* v763: TLI goal board uses the visit-board look: outlined Area badges, labelled club tiles */
+#tr761 .area761 strong,#phone761 .area761 strong{display:grid;place-items:center;width:30px;height:30px;padding:0;background:transparent;border:2px solid var(--area);border-radius:9px;color:var(--ds-text);font:600 var(--ds-type-pill,13px) var(--ds-font-display)}
+.area761>div{flex-wrap:wrap;gap:6px}
+html body :is(#panel761,#phone761) button.seat761.tile763:not(#_):not(#_):not(#_):not(#_){flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:96px;max-width:100%;height:30px!important;padding:0 9px!important;border:1.5px solid transparent!important;border-radius:8px!important;background:color-mix(in srgb,var(--tone,transparent) 18%,transparent)!important;color:color-mix(in srgb,var(--tone,var(--ds-text-2)) 72%,#fff)!important;font-size:13px;font-weight:600}
+html body :is(#panel761,#phone761) button.seat761.tile763.none:not(#_):not(#_):not(#_):not(#_){border:1.5px dashed var(--ds-btn-line)!important;background:transparent!important;color:var(--ds-text-2)!important}
+.tile763.ok{--tone:var(--ds-good)}.tile763.some{--tone:var(--ds-primary)}
+html body :is(#panel761,#phone761) button.seat761.tile763.some:not(#_):not(#_):not(#_):not(#_){background:color-mix(in srgb,var(--ds-primary) 30%,transparent)!important;color:var(--ds-text)!important}
+.tile763 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile763 svg{width:13px!important;height:13px!important}
+.tile763 em{font-style:normal;opacity:.85}
+@media(max-width:820px){html body #phone761 .area761 button.seat761.tile763:not(#_):not(#_):not(#_):not(#_):not(#_){height:44px!important}}
+/* Overview number grid: icon at the top right (owner, 30 Dec) */
+.ov-kpi .ov-kl{flex-direction:row-reverse;justify-content:space-between;align-self:stretch;width:100%;text-align:left}
