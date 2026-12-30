@@ -1,6 +1,16 @@
 # Current handoff
 
-Updated 30 December 2026 (Asia/Makassar).
+Updated 31 December 2026 (Asia/Makassar).
+
+## v769 live (31 Dec 2026), leaders only, owner approved ("after sonnet done, release v767 to v769"): Meetings in Tools, Club posters, input sheets
+
+- One leader file carries three builds in order, all on top of v766: v767 (make_v767.py, Sonnet, e0855b3 + af6fea3: Tools → Meetings to the approved mockup, reusing the known-good parser, agenda builder, timer and ballot unchanged; the meeting details sheet replaces the calendar pop-up, delete asks in a red bar inside the sheet; the sheet leads with the club's own time zone; Find a club .ics uses the club's zone; Community has four tabs, Posters moved to Tools), v768 (make_v768.py, Codex: Tools → Club posters with the existing editor and PNG renderer) and v769 (make_v769.py, Codex: the 18 input sheets on one template; Opus fix project-chips.css so the Projects filter pills wrap instead of squeezing their counts).
+- Opus checked with made-up data (leak 0): v768 poster preview and PNG download; v769 New project save, reload and delete with confirm; v767 Meetings screen, the meeting sheet from the calendar, four Community tabs, time zone order with WITA selected. Sonnet checked v767 at 1280 and 375.
+- Not checked: real data, the four themes, print, cloud sync of the new sheets, physical devices, 17 of the 18 sheets (Codex reported 18/18), Table Topics import and PPTX export.
+- Known: calendar tiles still follow the WIB/WITA toggle while the sheet leads with the club's own zone; when a club has no end time the sheet's .ics ends when it starts; the two G1 Kalimantan clubs are WITA in their profiles.
+- Files: v769-community.html b08863becedfb47860a15ec3fc99a7b0343f7862256eacf855bb458a3604f6ff (+ .gz 210beab3f5472fa2e6de0b30a2b63910e4247400e2892ece6dba1c7c9b98e3b1). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v769.html 551109b59c695f08bb6cffc5877238777a2347d48236725a3d755809f67bc469 in Downloads.
+- Policies: deployment/storage-policy-v769.sql (2). hdg_releases: v769 current for community; member channel unchanged (v746).
+- Next, owner 31 Dec 2026 ("Database first"): database work and sign-in speed stage 3 (including the in-app ballot screens), then v770 My Area, v771 old pop-ups (Guided import, Erase all data, TI visit email viewer), Presentations page, final sweep, then the approved clean rebuild of the patch chain into source files.
 
 ## v766 live (30 Dec 2026), leaders only, owner approved ("release v766 first as limit will be reached soon"): Community rebuilt
 
