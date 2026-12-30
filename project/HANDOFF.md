@@ -2,7 +2,13 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
-## v753 built, not released (30 Dec 2026): one Directory screen
+## v753 live (30 Dec 2026), leaders only, owner approved ("Release v753"): one Directory screen
+
+- Release: Sonnet's v753 (to cc62611) plus Opus polish de7a69d and 0c5ff49 (short club names, one-line panel titles, role tiles with full role; Edit member and Edit officer sheets to the approved mockup with official Pathway badges; area-goal pills option B). Files: v753-community.html 5b0d78cd6e160fa49e2e5c5680f4a75497cf4255028b7351d1fff7c0d20669c3 (+ .gz e4cf4373af8190465acacc617be941a1a2eab799163d792869a07b04f60f822e); offline HelloDivisionG_v753.html b90a820806b01049313b9dd1fcdcc5244d59f28918d1f7266106a4cf9cda91f0. Members stay on v746-member.html.
+- Policies: deployment/storage-policy-v753.sql (2). hdg_releases: v753 current for community; member channel unchanged (v746). A leader test account resolves to v753 and can read it; a member test account resolves to v746 and cannot.
+- Not built (no data yet): Pathway level bars, roles and speeches this term. Open for the owner: manual + for clubs and members, Lapsed counts people, Manage pathways and Open full profile still open the old pop-up, top bar two rows at 1024, Deep navy accent contrast.
+- Next: v754 Settings (owner, 30 Dec 2026: Settings first), then Tasks & projects.
+
 
 - Sonnet coder, branch claude/v753-directory on top of origin/main abac0d9: make_v753.py + v753/ (directory.js, directory.css, forms.html, sheets.js, sheets.css), applied to the released v752 offline and community builds. Opus checks it against the mockups and fixes it before any release (owner, 30 Dec 2026).
 - Clubs, Officers and Members are three tabs of one Directory screen: list on the left, details on the right; on phone the list fills the screen and a row opens full screen. The area buttons apply to all three. #clubs, #officers, #members, #growth, search and task links still land in the right place. The phone tab bar is unchanged.

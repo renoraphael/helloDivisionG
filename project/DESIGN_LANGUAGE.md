@@ -364,13 +364,13 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 1. Data hub (v750)
 2. Sidebar and top bar shell (v751), then Overview (v752)
 3. Directory: Clubs, Officers / Exco and Members on one screen with three tabs (v753)
-4. Tasks and Projects
-5. AD visit reports
-6. Contest Tracker
-7. Website sign-in speed and experience (GitHub Pages `docs/`, done by Opus)
-8. IG Calendar Generator
-9. TLI Training Center
-10. Settings
+4. Settings (owner, 30 Dec 2026: Settings first for v754)
+5. Tasks and Projects
+6. AD visit reports
+7. Contest Tracker
+8. Website sign-in speed and experience (GitHub Pages `docs/`, done by Opus)
+9. IG Calendar Generator
+10. TLI Training Center
 11. Community: events, calendar and the Division G / District 87 maps
 12. Meetings: agenda generator, timer and ballot in the Tools sidebar, with the meeting overview (moved out of Community, 30 Dec 2026)
 13. Area Director home (owner, 30 Dec 2026: moved last, no AD uses it yet)
