@@ -412,11 +412,22 @@ function statusPill(e,iso,zone){
  const text=d===0?'Today':d===1?'Tomorrow':d>1?`In ${d} days`:d===-1?'Yesterday':`${-d} days ago`;
  return `<span class="mt-pill${d>=0?' blue':''}">${text}</span>`;
 }
+/* A club meeting is shown in the club's own zone first, whatever the calendar's WIB/WITA switch says. */
+function inClubZone(e,c,p){
+ const from=e.timezone||communityDisplayTimezone();
+ if(e.listing||e.kind!=='Club meeting'||!c)return {e,zone:from,on:e.iso};
+ const zone=clubTimezoneInfo(c,p).alias;
+ if(zone===from||!e.time||e.time==='TBA')return {e:{...e,timezone:zone},zone,on:e.iso};
+ const start=convertClock(e.time,from,zone),d=dateOf(e.iso);
+ d.setDate(d.getDate()+start.dayShift);
+ const endTime=e.endTime?convertClock(e.endTime,from,zone).time:e.endTime;
+ return {e:{...e,time:start.time,endTime,timezone:zone},zone,on:start.dayShift?d.toLocaleDateString('en-CA'):e.iso};
+}
 /* everything the sheet shows, gathered from the calendar item */
-function facts(e){
- const zone=e.timezone||communityDisplayTimezone(),iso=e.iso;
- const listing=e.listing||null;
- const c=listing?listing.own:clubByNumber(e.clubNumber),p=profile(c);
+function facts(item){
+ const listing=item.listing||null,iso=item.iso;
+ const c=listing?listing.own:clubByNumber(item.clubNumber),p=profile(c);
+ const {e,zone,on}=inClubZone(item,c,p);
  const sp=e.specialId?(db.database?.specialMeetings||[]).find(s=>s.id===e.specialId)||null:null;
  const rec=recordOfEvent(e,iso);
  const special=!!e.special,community=!!e.communityEvent,isClub=e.kind==='Club meeting';
@@ -437,10 +448,10 @@ function facts(e){
  const schedule=listing?listing.schedule:e.extraSeries?(p.extraSchedules||[]).find(x=>(x.title||'')===e.title)?.schedule:p.meetingSchedule;
  const repeat=isClub&&!special&&schedule?meetingRecurrenceLabel(schedule):'';
  const city=c?.city||(listing&&listing.hub?listing.hub.replace(/ Metro$/,''):'');
- return {e,c,p,sp,rec,listing,special,community,isClub,type,dot,name,mode,venue,address,online,link,end,repeat,city,zone,iso};
+ return {e,c,p,sp,rec,listing,special,community,isClub,type,dot,name,mode,venue,address,online,link,end,repeat,city,zone,iso,on};
 }
 function whenBlock(f){
- const {e,zone,iso}=f,other=zone==='WITA'?'WIB':'WITA',has=e.time&&e.time!=='TBA';
+ const {e,zone,on:iso}=f,other=zone==='WITA'?'WIB':'WITA',has=e.time&&e.time!=='TBA';
  let second='';
  if(has&&(zone==='WIB'||zone==='WITA')){const t=convertClock(e.time,zone,other);second=`${t.time} ${other}${t.dayShift?t.dayShift>0?' (next day)':' (previous day)':''} · `;}
  const next=f.isClub&&!f.special&&!f.listing?nextDates(e):[];
@@ -492,7 +503,7 @@ function notesBlock(f){
  return notes?`<section class="mt-sec"><h3>${svg('note')}Notes</h3><p class="mt-notes">${H(notes)}</p></section>`:'';
 }
 function footer(f,confirming,canDelete){
- if(confirming)return `<div class="mt-confirm" role="alertdialog" aria-labelledby="mtAsk"><b id="mtAsk">Delete “${H(f.name)}” on ${H(short(f.iso))}?</b><p>It leaves the calendar for everyone. This can’t be undone.</p>
+ if(confirming)return `<div class="mt-confirm" role="alertdialog" aria-labelledby="mtAsk"><b id="mtAsk">Delete “${H(f.name)}” on ${H(short(f.on))}?</b><p>It leaves the calendar for everyone. This can’t be undone.</p>
   <div><button type="button" class="ds-btn ds-m ds-quiet" data-mt="keep">Cancel</button><button type="button" class="ds-btn ds-m mt-dodel" data-mt="do-delete">${svg('trash')}<span>Delete</span></button></div></div>`;
  const leader=!isMember(),c=f.c;
  const meetings=leader&&f.isClub&&!f.community&&c&&meetingClubAllowedV725(c.number);
@@ -514,7 +525,7 @@ function paintSheet(){
   ics:()=>{
    if(f.rec?.date&&typeof downloadCommunityEvent==='function')return downloadCommunityEvent(e.kind,f.rec.id);
    if(f.sp)return downloadSpecialMeetingIcs(f.sp.id);
-   cm.saveIcs({title:`${f.name} — meeting`,date:f.iso,start:clock(e.time),end:clock(f.end),location:f.online?'Online':f.venue,timezone:f.zone,ianaTimezone:f.listing?.d?.ianaTimezone||cm.IANA[f.zone]},`meeting-${norm(number)}-${f.iso}`);
+   cm.saveIcs({title:`${f.name} — meeting`,date:f.on,start:clock(f.e.time),end:clock(f.end),location:f.online?'Online':f.venue,timezone:f.zone,ianaTimezone:f.listing?.d?.ianaTimezone||cm.IANA[f.zone]},`meeting-${norm(number)}-${f.on}`);
   },
   club:v=>{closeSheet();openClubDirectory(v);},
   visit:v=>district87VisitClub(v),
@@ -528,7 +539,7 @@ function paintSheet(){
  keepTip(document.body);
  dlg.innerHTML=`<div class="mt-grab" aria-hidden="true"></div>
   <header><div><p class="mt-eyebrow">${f.dot?`<span class="mt-dot" style="background:${f.dot}"></span>`:''}Calendar · ${H(f.type)}</p><h2 id="mtSheetTitle">${H(f.name)}</h2>${sub.trim()?`<p class="mt-sub">${sub}</p>`:''}</div>
-   ${statusPill(e,f.iso,f.zone)}${ico('x','Close','close')}</header>
+   ${statusPill(f.e,f.on,f.zone)}${ico('x','Close','close')}</header>
   <div class="mt-body">${whenBlock(f)}${whereBlock(f)}${readyBlock(f)}${rolesBlock(f)}${peopleBlock(f)}${notesBlock(f)}</div>${footer(f,confirming,!!del)}`;
  keepTip(dlg);
 }

@@ -53,6 +53,8 @@ swap('<a id="leaderIgScheduleNav"',
 swap("""<button data-community-panel="meetings" onclick="showCommunityPanel('meetings')" type="button">Meetings</button>""", '')
 # The phone's More menu picks its icon by tab name.
 swap("'presentation-tab':'present',", "'presentation-tab':'present','club-meetings':'agenda',")
+# Club posters is under Tools now; showCommunityPanel('poster') still leads there.
+swap("""<button data-community-panel="poster" onclick="showCommunityPanel('poster')" type="button">Posters</button>""", '')
 swap('<div class="community-panel" id="communityPanelAgenda">',
      '<div class="community-panel" id="communityPanelOverview767"></div>\n'
      '      <div class="community-panel" id="communityPanelAgenda">')
