@@ -7,6 +7,12 @@ The Agenda's WhatsApp parser is the original `agendaMeetingFromWhatsApp` plus ab
 - v672 (1 December 2026, active in Singapore): official Pathways badges only; all 25 saved rosters pass.
 - v670 (30 November 2026, live in Singapore, owner approved): parser fixes in deployment/app-patches/v670/parser-fixes.js. All 25 saved rosters pass; v669 fails 16 of them. Rollback: make v669 current again (its files and policies remain).
 
+## Known-good parser code
+
+`known-good/whatsapp-parser-v766.js` is the parser code taken from the v766 leader app (30 Dec 2026), when all 25 saved rosters passed. It holds the base functions and each layer that wraps `agendaMeetingFromWhatsApp`, in load order. One club contact default is blank and names in comments are made up, because this repository is public.
+
+Owner rule (30 Dec 2026): don't run this test on every release. Run it only when a change edits the parser itself. If the parser breaks later, restore its code from the known-good copy.
+
 ## Run
 
 ```bash
@@ -21,7 +27,7 @@ Open the printed address. Each roster shows one of these results:
 
 The page tests what the parser reads from the roster. It turns off two lookups that depend on the app's data, so results don't change when that data does, and contain no real names: the fill-in from club records (officer names, usual venue), and member-list matching, which swaps a name for the matched member's preferred name. Each roster also starts with no club selected.
 
-## Before every app release that touches the Agenda, the parser or project names
+## When a change edits the parser
 
 Run it on the new offline file. It must show "All saved formats pass" (0 failed).
 
