@@ -40,6 +40,8 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const attr=v=>esc(String(v==null?'':v));
 const ico=(act,label,icon,more='',cls='ds-m')=>`<button type="button" class="ds-btn ${cls} ds-ico" data-act="${act}" aria-label="${attr(label)}"${more}>${svg(icon)}</button>`;
 const btn=(act,label,icon,more='',cls='')=>`<button type="button" class="ds-btn ds-m ${cls}" data-act="${act}"${more}>${icon?svg(icon):''}<span>${esc(label)}</span></button>`;
+const BY_HAND="Toastmasters imports add these automatically; use this only for someone the import doesn't have yet.";
+const byHand=`<button type="button" class="hd-why ds-ico" aria-label="${attr(BY_HAND)}">i</button>`;
 const chip=(value,label,count,on,title='')=>`<button type="button" class="ds-chip" data-chip="${value}" aria-pressed="${on}"${title?` title="${attr(title)}"`:''}>${esc(label)}${count==null?'':` <b>${count}</b>`}</button>`;
 const menu=(f,label,options,value)=>`<label class="hd-menu${value?' on':''}"><span class="hd-sr">${esc(label)}</span><select data-f="${f}">${options.map(([v,t])=>`<option value="${attr(v)}"${String(v)===String(value)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
 const pill=(text,tone,title='')=>`<span class="hd-pill ${tone?'st-'+tone:''}"${title?` title="${attr(title)}"`:''}>${esc(text)}</span>`;
@@ -120,7 +122,7 @@ function clubsList(){
   +ico('order','Reverse the order','order',` aria-pressed="${st.down}"`,'ds-m ds-quiet')
   +menu('col','Extra column shown on each row',[['','Columns'],['mar','Renewed to Mar'],['sep','Renewed to Sep'],['dcp','What DCP needs'],['r2','Round 2 visit'],['place','Location and format']],st.col);
  /* a club record is added by hand only when the Toastmasters club list does not have it yet */
- const add=simple()||user().role==='area-director'?'':ico('add-club','Add a club','plus','','ds-pri ds-l');
+ const add=simple()||user().role==='area-director'?'':byHand+ico('add-club','Add a club','plus','','ds-pri ds-l');
  return {chips,menus,rows,add,empty:data.all.length?'No clubs match these filters.':'No clubs yet.',foot:esc(hdgSourceLine(data.all).full)+'.'};
 }
 function clubsSummary(){
@@ -337,7 +339,7 @@ function membersList(){
  const foot=`<span>${last?'Snapshot '+esc(prettyDate(last)):'No roster snapshot'}</span><span class="hd-grow"></span>`
   +(st.group?`<button type="button" class="hd-link" data-act="fold-all">Collapse all</button><button type="button" class="hd-link" data-act="unfold-all">Expand all</button>`:'')
   +`<button type="button" class="hd-switch" data-act="group" role="switch" aria-checked="${st.group}"><span>Group by club</span><i aria-hidden="true"></i></button>`;
- const add=simple()?'':ico('add-member','Add a member','plus','','ds-pri ds-l');
+ const add=simple()?'':byHand+ico('add-member','Add a member','plus','','ds-pri ds-l');
  return {chips,menus,rows,add,empty:'No members match these filters.',foot};
 }
 function membersSummary(){
@@ -585,6 +587,21 @@ function select(t,number){
  go(t,true);
 }
 
+/* open the Directory on one person (global search); false when this view cannot show them */
+function openPerson(key){
+ if(user().role==='member'||!tabAllowed('members'))return false;
+ /* an old record the list folds away still leads to its person */
+ const find=()=>{const list=people();return list.find(p=>p.rows.some(m=>m.key===key))||list.find(p=>p.all.some(m=>m.key===key));};
+ let p=find();
+ if(!p&&area()&&user().role!=='area-director'){db.ui.activeAreaFilter='';p=find();}
+ if(!p)return false;
+ Object.assign(S.members,{sel:p.id,chip:p.state==='bad'?'lapsed':'active',q:'',club:'',cycle:'',open:true,paths:false});
+ S.members.fold.clear();
+ go('members',true);
+ root('members')?.querySelector('.hd-row[aria-current="true"]')?.scrollIntoView({block:'nearest'});
+ return true;
+}
+
 window.addEventListener('keydown',e=>{
  const t=current();if(!t||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown'&&!(t==='members'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')))return;
@@ -599,6 +616,7 @@ document.addEventListener('click',e=>{if(!e.target.closest?.('.hd-pop-host'))clo
 
 window.hdDirDraw=redraw;
 window.hdDirSelect=select;
+window.hdDirOpenMember=openPerson;
 const start=()=>{
  TABS.forEach(t=>{const s=$(t);if(s)new MutationObserver(redraw).observe(s,{attributes:true,attributeFilter:['class']});});
  /* only the role classes matter here; others (keyboard, theme) come and go while typing */

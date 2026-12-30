@@ -34,6 +34,8 @@ body.hd-on #hdgTop{flex-wrap:wrap}
 .hd-list{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:hidden}
 .hd-lh{display:flex;flex-direction:column;gap:10px;padding:var(--ds-3);border-bottom:1px solid var(--ds-hairline)}
 .hd-lhrow{display:flex;align-items:center;gap:var(--ds-2)}
+.hd-add{display:flex;align-items:center;gap:6px}
+html body .hd .hd-why:not(#_):not(#_):not(#_){display:inline-grid;place-items:center;flex:none;width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid var(--ds-btn-line)!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text-2)!important;font:700 11px/1 var(--ds-font-body)!important}
 .hd-srch{display:flex;flex:1;align-items:center;gap:var(--ds-2);height:40px;margin:0;padding:0 14px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-pill);background:var(--ds-btn-menu);color:var(--ds-text-2)}
 html body .hd .hd-srch input:not(#_):not(#_){flex:1;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text)!important;font:400 var(--ds-type-2) var(--ds-font-body)!important;outline:0}
 .hd-srch:focus-within{outline:2px solid var(--ds-accent);outline-offset:1px}
@@ -158,7 +160,10 @@ html body .hd .hd-check input{width:18px!important;height:18px!important;min-hei
 @container hd (max-width:760px){
  .hd-body{grid-template-columns:300px minmax(0,1fr)}
  .hd-panel{padding:var(--ds-4)}
- .hd-marks{flex-direction:column;align-items:flex-end;gap:2px}
+ /* not enough room beside the name: the marks take one line of their own, side by side */
+ html body .hd .hd-row:has(.hd-marks):not(#_):not(#_):not(#_){flex-wrap:wrap;row-gap:4px}
+ .hd-row:has(.hd-marks) .hd-t{flex:1 1 0}
+ .hd-marks{flex:0 0 100%;flex-wrap:wrap;padding-left:20px}
 }
 
 /* phone: the list fills the screen; a row opens its details full screen */
@@ -173,7 +178,6 @@ html body .hd .hd-check input{width:18px!important;height:18px!important;min-hei
  #hdTop{order:3;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:var(--ds-2)}
  html body #hdTop .ds-seg:not(#_):not(#_):not(#_){display:flex}
  html body #hdTop .ds-seg>button:not(#_):not(#_):not(#_){flex:1;padding:0 6px!important}
- .hd-marks{flex-direction:row}
  html body .hd :is(.hd-tli):not(#_):not(#_):not(#_){position:relative;height:32px!important;min-height:32px!important}
 }
 @media(max-width:420px){.hd-marks{flex-direction:column;align-items:flex-end;gap:2px}}

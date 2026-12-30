@@ -132,6 +132,11 @@ swap(' window.v663NewOfficer=()=>openOfficer(null,null);\n', '')
 a = html.index(" const xa=document.querySelector('#officers .directory-title-actions');")
 b = html.index('\n', a)
 html = html[:a] + html[b + 1:]
+# global search opens a person in the Directory; the old pop-up stays for views without the Members list
+swap("go:()=>{if(typeof window.showMemberDetail==='function')return window.showMemberDetail(m.key);if(typeof window.openMember==='function')",
+     "go:()=>{if(window.hdDirOpenMember?.(m.key))return;if(typeof window.showMemberDetail==='function')return window.showMemberDetail(m.key);if(typeof window.openMember==='function')")
+swap("    if(m&&typeof window.showMemberDetail==='function')return window.showMemberDetail(m.key);\n    const c=",
+     "    if(m&&window.hdDirOpenMember?.(m.key))return;\n    if(m&&typeof window.showMemberDetail==='function')return window.showMemberDetail(m.key);\n    const c=")
 # an older script wrote its own hint under the name field; the sheet's information button says it now
 cut("    const canonical=document.getElementById('memberNameEdit');\n", "  }\n  document.addEventListener('DOMContentLoaded',()=>{\n    simplifyChineseIdentityUI();", 'old name hint')
 # a redraw while a sheet is open must not move the chosen club

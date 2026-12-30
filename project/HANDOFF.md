@@ -11,7 +11,9 @@ Updated 30 December 2026 (Asia/Makassar).
 - Waiting on a mockup: the member edit sheet (owner, 30 Dec: it needs one from Opus). The approved mockup draws "Add a member" only; officer editing is not drawn either. Do not restyle these without one.
 - "Link to that member": the app has no separate merge; it recognises one person by member ID, else identical name. Linking copies the name, ID, Chinese name, nicknames, credential and main Pathway onto the new membership. In the same club it opens that member instead.
 - New: a prospect can be edited (before, only added and deleted).
-- "+" is back for adding a club (Division Director only) and a member; the brief asked for it, although v663 had removed manual add. To confirm.
+- "+" stays for adding a club (Division Director only) and a member (kept at review, 30 Dec), each with an ⓘ hover label saying imports normally add these.
+- A member result in global search opens that person in the Directory. The old pop-up remains for views without a Members list, and behind "Open full profile" and "Manage pathways".
+- On a narrow window the list marks take one line of their own under the name.
 - Differences from the mockup: club meeting figures are editable fields (today's editor hid them); "Secured for Mar 2027" shows where the mockup had "Paid until"; "Last seen" stays a field on a new member, because nothing fills it from agendas.
 - Removed: the old Clubs, Officers and Members tables and their folding, past-record and payment-card code; the old club, officer, member and prospect form markup; the v663 club, member and officer pop-ups and their record pickers. No engine, database or import change.
 - Checked with made-up data: eleven saves (unchanged, edited and new club, officer, member and prospect) store identical records in v752 and v753; summary figures match; Director and Area Director views keep their edit rights and members get no Directory; no sideways overflow at 1280, 1024 and 390; WhatsApp parser 25/25; the community build reaches sign-in.
