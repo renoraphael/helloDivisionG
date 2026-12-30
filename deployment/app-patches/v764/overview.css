@@ -1,0 +1,61 @@
+/* v764: Renewals paid ahead card and the Division line in Area goals */
+#overview #ovRenewals{container-type:inline-size}
+#overview .rn-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--ds-2);max-width:100%}
+#overview #ovRenewals .rn-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 var(--ds-4);border-radius:14px}
+#overview #ovRenewals .rn-stats .ov-tile{border:1px solid var(--ds-btn-line);background:transparent}
+#overview #ovRenewals .rn-stats .ov-kl{flex-direction:row-reverse;justify-content:space-between;align-self:stretch;width:100%;text-align:left}
+#overview #ovRenewals .rn-stats .ov-tile svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#overview .ov-pill.st-close{background:color-mix(in srgb,var(--ds-accent) 20%,transparent);color:color-mix(in srgb,var(--ds-accent) 55%,var(--ds-text))}
+#overview :is(.rn-cols,.rn-row){display:grid;grid-template-columns:200px 150px minmax(0,1fr) 64px;gap:14px}
+#overview .rn-cols{padding:0 15px 6px;font-size:var(--ds-type-eyebrow);font-weight:600;color:var(--ds-text-2)}
+#overview .rn-cols span:last-child{text-align:right}
+#overview .rn-list{display:grid;gap:var(--ds-2);margin:0;padding:0;list-style:none}
+#overview .rn-row{align-items:center;margin:0;padding:12px 14px;border:1px solid var(--ds-hairline);border-radius:14px;background:var(--ds-panel-2);box-shadow:inset 3px 0 0 var(--a)}
+#overview :is(.rn-who,.ag-div .ag-who){display:flex;align-items:center;gap:var(--ds-3);min-width:0}
+#overview .rn-who>div{display:grid;min-width:0}
+#overview .rn-who strong{font-size:var(--ds-type-body);overflow-wrap:anywhere}
+#overview :is(.rn-who,.ag-div .ag-who) small{font-size:var(--ds-type-eyebrow);color:var(--ds-text-2)}
+#overview :is(.rn-badge,.ag-badge){display:grid;place-items:center;width:36px;height:36px;flex:none;border:2px solid var(--a,var(--ds-btn-line));border-radius:10px;color:var(--ds-text);font:600 14px/1 var(--ds-font-display)}
+#overview .rn-num p{margin:0 0 6px;white-space:nowrap}
+#overview .rn-num b{font:600 20px/1.2 var(--ds-font-display)}
+#overview .rn-num em{font-style:normal;font-size:var(--ds-type-2);color:var(--ds-text-2)}
+#overview .rn-tiles{display:flex;flex-wrap:wrap;gap:6px}
+#overview .rn-none{font-size:var(--ds-type-eyebrow);color:var(--ds-text-2)}
+html body #overview #ovRenewals .rn-tile:not(#_):not(#_){display:inline-flex;align-items:center;gap:6px;width:auto;min-width:96px;height:30px;min-height:30px;margin:0;padding:0 10px;border:1.5px solid transparent;border-radius:8px;background:transparent;box-shadow:none;color:var(--ds-text-2);font:600 var(--ds-type-eyebrow)/1 var(--ds-font-body);cursor:pointer}
+html body #overview #ovRenewals .rn-tile.is-ok:not(#_):not(#_){background:color-mix(in srgb,var(--ds-good) 18%,transparent);color:color-mix(in srgb,var(--ds-good) 70%,var(--ds-text))}
+html body #overview #ovRenewals .rn-tile.is-close:not(#_):not(#_){background:color-mix(in srgb,var(--ds-accent) 20%,transparent);color:color-mix(in srgb,var(--ds-accent) 55%,var(--ds-text))}
+html body #overview #ovRenewals .rn-tile.is-need:not(#_):not(#_){border-style:dashed;border-color:var(--ds-btn-line)}
+html body #overview #ovRenewals .rn-tile:not(#_):not(#_):hover{filter:brightness(1.18)}
+html body #overview #ovRenewals .rn-tile:not(#_):not(#_):focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px}
+#overview .rn-tile em{font-style:normal;font-weight:400}
+#overview .rn-tile svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#overview .rn-eight{justify-self:end}
+#overview .rn-eight>i{display:none}
+#overview .rn-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px var(--ds-4);margin-top:var(--ds-3);font-size:var(--ds-type-eyebrow);color:var(--ds-text-2)}
+#overview .rn-legend{display:flex;flex-wrap:wrap;gap:4px var(--ds-4)}
+#overview .rn-legend>span{display:inline-flex;align-items:center;gap:6px}
+#overview .rn-legend i{width:10px;height:10px;border-radius:3px}
+#overview .rn-legend i.ok{background:var(--ds-good)}
+#overview .rn-legend i.close{background:var(--ds-accent)}
+#overview .rn-legend i.need{border:1.5px dashed var(--ds-text-2)}
+#overview .rn-hint{display:inline-flex;align-items:center;gap:6px}
+#overview .rn-hint svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#overview .ag-div{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:14px;align-items:center;margin:0 0 var(--ds-4);padding:12px 14px;border:1px solid var(--ds-hairline);border-radius:14px;background:var(--ds-panel-2)}
+#overview .ag-lvl{display:grid;justify-items:start;gap:4px;min-width:0}
+#overview .ag-lvl>span:first-child,#overview .ag-lvl small{font-size:var(--ds-type-eyebrow);color:var(--ds-text-2)}
+@container (max-width:860px){
+ #overview .ag-div{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:760px){
+ #overview .rn-cols{display:none}
+ #overview .rn-row{grid-template-columns:minmax(0,1fr) auto;gap:var(--ds-3)}
+ #overview .rn-who{grid-column:1;grid-row:1}
+ #overview .rn-eight{grid-column:2;grid-row:1;display:inline-flex;align-items:center;gap:6px}
+ #overview .rn-eight>i{display:inline;font-style:normal;font-size:var(--ds-type-eyebrow);color:var(--ds-text-2)}
+ #overview :is(.rn-num,.rn-tiles){grid-column:1/-1}
+}
+@container (max-width:520px){
+ #overview #ovRenewals .rn-stats{grid-template-columns:minmax(0,1fr)}
+ #overview .rn-long{display:none}
+ html body #overview #ovRenewals .rn-tile:not(#_):not(#_){height:44px;min-height:44px}
+}
