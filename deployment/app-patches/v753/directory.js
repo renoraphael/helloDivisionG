@@ -33,7 +33,8 @@ const I={
  cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
  role:'<rect x="4" y="5" width="16" height="15" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M8 17c.8-1.7 2.2-2.5 4-2.5s3.2.8 4 2.5M10 3h4"/>',
  path:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
- check:'<path d="m5 12 4 4 10-10"/>'
+ check:'<path d="m5 12 4 4 10-10"/>',
+ dash:'<path d="M7 12h10"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const attr=v=>esc(String(v==null?'':v));
@@ -237,12 +238,13 @@ function officersSummary(){
 /* a qualified club shows a tick; otherwise how many of the needed roles are trained */
 const attendance=(att,k)=>att[k==='tli1'?'qualify1':'qualify2']?`${att[k]} ✓`:`${att[k]}/${TLI_QUALIFY_PEOPLE_V617}`;
 const dates=v=>String(v||'').replace(/\d{4}-\d{2}-\d{2}/g,d=>prettyDate(d));
+/* one short mark per round: the column heading says which round, so the mark only says what happened */
 function tliChip(o,field,label){
  const v=tliOfficerRoundCredit(o,field),credit=v===true&&o[field]!==true;
- const text=v===true?'Attended':v===false?'Did not attend':'Not yet';
- const inner=`${v===true?svg('check'):''}<span><i>${label}</i> ${text}</span>`;
- if(credit)return `<span class="hd-tli st-good" title="Edit this credit in supplementary session attendance">${inner}</span>`;
- return `<button type="button" class="hd-tli ${v===true?'st-good':v===false?'st-bad':'st-soon'}" data-act="tli" data-id="${attr(o.id)}" data-field="${field}" title="Click to change">${inner}</button>`;
+ const text=v===true?'Attended':v===false?'Missed':'Not yet';
+ const inner=`${svg(v===true?'check':v===false?'close':'dash')}<span>${text}</span>`;
+ if(credit)return `<span class="hd-tli st-good" role="img" aria-label="${label}: ${text}" title="${label}: ${text}. Edit this credit in supplementary session attendance">${inner}</span>`;
+ return `<button type="button" class="hd-tli ${v===true?'st-good':v===false?'st-bad':'st-soon'}" data-act="tli" data-id="${attr(o.id)}" data-field="${field}" aria-label="${attr(o.name)}, ${label}: ${text}. Click to change" title="${label}: ${text}. Click to change">${inner}</button>`;
 }
 function officerPanel(x){
  const c=x.c,b=brand(c),ro=simple();
@@ -251,11 +253,11 @@ function officerPanel(x){
  const me=normalized(user().name||'');
  const score=(k,label)=>pill(`${label} ${attendance(x.att,k)}`,x.att[k==='tli1'?'qualify1':'qualify2']?'good':'soon');
  return `<header class="hd-ph"><span class="hd-tile-ic"${b.colour?` style="background:${b.colour}"`:''} aria-hidden="true">${esc(initials(b.name))}</span>
-   <div class="hd-who"><h2>${esc(c.name)} Exco</h2><p>${esc(c.area||'Unassigned')}${term?' · term '+esc(dates(term)):''}</p></div>${score('tli1','TLI 1')}${score('tli2','TLI 2')}</header>
-  <div class="hd-officers">${x.rows.length?x.rows.map(o=>`<div class="hd-or${officerIsPast(o)?' past':''}">
+   <div class="hd-who"><h2>${esc(c.name)} Exco</h2><p>${esc(c.area||'Unassigned')}${term?' · term '+esc(dates(term)):''}</p></div><span class="hd-scores">${score('tli1','TLI 1')}${score('tli2','TLI 2')}</span></header>
+  <div class="hd-officers">${x.rows.length?'<div class="hd-or hd-orh" aria-hidden="true"><span></span><span>Officer</span><span>TLI 1</span><span>TLI 2</span><span></span></div>'+x.rows.map(o=>`<div class="hd-or${officerIsPast(o)?' past':''}">
     <i class="hd-av${me&&normalized(o.name)===me?' me':''}" aria-hidden="true">${esc(initials(o.name))}</i>
-    <span class="hd-t"><b>${esc(o.name)}${officerIsPast(o)?' <em class="hd-pill">Past</em>':''}</b><small>${esc([excoPositionLabel(o.role),o.contact,o.term&&o.term!==term?dates(o.term):''].filter(Boolean).join(' · '))}</small></span>
-    <span class="hd-tlis">${tliChip(o,'tli1','TLI 1')}${tliChip(o,'tli2','TLI 2')}</span>
+    <span class="hd-t" title="${attr([o.name,excoPositionLabel(o.role),o.contact].filter(Boolean).join(' · '))}"><b>${esc(o.name)}${officerIsPast(o)?' <em class="hd-pill">Past</em>':''}</b><small>${esc([excoPositionLabel(o.role),o.contact,o.term&&o.term!==term?dates(o.term):''].filter(Boolean).join(' · '))}</small></span>
+    ${tliChip(o,'tli1','TLI 1')}${tliChip(o,'tli2','TLI 2')}
     <span class="hd-rowacts">${ico('edit-officer','Edit '+o.name,'edit',` data-id="${attr(o.id)}"`,'ds-s')}<span class="hd-pop-host">${ico('menu','More for '+o.name,'more','','ds-s ds-quiet')}<span class="hd-pop" hidden>${btn('del-officer','Delete officer','trash',` data-id="${attr(o.id)}"`,'ds-danger')}</span></span></span>
    </div>`).join(''):'<p class="hd-muted">No officer records match the current filters.</p>'}</div>
   <div class="hd-acts"><span class="hd-muted">Click a TLI chip to change it</span><span class="hd-grow"></span>${btn('open-club','Open club','club',` data-no="${attr(c.number)}"`)}${ro?'':btn('add-officer','Add officer','plus',` data-no="${attr(c.number)}"`,'ds-pri')}</div>`;
