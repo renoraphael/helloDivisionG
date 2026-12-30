@@ -13,6 +13,9 @@ Updated 30 December 2026 (Asia/Makassar).
 - codex/v760-contest-tracker builds from private v759 offline and pre-speed community inputs. See [Claude review note](briefs/contest-tracker-report.md) for controls, checks, limitations and the v761 TLI integration procedure.
 - Podium editors now use hdSheet with staged changes, availability switches and Save. The event editor also uses hdSheet. Keep one shared programme/ directory when integrating with v761. All mockup proposals included. Existing advancement engine retained. Synthetic WebKit checks passed at four widths and parser fixtures passed 25/25. Authenticated staging and device checks remain.
 - No deployment or database changes. The separate TLI branch also starts at v759. Combine the changes before shipping both.
+## v762 IG calendar · built for review, unreleased
+
+The private combined build contains corrected v760 and v761 plus IG calendar. This branch contains the IG patch only. See [review note](briefs/ig-calendar-report.md) for integration order, test coverage and SHA-256 values. WebKit tests used synthetic records. Authenticated staging and device checks remain. No production changes.
 
 ## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758
 
