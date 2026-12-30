@@ -2,6 +2,22 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v754 built, not released (30 Dec 2026): Settings rebuilt
+
+- Sonnet coder, branch claude/v754-settings from origin/main 81fed14: make_v754.py + v754/ (settings.js, settings.css, erase.html), applied to the released v753 offline and community builds. Opus checks it against the settings mockup and polishes before any release.
+- Seven cards in two columns: Account & sync (website only), Appearance, Database, Backups & moving data, Leader access (maintainers only), Reset (offline only), About your data. No side menu on desktop; a phone shows the list of sections first. Search box, summary line, storage meter, Recent backups.
+- Same saved keys and functions as before. Each control now saves as soon as it is changed (the Save button is gone). District, division and director open in an edit sheet from the pencil on the Database card.
+- The website's sync, sign-out, officer-access and privacy controls stay where the cloud code puts them; the cards press those same buttons and repeat what they say.
+- Differences from the mockup: "Preview dashboard as…" (offline test tool) is a row in Appearance and "Privacy and your data" a row in Account; the summary shows the sync state, not a "synced 2 min ago" time; the meter shows the browser's used and free space; cards go to one column below about 820px of content (1024px windows).
+- Not built: the Approved leaders list. The database only lets a user read their own approval, so it needs an administrator-only database function.
+- "Area Director home" is saved per device (it is not part of the shared data), so it does not change what an Area Director sees on their own device.
+- Recent backups are recorded on this device from v754 on; an older backup shows only its date.
+- Fixed in passing: the "Unsynced edits need attention" pill now opens the Account card for the Division Director. For other roles it is unchanged (from the code, it shows nothing; follow-up).
+- Removed: the old Settings markup, the v700, v704 and v712 layers that regrouped it, the old theme card, beta card, database form handlers and erase box, and their styles.
+- Checked with made-up data: the same choices store the same values in v753 and v754; export, spreadsheet, import (refused and accepted), erase lock, sample-data question, database check, Open Data, search, the four themes, 1280, 1024 and 390; website controls with the sign-in gate stubbed.
+- Not tested: signed-in community app, a real phone or Safari.
+- Changelog line for the release: "v754: Settings is one screen of cards with search, and a list of sections on a phone."
+
 ## v753 live (30 Dec 2026), leaders only, owner approved ("Release v753"): one Directory screen
 
 - Release: Sonnet's v753 (to cc62611) plus Opus polish de7a69d and 0c5ff49 (short club names, one-line panel titles, role tiles with full role; Edit member and Edit officer sheets to the approved mockup with official Pathway badges; area-goal pills option B). Files: v753-community.html 5b0d78cd6e160fa49e2e5c5680f4a75497cf4255028b7351d1fff7c0d20669c3 (+ .gz e4cf4373af8190465acacc617be941a1a2eab799163d792869a07b04f60f822e); offline HelloDivisionG_v753.html b90a820806b01049313b9dd1fcdcc5244d59f28918d1f7266106a4cf9cda91f0. Members stay on v746-member.html.

@@ -1,0 +1,13 @@
+<div id="resetConfirmOverlay" class="reset-confirm-overlay" aria-hidden="true">
+  <div class="st-erase-box" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle">
+    <h2 id="resetConfirmTitle">Erase all data?</h2>
+    <p>This permanently removes all Areas, clubs, members, officers, visit reports, training, contests, prospects and import history saved in this browser.</p>
+    <p>It cannot be undone unless you have a full backup.</p>
+    <label for="resetConfirmText">Type ERASE to confirm</label>
+    <input id="resetConfirmText" autocomplete="off" placeholder="ERASE" oninput="updateResetConfirmState()">
+    <div class="st-erase-acts">
+      <button class="ds-btn ds-m ds-quiet" type="button" onclick="closeResetConfirmation()">Cancel</button>
+      <button id="resetConfirmButton" class="ds-btn ds-m ds-danger" type="button" onclick="confirmResetAllData()" disabled>Erase all data</button>
+    </div>
+  </div>
+</div>
