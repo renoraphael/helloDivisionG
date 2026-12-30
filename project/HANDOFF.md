@@ -2,6 +2,16 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v771 live (31 Dec 2026), leaders only, owner approved ("Release v771"): database plan stage 2
+
+- Database plan approved by the owner 31 Dec 2026 ("approve, start stage 1 and 2"): project/briefs/database-plan.md (7 stages).
+- Stage 1: access tests 452/452 on the TEST project (deployment/tests/access_matrix.py). The earlier 10 failures were stale TEST data; run setup_test_project.py before every access_matrix.py run. Two new checks: a shared save with an empty `assets` is accepted; one without the `assets` field is still refused.
+- Stage 2, make_v771.py (Opus) on top of v770: the cloud adapter's shared() leaves out every `database.assets` logo identical to the app's built-in copy (CANONICAL_BRAND_ASSETS). All 9 stored logos (about 1.6 MB of the 2.8 MB record) were checked byte-identical to the app's copies; every version puts them back on load. No database change. The record shrinks at the next real leader save. The iPhone app only names "Brand assets" and does not read them.
+- Checked: filter test in JavaScriptCore (identical logos dropped, changed or extra pictures kept, original data untouched); v771 build loads with made-up data, leak 0, adapter present. Not checked: a real leader sign-in and save on production (watch the record size after the next save).
+- Files: v771-community.html 039b2ceab39d39e9045d3629f4db86292b62c7f204f72c014c732dc1444db2c6 (+ .gz dfabb16c6e8cb767ead6d57f2db354cc2123187cd182f85345e02b8948264ee0). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v771.html ff6b49a7e7709c31baac703a7894edb504e2198394affffd31c60fa02d8987c1 in Downloads.
+- Policies: deployment/storage-policy-v771.sql (2). hdg_releases: v771 current for community; member channel unchanged (v746).
+- Numbering: v772 is Sonnet's "Open agenda" button fix (the meeting sheet's eye button opened the agenda builder at step 1); My Area becomes v773, the old pop-ups v774. Next database stage: 3 (visit reports and agenda templates into their own tables).
+
 ## v770 live (31 Dec 2026), leaders only, owner approved ("release v770"): Community section tabs
 
 - make_v770.py (Opus) on top of v769: the Community tabs (Calendar, Find a club, Recognition, Leaders) are drawn as the standard pill switch, like Month / Week / List, sized to their labels and left-aligned, instead of a full-width bar of stretched buttons; on phones the switch is full width with four equal tabs and 44 px touch targets. CSS only (v770/community-tabs.css), all themes.
