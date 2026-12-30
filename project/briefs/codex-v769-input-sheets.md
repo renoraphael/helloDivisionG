@@ -15,7 +15,7 @@ From Claude Opus, 30 Dec 2026. The owner approved the mockup ("approve the input
 - Test input: the newest offline file in `~/Downloads` (`HelloDivisionG_v766.html` or later). Read it only; it embeds real member records.
 - Commit patch files only:
   - never commit generated HTML, member data, photos or secrets;
-  - `git grep iVBORw0KGgo` must be empty;
+  - no embedded PNG pictures: grepping the repository for the PNG base64 start (iVBOR then w0KGgo, written as one word) must find nothing;
   - do not touch `docs/`, Supabase, releases, Downloads or production;
   - push your branch when done. Opus reviews, merges and releases.
 
