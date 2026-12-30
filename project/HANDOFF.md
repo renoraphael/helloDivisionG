@@ -2,6 +2,14 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v765 live (30 Dec 2026), leaders only, owner approved ("after sonnet done, release till v765"): club results, Overview More, Area Directors home
+
+- One leader file carries three builds in order: v763 (make_v763.py: club contest result sheet, TLI shows both rounds, outlined Area badges, Overview icons top right, sidebar keyboard focus ring drawn inside the link), v764 (make_v764.py: Overview "More" becomes Renewals above the Areas board plus the division part; Area goals badges outlined) and v765 (make_v765.py: Area Directors home with status bar, Area board, needs-action list and chosen-club panel).
+- Sonnet built v764 and v765; Opus reviewed both with made-up data (1280 and 375, no sideways scroll, nothing under 13px in the new parts, leak 0). Opus fix in v765: when the Toastmasters import marks a visit done and no report was typed, the AD cell says "visits imported" and the club panel "Done · imported" instead of "no visit report yet".
+- Files: v765-community.html 12b64a996e541078a5f728626c94ffe81b045a8ca5698dfceb185d4c3f0f5d41 (+ .gz 546408c83dcdc6794ade53933f075e5702a9d042550caf9be7b76199adb250a0). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v765.html in Downloads.
+- Policies: deployment/storage-policy-v765.sql (2). hdg_releases: v765 current for community; member channel unchanged (v746).
+- Not checked: the website build of "Make task" (hidden on the website by design) and saving on the website; offline only.
+
 ## v762 live (30 Dec 2026), leaders only, owner approved ("Polish, then release"): Contests, TLI training and IG calendar rebuilt
 
 - Codex built the three screens as v760 (Contests), v761 (TLI training) and v762 (IG calendar) on separate branches; all three are merged here and ship together as v762. Opus reviewed them against the approved mockups with made-up data (desktop 1280 and phone 390, no sideways scroll, Area Director scope on Contests checked).

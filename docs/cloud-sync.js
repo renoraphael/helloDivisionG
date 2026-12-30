@@ -252,7 +252,7 @@ async function refresh(){
 function mount(){
  // Inside the opened app this file's code runs again (the app's own copy has not started since the Singapore move), and
  // the app only carries an old inline copy of the styles. Load the current stylesheet so the sign-in form looks right.
- if(!global.HDG_ENTRY_LOADER&&!document.querySelector('link[data-hdg-signin-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='cloud-sync.css?v=v762';link.dataset.hdgSigninCss='1';document.head.appendChild(link);}
+ if(!global.HDG_ENTRY_LOADER&&!document.querySelector('link[data-hdg-signin-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='cloud-sync.css?v=v765';link.dataset.hdgSigninCss='1';document.head.appendChild(link);}
  if(el('hdg-cloud-gate'))return;
  const gate=document.createElement('section');gate.id='hdg-cloud-gate';
  // Sign-in page (owner-approved mockup, 30 Dec 2026): the form on the left in the app's own dark colours, and a panel on
@@ -614,7 +614,7 @@ async function connect(){
   let downloadStart=0;
   const appP=relP.then(async rel=>{
    if(!rel||rel.channel!=='community')return null;
-   const app=await currentAppFile('community','v762-community.html',rel);
+   const app=await currentAppFile('community','v765-community.html',rel);
    downloadStart=performance.now();
    const html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
    return {app,html};
@@ -635,7 +635,7 @@ async function connect(){
   let app,html;
   if(got){({app,html}=got);}
   else{
-   app=await currentAppFile('community','v762-community.html');
+   app=await currentAppFile('community','v765-community.html');
    downloadStart=performance.now();
    html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
   }
