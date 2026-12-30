@@ -1,8 +1,10 @@
-"""Build v755 from a verified v754 offline or community file.
+"""Build v757 from the released v756 offline file or the v756 community file before speed_build.py.
+The Tasks & projects rebuild Sonnet wrote as v755 (files in v755/), moved onto v756 by Opus; v755 was never released.
+Run deployment/app-patches/speed_build.py on the community output before upload.
 Tasks and Projects & Meetings become one screen, "Tasks & projects", with three tabs (Tasks, Projects, Meetings) to
 the owner-approved mockup. The task rules, the bell, dismissals and the private workspace data are today's; the old
 screens' markup, scripts and styles are deleted. No database, sync or renderer change.
-Usage: python3 make_v755.py <verified v754 offline or community file> <private output path>"""
+Usage: python3 make_v757.py <v756 offline file or v756 community file before speed_build> <private output path>"""
 import argparse, re
 from hashlib import sha256
 from pathlib import Path
@@ -16,9 +18,9 @@ here = Path(__file__).resolve().parent / 'v755'
 data = args.source.read_bytes()
 if args.source.resolve() == args.output.resolve() or args.output.resolve().is_relative_to(root / 'docs'):
     parser.error('Use a separate private output path')
-KNOWN = ('63d74e38f6eb', '665ea0ed2149')  # offline, community
+KNOWN = ('b9fefa92d95e', 'e13532280e4d')  # v756 offline, v756 community before speed_build
 if not sha256(data).hexdigest().startswith(KNOWN):
-    parser.error('Expected a verified v754 offline or community build')
+    parser.error('Expected the v756 offline file or the v756 community file before speed_build')
 community = sha256(data).hexdigest().startswith(KNOWN[1])
 html = data.decode()
 removed = {}
@@ -288,8 +290,8 @@ close = html.rfind('</body>')
 assert close > 0
 html = html[:close] + '<style id="v755-tasks">\n%s</style>\n' % part('tasks.css') + html[close:]
 
-for name in ('Hello Division G! v754', 'v754-community'):
-    html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v754', 'v755'), html)
+for name in ('Hello Division G! v756', 'v756-community'):
+    html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v756', 'v757'), html)
 args.output.write_text(html)
 for name, size in removed.items():
     print(f'removed {size / 1024:6.1f} KB  {name}')

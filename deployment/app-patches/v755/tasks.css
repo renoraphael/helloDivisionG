@@ -57,6 +57,7 @@ html body .tk .tk-menu select option{background:var(--ds-panel);color:var(--ds-t
 /* group headings */
 html body .tk h3.tk-gh:not(#_):not(#_){display:flex;align-items:center;gap:var(--ds-2);margin:0;padding:12px var(--ds-3) 6px;font:700 var(--ds-type-eyebrow)/1.4 var(--ds-font-body)!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:var(--ds-text-2)!important}
 html body .tk h3.tk-gh.is-bad:not(#_):not(#_){color:var(--ds-bad)!important}
+.tk-gh>*{text-transform:inherit!important;letter-spacing:inherit!important}
 .tk-gh b{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:var(--ds-radius-pill);background:var(--ds-btn-bubble);color:var(--ds-text);font-size:12px}
 html body .tk .tk-link:not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;width:auto!important;height:auto!important;min-height:28px!important;margin:0 0 0 auto!important;padding:0 4px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--ds-accent-2)!important;font:600 13px var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;transform:none}
 html body .tk .tk-fact .tk-link:not(#_):not(#_):not(#_){margin:0!important;padding:0!important;min-height:0!important;text-align:left;white-space:normal}
@@ -114,7 +115,9 @@ html body .tk textarea:not(#_):not(#_):not(#_){display:block;width:100%!importan
 html body .tk textarea:not(#_):not(#_):not(#_):focus{border-style:solid!important;outline:2px solid var(--ds-accent);outline-offset:1px}
 html body .tk .tk-box textarea:not(#_):not(#_):not(#_){padding:0!important;border:0!important;border-radius:4px!important}
 html body .tk ul.tk-log{list-style:none;color:var(--ds-text-2);font-size:var(--ds-type-eyebrow)}
-.tk-log li::before{content:"· "}
+.tk-log{display:flex;flex-direction:column;gap:4px}
+.tk-log li{display:flex;align-items:flex-start;gap:6px}
+.tk-log li svg{width:14px;height:14px;margin-top:2px}
 
 /* projects and meetings */
 .tk-sync{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-2);margin:0 0 var(--ds-2)!important;color:var(--ds-text-2);font-size:var(--ds-type-eyebrow);min-height:18px}
@@ -166,7 +169,7 @@ html body .tk .tk-range input:not(#_):not(#_):not(#_){flex:1;width:100%!importan
 .tk-stack .tk-av{width:26px;height:26px;border:2px solid var(--ds-panel)}
 .tk-stack .tk-av+.tk-av{margin-left:-7px}
 
-@container tk (max-width:1080px){
+@container tk (max-width:900px){
  .tk-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container tk (max-width:900px){
@@ -178,6 +181,23 @@ html body .tk .tk-range input:not(#_):not(#_):not(#_){flex:1;width:100%!importan
  .tk-body:not(.is-split) .tk-row{grid-template-columns:24px 34px minmax(0,1fr) auto}
  .tk-body:not(.is-split) .tk-row>:nth-child(n+5){display:none}
  .tk-body.is-split{grid-template-columns:260px minmax(0,1fr)}
+}
+
+/* wide window: list and panel fill the window height, as on the mockup; the list scrolls inside, its note stays at the foot */
+@media(min-width:821px){
+ .tk-body{align-items:stretch;height:calc(100dvh - 146px);min-height:460px}
+ .tk-body>.tk-card{min-height:0}
+ .tk-list{display:flex;flex-direction:column;overflow:hidden}
+ .tk-list>#tkListBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ .tk-body:not(.is-split) .tk-detail,.tk-body.is-split .tk-detail{position:static;max-height:none;overflow-y:auto}
+ /* search and the first chips share one line; the rest and the sort switch take the second */
+ .tk-body:not(.is-split) .tk-list>.tk-lh>.tk-chips{display:contents}
+ .tk-body:not(.is-split) .tk-list>.tk-lh>.tk-srch{flex:1 1 200px}
+ /* projects: the three status chips fit on one line under the search */
+ .tk-body.is-split .tk-lh>.tk-chips{flex-wrap:nowrap}
+ html body .tk .tk-body.is-split .tk-lh .ds-chip:not(#_):not(#_):not(#_){padding-inline:10px!important;font-size:13px!important}
+ /* meeting facts: one line of four where there is room (see the container rule), as on the mockup */
+ .tk-fact{padding:10px}
 }
 
 /* phone: one list; a task, project or meeting opens as a sheet over it */

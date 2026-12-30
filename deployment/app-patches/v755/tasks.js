@@ -45,6 +45,7 @@ const ICON={
  plus:'<path d="M12 5v14M5 12h14"/>',
  check:'<path d="m5 12 4 4 10-10"/>',
  x:'<path d="m6 6 12 12M18 6 6 18"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.2M6.2 6.3C4 7.7 2.6 9.9 2 12c1 2.5 5 7 10 7 1.7 0 3.2-.4 4.6-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
  people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 6M18 14.5c2 .7 3 2.3 3 5.5"/>',
  pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
  clip:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h6v4H9zM9 14l2 2 4-4"/>',
@@ -380,6 +381,7 @@ function panelHTML(t){
  const place=c?[`Club ${clubNo(c)}`,c.area,isOnline(c)?'Online':c.city].filter(Boolean).join(' · '):t.type==='action'?t.detail:t.area||'';
  const open=OPENS[t.target==='area'?taskTargetForArea():t.target];
  const opens=t.type==='action'?(t.meetingId?'Meetings':t.projectId?'Projects':''):open?open[1]+(c&&t.target==='clubs'?` → ${title.club||c.name}`:''):'';
+ const late=isOpen(t)&&t.dueDate&&away(t.dueDate)<0;
  const kv=[['Due',t.dueDate?`${dow(t.dueDate)} ${nice(t.dueDate)} · ${rel(t.dueDate).toLowerCase()}`:'No date'],
   ['Priority',t.type==='action'?'':PRIORITY[t.priority]||''],['Assigned to',p?(p.me?(p.role==='Owner'?'You':`You · ${p.role}`):`${p.name}${p.role&&p.role!=='Owner'?' · '+p.role:''}`):'Nobody yet'],['Opens',opens]];
  const id=`data-id="${E(t.id)}"`;
@@ -390,24 +392,24 @@ function panelHTML(t){
  if(t.type==='manual'||t.type==='action')buttons.push(`<button type="button" class="ds-btn ds-quiet" data-act="tick" ${id}>${svg(t.completed?'undo':'check')}<span>${t.completed?'Reopen':'Done'}</span></button>`);
  if(t.type==='manual'&&activeDashboardUser().role==='division-director')buttons.push(ico('assign','Assign to someone',`data-act="assign" ${id}`));
  if(PRIVATE_TASK_NOTES&&isOpen(t))buttons.push(ico('clock',t.snooze?'Change the reminder':'Remind me later',`data-act="remind" ${id}`));
- if(t.type==='auto')buttons.push(t.dismissed?ico('undo','Restore',`data-act="restore" ${id}`):ico('x','Dismiss (asks for a reason)',`data-act="dismiss" ${id}`));
+ if(t.type==='auto')buttons.push(t.dismissed?ico('undo','Restore',`data-act="restore" ${id}`):ico('eyeoff','Dismiss (asks for a reason)',`data-act="dismiss" ${id}`));
  if(t.type==='manual'&&canDeleteManualTask(db.database.tasks.find(x=>x.id===t.id)))buttons.push(ico('trash','Delete task',`data-act="del-task" ${id}`,'ds-danger'));
  const log=[];
- if(t.source==='dash')log.push('Made by the dashboard from the current data');
- if(t.source==='hand')log.push(`Added ${t.createdAt?short(iso(new Date(t.createdAt))):''} by ${t.createdBy===activeDashboardUser().id?'you':taskCreatorLabel(t.createdBy)}`);
- if(t.source==='meeting')log.push('Action item from a meeting');
- if(t.source==='project')log.push('Action item from a project');
- if(t.completed&&(t.completedAt||t.doneAt))log.push(`Done ${short(iso(new Date(t.completedAt||t.doneAt)))}`);
- if(t.dismissed&&t.dismissedAt)log.push(`Dismissed ${short(iso(new Date(t.dismissedAt)))}${t.dismissalReason?' · '+t.dismissalReason:''}`);
- if(t.snooze)log.push(`Reminder set for ${nice(t.snooze)}`);
+ if(t.source==='dash')log.push(['bolt','Made by the dashboard from the current data']);
+ if(t.source==='hand')log.push(['pen',`Added ${t.createdAt?short(iso(new Date(t.createdAt))):''} by ${t.createdBy===activeDashboardUser().id?'you':taskCreatorLabel(t.createdBy)}`]);
+ if(t.source==='meeting')log.push(['cal','Action item from a meeting']);
+ if(t.source==='project')log.push(['cal','Action item from a project']);
+ if(t.completed&&(t.completedAt||t.doneAt))log.push(['check',`Done ${short(iso(new Date(t.completedAt||t.doneAt)))}`]);
+ if(t.dismissed&&t.dismissedAt)log.push(['eyeoff',`Dismissed ${short(iso(new Date(t.dismissedAt)))}${t.dismissalReason?' · '+t.dismissalReason:''}`]);
+ if(t.snooze)log.push(['clock',`Reminder set for ${nice(t.snooze)}`]);
  const why=t.type==='manual'?(t.notes?`<div class="tk-box"><h3>Notes</h3><p>${E(t.notes)}</p></div>`:''):t.type==='auto'?`<div class="tk-box"><h3>Why this task</h3><p>${E(t.detail)}</p>${whyBar(t)}</div>`:'';
  return `<div class="tk-pills">${t.type==='action'?'':`<span class="tk-pill p-${t.priority==='urgent'?'dn':t.priority==='high'?'yl':'nt'}">${E(PRIORITY[t.priority]||t.priority)}</span>`}<span class="tk-pill p-nt">${E(KIND[t.kind][0])}</span>${t.source==='hand'?'':`<span class="tk-pill p-nt">${svg(sIcon)}${E(sLabel)}</span>`}</div>
   <h2>${E(title.full)}</h2>${place?`<p class="tk-muted">${E(place)}</p>`:''}
   ${why}
-  <dl class="tk-kv">${kv.filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${E(v)}</dd>`).join('')}</dl>
+  <dl class="tk-kv">${kv.filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='Due'&&late?`<em class="is-bad">${E(v)}</em>`:E(v)}</dd>`).join('')}</dl>
   <div class="tk-btns">${buttons.join('')}</div>
   ${PRIVATE_TASK_NOTES&&t.type==='auto'?`<label class="tk-note"><span>Notes</span><textarea data-note="${E(t.id)}" rows="3" placeholder="Add a note…">${E(note?.note||'')}</textarea></label>`:''}
-  <ul class="tk-log">${log.map(l=>`<li>${E(l)}</li>`).join('')}</ul>`;
+  <ul class="tk-log">${log.map(([i,l])=>`<li>${svg(i)}<span>${E(l)}</span></li>`).join('')}</ul>`;
 }
 function tasksHTML(){
  const list=allTasks(),open=list.filter(t=>isOpen(t)&&inArea(t));
