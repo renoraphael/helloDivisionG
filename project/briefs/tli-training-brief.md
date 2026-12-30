@@ -111,6 +111,6 @@ For 2 and 3:
 - **Checks:**
   - no sideways scroll at 1024 and 390;
   - `python3 deployment/tests/whatsapp_parser.py <offline file>` shows 0 failed;
-  - `git grep iVBORw0KGgo` is empty.
+  - `git grep 'iVBORw0K''Ggo'` finds nothing (no pictures in the repo).
 - **Data needed:** what proposals 2 and 3 need on the database, if anything.
 - **Changelog line**, and a list of what you could not test.

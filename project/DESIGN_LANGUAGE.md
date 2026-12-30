@@ -435,6 +435,6 @@ This applies to every assistant (Claude, Codex or another). Reviews of v750–v7
 - Test at 1024, 1280, 1440 and 390×844, in all four themes (at least Division G blue and deep navy in screenshots), with empty data, saved data and fresh data.
 - Screenshots use the synthetic seed only. Built app files hold real member records: import the made-up data first, and never put real names in a screenshot, test or log.
 - Test in a headless browser or the built-in browser pane; don't open windows on the owner's screen.
-- Run the WhatsApp parser tests (0 failed) and `git grep iVBORw0KGgo` (empty: no pictures in the repo).
+- Run the WhatsApp parser tests (0 failed), and run `git grep 'iVBORw0K''Ggo'` (the start of base64 PNG data, split in two so this line doesn't match itself). It must find nothing: no pictures in the repo.
 - Report what you could not test, plainly.
 
