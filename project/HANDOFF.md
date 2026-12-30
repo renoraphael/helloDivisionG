@@ -2,6 +2,15 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758
+
+- v758 plus Sonnet's e16af77 (cherry-picked as a8f6f84): Area colours are tokens --ds-area-1..4 (board column edge, Area badge outline, left edge on list rows; the Overview Area goals card reads the same ones); small text on the visit screen and its form at least 13px; "Exceptional ↗ R1" no longer wraps at 1280.
+- Built by deployment/app-patches/make_v759.py, which runs make_v758.py (parts stay in v758/) and renames the version. Then speed_build.py.
+- Files: v759-community.html 81afd9346d4bf71f288fb35372bda7a62796a7dcd0f395fe3f13aaa218f5e364 (+ .gz e5d8bd518b3615df5c0d6446f42d8edbc2c065d37ccee6c5298e7c3777cc57f7). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v759.html 686c1db07209… in Downloads.
+- Policies: deployment/storage-policy-v759.sql (2). hdg_releases: v759 current for community; member channel unchanged (v746).
+- Open design points from Sonnet, not changed: the approved mockup scrolls the page although the rules ask list-and-panel screens not to; import uses the mockup's envelope icon (the icon dictionary says tray with up arrow); the second download button's document icon is not in the dictionary.
+- The Contest Tracker build moves to v760.
+
 ## v758 live (30 Dec 2026), leaders only, owner approved ("show me when sonnet is done / After that release"): AD visit reports are their own screen
 
 - Opus review against ad-visit-reports mockup: the last-import result is one plain line ("Last import · n imported · n duplicates skipped") instead of a box of tiny pills; board tiles, legend, "From the TI email" and score-change labels raised from 12px to 13px. Drafts stay yellow (the mockup had blue) because yellow already means draft elsewhere in the app.
