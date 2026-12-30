@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guided import mockup (Data onboarding center)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+/* Synthetic data only. Same tokens as the live app (Division G blue) and the approved v769 input sheet template. */
+:root{--canvas:#002A63;--panel:#063B78;--panel-2:#073F80;--field:#05305F;--pressed:#0A4688;--border:rgba(255,255,255,.14);--hair:rgba(255,255,255,.12);--line:rgba(255,255,255,.24);
+--text:#fff;--text-2:#BDD0EA;--good:#4FCC97;--warn:#FBB315;--bad:#EB6263;--accent:#76AFFF;--primary:#2A5FB0;--hl:#F2DF74;
+--a1:#7CC0EA;--a2:#E58A99;--a3:#9FD3B8;--a4:#F2C48D;--disp:Montserrat,system-ui,sans-serif;--shadow:0 18px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#001A40;color:var(--text);font:400 16px/1.45 'Source Sans 3',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+p,h1,h2,h3{margin:0}button,input,select{font:inherit;color:inherit}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:30;background:#001A40}
+.bar h1{font:800 19px var(--disp)}.bar .s{color:var(--text-2);font-size:14px}.bar .sp{flex:1}
+.tg{display:inline-flex;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:2px}
+.tg button{border:0;background:none;border-radius:10px;padding:6px 14px;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer}
+.tg button.on{background:var(--primary);color:#fff}
+.pz{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2);cursor:pointer}
+.stagewrap{padding:20px 24px;display:flex;justify-content:center}
+.stage{position:relative;width:min(1280px,100%);height:860px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--canvas);flex:none}
+.stage.ph{width:390px;height:844px;border-radius:36px}
+/* faded Data page behind */
+.bg{position:absolute;inset:0;display:grid;grid-template-columns:232px 1fr;filter:saturate(.8)}
+.bg .sb{background:color-mix(in srgb,#000 10%,var(--canvas));border-right:1px solid var(--hair);padding:16px 12px}
+.bg .blk{background:var(--panel);border:1px solid var(--border);border-radius:16px;height:120px;margin:12px 0}
+.bg .ln{height:12px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 8px}
+.ph .bg{grid-template-columns:1fr}.ph .bg .sb{display:none}
+.dim{position:absolute;inset:0;background:rgba(0,10,30,.55)}
+/* the sheet */
+.sheet{position:absolute;top:0;right:0;bottom:0;width:640px;background:var(--panel);border-left:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ph .sheet{top:56px;left:0;width:auto;border-left:0;border-top:1px solid var(--border);border-radius:22px 22px 0 0}
+.sh{padding:18px 22px 12px;border-bottom:1px solid var(--hair);position:relative}
+.ph .sh{padding:16px 16px 10px}
+.grab{display:none;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}.ph .grab{display:block}
+.eb{font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sh h2{font:700 22px var(--disp);margin-top:4px;padding-right:48px}
+.sh .gl1{color:var(--text-2);font-size:15px;margin-top:2px}
+.x{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;font-size:18px;cursor:pointer}
+/* step rail */
+.rail{display:flex;gap:6px;margin-top:14px}
+.st{flex:1;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.st i.b{height:6px;border-radius:3px;background:transparent;border:1.5px dashed var(--line)}
+.st.done i.b{background:var(--good);border:0}.st.cur i.b{background:var(--accent);border:0}.st.warn i.b{background:var(--warn);border:0}
+.st span{font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st.cur span{color:#fff;font-weight:700}
+.ph .st span{display:none}
+.stepname{display:none}.ph .stepname{display:block;font-size:13px;color:var(--text-2);margin-top:6px}
+/* body */
+.sb2{flex:1;overflow:auto;padding:18px 22px 24px}
+.ph .sb2{padding:14px 16px 24px}
+.sec{display:flex;align-items:center;gap:10px;margin:18px 0 10px}.sec:first-child{margin-top:0}
+.sec i{font-size:18px;color:var(--text-2)}.sec h3{font:600 16px var(--disp)}
+.sec .sp{flex:1;height:1px;background:var(--hair)}
+.help{font-size:14px;color:var(--text-2)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ph .f2{grid-template-columns:1fr}
+label.l{display:block;font-size:14px;color:var(--text-2);margin-bottom:6px}
+.in{height:44px;border-radius:12px;border:1px solid var(--border);background:var(--field);padding:0 14px;display:flex;align-items:center;font-size:16px;width:100%}
+.in.ro{border-style:dashed;color:var(--text-2)}
+.info{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--text-2);margin-left:4px;cursor:help;vertical-align:1px}
+/* source cards */
+.src{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--panel-2);margin-bottom:10px}
+.src .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;border:1px solid var(--line);color:var(--text-2)}
+.src b{font-size:16px;display:block}.src small{display:block;font-size:13px;color:var(--text-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:1px 9px;border-radius:999px;font:700 13px/1.2 'Source Sans 3',sans-serif;white-space:nowrap;--tone:var(--text-2);color:var(--tone);background:color-mix(in srgb,var(--tone) 16%,transparent)}
+.pill.g{--tone:var(--good)}.pill.w{--tone:var(--warn)}.pill.b{--tone:var(--bad)}.pill.p{--tone:#9CC6FF}.pill.n{background:var(--pressed);color:var(--text)}
+.btn{height:44px;border-radius:999px;border:0;background:var(--primary);padding:0 18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap}
+.btn.o{background:transparent;border:1px solid var(--line)}
+.btn.s{height:34px;padding:0 13px;font-size:14px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;display:inline-grid;place-items:center;font-size:17px;cursor:pointer;color:var(--text-2)}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;color:var(--text-2);font-size:14px;margin:4px 0 12px}
+.drop i{font-size:22px}
+/* segmented */
+.seg{display:flex;border:1px solid var(--border);border-radius:14px;padding:4px;background:var(--field);gap:4px}
+.seg button{flex:1;height:36px;border:0;border-radius:10px;background:none;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer}
+.seg button.on{background:var(--primary);color:#fff}
+/* switch row */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--hair);font-size:15px}
+.tog{width:44px;height:26px;border-radius:13px;background:var(--good);position:relative;flex:none}.tog::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tog.off{background:rgba(255,255,255,.22)}.tog.off::after{right:auto;left:3px}
+/* preview of changes */
+.diff{border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:6px}
+.dr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--hair);font-size:15px}
+.dr:first-child{border-top:0}.dr i{font-size:17px}.dr small{color:var(--text-2);font-size:13px;display:block}
+/* leadership rows */
+.ad{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+.ad:first-of-type{border-top:0}
+.ab{display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--area);border-radius:9px;font:600 13px var(--disp)}
+.ad b{font-size:15px;display:block}.ad small{font-size:13px;color:var(--text-2)}
+/* coverage grid */
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ph .cov{grid-template-columns:1fr}
+.cv{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--panel-2);display:flex;flex-direction:column;gap:6px;box-shadow:inset 3px 0 0 var(--tone,transparent)}
+.cv.g{--tone:var(--good)}.cv.w{--tone:var(--warn)}.cv.n{border-style:dashed;background:transparent}
+.cv .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}.cv .t i{font-size:17px;color:var(--text-2)}
+.cv .v{font:600 22px/1 var(--disp)}.cv .v small{font-size:14px;color:var(--text-2);font-weight:500}
+.cv p{font-size:13px;color:var(--text-2)}
+.bar2{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.bar2 div{height:100%;border-radius:3px;background:var(--good)}
+.cv.w .bar2 div{background:var(--warn)}
+/* ready */
+.ready{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 10px 10px}
+.ready .big{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.ready h3{font:700 20px var(--disp)}
+.sumrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:15px;color:var(--text-2)}.sumrow b{color:#fff;font:600 17px var(--disp)}
+/* footer */
+.ft{display:flex;align-items:center;gap:10px;padding:12px 22px;border-top:1px solid var(--hair);background:var(--panel)}
+.ft .sp{flex:1}.ph .ft{padding:10px 16px 26px;flex-wrap:wrap}.ph .ft .sp{display:none}.ph .ft .btn{flex:1}
+.ft small{font-size:13px;color:var(--text-2)}
+/* proposals */
+.prop{position:relative;outline:1.5px dashed var(--hl);outline-offset:4px;border-radius:12px}
+.prop::after{content:'Proposal ' attr(data-p);position:absolute;top:-12px;right:10px;background:var(--hl);color:#3a2c00;font:700 11px/18px 'Source Sans 3';padding:0 7px;border-radius:9px}
+body.noprop .prop{outline:0}body.noprop .prop::after{display:none}body.noprop .prop.opt{display:none}
+.cap{max-width:1280px;margin:0 auto;padding:0 24px 30px;color:var(--text-2);font-size:15px;line-height:1.55}
+.cap b{color:#fff}.cap ul{margin:6px 0 0;padding-left:20px}
+#tip{position:fixed;z-index:40;background:#fff;color:#0b2a55;font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="bar">
+ <h1>Guided import</h1><span class="s">Replaces the Data onboarding center · synthetic data</span><span class="sp"></span>
+ <label class="pz"><input type="checkbox" id="propT" checked> Show proposals</label>
+ <div class="tg" id="viewT"><button class="on" data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<div class="stagewrap"><div class="stage" id="stage">
+ <div class="bg"><div class="sb"><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div><div style="padding:20px 28px"><div class="ln" style="width:30%;height:18px"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div></div></div>
+ <div class="dim"></div>
+ <aside class="sheet">
+  <div class="sh">
+   <div class="grab"></div>
+   <p class="eb">Data · Guided import</p>
+   <h2 id="title"></h2>
+   <p class="gl1" id="line"></p>
+   <button class="x" data-tip="Close"><i class="ti ti-x"></i></button>
+   <div class="rail" id="rail"></div>
+   <p class="stepname" id="stepname"></p>
+  </div>
+  <div class="sb2" id="body"></div>
+  <div class="ft" id="ft"></div>
+ </aside>
+</div></div>
+
+<div class="cap">
+ <b>What this is.</b> Today's six-step Data onboarding center, rebuilt in the approved v769 sheet frame (blue "Screen · Thing" eyebrow, title, one grey line, outlined close, pinned footer). It is wider, 640 px instead of 480, because of the file rows. The six steps are the same, nothing is added or removed, and no new saved data. Click the step bars or Continue to move through them.
+ <ul>
+  <li><b>Step bars:</b> green done, blue current, yellow done with gaps, dashed not done yet. Any step can be opened directly.</li>
+  <li><b>Long paragraphs</b> become one grey line plus ⓘ hover help, as the sheet template says.</li>
+  <li><b>Official data:</b> one row per Toastmasters file with its status pill and one button. The dashboard paste and screenshot sit under "Optional".</li>
+  <li><b>Data pack:</b> the workbook and the full backup as two rows. Merge or Replace becomes a segmented choice, and Replace says plainly that it overwrites everything.</li>
+  <li><b>Coverage:</b> tiles for what the dashboard knows, coloured by status, with gaps dashed.</li>
+  <li><b>Phone:</b> a bottom sheet, step bars without labels and the current step's name under them, and full-width 44 px buttons.</li>
+ </ul>
+ <p style="margin-top:8px"><b>Proposals</b> (dashed yellow):</p>
+ <ul>
+  <li><b>1</b> Drop files on the sheet instead of only using the file picker.</li>
+  <li><b>2</b> "What will change" before saving: counts of new, updated and left-alone records from the file just read, with nothing saved until Import.</li>
+  <li><b>3</b> On reopening, steps already done today start green, and "Jump to what's missing" goes straight to the first gap.</li>
+ </ul>
+</div>
+<div id="tip"></div>
+<script>
+const S=[
+ {k:'Scope',t:'Which Division is this?',l:'Sets the scope only. Clubs and leaders come from the files.',st:'done',b:`
+  <div class="sec"><i class="ti ti-building-community"></i><h3>Scope</h3><span class="sp"></span></div>
+  <div class="f2"><div><label class="l">District</label><div class="in">87</div></div><div><label class="l">Division</label><div class="in">G</div></div></div>
+  <p class="help" style="margin-top:12px"><i class="ti ti-key"></i> Club number and member ID never change, so renaming a club or moving it to another Area never makes a duplicate. <span class="info" data-tip="Names, Areas, aliases, officers and schedules can change freely">i</span></p>`},
+ {k:'Official data',t:'Import the Toastmasters files',l:'These update the roster facts, so nobody retypes them.',st:'cur',b:`
+  <div class="drop prop" data-p="1"><i class="ti ti-file-upload"></i>Drop the Membership List, Club Officer List or dashboard file here, or use the buttons below.</div>
+  <div class="sec"><i class="ti ti-file-spreadsheet"></i><h3>Required</h3><span class="sp"></span></div>
+  <div class="src"><span class="ic"><i class="ti ti-users"></i></span><div><b>Membership List <span class="info" data-tip="MEM export from Club Central: clubs and the current roster">i</span></b><small>Last imported 28 Dec · 16 clubs · 289 members</small></div><button class="btn s o"><i class="ti ti-upload"></i>Choose file</button></div>
+  <div class="src"><span class="ic"><i class="ti ti-id-badge-2"></i></span><div><b>Club Officer List <span class="info" data-tip="EXCO export: officers, terms and contacts">i</span></b><small>Just read · <span style="color:var(--good)">ready to import</span></small></div><span class="pill g"><i class="ti ti-check"></i>Read</span></div>
+  <div class="prop" data-p="2" style="margin:14px 0 4px">
+   <p class="help" style="margin-bottom:6px"><b style="color:#fff">What will change</b> · Club Officer List</p>
+   <div class="diff">
+    <div class="dr"><i class="ti ti-plus" style="color:var(--good)"></i><div>4 new officers<small>Eastgate, Palm Grove, Summit</small></div><span class="pill g">New</span></div>
+    <div class="dr"><i class="ti ti-pencil" style="color:var(--accent)"></i><div>7 officers updated<small>phone or term changed</small></div><span class="pill p">Update</span></div>
+    <div class="dr"><i class="ti ti-equal" style="color:var(--text-2)"></i><div>113 unchanged</div><span class="pill n">Kept</span></div>
+    <div class="dr"><i class="ti ti-alert-triangle" style="color:var(--warn)"></i><div>2 names not matched to a member<small>kept as officers without a member link</small></div><span class="pill w">Check</span></div>
+   </div>
+  </div>
+  <div class="sec"><i class="ti ti-chart-bar"></i><h3>Optional</h3><span class="sp"></span></div>
+  <div class="src"><span class="ic"><i class="ti ti-layout-dashboard"></i></span><div><b>TI dashboard <span class="info" data-tip="Adds payments, club goals, Success Plans and visit progress">i</span></b><small>Paste the copied table, or a screenshot (beta, text is more reliable)</small></div><div style="display:flex;gap:6px"><button class="ib" data-tip="Paste table"><i class="ti ti-clipboard-text"></i></button><button class="ib" data-tip="Upload screenshot (beta)"><i class="ti ti-photo"></i></button></div></div>
+  <p class="help">You can continue without new files if the last imports are recent.</p>`},
+ {k:'Data pack',t:'Add what Toastmasters doesn’t know',l:'Areas, aliases, schedules, TLI, contests and prospects.',st:'',b:`
+  <div class="sec"><i class="ti ti-table"></i><h3>Division data workbook</h3><span class="sp"></span></div>
+  <div class="src"><span class="ic"><i class="ti ti-file-spreadsheet"></i></span><div><b>Workbook or JSON <span class="info" data-tip="Sheets: Organization, Areas, Clubs, Leadership Team, TLI, Contests, Contest Results, Prospects, Special Meetings, AD Visits, Member Profiles">i</span></b><small>Nothing staged yet</small></div><div style="display:flex;gap:6px"><button class="ib" data-tip="Blank template"><i class="ti ti-file-plus"></i></button><button class="ib" data-tip="Export current"><i class="ti ti-download"></i></button><button class="btn s o"><i class="ti ti-upload"></i>Choose</button></div></div>
+  <div class="sec"><i class="ti ti-database-export"></i><h3>Exact app backup</h3><span class="sp"></span></div>
+  <div class="src"><span class="ic"><i class="ti ti-copy"></i></span><div><b>Full backup (JSON) <span class="info" data-tip="An exact copy, including agendas, ballot and timer data, tasks, reports and preferences">i</span></b><small>Last backup 30 Dec, 21:14</small></div><div style="display:flex;gap:6px"><button class="ib" data-tip="Export backup"><i class="ti ti-download"></i></button><button class="btn s o"><i class="ti ti-upload"></i>Restore</button></div></div>
+  <div class="sec"><i class="ti ti-arrows-merge"></i><h3>How to apply it</h3><span class="sp"></span></div>
+  <div class="seg"><button class="on">Merge</button><button>Replace</button></div>
+  <p class="help" style="margin-top:8px">Merge updates matching records and keeps everything else. Replace is only for restoring a full backup, and it overwrites all saved data.</p>`},
+ {k:'Leadership',t:'Check the Area leadership',l:'From the data pack, or set here.',st:'',b:`
+  <div class="sec"><i class="ti ti-map-2"></i><h3>Area Directors</h3><span class="sp"></span><button class="ib" data-tip="Add an Area"><i class="ti ti-plus"></i></button></div>
+  <div class="ad" style="--area:var(--a1)"><span class="ab">G1</span><div><b>Maya T.</b><small>4 clubs · East Java</small></div><button class="ib" data-tip="Edit"><i class="ti ti-pencil"></i></button></div>
+  <div class="ad" style="--area:var(--a2)"><span class="ab">G2</span><div><b>Dion K.</b><small>4 clubs · Bali</small></div><button class="ib" data-tip="Edit"><i class="ti ti-pencil"></i></button></div>
+  <div class="ad" style="--area:var(--a3)"><span class="ab">G3</span><div><b>Rina S.</b><small>4 clubs · Sulawesi</small></div><button class="ib" data-tip="Edit"><i class="ti ti-pencil"></i></button></div>
+  <div class="ad" style="--area:var(--a4)"><span class="ab">G4</span><div><b style="color:var(--text-2)">No Area Director</b><small>4 clubs · Kalimantan</small></div><button class="btn s o"><i class="ti ti-user-plus"></i>Appoint</button></div>
+  <p class="help" style="margin-top:12px">The support team is managed in Community → Leaders.</p>`},
+ {k:'Coverage',t:'What the dashboard will know',l:'Gaps don’t block setup. They just show here.',st:'',b:`
+  <div class="cov">
+   <div class="cv g"><div class="t"><i class="ti ti-building"></i>Clubs</div><div class="v">16<small> / 16</small></div><div class="bar2"><div style="width:100%"></div></div></div>
+   <div class="cv g"><div class="t"><i class="ti ti-users"></i>Members</div><div class="v">289</div><p>From the Membership List, 28 Dec</p></div>
+   <div class="cv g"><div class="t"><i class="ti ti-id-badge-2"></i>Officers</div><div class="v">124<small> / 128</small></div><div class="bar2"><div style="width:97%"></div></div></div>
+   <div class="cv w"><div class="t"><i class="ti ti-map-2"></i>Area Directors</div><div class="v">3<small> / 4</small></div><p>G4 has none</p></div>
+   <div class="cv w"><div class="t"><i class="ti ti-clock"></i>Meeting schedules</div><div class="v">14<small> / 16</small></div><p>2 clubs have no day or time</p></div>
+   <div class="cv g"><div class="t"><i class="ti ti-school"></i>TLI dates</div><div class="v">2<small> rounds</small></div></div>
+   <div class="cv n"><div class="t"><i class="ti ti-trophy"></i>Contest dates</div><div class="v" style="color:var(--text-2)">None</div><p>Add them in the data pack or in Contests</p></div>
+   <div class="cv g"><div class="t"><i class="ti ti-chart-bar"></i>TI dashboard</div><div class="v">29 Dec</div><p>Payments, goals, Success Plans</p></div>
+  </div>`},
+ {k:'Ready',t:'The database is ready',l:'Come back whenever new Toastmasters files arrive.',st:'',b:`
+  <div class="ready"><span class="big"><i class="ti ti-check"></i></span><h3>All set for Division G</h3>
+  <div class="sumrow"><span><b>16</b> clubs</span><span><b>289</b> members</span><span><b>124</b> officers</span><span><b>2</b> gaps</span></div>
+  <p class="help" style="max-width:420px">A new leader, alias, TLI date or club change never needs a new app version. Update the files or the workbook and run this again.</p></div>`},
+];
+let cur=1;
+const st=document.getElementById('stage');
+function draw(){
+ const s=S[cur];
+ document.getElementById('title').textContent=s.t;
+ document.getElementById('line').textContent=s.l;
+ document.getElementById('stepname').textContent=`Step ${cur+1} of 6 · ${s.k}`;
+ document.getElementById('rail').innerHTML=S.map((x,i)=>{const c=i===cur?'cur':i<cur?(i===4?'warn':'done'):'';return `<button class="st ${c}" data-i="${i}" data-tip="${i+1} · ${x.k}"><i class="b"></i><span>${i+1} · ${x.k}</span></button>`}).join('');
+ document.getElementById('body').innerHTML=s.b;
+ const last=cur===5;
+ document.getElementById('ft').innerHTML=
+  (cur===0?'<button class="ib" data-tip="Clear the scope"><i class="ti ti-eraser"></i></button>':'<button class="btn o" id="back"><i class="ti ti-arrow-left"></i>Back</button>')+
+  (cur<5?'<button class="btn o prop opt" data-p="3" id="jump"><i class="ti ti-arrow-forward-up"></i>Jump to what’s missing</button>':'')+
+  '<span class="sp"></span>'+
+  (cur===1?'<button class="btn o" id="skip">Skip</button>':'')+
+  (cur===1?'<button class="btn" id="next"><i class="ti ti-check"></i>Import officers</button>':last?'<button class="btn" id="next"><i class="ti ti-layout-dashboard"></i>Open the dashboard</button>':'<button class="btn" id="next">Continue<i class="ti ti-arrow-right"></i></button>');
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.st');if(r){cur=+r.dataset.i;draw();return}
+ if(e.target.closest('#next')||e.target.closest('#skip')){cur=Math.min(5,cur+1);draw();return}
+ if(e.target.closest('#back')){cur=Math.max(0,cur-1);draw();return}
+ if(e.target.closest('#jump')){cur=3;draw();return}
+});
+document.getElementById('viewT').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('ph',b.dataset.v==='p')};
+document.getElementById('propT').onchange=e=>document.body.classList.toggle('noprop',!e.target.checked);
+const tip=document.getElementById('tip');
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;const r=t.getBoundingClientRect();tip.style.left=Math.max(8,r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.bottom+8)+'px';tip.style.opacity=1});
+draw();
+</script>
+</body>
+</html>
