@@ -81,7 +81,9 @@ const issuesOf=list=>ISSUES.flatMap(issue=>list.filter(issue[4]).map(f=>({f,issu
 
 /* the newest visit report date in an Area */
 const lastVisit=code=>roleScopedReports().filter(r=>r.type==='clubVisit'&&r.area===code&&['Completed','Submitted'].includes(String(r.status||''))&&r.date).map(r=>r.date).sort().pop()||'';
-const lastVisitText=code=>{const d=lastVisit(code);return d?`last visit ${hdgDayMonth(d)}`:'no visit report yet';};
+/* Visits can be marked done by the Toastmasters import with no report typed here: say so instead of "no visit report yet" (Opus review, 30 Dec) */
+const importVisits=code=>(db.database.clubs||[]).some(c=>hdgClubRowModel(c).area===code&&(clubVisitCompleted(c,1)||clubVisitCompleted(c,2)));
+const lastVisitText=code=>{const d=lastVisit(code);return d?`last visit ${hdgDayMonth(d)}`:importVisits(code)?'visits imported':'no visit report yet';};
 
 function nextStep(f){
  const ro=readOnly();
@@ -205,7 +207,7 @@ function panelHTML(f){
  const goalTone=f.dist?'good':f.m.goals>=3?'blue':'warn';
  const dot=t=>`<i class="ad-dot t-${t}" aria-hidden="true"></i>`;
  const visitText={done:'Report done',draft:'Draft',late:'',need:''};
- const visit=(n,state)=>{const due=n===1?hdgDeadlines().visitR1:hdgDeadlines().visitR2;return [`Round ${n} visit`,dot({done:'good',draft:'warn',late:'bad',need:'need'}[state]),state==='late'?`Overdue · deadline ${hdgDayMonth(due)}`:state==='need'?`By ${hdgDayMonth(due)}`:visitText[state]];};
+ const visit=(n,state)=>{const due=n===1?hdgDeadlines().visitR1:hdgDeadlines().visitR2;return [`Round ${n} visit`,dot({done:'good',draft:'warn',late:'bad',need:'need'}[state]),state==='late'?`Overdue · deadline ${hdgDayMonth(due)}`:state==='need'?`By ${hdgDayMonth(due)}`:state==='done'&&!clubVisitReport(f.c,n)?'Done · imported':visitText[state]];};
  const csp={credited:['good','In'],missed:['bad',`Missed · was due ${hdgDayMonth(f.csp.deadline)}`],unverified:['warn','Not confirmed'],pending:['need',`Due ${hdgDayMonth(f.csp.deadline)}`]}[f.csp.state]||['warn','Not confirmed'];
  const share=f.ren.base?Math.min(1,f.ren.n/f.ren.base):0,renTone=f.full?'good':!f.ren.base?'none':f.behind?'warn':'blue';
  const five=`<span class="ad-score t-${renTone}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=Math.round(share*5)?' class="on"':''}></i>`).join('')}</span>`;
