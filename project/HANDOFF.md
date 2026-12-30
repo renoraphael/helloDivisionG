@@ -2,6 +2,10 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v762 IG calendar · built for review, unreleased
+
+The private combined build contains corrected v760 and v761 plus IG calendar. This branch contains the IG patch only. See [review note](briefs/ig-calendar-report.md) for integration order, test coverage and SHA-256 values. WebKit tests used synthetic records. Authenticated staging and device checks remain. No production changes.
+
 ## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758
 
 - v758 plus Sonnet's e16af77 (cherry-picked as a8f6f84): Area colours are tokens --ds-area-1..4 (board column edge, Area badge outline, left edge on list rows; the Overview Area goals card reads the same ones); small text on the visit screen and its form at least 13px; "Exceptional ↗ R1" no longer wraps at 1280.
