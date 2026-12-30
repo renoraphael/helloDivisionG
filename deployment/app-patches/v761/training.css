@@ -1,6 +1,6 @@
-:is(#tr761,#top761,#phone761,#edit761){font:400 15px/1.42 var(--ds-font-body);color:var(--ds-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-:is(#tr761,#top761,#phone761,#edit761) *{box-sizing:border-box;min-width:0;letter-spacing:normal;text-transform:none}
-:is(#tr761,#phone761) [hidden],#top761[hidden],:is(#phone761,#edit761):not([open]){display:none!important}
+:is(#tr761,#top761,#phone761){font:400 15px/1.42 var(--ds-font-body);color:var(--ds-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:is(#tr761,#top761,#phone761) *{box-sizing:border-box;min-width:0;letter-spacing:normal;text-transform:none}
+:is(#tr761,#phone761) [hidden],#top761[hidden],:is(#phone761):not([open]){display:none!important}
 :is(#tr761,#phone761,#top761) svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 html body :is(#tr761,#phone761) button:not(.ds-btn):not(.ds-seg button):not(#_):not(#_):not(#_){
  background:none!important;border:0!important;box-shadow:none!important;transform:none!important;color:inherit!important;font:inherit!important;cursor:pointer;width:auto!important;height:auto!important;padding:0!important;min-height:0!important;margin:0!important;border-radius:0!important;text-align:left;white-space:normal!important}
@@ -14,7 +14,7 @@ body.on761 #hdgTop{flex-wrap:wrap}
 #sum761 b{color:var(--ds-text)}
 #tr761{margin:auto;max-width:1440px}
 .split761{display:grid;grid-template-columns:clamp(310px,34%,370px) minmax(0,1fr);gap:14px;height:max(520px,calc(100dvh - 172px))}
-.box761,#phone761,#edit761{background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);overflow:auto}
+.box761,#phone761{background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);overflow:auto}
 .list761{display:flex;flex-direction:column;overflow:hidden}
 .filters761{padding:14px 14px 8px}
 #rows761{overflow:auto;flex:1}
@@ -59,20 +59,13 @@ html body :is(#panel761,#phone761) button.seat761:not(#_):not(#_):not(#_):not(#_
 :is(.area761,.key761) .some{--block:var(--ds-primary)}
 :is(.area761,.key761) .none{--edge:1.5px dashed var(--ds-text-2)}
 .notes761{white-space:pre-line;color:var(--ds-text-2);margin-top:6px}
-#edit761{width:min(720px,94vw);max-height:92dvh;padding:0;box-shadow:var(--ds-shadow-pop)}
-#edit761::backdrop{background:rgb(0 0 0/.6)}
-html body #edit761 #v663Editor:not(#_):not(#_){margin:0!important;width:100%!important;background:var(--ds-panel)!important;color:var(--ds-text)!important;border:0!important}
-#edit761 .ready761{display:flex;align-items:center;gap:8px;cursor:pointer}
-html body #edit761 #v663Editor .ready761 input[type=checkbox]:not(#_):not(#_){width:20px!important;height:20px!important;appearance:auto!important}
-#edit761 .v663-foot,#edit761 .v663-head{position:sticky;z-index:5;background:var(--ds-panel)!important}
-#edit761 .v663-foot{bottom:0}#edit761 .v663-head{top:0}
 @media(max-width:1180px){#top761{flex-basis:100%;justify-content:flex-start}.split761{height:max(490px,calc(100dvh - 225px))}.row761 .pill761{grid-column:2}.row761>span:nth-child(2){grid-column:2/-1}}
-@media(max-width:900px){
+@media(max-width:820px){
  #top761{flex-wrap:nowrap}.switch761{flex:1}
  .split761{display:block;height:auto}.list761{min-height:50vh}#panel761{display:none}
- html body :is(#phone761,#edit761)[open]{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
+ html body :is(#phone761)[open]{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
  #phone761{padding:16px}
- html body :is(#tr761,#phone761,#edit761,#top761) button:not(#_):not(#_):not(#_):not(#_):not(#_){min-height:44px!important;min-width:44px!important}
+ html body :is(#tr761,#phone761,#top761) button:not(#_):not(#_):not(#_):not(#_):not(#_){min-height:44px!important;min-width:44px!important}
  html body #phone761 .area761 button.seat761:not(#_):not(#_):not(#_):not(#_):not(#_){height:44px!important}
  .area761{grid-template-columns:36px 1fr}.area761>div{grid-column:1/-1;grid-row:2;flex-wrap:wrap}
  .flags761{gap:6px}.stats761 strong{font-size:21px}
@@ -80,29 +73,26 @@ html body #edit761 #v663Editor .ready761 input[type=checkbox]:not(#_):not(#_){wi
 }
 html body :is(#top761,#chips761) .ds-seg:not(#_):not(#_):not(#_){height:auto!important;min-height:34px}
 html body :is(#top761,#chips761) .ds-seg button:not(#_):not(#_):not(#_){height:28px!important}
-html body #edit761 #v663Editor .v663-shell{background:var(--ds-panel)!important;color:var(--ds-text)!important}
-#edit761 #v663Editor :is(.v663-tabs,.v663-body,.v663-sec){background:var(--ds-panel)!important}
-#edit761 #v663Editor .v663-tabs{position:sticky;top:80px;z-index:4}
-#edit761 #v663Editor .v663-sec h3{color:var(--ds-text)!important}
-#edit761 #v663Editor :is(.v663-kicker,.v663-msg){color:var(--ds-accent)!important}
-#edit761 #v663Editor .v663-body{padding-bottom:24px}
-html body #edit761 #v663Editor:not(#_):not(#_) .v663-f input:not([type=hidden]):not([type=checkbox]),html body #edit761 #v663Editor textarea{background:var(--ds-panel-2)!important;color:var(--ds-text)!important;border-color:var(--ds-border)!important}
-html body #edit761 #v663Editor .v663-seg button[aria-checked=true]:not(#_):not(#_){background:var(--ds-primary)!important}
-@media(max-width:900px){
+@media(max-width:820px){
  html body :is(#top761,#chips761) .ds-seg button:not(#_):not(#_):not(#_){height:44px!important}
  html body #tr761 #find761:not(#_):not(#_){height:44px!important}
  .row761 .pill761{max-width:none;justify-self:start;grid-column:2/-1}
  .row761 .date761{grid-row:1/3}
- #edit761 #v663Editor .v663-tabs{position:static}
 }
 @media(max-width:1180px){
  body.on761 #top761{order:5}
  body.on761 #hdgTop{row-gap:4px;margin-bottom:14px}
  body.on761 #hdgTop .hs-controls{margin-left:auto}
 }
-@media(min-width:901px){.split761{height:var(--fit761,max(480px,calc(100dvh - 190px)))}}
-@media(max-width:900px){
+@media(min-width:821px){.split761{height:var(--fit761,max(480px,calc(100dvh - 190px)))}}
+@media(max-width:820px){
  #phone761{overscroll-behavior:contain}
  html body :is(#tr761,#phone761) .menu761 button:not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 8px!important}
 }
-body:has(:is(#edit761,#phone761)[open]){overflow:hidden}
+body:has(:is(#phone761)[open]){overflow:hidden}
+@media(max-width:820px){
+ #top761 .switch761{flex-wrap:wrap;overflow:visible;min-width:0}
+ html body #top761 .ds-seg:not(#_):not(#_):not(#_){display:flex!important;width:100%!important;max-width:100%;flex-wrap:wrap}
+ html body #top761 .ds-seg button:not(#_):not(#_):not(#_):not(#_){flex:1 1 auto!important;padding:0 6px!important;font-size:14px!important}
+ #chips761 .ds-seg{flex-wrap:wrap;overflow:visible}
+}

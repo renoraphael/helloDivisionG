@@ -1,9 +1,13 @@
+function sessionTime761(t){
+ const span=[t.start,t.end].map(x=>tliTimeValue(String(x||''))).filter(Boolean).join('–');
+ return [span||'Time pending',t.timezone||eventTimezoneInfo(t).alias].filter(Boolean).join(' · ');
+}
 // The existing session editor retains its attendance, identity and supplementary-credit logic.
 function planning761(s){
  const r=s.ready||{};
  const field=(id,label,value)=>F.text(id,label,value==null?'':String(value),{type:'number'});
  return F.sec('Readiness',F.text('island761','Island or region',s.island||'')+
- ['venue','registration','promotion'].map(k=>`<label class="ready761"><input type="checkbox" id="r761${k}" ${r[k]?'checked':''}>${k[0].toUpperCase()+k.slice(1)} ready</label>`).join('')+
+ ['venue','registration','promotion'].map(k=>`<label class="ready761"><input type="checkbox" role="switch" id="r761${k}" ${r[k]?'checked':''}>${k[0].toUpperCase()+k.slice(1)} ready</label>`).join('')+
  field('train761','Trainers confirmed',r.trainers)+field('need761','Trainers needed',r.trainersNeeded))+
  F.sec('Registration',field('cap761','Places',s.places)+field('clubs761','Clubs with registrations',s.registeredClubs));
 }
@@ -27,7 +31,7 @@ function focus761(t){
  if(!covers761(t,tr.area))tr.area='';
  tr.type='All';tr.q='';tr.more=true;
 }
-const small761=()=>matchMedia('(max-width: 900px)').matches;
+const small761=()=>matchMedia('(max-width: 820px)').matches;
 const paths761={
  plus:'M12 5v14M5 12h14',close:'M5 5l14 14M19 5L5 19',
  edit:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',
@@ -70,7 +74,7 @@ function detail761(t,clubs){
  const round=round761of(t),lead=String(t.lead||'').trim();
  return `<div class="line761"><small class="eye761">${H(t.type)} · ${round?'Round '+round:'Other'} · ${H(tliCountdownLabel(t))}</small>${small761()?action761('close','Close session'):''}</div>
  <div class="line761"><h2>${H(t.name)}</h2>${pill761(t)}</div>
- <div>${H(pretty(t.date)||'Date pending')} · ${H(tliTimeLabel(t))}</div><div>${place}</div>
+ <div>${H(pretty(t.date)||'Date pending')} · ${H(sessionTime761(t))}</div><div>${place}</div>
  <div class="line761"><div>${H(t.areas||'All areas')} · ${count} clubs ${lead?` · <b title="${H(lead)}">${H(lead.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))}</b> lead`:''}</div>
  <div class="tools761">${action761('cal','Add to calendar (.ics)',!t.date)}${action761('ig','Make an IG post',!t.date)}${action761('edit','Edit session')}${action761('menu','More session actions')}</div></div>
  <div class="menu761" hidden>${[['Completed','Mark done'],['Postponed','Postpone'],['Cancelled','Cancel session'],['delete','Delete']].map(([v,l])=>`<button data-do="status" data-val="${v}">${l}</button>`).join('')}</div>
@@ -123,7 +127,7 @@ function renderTlisV663(){
  tr.id=chosen?.id||'';
  const group=(label,list,limit=false)=>!list.length?'':`<div class="head761">${label} · ${list.length}</div>`+list.slice(0,limit&&!tr.more?3:list.length).map(t=>{
   const dt=String(t.date||'').split('-');
-  return `<button class="row761" data-do="pick" data-val="${H(t.id)}" aria-pressed="${chosen===t}"><span class="date761">${H(dt[2]||'–')}<small>${MONTHS[+dt[1]-1]||'TBD'}</small></span><span><b>${H(t.name)}</b><small>${H((past(t)?(t.officers||0)+' trained':tliTimeLabel(t))+' · '+(t.areas||'All areas'))}</small></span>${pill761(t)}</button>`;
+  return `<button class="row761" data-do="pick" data-val="${H(t.id)}" aria-pressed="${chosen===t}"><span class="date761">${H(dt[2]||'–')}<small>${MONTHS[+dt[1]-1]||'TBD'}</small></span><span><b>${H(t.name)}</b><small>${H((past(t)?(t.officers||0)+' trained':sessionTime761(t))+' · '+(t.areas||'All areas'))}</small></span>${pill761(t)}</button>`;
  }).join('')+(limit&&list.length>3?`<button class="older761" data-do="more">${tr.more?'Show fewer':(list.length-3)+' older sessions · Show'}</button>`:'');
  $i('rows761').innerHTML=group('Round '+tr.round+' · Coming up',upcoming)+group('Done',done,true)+group('Other sessions',misc)||'<div class="head761">No matching sessions</div>';
  const detail=detail761(chosen,clubs);

@@ -5,7 +5,7 @@ Updated 30 December 2026 (Asia/Makassar).
 ## v761 built, not released · TLI training · 30 Dec 2026
 
 - Built offline and pre-speed community files from v759 with deployment/app-patches/make_v761.py and v761/. The member channel, docs and Supabase are unchanged. v760 is reserved.
-- Replaced the v252 screen, legacy submit handler, KPI and session card renderers, old hero and v702/v726 screen layers. Kept the slide credit helper, round functions and v716 attendance editor. Added a scoped edit sheet, capacity, registered club count and readiness fields.
+- Replaced the v252 screen, legacy submit handler, KPI and session card renderers, old hero and v702/v726 screen layers. Kept the slide credit helper, round functions and v716 attendance editor. Adopted hdSheet with the shared programme/ adapter, 24-hour times, wrapping phone controls, capacity, registered club count and readiness fields.
 - See project/briefs/tli-training-report.md for the control map, SHA-256 values, WebKit checks, database assessment and limits. Review privately before release.
 
 ## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758

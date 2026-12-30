@@ -45,17 +45,8 @@ s=s[:end]+'<style id="v761-training">'+(parts/'training.css').read_text()+'</sty
 cut('/* v252 — rebuilt TLI Training Center */','</style>')
 cut('/* TLI: lift legacy micro labels','/* Agenda editor: retain density')
 cut('@media (min-width:1100px){#tliKpis','.v663-head-row{')
-swap('const open=[...PANELS.values()].filter(d=>d.__isOpen);',"const open=[...PANELS.values()].filter(d=>d.__isOpen&&d.parentElement?.id!=='edit761');")
-
-swap(" place(d,findAnchor(trig));\n d.hidden=false;", """ if(d.querySelector('#island761')){
-  let sheet=$i('edit761');
-  if(!sheet){
-   sheet=document.createElement('dialog');sheet.id='edit761';sheet.setAttribute('aria-labelledby','v663EditorTitle');document.body.append(sheet);
-   sheet.oncancel=e=>{e.preventDefault();tryClose(d)};
-  }
-  unplace(d);sheet.append(d);if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
- }else place(d,findAnchor(trig));
- d.hidden=false;""")
-swap('d.close=()=>{d.__isOpen=false;', "d.close=()=>{if(d.parentElement?.id==='edit761')d.parentElement.close();d.__isOpen=false;")
+swap("typeof tliTimeLabel==='function'?tliTimeLabel(t):''","sessionTime761(t)")
+from programme.patch import apply
+s=apply(s,'function openTli(id,tab)')
 out.write_bytes(s.encode())
 print(out,hashlib.sha256(out.read_bytes()).hexdigest())
