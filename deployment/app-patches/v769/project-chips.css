@@ -1,0 +1,3 @@
+/* Projects list filter pills: let them wrap in the narrow split-view column instead of squeezing, so the counts stay inside their pill. */
+.tk-body.is-split .tk-lh > .tk-chips,.tk-chips{flex-wrap:wrap;row-gap:6px}
+.tk-chips .ds-chip{flex:0 0 auto}

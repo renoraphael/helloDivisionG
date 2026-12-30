@@ -23,6 +23,7 @@ if '__HDG_APP_RELEASE__=' in html:
 
 js = (assets / 'sheets.js').read_text(encoding='utf-8')
 css = (assets / 'sheets.css').read_text(encoding='utf-8')
+css += '\n' + (assets / 'project-chips.css').read_text(encoding='utf-8')
 closing, = re.findall(r'</body>\s*</html>\s*\Z', html)
 swap(closing, f'<style id="sheets769">{css}</style>\n{closing}')
 anchor = 'function open(o){\n make();if(!close())return false;'
