@@ -697,6 +697,16 @@ $('cmDays').innerHTML=DAYS.map((d,i)=>`<button type="button" data-cm="day-filter
 $('cmReset').innerHTML=ico('reset','Reset filters','data-cm="reset"');
 /* global search fills the box from code; the day and time filters must not hide what it asked for */
 $('d87Search').addEventListener('input',e=>{if(!e.isTrusted&&(state.days.size||state.time)){state.days.clear();state.time='';drawClubs();}});
+/* Delete for a special meeting, with the same limits as today's deleteSpecialMeeting */
+window.hdgSpecialDelete=e=>{
+ if(!e.special||!e.specialId||e.communityEvent||isMember())return null;
+ const rows=()=>db.database?.specialMeetings||[],s=rows().find(x=>x.id===e.specialId),user=me();
+ if(!s||(user.role==='area-director'&&specialMeetingClub(s.clubNumber)?.area!==user.area))return null;
+ return ()=>{
+  const before=rows().length;deleteSpecialMeeting(s.id);
+  if(rows().length<before){document.querySelector('#v682Sheet .v682-x')?.click();drawCalendarCard();drawSide();toast('Deleted');}
+ };
+};
 document.addEventListener('click',e=>{const pop=$('community')?.querySelector('details.cm-pop[open]');if(pop&&!pop.contains(e.target))pop.open=false;});
 /* rosters are pasted on the Meetings tab, so redraw when the tab is opened again */
 const showPanel=window.showCommunityPanel;

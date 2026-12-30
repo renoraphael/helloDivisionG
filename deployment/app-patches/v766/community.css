@@ -238,3 +238,7 @@ dialog#cmSheet::backdrop{background:rgba(0,0,0,.55)}
  html body .cm button.cm-more:not(#_):not(#_):not(#_){min-height:28px!important}
  .cm #d87ExplorerResults{max-height:none}
 }
+/* special-meeting Delete in the event sheet; the hover label has to sit above that sheet */
+#v682Sheet .cm-del{order:-1;margin-right:auto;--b-icon:var(--ds-bad);--b-line:var(--ds-bad)}
+html.v682-open #dsTip{z-index:2147483200}
+@media(max-width:820px){html body #v682Sheet .cm-del{--b-h:44px}}

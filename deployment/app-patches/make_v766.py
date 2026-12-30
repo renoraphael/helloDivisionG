@@ -145,6 +145,12 @@ swap('function openEvent(e,day){',
      'window.hdgCalDay=(day,y,m,list)=>{shownMonth={y,m,byDay:new Map([[day,list]])};openDay(day);};\n'
      'function openEvent(e,day){')
 
+# The event sheet (Month, Week, Map) had no Delete for special meetings, unlike the old events list.
+# A red bin on the left of the sheet footer; deleteSpecialMeeting asks before it deletes.
+NEXT=" const sub=e.special?e.specialTitle:e.extraSeries?e.parentClubName:"
+swap(NEXT," const del=window.hdgSpecialDelete&&window.hdgSpecialDelete(e);\n"
+     " if(del){acts.del=del;btns.push('<button type=\"button\" class=\"ds-btn ds-m ds-quiet ds-ico cm-del\" data-v682-act=\"del\" aria-label=\"Delete special meeting\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13\"/></svg></button>');}\n"+NEXT)
+
 k=s.rindex('</body>')
 s=s[:k]+'<style id="v766">'+part('community.css')+'</style>\n<script id="v766-js">\n'+part('community.js')+'</script>\n'+s[k:]
 assert 'Hello Division G! v765' in s
