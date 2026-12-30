@@ -51,7 +51,9 @@ swap("function meetingTool(action){",
 }
 function meetingTool(action){""")
 css = (".mt-tool>div{flex-wrap:wrap}\n"
-       "html body .mt-wrap .mt-make:not(#_){padding:0 10px!important;gap:6px!important}\n")
+       "html body .mt-wrap .mt-make:not(#_){padding:0 10px!important;gap:6px!important}\n"
+       # v770's tab switch rule outranked v767's, so the Community tabs showed again on Tools → Meetings.
+       "html body.mt767 #community .community-tabs:not(#_):not(#_):not(#_):not(#_){display:none!important}\n")
 closing, = re.findall(r'</body>\s*</html>\s*\Z', html)
 swap(closing, f'<style id="agenda772">{css}</style>\n{closing}')
 output.write_text(html, encoding='utf-8')
