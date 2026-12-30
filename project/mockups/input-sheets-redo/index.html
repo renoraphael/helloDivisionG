@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input sheets: one design (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+:root{--canvas:#002A63;--panel:#063B78;--panel-2:#073F80;--field:#05305F;--pressed:#0A4688;--border:rgba(255,255,255,.14);--hair:rgba(255,255,255,.12);--line:rgba(255,255,255,.24);
+--text:#fff;--text-2:#BDD0EA;--good:#4FCC97;--warn:#FBB315;--bad:#EB6263;--accent:#76AFFF;--primary:#2A5FB0;--hl:#F2DF74;
+--a1:#7CC0EA;--a2:#E58A99;--a3:#9FD3B8;--a4:#F2C48D;--disp:Montserrat,system-ui,sans-serif;--shadow:0 18px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#001F4B;color:var(--text);font:400 16px/1.45 'Source Sans 3',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+p,h1,h2,h3{margin:0}
+/* page chrome (not part of the design) */
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--hair);background:#001A40;position:sticky;top:0;z-index:20}
+.bar h1{font:800 20px var(--disp)}.bar .s{color:var(--text-2);font-size:14px}
+.bar .sp{flex:1}
+.tg{display:inline-flex;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:2px}
+.tg button{border:0;background:none;border-radius:10px;padding:7px 14px;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer}
+.tg button.on{background:var(--primary);color:#fff}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.list{border-right:1px solid var(--hair);padding:14px 10px;overflow:auto;max-height:calc(100vh - 70px);position:sticky;top:70px}
+.list h4{margin:14px 10px 4px;font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.list button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;border:0;background:none;border-radius:10px;padding:7px 10px;font-size:15px;cursor:pointer;color:var(--text)}
+.list button:hover{background:var(--panel)}.list button.on{background:var(--pressed)}
+.list button small{margin-left:auto;color:var(--text-2);font-size:13px}
+.list .rl{margin-bottom:6px;border:1px solid var(--border)}
+.stagewrap{padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cap{color:var(--text-2);font-size:14px;max-width:1100px}
+.cap b{color:#fff}
+/* fake app behind the sheet */
+.stage{position:relative;width:1180px;height:820px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--canvas);flex:none}
+.stage.ph{width:390px;height:800px}
+.app{position:absolute;inset:0;display:grid;grid-template-columns:200px 1fr;filter:saturate(.8)}
+.stage.ph .app{grid-template-columns:1fr}
+.app .sb{background:#00245A;border-right:1px solid var(--hair);padding:16px 12px}
+.stage.ph .app .sb{display:none}
+.app .sb i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:14px 6px}
+.app .mn{padding:24px}
+.app .mn i{display:block;border-radius:18px;background:var(--panel);border:1px solid var(--border);height:150px;margin-bottom:16px}
+.app .mn i.t{height:28px;width:40%;background:rgba(255,255,255,.10);border:0;border-radius:8px}
+.dim{position:absolute;inset:0;background:rgba(0,10,30,.55)}
+.cmp{position:absolute;left:24px;top:24px;bottom:24px;width:470px;border-radius:18px;overflow:hidden;border:1px dashed var(--line);background:#001A40}
+.cmp img{display:block;width:222%;margin-left:-122%}
+.cmp span{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.cmp.none{display:grid;place-items:center;color:var(--text-2);font-size:15px;padding:30px;text-align:center}
+/* ===================== THE SHEET (the design being proposed) ===================== */
+.sh{position:absolute;top:12px;right:12px;bottom:12px;width:480px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.sh.short{bottom:auto;max-height:calc(100% - 24px)}
+.stage.ph .sh{left:0;right:0;bottom:0;top:auto;width:auto;max-height:88%;border-radius:22px 22px 0 0;border-bottom:0}
+.stage.ph .sh.short{max-height:88%}
+.grab{display:none;width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+.stage.ph .grab{display:block}
+.hd{display:flex;gap:12px;align-items:flex-start;padding:20px 24px 16px;border-bottom:1px solid var(--hair)}
+.stage.ph .hd{padding:12px 16px 14px}
+.hd .tx{flex:1}
+.eb{font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ttl{font:700 22px/1.25 var(--disp);margin-top:3px}
+.su{color:var(--text-2);font-size:15px;margin-top:3px}
+.ib{width:36px;height:36px;flex:none;border-radius:12px;border:1px solid var(--border);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-2);font-size:19px}
+.ib:hover{background:var(--pressed);color:#fff}
+.ib.bad{color:var(--bad)}
+.tabs{padding:14px 24px 0}
+.stage.ph .tabs{padding:12px 16px 0}
+.bd{flex:1;overflow:auto;padding:4px 24px 24px}
+.sh.short .bd{flex:none}
+.stage.ph .bd{padding:4px 16px 20px}
+.sec{padding-top:20px}
+.sec+.sec{border-top:1px solid var(--hair);margin-top:22px}
+.sech{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.sech i{font-size:20px;color:var(--text-2)}
+.sech h3{font:700 16px var(--disp)}
+.sech small{margin-left:auto;color:var(--text-2);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(var(--c,1),minmax(0,1fr));gap:12px 14px;margin-bottom:16px}
+.stage.ph .row.wrapph{grid-template-columns:1fr !important}
+.f{display:flex;flex-direction:column;gap:6px}
+.lb{font-size:14px;font-weight:600;color:var(--text-2);display:flex;align-items:center;gap:5px}
+.lb .inf{font-size:16px;color:var(--text-2);opacity:.8}
+.lb .opt{font-weight:400;opacity:.85}
+.in{height:44px;border-radius:12px;border:1px solid var(--border);background:var(--field);padding:0 14px;display:flex;align-items:center;gap:8px;font-size:16px;color:#fff;width:100%}
+.in.ph0{color:rgba(189,208,234,.62)}
+.in i{margin-left:auto;color:var(--text-2);font-size:18px}
+.in .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.in{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta{height:96px;align-items:flex-start;padding-top:11px;white-space:normal}
+.hint{font-size:14px;color:var(--text-2)}
+.seg{display:flex;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:2px}
+.seg button{flex:1;height:36px;border:0;background:none;border-radius:10px;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer;white-space:nowrap;padding:0 8px}
+.seg button.on{background:var(--primary);color:#fff}
+.stage.ph .seg button{height:38px}
+.stage.ph .seg.long{display:grid;grid-template-columns:1fr 1fr}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:transparent;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;color:var(--text-2)}
+.chip.on{border-color:var(--ac,var(--accent));color:#fff}
+.chip.on i{color:var(--ac,var(--accent))}
+.tags{min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--field);padding:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{height:30px;padding:0 6px 0 11px;border-radius:999px;background:var(--pressed);font-size:15px;display:inline-flex;align-items:center;gap:4px}
+.tag i{font-size:15px;color:var(--text-2)}
+.tags .add{color:rgba(189,208,234,.62);padding:0 8px}
+.sw{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--hair)}
+.sw:first-child{border-top:1px solid var(--hair)}
+.sw .t{flex:1}.sw .t b{display:block;font-weight:600;font-size:16px}.sw .t span{font-size:14px;color:var(--text-2)}
+.tog{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.tog.on{background:var(--good)}.tog.on::after{left:21px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.stage.ph .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figs div{padding:10px 12px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.figs span{display:block;font-size:13px;color:var(--text-2)}
+.figs b{font:700 20px var(--disp)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
+.quick span{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--accent)}
+.steps{display:flex;gap:4px;margin-bottom:8px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--accent)}
+.place{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.place .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;color:#002A63}
+.place .in{flex:1}
+.drop{border:1.5px dashed var(--border);border-radius:12px;padding:22px;display:flex;gap:14px;align-items:center}
+.drop .av{width:56px;height:56px;border-radius:50%;background:var(--primary);display:grid;place-items:center;font:700 22px var(--disp);flex:none}
+.drop a{color:var(--accent)}
+.note{display:flex;gap:8px;font-size:14px;color:var(--text-2);margin-bottom:14px}
+.note i{font-size:17px;margin-top:1px}
+.ft{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--hair);background:var(--panel)}
+.stage.ph .ft{padding:12px 16px 20px}
+.ft .sp{flex:1}
+.btn{height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:transparent;cursor:pointer}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn i{font-size:17px}
+.stage.ph .ft .btn{flex:1;justify-content:center}
+.stage.ph .ft .sp{display:none}
+.stage.ph .ft .ib{width:44px;height:44px}
+/* callouts on the Rules view */
+.co{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--hl);color:#002A63;font:800 13px var(--disp);display:grid;place-items:center;z-index:5;box-shadow:0 0 0 3px rgba(0,0,0,.3)}
+.rules{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;width:100%;max-width:1400px}
+.rules>.side{flex:1 1 420px;display:flex;flex-direction:column;gap:18px}
+.rules .stage{width:520px;height:1180px}
+.rl ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.rl li{counter-increment:r;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--hair);font-size:15px;color:var(--text-2)}
+.rl li::before{content:counter(r);position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--hl);color:#002A63;font:800 13px var(--disp);display:grid;place-items:center}
+.rl li b{color:#fff;display:block;font-size:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px 24px}
+.card h2{font:700 18px var(--disp);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+th{color:var(--text-2);font-weight:600;font-size:14px}
+td:nth-child(2){color:var(--text-2)}
+td:nth-child(3){color:var(--good)}
+</style></head><body>
+<div class="bar"><div><h1>Input sheets: one design</h1><div class="s">Mockup · 18 sheets from one template · made-up data · no new fields, nothing removed</div></div>
+<span class="sp"></span>
+<div class="tg" id="dev"><button data-d="desk" class="on">Desktop</button><button data-d="ph">Phone</button></div>
+<div class="tg" id="cmpT"><button data-c="new" class="on">New only</button><button data-c="cmp">Today vs new</button></div></div>
+<div class="wrap"><nav class="list" id="list"></nav><main class="stagewrap" id="main"></main></div>
+<script>
+const AREA={G1:'var(--a1)',G2:'var(--a2)',G3:'var(--a3)',G4:'var(--a4)'};
+/* field builders */
+const T=(l,v,o={})=>({t:'in',l,v,...o}), P=(l,v,o={})=>({t:'in',l,v,ph:1,...o});
+const D=(l,v)=>({t:'in',l,v:v||'Pick a date',ph:!v,icon:'calendar'}), TM=(l,v)=>({t:'in',l,v:v||'Not set',ph:!v,icon:'clock'});
+const M=(l,v,o={})=>({t:'in',l,v,icon:'chevron-down',...o});
+const S=(l,opts,on,o={})=>({t:'seg',l,opts,on,...o});
+const TA=(l,v,o={})=>({t:'ta',l,v:v||'',...o});
+const SW=(b,on,s)=>({t:'sw',b,on,s});
+const sheets=[
+{id:'club',g:'Directory',name:'Club',img:'01',mode:'edit',eb:'Directory · Club',ti:'Empire Toastmasters Club',su:'Area G1 · Club 1491511 · Surabaya, East Java',tabs:['Club','Progress'],
+ secs:[
+ {tab:0,ic:'building',h:'Club',rows:[[T('Name','Empire Toastmasters Club',{w:2}),T('Number','1491511')],[M('Area','G1'),M('Status','Active',{dot:'var(--good)'})],
+  [{t:'tags',l:'Short names',info:1,tags:['Empire']}],[S('Meeting mode',['In person','Hybrid','Online'],0)],[T('City','Surabaya'),T('Island / region','East Java')]]},
+ {tab:0,ic:'notes',h:'Notes and current priorities',rows:[[TA('','',{h:96})]]},
+ {tab:1,ic:'chart-bar',h:'From Toastmasters',note:'Fills in with each import',rows:[[{t:'figs',v:[['Base 1 Jul','13'],['Members now','0'],['New','0'],['Renewed','0'],['Lost','13'],['Secured Mar 2027','0'],['DCP goals','2/10'],['Officers trained','5']]}],[P('Override renewed count until Mar 2027','Leave empty to use the import',{w:1})]]},
+ {tab:1,ic:'users',h:'Club meetings',note:'Typed by the Area Director',rows:[[T('Meetings held','0'),T('Average attendance','0'),T('Guests','0')],[T('Guests who joined','0'),T('Education awards','0')]]},
+ {tab:1,ic:'checklist',h:'Checklist',rows:[[{t:'sws',v:[SW('Dues paid',1),SW('Officer list submitted',1),SW('Club Success Plan submitted',0),SW('Risk of suspension',0,'Clubs with 2 or fewer members, or under 8 after 31 Mar, are flagged automatically')]}]],},
+ {tab:1,ic:'refresh',h:'Renewal',rows:[[S('',['Not started','In progress','Done','Issue'],1)],[P('Why at risk','Only if the switch is on for another reason')]]}],
+ left:'del',pri:'Save'},
+{id:'officer',g:'Directory',name:'Officer',img:'02',mode:'new',eb:'Directory · Officer',ti:'Add an officer',su:'For a seat the last officer list does not show yet',
+ secs:[{ic:'user',h:'Who',rows:[[P('Officer name','Search a member or type a name',{icon:'search'})],[M('Club','Choose a club',{ph:1}),P('Term','1 Jul 2026 – 30 Jun 2027',{st:1})]]},
+ {ic:'id-badge-2',h:'Role',rows:[[M('Role','CP · Club President')]]},
+ {ic:'school',h:'Training',rows:[[S('TLI 1',['Unknown','Attended','Missed'],0)],[S('TLI 2',['Unknown','Attended','Missed'],0)]]},
+ {ic:'phone',h:'Contact',rows:[[P('Phone or email','')]]}],left:'clear',pri:'Add officer'},
+{id:'member',g:'Directory',name:'Member',img:'03',mode:'new',eb:'Directory · Member',ti:'Add a member',
+ secs:[{ic:'user',h:'Name',rows:[[P('Registered name','Exactly as registered with Toastmasters',{info:1})],[P('Chinese name / 中文名','Hanzi',{info:1})],[{t:'tags',l:'Nicknames',info:1,tags:[]}]]},
+ {ic:'id',h:'Membership',rows:[[M('Club','Empire Toastmasters Club')],[P('Member ID',''),P('Paid through','Mar 2027')],[D('Joined the club'),D('Last seen','30 Dec 2026')],[M('Main Pathway','None yet',{info:1})],[S('Status',['Active','Lapsed'],0),S('Credential',['TM','DTM'],0)]]},
+ {ic:'phone',h:'Contact',rows:[[P('Phone',''),P('Email','')],[P('Address','')],[TA('Notes')]]}],left:'clear',pri:'Add member'},
+{id:'prospect',g:'Directory',name:'Potential new club',img:'04',mode:'new',eb:'Directory · New club',ti:'Add a potential new club',
+ secs:[{ic:'seeding',h:'Prospect',rows:[[P('Club or organisation','')],[{t:'chips',l:'Area',one:1,opts:['Not set','G1','G2','G3','G4'],on:['Not set']}]]},
+ {ic:'stairs',h:'Stage',note:'Step 1 of 7',rows:[[{t:'steps',n:1,of:7}],[M('','Planning')]]},
+ {ic:'map-pin',h:'Where and how',rows:[[P('City',''),P('Island / region','')],[T('Estimated members','0'),D('Target charter date')],[S('Mode',['Not decided','In person','Hybrid','Online'],0)],[P('Lead / sponsor / contact','')],[TA('Notes / next action')]]}],left:'clear',pri:'Add prospect'},
+{id:'division',g:'Settings',name:'Division details',img:'05',mode:'edit',short:1,eb:'Settings · Database',ti:'Division details',
+ secs:[{ic:'sitemap',h:'Division',rows:[[T('District','87'),T('Division','G')],[T('Division Director','Alex Rivera')]]}],left:null,pri:'Save'},
+{id:'photo',g:'Settings',name:'Team photo',img:'16',mode:'edit',short:1,eb:'Settings · Team',ti:'Photo for Harper Moreau',su:'PNG, JPG or WebP, up to 6 MB',
+ secs:[{ic:'photo',h:'Photo',rows:[[{t:'drop'}]],hint:'A transparent PNG keeps its transparency and sits on the circle colour; other photos fill the circle.'}],left:'del',pri:'Save photo'},
+{id:'visit',g:'Area Directors',name:'Visit report',img:'06',mode:'new',eb:'Area Directors · Visit report',ti:'Add a report by hand',
+ secs:[{ic:'building',h:'Visit',rows:[[M('Club','G1 · Empire Toastmasters Club')],[S('Visit round',['Round 1','Round 2'],0),D('Visit date')],[S('Report status',['Completed','Submitted','Draft'],0)],[P('Area Director','Name or member ID')]]},
+ {ic:'chart-bar',h:'Scores',rows:[[M('Overall summary','Not recorded',{ph:1})],[M('Meeting observation','Not recorded',{ph:1}),M('Club experience','Not recorded',{ph:1})],[M('Club support','Not recorded',{ph:1}),M('Club concerns','Not recorded',{ph:1})]]},
+ {ic:'notes',h:'Notes',rows:[[TA('Top goals for the next 6 months')],[TA('Key observations')],[TA('Support needed from Area / District')],[TA('Concerns and follow-up')],[TA('Future officers / District leaders')]]}],left:'clear',pri:'Add report'},
+{id:'task',g:'Tasks & projects',name:'New task',img:'07',mode:'new',eb:'Tasks · New',ti:'New task',
+ secs:[{ic:'circle-check',h:'Task',rows:[[P('Title','')],[S('Priority',['Low','Medium','High','Urgent'],1)],[D('Due'),M('Assigned to','You · Division G Director',{st:1})],[M('Opens','No page')],[TA('Notes')]]}],left:null,pri:'Add task'},
+{id:'assign',g:'Tasks & projects',name:'Assign to someone',img:null,mode:'edit',short:1,eb:'Tasks · Assign',ti:'Assign to someone',su:'Empire Toastmasters Club · suspension risk',
+ secs:[{ic:'users',h:'Person',rows:[[M('Assigned to','Sam Larsen · Area Director · G1')]]}],left:null,pri:'Save'},
+{id:'remind',g:'Tasks & projects',name:'Remind me later',img:'08',mode:'edit',short:1,eb:'Tasks · Reminder',ti:'Remind me later',su:'Get final confirmation from the Malang exco meeting',
+ secs:[{ic:'calendar',h:'Come back to it',rows:[[S('When',['Tomorrow','In 3 days','Next Monday','On a date'],0)],[D('Date, when “On a date” is chosen')]],hint:'Until then it moves to Later and stops counting as urgent. Only you see this.'}],left:'del',delL:'Remove the reminder',pri:'Set reminder',pic:'bell'},
+{id:'dismiss',g:'Tasks & projects',name:'Dismiss a task',img:null,mode:'edit',short:1,eb:'Tasks · Dismiss',ti:'Dismiss this task?',su:'Empire Toastmasters Club · suspension risk',
+ secs:[{ic:'message',h:'Reason',rows:[[TA('Reason',' ',{opt:1})]],hint:'This does not change the underlying club or dashboard status.'}],left:null,pri:'Dismiss',pic:'x'},
+{id:'project',g:'Tasks & projects',name:'Project',img:'09',mode:'new',eb:'Projects · New',ti:'New project',
+ secs:[{ic:'folder',h:'Project',rows:[[P('Name','e.g. TLI planning')],[S('Status',['Active','Planning','On hold','Completed'],0)],[S('Priority',['High','Normal','Low'],1),D('Target date')],[S('Progress',['From actions','Set by me'],0)],[TA('Goal and key details','',{phv:'What does success look like? Who is involved?'})]]}],left:null,pri:'Add project'},
+{id:'meeting',g:'Tasks & projects',name:'Meeting',img:'10',mode:'new',eb:'Projects · Meeting',ti:'New meeting',
+ secs:[{ic:'calendar-event',h:'Meeting',rows:[[P('Title','e.g. TLI planning with Area Directors')],[M('Project','Malang TMC — move the meeting to Sunday')],[D('Date','30 Dec 2026'),M('Repeat','Does not repeat')],[TM('Starts'),TM('Ends')],[S('Time zone',['WIB','WITA','WIT'],0)]]},
+ {ic:'map-pin',h:'Where and who',rows:[[P('Where or link','Venue, Zoom or Google Meet link')],[{t:'tags',l:'Who is attending',tags:[]}]]}],left:null,pri:'Add meeting'},
+{id:'action',g:'Tasks & projects',name:'Action item',img:'11',mode:'new',short:1,eb:'Projects · Action item',ti:'New action item',su:'Malang TMC — move the meeting to Sunday',
+ secs:[{ic:'checkbox',h:'Action item',rows:[[P('What needs doing','')],[P('Who',''),D('Due')]]}],left:null,pri:'Add action'},
+{id:'update',g:'Tasks & projects',name:'Project update',img:'12',mode:'new',short:1,eb:'Projects · Update',ti:'New update',su:'Malang TMC — move the meeting to Sunday',
+ secs:[{ic:'trending-up',h:'Progress log',rows:[[TA('What moved forward?')]]}],left:null,pri:'Add update'},
+{id:'tli',g:'TLI training',name:'TLI session',img:'13',mode:'new',eb:'TLI training · New session',ti:'Add a TLI session',su:'Main sessions already exist for each round; use this for supplementary sessions',tabs:['Details','Officer attendance'],
+ secs:[{tab:0,ic:'school',h:'Session',rows:[[S('Type',['Main TLI','Supplementary TLI'],1)],[T('Session name','Supplementary TLI session')],[M('Status','Planned',{dot:'var(--warn)'})]]},
+ {tab:0,ic:'calendar',h:'Date and time',rows:[[D('Date'),M('Time zone','Not set',{ph:1})],[TM('Starts'),TM('Ends')],[{t:'quick',v:['Start 09:00','Start 13:00','Start 18:00']}]]},
+ {tab:0,ic:'map-pin',h:'Place',rows:[[S('Format',['In person','Hybrid','Online'],0)],[P('Venue or online link label','e.g. Meeting room name')],[P('City','Start typing a city'),P('Island or region','')]]},
+ {tab:0,ic:'users',h:'Who it is for',rows:[[{t:'chips',l:'Areas covered',opts:['G1','G2','G3','G4'],on:[]}]],hint:'Officers in these Areas appear on the attendance list.'},
+ {tab:0,ic:'checklist',h:'Readiness',rows:[[P('Lead / PIC','Search a member or type a name',{icon:'search'})],[{t:'sws',v:[SW('Venue ready',0),SW('Registration ready',0),SW('Promotion ready',0)]}],[T('Trainers confirmed','0'),T('Trainers needed','0')]]},
+ {tab:0,ic:'ticket',h:'Registration and results',rows:[[T('Places','0'),T('Clubs with registrations','0')],[T('Registered','0'),T('Total attendance','0')],[T('Clubs represented','0'),T('Officers trained','0')]]},
+ {tab:0,ic:'notes',h:'Notes',rows:[[TA('Notes / follow-up','',{phv:'Anything to follow up after the session'})]]},
+ {tab:1,ic:'user-check',h:'Officer attendance',rows:[[S('Counts as',['TLI 1','TLI 2','Not counted'],1)]],hint:'Suggested from today, until a date is set. The officer list keeps today’s layout.'}],left:null,pri:'Add session'},
+{id:'contest',g:'Contests',name:'Contest',img:'14',mode:'new',eb:'Contests · New',ti:'Add a contest',tabs:['Details','Team & readiness · 0/4'],
+ secs:[{tab:0,ic:'trophy',h:'Contest',rows:[[S('Level',['Club','Area','Division'],1)],[{t:'chips',l:'Areas taking part',opts:['G1','G2','G3','G4'],on:[]}],[T('Contest name','Area Contest'),M('Status','Planning',{dot:'var(--warn)'})]]},
+ {tab:0,ic:'calendar',h:'Date and time',note:'Set a date to see deadlines',rows:[[D('Date'),P('Planned window','e.g. End Mar 2027')],[TM('Starts'),TM('Ends')],[{t:'quick',v:['Start 09:00','Start 13:00','Start 18:30']}]]},
+ {tab:0,ic:'map-pin',h:'Place',note:'Needed for Area and Division contests',rows:[[P('Venue','Venue name or TBA'),P('City','City')]]},
+ {tab:0,ic:'notes',h:'Notes',rows:[[TA('Notes / next action')]]},
+ {tab:1,ic:'users',h:'Contest team',rows:[[P('Contest Chair','Search a member or type a name',{icon:'search'})],[P('Chief Judge','Search a member or type a name',{icon:'search'})]]},
+ {tab:1,ic:'hash',h:'Expected numbers',rows:[[T('Contestants','0'),T('Attendance','0')]]},
+ {tab:1,ic:'checklist',h:'Readiness',rows:[[{t:'sws',v:[SW('Venue confirmed',0,'Set a venue first'),SW('Judges confirmed',0,'Set a Chief Judge first'),SW('Contestants confirmed',0,'Every winner has replied'),SW('Promotion ready',0,'Poster and registration link are out')]}]]}],left:null,pri:'Add contest'},
+{id:'results',g:'Contests',name:'Contest results',img:'15',mode:'edit',short:1,eb:'Contests · Area G1',ti:'Area G1 contest',su:'International Speech · Top 2 go to the Division contest',
+ secs:[{ic:'trophy',h:'Results',rows:[[{t:'places'}]],hint:'Switch off “Can go on” if a winner can’t compete at the next contest. The next place then moves up.'}],left:'clear',pri:'Save'},
+];
+const H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function field(f){
+ const lab=f.l?`<span class="lb">${H(f.l)}${f.opt?' <span class="opt">· optional</span>':''}${f.info?'<i class="ti ti-info-circle inf"></i>':''}</span>`:'';
+ if(f.t==='in'){const ph=f.ph||!f.v;return `<div class="f">${lab}<div class="in ${ph?'ph0':''}">${f.dot?`<span class="dot" style="background:${f.dot}"></span>`:''}${H(f.v||'')}${f.icon?`<i class="ti ti-${f.icon}"></i>`:''}</div></div>`;}
+ if(f.t==='ta')return `<div class="f">${lab}<div class="in ta ${f.phv?'ph0':''}">${H(f.phv||f.v)}</div></div>`;
+ if(f.t==='seg')return `<div class="f">${lab}<div class="seg ${f.opts.length>3&&f.opts.join('').length>30?'long':''}">${f.opts.map((o,i)=>`<button class="${i===f.on?'on':''}">${H(o)}</button>`).join('')}</div></div>`;
+ if(f.t==='chips')return `<div class="f">${lab}<div class="chips">${f.opts.map(o=>{const on=f.on.includes(o);return `<span class="chip ${on?'on':''}" style="${AREA[o]?'--ac:'+AREA[o]:''}">${on?'<i class="ti ti-check"></i>':''}${H(o)}</span>`}).join('')}</div></div>`;
+ if(f.t==='tags')return `<div class="f">${lab}<div class="tags">${f.tags.map(t=>`<span class="tag">${H(t)}<i class="ti ti-x"></i></span>`).join('')}<span class="add">Add…</span></div></div>`;
+ if(f.t==='sws')return `<div>${f.v.map(s=>`<div class="sw"><div class="t"><b>${H(s.b)}</b>${s.s?`<span>${H(s.s)}</span>`:''}</div><span class="tog ${s.on?'on':''}"></span></div>`).join('')}</div>`;
+ if(f.t==='figs')return `<div class="figs">${f.v.map(([a,b])=>`<div><span>${H(a)}</span><b>${H(b)}</b></div>`).join('')}</div>`;
+ if(f.t==='quick')return `<div class="quick">${f.v.map(v=>`<span>${H(v)}</span>`).join('')}</div>`;
+ if(f.t==='steps')return `<div class="steps">${Array.from({length:f.of},(_,i)=>`<i class="${i<f.n?'on':''}"></i>`).join('')}</div>`;
+ if(f.t==='drop')return `<div class="drop"><span class="av">H</span><div>Drop a photo here<br><a>or choose a file</a></div></div>`;
+ if(f.t==='places')return [['1','#F2C48D','Type a name'],['2','#D7DEE8','Type a name'],['3','#D9A27A','Type a name']].map(([n,c,p])=>`<div class="place"><span class="n" style="background:${c}">${n}</span><div class="in ph0">${p}<i class="ti ti-search"></i></div></div>`).join('');
+ return '';
+}
+const PH=new URLSearchParams(location.search);
+let cur=PH.get('s')||'rules',dev='desk',cmp=false,tab=0;
+function sheetHTML(s,{phone}={}){
+ const secs=s.secs.filter(x=>(x.tab||0)===tab||!s.tabs);
+ const body=secs.map(x=>`<section class="sec"><div class="sech"><i class="ti ti-${x.ic}"></i><h3>${H(x.h)}</h3>${x.note?`<small>${H(x.note)}</small>`:''}</div>${x.rows.map(r=>`<div class="row ${r.length>1&&r.some(f=>f.t==='seg'||f.st)?'wrapph':''}" style="grid-template-columns:${r.map(f=>'minmax(0,'+(f.w||1)+'fr)').join(' ')}">${r.map(field).join('')}</div>`).join('')}${x.hint?`<p class="note"><i class="ti ti-info-circle"></i>${H(x.hint)}</p>`:''}</section>`).join('');
+ const left=s.left==='del'?`<button class="ib bad" title="${H(s.delL||'Delete')}"><i class="ti ti-trash"></i></button>`:s.left==='clear'?`<button class="ib" title="Clear all fields"><i class="ti ti-eraser"></i></button>`:'';
+ return `<div class="sh ${s.short?'short':''}"><div class="grab"></div><div class="hd"><div class="tx"><div class="eb">${H(s.eb)}</div><div class="ttl">${H(s.ti)}</div>${s.su?`<div class="su">${H(s.su)}</div>`:''}</div><button class="ib" title="Close"><i class="ti ti-x"></i></button></div>
+ ${s.tabs?`<div class="tabs"><div class="seg">${s.tabs.map((t,i)=>`<button class="${i===tab?'on':''}" data-tab="${i}">${H(t)}</button>`).join('')}</div></div>`:''}
+ <div class="bd">${body}</div><div class="ft">${left}<span class="sp"></span><button class="btn">Cancel</button><button class="btn pri"><i class="ti ti-${s.pic||(s.mode==='edit'?'check':'plus')}"></i>${H(s.pri)}</button></div></div>`;
+}
+const fakeApp=`<div class="app"><div class="sb">${'<i></i>'.repeat(12)}</div><div class="mn"><i class="t"></i><i></i><i></i><i></i></div></div><div class="dim"></div>`;
+function list(){
+ let h=`<button class="rl ${cur==='rules'?'on':''}" data-s="rules"><i class="ti ti-ruler-2"></i>The rules<small>read first</small></button>`,g='';
+ for(const s of sheets){if(s.g!==g){g=s.g;h+=`<h4>${H(g)}</h4>`;}h+=`<button class="${cur===s.id?'on':''}" data-s="${s.id}">${H(s.name)}${s.short?'<small>short</small>':''}</button>`;}
+ document.getElementById('list').innerHTML=h;
+}
+function rules(){
+ const s=sheets.find(x=>x.id==='club');const keep=tab;tab=1;
+ const html=`<div class="rules"><div class="stage" style="position:relative">${fakeApp}${sheetHTML(s).replace('class="sh','style="left:20px;right:20px;width:auto" class="sh')}
+ </div>
+ <div class="side">
+ <div class="card rl"><h2>One sheet, eight rules</h2><ol>
+ <li><b>Header</b>Eyebrow in blue says where you are ("Directory · Club"). The title is the action for something new ("Add a club") or the record's name when editing. At most one grey line of context. Close is an outlined icon at the top right.</li>
+ <li><b>Tabs only for two jobs</b>Club, TLI session and Contest get a tab row under the header. Every other sheet is one scroll.</li>
+ <li><b>Sections</b>A grey 20px outline icon and a 16px title, an optional grey note on the right. Sections are split by a thin line, never boxed.</li>
+ <li><b>Fields</b>Label above at 14px, field 44px tall, at most two columns (three only for short numbers). Help sits behind an ⓘ next to the label.</li>
+ <li><b>Choices</b>2 to 4 options become a segmented row. 5 or more become a menu, with a status dot when it is a status. Areas are outlined chips with the Area colour on the edge only.</li>
+ <li><b>Yes / no</b>Always a switch row with the label on the left and an optional grey line. No more Yes/No menus.</li>
+ <li><b>Numbers from Toastmasters</b>Shown as plain figures, not as boxes you might try to type in.</li>
+ <li><b>Footer</b>Always pinned. On the left, one outlined icon: a red bin when editing, an eraser when adding. On the right, Cancel and one blue button: "Add …" for new, "Save" for edits, or the verb itself (Set reminder, Dismiss).</li>
+ </ol></div>
+ <div class="card"><h2>Short sheets</h2><p class="cap">Sheets with one small section (Division details, Assign, Remind me later, Dismiss, Action item, Update, Contest results, Team photo) keep the same header and footer, but end where the content ends instead of stretching to the bottom. On the phone every sheet rises from the bottom, with full-width buttons.</p></div>
+ <div class="card"><h2>What changes from today</h2><table><tr><th>Part</th><th>Today</th><th>New</th></tr>
+ <tr><td>Width</td><td>560px</td><td>480px, as in the design rules</td></tr>
+ <tr><td>Labels</td><td>12px, under the 13px floor</td><td>14px</td></tr>
+ <tr><td>Fields and segments</td><td>40px fields, 32px segments, 13px text</td><td>44px, 15–16px text</td></tr>
+ <tr><td>Eyebrow</td><td>Yellow, which is kept for "you are here"</td><td>Blue, and always "Screen · Thing"</td></tr>
+ <tr><td>Long choice rows</td><td>Up to 8 options in a row (status, officer role)</td><td>Menu</td></tr>
+ <tr><td>Yes / no</td><td>Switches in one sheet, tick boxes and Yes/No menus in others</td><td>Switch rows everywhere</td></tr>
+ <tr><td>Footer</td><td>Bin, eraser, both or none; "Add", "Save" or "Add report"</td><td>One left icon, Cancel, one named action</td></tr>
+ <tr><td>Short forms</td><td>A full-height sheet that is mostly empty</td><td>Short sheet</td></tr>
+ <tr><td>Team photo</td><td>An older centred popup</td><td>A short sheet like the rest</td></tr>
+ <tr><td>Section icons</td><td>Yellow in some sheets, blue in others</td><td>Grey in all</td></tr>
+ </table></div></div></div>`;tab=keep;return html;
+}
+function placeCo(){
+ const st=document.querySelector('.rules .stage');if(!st)return;const r0=st.getBoundingClientRect();
+ const q=['.hd .eb','.tabs .seg','.bd .sech','.bd .f .in','.bd .row .seg','.bd .sw','.bd .figs','.ft .ib'];
+ q.forEach((sel,i)=>{const el=st.querySelector(sel);if(!el)return;const r=el.getBoundingClientRect();
+  const c=document.createElement('span');c.className='co';c.textContent=i+1;c.style.left=Math.max(2,r.left-r0.left-30)+'px';c.style.top=(r.top-r0.top+r.height/2-12)+'px';st.appendChild(c);});
+}
+function draw(){
+ list();const m=document.getElementById('main');
+ if(cur==='rules'){m.innerHTML=rules();placeCo();return;}
+ const s=sheets.find(x=>x.id===cur);if(!s.tabs)tab=0;
+ const phone=dev==='ph';
+ const cmpHTML=cmp&&!phone?(s.img?`<div class="cmp"><span>Today</span><img src="before/${s.img}.jpg" alt="Today's version" ${s.id==='photo'?'style="width:100%;margin:0"':''}></div>`:`<div class="cmp none">No screenshot of today’s version: this sheet only opens on dashboard tasks. It looks like “Remind me later”.</div>`):'';
+ m.innerHTML=`<p class="cap"><b>${H(s.ti)}</b> · ${s.short?'short sheet':'full-height sheet'}${s.tabs?' · '+s.tabs.length+' tabs (click them)':''} · ${s.mode==='edit'?'editing':'adding'} · every field from today is kept.${cmp&&phone?' The comparison shows on Desktop.':''}</p>
+ <div class="stage ${phone?'ph':''}">${fakeApp}${cmpHTML}${sheetHTML(s,{phone})}</div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-s]');if(b){cur=b.dataset.s;tab=0;history.replaceState(null,'','?s='+cur);draw();return;}
+ const t=e.target.closest('[data-tab]');if(t){tab=+t.dataset.tab;draw();return;}
+ const d=e.target.closest('[data-d]');if(d){dev=d.dataset.d;document.querySelectorAll('#dev button').forEach(x=>x.classList.toggle('on',x===d));draw();return;}
+ const c=e.target.closest('[data-c]');if(c){cmp=c.dataset.c==='cmp';document.querySelectorAll('#cmpT button').forEach(x=>x.classList.toggle('on',x===c));draw();}
+});
+draw();
+</script></body></html>

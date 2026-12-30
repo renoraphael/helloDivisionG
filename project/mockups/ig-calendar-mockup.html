@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>IG calendar desktop mockup (v751 shell)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1b2e;font-family:'Source Sans 3',sans-serif;color:#e8edf2;font-size:15px}
+.h{font-family:Montserrat,sans-serif;font-weight:600;margin:0}
+.mut{color:#9aa8b6}p{margin:0}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh}
+.sb{background:#0b1828;border-right:1px solid #1a2d48;padding:16px 12px;display:flex;flex-direction:column}
+.it{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:14px}
+.it i{font-size:18px;color:#9aa8b6}.it.on{background:#17304a}.it.on i{color:#7cc0ea}
+.grp{font-size:13px;color:#9aa8b6;margin:14px 10px 4px}
+.kb{margin-left:auto;font-size:12px;color:#9aa8b6;border:1px solid #22385a;border-radius:5px;padding:0 5px}
+.badge{margin-left:auto;font-size:13px;padding:0 7px;border-radius:999px}
+.main{padding:0 28px;display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;border-bottom:1px solid #1a2d48;margin:0 -28px 16px;padding:0 28px;flex:none}
+.seg{display:inline-flex;background:#0f1f33;border:1px solid #22385a;border-radius:999px;padding:3px}
+.seg span{font-size:14px;padding:5px 14px;border-radius:999px;color:#9aa8b6;font-weight:600}
+.seg .on{background:#22385a;color:#e8edf2}
+.btn{height:34px;border:none;background:#1f3654;color:#e8edf2;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:#3d8bbd;color:#fff}
+.ib{width:34px;height:34px;border-radius:50%;border:none;background:#1f3654;color:#e8edf2;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.ib.s{width:28px;height:28px;font-size:14px}
+.card{background:#14263d;border:1px solid #22385a;border-radius:14px}
+.pill{font-size:13px;padding:1px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;border:1px solid #22385a;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip.on{background:#22385a;color:#e8edf2;border-color:#22385a}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.up{background:#143826;color:#7fd8a6}.dn{background:#3d1c1c;color:#f0928b}.yl{background:#3a3416;color:#f2df74}.nt{background:#1c2f48;color:#c9d4de}
+.body{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.list{display:flex;flex-direction:column;overflow:hidden}
+.lh{padding:12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1e3150}
+.srch{height:38px;border-radius:999px;background:#0f1f33;border:1px solid #22385a;display:flex;align-items:center;gap:8px;padding:0 14px;color:#9aa8b6;font-size:14px}
+.rows{overflow:hidden;flex:1}
+.li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #1e3150}
+.li:first-child{border-top:none}
+.li.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.cd{width:10px;height:10px;border-radius:50%;flex:none}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#22385a;flex:none}
+.marks{display:flex;gap:4px}.marks span{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;line-height:17px}
+.panel{padding:20px 22px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin:18px 0;padding:16px 0;border-top:1px solid #1e3150;border-bottom:1px solid #1e3150}
+.fact{display:flex;gap:8px;align-items:flex-start;font-size:14px}.fact i{font-size:18px;color:#9aa8b6;margin-top:1px}
+.sec{font-size:13px;color:#9aa8b6;margin:0 0 8px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.tile b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:600}
+.bar{height:7px;background:#22385a;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%}
+.sum{display:flex;gap:18px;align-items:center;font-size:14px;margin-bottom:14px;flex:none;flex-wrap:wrap}
+.sum b{font-family:Montserrat,sans-serif;font-weight:600}
+.prop{outline:1.5px dashed #fbb315;outline-offset:3px;border-radius:10px}
+.or{display:grid;grid-template-columns:34px minmax(0,1fr) 104px 104px 64px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #1e3150;font-size:14px}
+.t{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;justify-self:start}
+.ava{display:flex;padding-left:8px}.ava .av{width:30px;height:30px;margin-left:-8px;border:2px solid #14263d;font-size:12px}
+.foot{font-size:13px;color:#9aa8b6;padding:10px 14px;border-top:1px solid #1e3150}
+.view{display:none}.view.on{display:contents}
+/* ---- Tasks & projects additions ---- */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.tw.pj{grid-template-columns:340px minmax(0,1fr)}
+.gh{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font-size:13px;font-weight:700;color:#9aa8b6;letter-spacing:.02em}
+.gh b{font-weight:700;font-size:12px;padding:0 7px;border-radius:999px;background:#1c2f48;color:#c9d4de}
+.gh.late{color:#f0928b}.gh.late b{background:#3d1c1c;color:#f0928b}
+.tr{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto 30px 22px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid #1e3150;font-size:14px}
+.tr.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid #3a5577;display:inline-block}
+.ck.done{background:#2f9e6a;border-color:#2f9e6a;position:relative}
+.ck.done:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ty{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ty.mem{background:#3d1c1c;color:#f0928b}.ty.vis{background:#12304a;color:#7cc0ea}.ty.csp{background:#3a3416;color:#f2df74}
+.ty.tli{background:#123a3a;color:#8fd0d6}.ty.con{background:#3a2a12;color:#f2c48d}.ty.man{background:#22385a;color:#c9d4de}.ty.mtg{background:#2c2148;color:#c7a6e8}
+.tt{min-width:0}.tt p:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt p+p{font-size:13px;color:#9aa8b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.src{color:#9aa8b6;font-size:16px;text-align:center}
+.av.xs{width:28px;height:28px;font-size:11px}
+.why{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 12px;font-size:14px;margin:6px 0 16px}
+.kv span:nth-child(odd){color:#9aa8b6}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{border:1px dashed #2f4a6e;border-radius:12px;padding:10px 14px;color:#9aa8b6;font-size:14px}
+.log{font-size:13px;color:#9aa8b6;display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.pc{padding:12px 14px;border-top:1px solid #1e3150}
+.pc.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.pc .bar{margin:8px 0 6px}
+.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:60px;height:60px;border-radius:50%;background:#14263d;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.box{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.ai{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:14px}
+.ai:first-of-type{border-top:none}
+.ai.dn p{text-decoration:line-through;color:#6f8196}
+.up1{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:14px;padding:6px 0}
+.up1 span{color:#9aa8b6;font-size:13px}
+.mi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #1e3150}
+.mi.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.dt{width:52px;height:52px;border-radius:12px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dt small{font-size:11px;color:#9aa8b6;font-weight:700;text-transform:uppercase}.dt b{font-family:Montserrat,sans-serif;font-size:18px;font-weight:600}
+.ag{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.lock{font-size:13px;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px}
+#tip{position:fixed;background:#e8edf2;color:#0d1b2e;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9}
+body.clean .prop{outline:none}
+/* ---- IG calendar ---- */
+.seg span{white-space:nowrap}
+.main{overflow:auto}
+.igw{display:grid;grid-template-columns:290px minmax(0,1fr) 270px;gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.set{padding:14px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.lbl{font-size:12px;font-weight:700;color:#9aa8b6;letter-spacing:.03em;margin-bottom:6px}
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fmt div{border:1px solid #22385a;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;font-weight:600;color:#9aa8b6}
+.fmt div i{display:block;font-size:20px;margin-bottom:3px}
+.fmt div.on{background:#1a3150;border-color:#3d8bbd;color:#e8edf2}
+.sel2{height:36px;border-radius:10px;background:#0f1f33;border:1px solid #22385a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px}
+.tg{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:3px 0}
+.sw{width:34px;height:20px;border-radius:999px;background:#3d8bbd;position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.off{background:#2a3f5c}.sw.off:after{right:auto;left:3px}
+.lay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lay div{aspect-ratio:4/5;border-radius:8px;border:2px solid transparent;position:relative;overflow:hidden}
+.lay div.on{border-color:#e8edf2}
+.lay span{position:absolute;left:0;right:0;bottom:0;font-size:10px;font-weight:700;text-align:center;background:rgba(0,0,0,.45);padding:1px 0}
+.stage{display:flex;flex-direction:column;align-items:center;padding:16px;gap:12px}
+.post{width:100%;max-width:340px;aspect-ratio:4/5;border-radius:6px;background:linear-gradient(165deg,#772432 0%,#4a1620 38%,#0b2a4a 100%);padding:22px 22px 16px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.45);color:#fff}
+.post .k{font-size:10px;font-weight:700;letter-spacing:.14em;color:#f2c84b}
+.post h2{font-family:Montserrat,sans-serif;font-weight:600;font-size:24px;margin:4px 0 2px;line-height:1.1}
+.post .d{font-size:11px;opacity:.8;margin-bottom:12px}
+.pe{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(255,255,255,.14);font-size:11px}
+.pe b{font-family:Montserrat,sans-serif;font-size:11px;line-height:1.1;text-align:center;background:rgba(255,255,255,.1);border-radius:6px;padding:3px 0}
+.pe p:first-child{font-weight:700;font-size:12px}.pe .th{opacity:.75;font-style:italic}
+.pe .tm{font-weight:700;color:#cfe6f5}
+.post .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;opacity:.85}
+.pages{display:flex;gap:8px;align-items:center}
+.pg{width:44px;aspect-ratio:4/5;border-radius:4px;background:linear-gradient(165deg,#772432,#0b2a4a);border:2px solid transparent}
+.pg.on{border-color:#e8edf2}
+.cap{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.capt{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;color:#c9d4de}
+.evl{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;padding:4px 0}
+.cbx{width:16px;height:16px;border-radius:4px;background:#3d8bbd;display:grid;place-items:center;font-size:11px;color:#fff}
+.cbx.off{background:none;border:1.5px solid #3a5577}
+</style></head><body>
+<!-- Synthetic clubs and people. Proposed IG calendar screen in the approved v751 shell. Dashed yellow outline = new ideas to approve (add ?clean to hide). -->
+<div class="shell">
+  <aside class="sb">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 8px 14px">
+      <div class="h" style="width:32px;height:32px;border-radius:8px;background:#772432;display:flex;align-items:center;justify-content:center;font-size:14px">G</div>
+      <div><p class="h" style="font-size:14px">Hello Division G</p><p class="mut" style="font-size:13px">One Big Family</p></div>
+    </div>
+    <div class="it" style="border:1px solid #22385a"><i class="ti ti-search"></i><span class="mut">Search</span><span class="kb">⌘K</span></div>
+    <div class="it" style="margin-top:10px"><i class="ti ti-home"></i>Overview</div>
+    <p class="grp">Division</p>
+    <div class="it"><i class="ti ti-address-book"></i>Directory</div>
+    <div class="it"><i class="ti ti-checklist"></i>Tasks &amp; projects<span class="badge dn">3</span></div>
+    <div class="it"><i class="ti ti-map-2"></i>Area Directors</div>
+    <p class="grp">Programmes</p>
+    <div class="it"><i class="ti ti-calendar-event"></i>Community</div>
+    <div class="it"><i class="ti ti-school"></i>TLI training</div>
+    <div class="it"><i class="ti ti-trophy"></i>Contests</div>
+    <p class="grp">Tools</p>
+    <div class="it"><i class="ti ti-presentation"></i>Presentations</div>
+    <div class="it on"><i class="ti ti-brand-instagram"></i>IG calendar</div>
+    <p class="grp">Recent</p>
+    <div class="it"><span class="dot" style="background:#e58a99;width:9px;height:9px;margin:0 5px"></span>Sunrise Speakers</div>
+    <div class="it"><span class="dot" style="background:#7cc0ea;width:9px;height:9px;margin:0 5px"></span>Harbour City</div>
+    <div style="flex:1"></div>
+    <div style="border-top:1px solid #1e3150;margin:12px 0 6px"></div>
+    <div class="it"><i class="ti ti-database"></i>Data<span class="badge yl">●</span></div>
+    <div class="it"><div style="width:28px;height:28px;border-radius:50%;background:#12405f;color:#7cc0ea;display:flex;align-items:center;justify-content:center;font-size:13px">AL</div>Ari L.<i class="ti ti-chevron-up" style="margin-left:auto"></i></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <p style="font-size:14px"><span class="mut">Division G / Tools /</span> IG calendar</p>
+      <div style="display:flex;gap:8px;align-items:center"><div class="seg"><span class="on">This week</span><span>This month</span></div><span class="chip" data-tip="Reference date"><i class="ti ti-calendar"></i>Mon 6 Jan</span></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="mut" style="font-size:13px">from the Division G calendar</span>
+        <button class="ib" data-tip="Copy caption"><i class="ti ti-copy"></i></button>
+        <button class="ib" data-tip="Export all pages (PNG)"><i class="ti ti-photo-down"></i></button>
+        <button class="btn pri"><i class="ti ti-download"></i>Export PNG</button>
+      </div>
+    </div>
+
+    <div class="igw">
+      <!-- Setup -->
+      <div class="card set">
+        <div><p class="lbl">POST TYPE</p>
+          <div class="fmt"><div class="on"><i class="ti ti-list-details"></i>Schedule list</div><div><i class="ti ti-calendar-month"></i>Calendar</div><div><i class="ti ti-carousel-horizontal"></i>Upcoming</div></div></div>
+        <div><p class="lbl">WHO IT'S FOR</p>
+          <div class="seg" style="display:flex"><span class="on" style="flex:1;text-align:center">Division G</span><span style="flex:1;text-align:center">Bali</span><span style="flex:1;text-align:center">One Area</span></div></div>
+        <div><p class="lbl">TITLE</p><div class="sel2"><span>Division G · This week</span><i class="ti ti-pencil mut"></i></div></div>
+        <div><p class="lbl">CLUBS</p><div class="sel2"><span>All 24 clubs</span><i class="ti ti-chevron-down mut"></i></div></div>
+        <div><p class="lbl">INCLUDE</p>
+          <div class="tg"><span>Regular club meetings</span><span class="sw"></span></div>
+          <div class="tg"><span>Special and community events</span><span class="sw"></span></div>
+          <div class="tg"><span>TLI and contests</span><span class="sw"></span></div>
+          <div class="tg"><span>Meeting themes when known</span><span class="sw"></span></div></div>
+        <div class="prop"><p class="lbl">LAYOUT</p>
+          <div class="lay">
+            <div class="on" style="background:linear-gradient(165deg,#772432,#0b2a4a)"><span>Modern</span></div>
+            <div style="background:#efe9df"><span>Editorial</span></div>
+            <div style="background:#0b1e3d"><span>Midnight</span></div>
+            <div style="background:repeating-linear-gradient(45deg,#004165 0 10px,#772432 10px 20px)"><span>Mosaic</span></div>
+          </div></div>
+        <div><p class="lbl">SHAPE</p><div class="seg"><span class="on">4:5 post</span><span>1:1 square</span></div></div>
+      </div>
+
+      <!-- Preview -->
+      <div class="card stage">
+        <div class="post">
+          <span class="k">DIVISION G · ONE BIG FAMILY</span>
+          <h2>This week's meetings</h2>
+          <span class="d">Mon 6 – Sun 12 Jan 2027 · guests always welcome</span>
+          <div class="pe"><b>MON<br>6</b><div><p>Riverside</p><p class="th">"New year, new voice"</p></div><span class="tm">19:00 WITA</span></div>
+          <div class="pe"><b>TUE<br>7</b><div><p>Harbour City</p><p class="th">Online · Zoom</p></div><span class="tm">19:30 WIB</span></div>
+          <div class="pe"><b>WED<br>8</b><div><p>Lotus Talks</p><p class="th">"Small steps"</p></div><span class="tm">18:30 WITA</span></div>
+          <div class="pe"><b>THU<br>9</b><div><p>Coral Bay</p><p class="th">Sanur</p></div><span class="tm">19:00 WITA</span></div>
+          <div class="pe"><b>SAT<br>11</b><div><p>TLI Round 2 · Surabaya</p><p class="th">Officer training</p></div><span class="tm">09:00 WIB</span></div>
+          <div class="pe"><b>SUN<br>12</b><div><p>Hilltop</p><p class="th">"Stories we carry"</p></div><span class="tm">16:00 WITA</span></div>
+          <div class="ft"><span>+ 9 more inside · swipe</span><span>Hello Division G</span></div>
+        </div>
+        <div class="pages"><button class="ib s" data-tip="Previous page"><i class="ti ti-chevron-left"></i></button><span class="pg on"></span><span class="pg"></span><span class="pg"></span><button class="ib s" data-tip="Next page"><i class="ti ti-chevron-right"></i></button><span class="mut" style="font-size:13px;margin-left:6px">Page 1 of 3</span></div>
+      </div>
+
+      <!-- Caption and events -->
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card cap">
+          <div style="display:flex;justify-content:space-between;align-items:center"><p class="h" style="font-size:14px">Caption</p><button class="ib s" data-tip="Copy caption"><i class="ti ti-copy"></i></button></div>
+          <div class="capt">This week in Division G: 15 meetings across Bali and Java. Guests are always welcome. Swipe to find a club near you, and message us to join. #DivisionG #OneBigFamily</div>
+        </div>
+        <div class="card cap prop">
+          <div style="display:flex;justify-content:space-between;align-items:center"><p class="h" style="font-size:14px">In this post · 15</p><span class="mut" style="font-size:12px">untick to leave out</span></div>
+          <div>
+            <div class="evl"><span class="cbx"><i class="ti ti-check"></i></span><span>Mon · Riverside</span></div>
+            <div class="evl"><span class="cbx"><i class="ti ti-check"></i></span><span>Tue · Harbour City</span></div>
+            <div class="evl"><span class="cbx"><i class="ti ti-check"></i></span><span>Wed · Lotus Talks</span></div>
+            <div class="evl"><span class="cbx off"></span><span class="mut">Wed · Bayview (cancelled this week)</span></div>
+            <div class="evl"><span class="cbx"><i class="ti ti-check"></i></span><span>Thu · Coral Bay</span></div>
+            <div class="evl"><span class="cbx"><i class="ti ti-check"></i></span><span>Sat · TLI Round 2 · Surabaya</span></div>
+            <p class="mut" style="font-size:12px;margin-top:4px">+ 9 more</p>
+          </div>
+        </div>
+        <p class="mut" style="font-size:12px;padding:0 4px">The club poster maker stays separate: it's on each club's page.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="tip"></div>
+<script>
+if(/clean/.test(location.search))document.body.classList.add('clean');
+const tip=document.getElementById('tip');let tm;
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');clearTimeout(tm);tip.style.opacity=0;if(!el)return;tm=setTimeout(()=>{tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left+r.width/2-tip.offsetWidth/2,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.top-tip.offsetHeight-8)+'px';tip.style.opacity=1;},350);});
+</script>
+</body></html>

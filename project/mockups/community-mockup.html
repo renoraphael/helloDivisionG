@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Community desktop mockup (v751 shell)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1b2e;font-family:'Source Sans 3',sans-serif;color:#e8edf2;font-size:15px}
+.h{font-family:Montserrat,sans-serif;font-weight:600;margin:0}
+.mut{color:#9aa8b6}p{margin:0}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh}
+.sb{background:#0b1828;border-right:1px solid #1a2d48;padding:16px 12px;display:flex;flex-direction:column}
+.it{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:14px}
+.it i{font-size:18px;color:#9aa8b6}.it.on{background:#17304a}.it.on i{color:#7cc0ea}
+.grp{font-size:13px;color:#9aa8b6;margin:14px 10px 4px}
+.kb{margin-left:auto;font-size:12px;color:#9aa8b6;border:1px solid #22385a;border-radius:5px;padding:0 5px}
+.badge{margin-left:auto;font-size:13px;padding:0 7px;border-radius:999px}
+.main{padding:0 28px;display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;border-bottom:1px solid #1a2d48;margin:0 -28px 16px;padding:0 28px;flex:none}
+.seg{display:inline-flex;background:#0f1f33;border:1px solid #22385a;border-radius:999px;padding:3px}
+.seg span{font-size:14px;padding:5px 14px;border-radius:999px;color:#9aa8b6;font-weight:600}
+.seg .on{background:#22385a;color:#e8edf2}
+.btn{height:34px;border:none;background:#1f3654;color:#e8edf2;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:#3d8bbd;color:#fff}
+.ib{width:34px;height:34px;border-radius:50%;border:none;background:#1f3654;color:#e8edf2;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.ib.s{width:28px;height:28px;font-size:14px}
+.card{background:#14263d;border:1px solid #22385a;border-radius:14px}
+.pill{font-size:13px;padding:1px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;border:1px solid #22385a;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip.on{background:#22385a;color:#e8edf2;border-color:#22385a}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.up{background:#143826;color:#7fd8a6}.dn{background:#3d1c1c;color:#f0928b}.yl{background:#3a3416;color:#f2df74}.nt{background:#1c2f48;color:#c9d4de}
+.body{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.list{display:flex;flex-direction:column;overflow:hidden}
+.lh{padding:12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1e3150}
+.srch{height:38px;border-radius:999px;background:#0f1f33;border:1px solid #22385a;display:flex;align-items:center;gap:8px;padding:0 14px;color:#9aa8b6;font-size:14px}
+.rows{overflow:hidden;flex:1}
+.li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #1e3150}
+.li:first-child{border-top:none}
+.li.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.cd{width:10px;height:10px;border-radius:50%;flex:none}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#22385a;flex:none}
+.marks{display:flex;gap:4px}.marks span{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;line-height:17px}
+.panel{padding:20px 22px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin:18px 0;padding:16px 0;border-top:1px solid #1e3150;border-bottom:1px solid #1e3150}
+.fact{display:flex;gap:8px;align-items:flex-start;font-size:14px}.fact i{font-size:18px;color:#9aa8b6;margin-top:1px}
+.sec{font-size:13px;color:#9aa8b6;margin:0 0 8px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.tile b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:600}
+.bar{height:7px;background:#22385a;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%}
+.sum{display:flex;gap:18px;align-items:center;font-size:14px;margin-bottom:14px;flex:none;flex-wrap:wrap}
+.sum b{font-family:Montserrat,sans-serif;font-weight:600}
+.prop{outline:1.5px dashed #fbb315;outline-offset:3px;border-radius:10px}
+.or{display:grid;grid-template-columns:34px minmax(0,1fr) 104px 104px 64px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #1e3150;font-size:14px}
+.t{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;justify-self:start}
+.ava{display:flex;padding-left:8px}.ava .av{width:30px;height:30px;margin-left:-8px;border:2px solid #14263d;font-size:12px}
+.foot{font-size:13px;color:#9aa8b6;padding:10px 14px;border-top:1px solid #1e3150}
+.view{display:none}.view.on{display:contents}
+/* ---- Tasks & projects additions ---- */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.tw.pj{grid-template-columns:340px minmax(0,1fr)}
+.gh{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font-size:13px;font-weight:700;color:#9aa8b6;letter-spacing:.02em}
+.gh b{font-weight:700;font-size:12px;padding:0 7px;border-radius:999px;background:#1c2f48;color:#c9d4de}
+.gh.late{color:#f0928b}.gh.late b{background:#3d1c1c;color:#f0928b}
+.tr{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto 30px 22px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid #1e3150;font-size:14px}
+.tr.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid #3a5577;display:inline-block}
+.ck.done{background:#2f9e6a;border-color:#2f9e6a;position:relative}
+.ck.done:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ty{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ty.mem{background:#3d1c1c;color:#f0928b}.ty.vis{background:#12304a;color:#7cc0ea}.ty.csp{background:#3a3416;color:#f2df74}
+.ty.tli{background:#123a3a;color:#8fd0d6}.ty.con{background:#3a2a12;color:#f2c48d}.ty.man{background:#22385a;color:#c9d4de}.ty.mtg{background:#2c2148;color:#c7a6e8}
+.tt{min-width:0}.tt p:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt p+p{font-size:13px;color:#9aa8b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.src{color:#9aa8b6;font-size:16px;text-align:center}
+.av.xs{width:28px;height:28px;font-size:11px}
+.why{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 12px;font-size:14px;margin:6px 0 16px}
+.kv span:nth-child(odd){color:#9aa8b6}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{border:1px dashed #2f4a6e;border-radius:12px;padding:10px 14px;color:#9aa8b6;font-size:14px}
+.log{font-size:13px;color:#9aa8b6;display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.pc{padding:12px 14px;border-top:1px solid #1e3150}
+.pc.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.pc .bar{margin:8px 0 6px}
+.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:60px;height:60px;border-radius:50%;background:#14263d;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.box{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.ai{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:14px}
+.ai:first-of-type{border-top:none}
+.ai.dn p{text-decoration:line-through;color:#6f8196}
+.up1{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:14px;padding:6px 0}
+.up1 span{color:#9aa8b6;font-size:13px}
+.mi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #1e3150}
+.mi.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.dt{width:52px;height:52px;border-radius:12px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dt small{font-size:11px;color:#9aa8b6;font-weight:700;text-transform:uppercase}.dt b{font-family:Montserrat,sans-serif;font-size:18px;font-weight:600}
+.ag{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.lock{font-size:13px;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px}
+#tip{position:fixed;background:#e8edf2;color:#0d1b2e;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9}
+body.clean .prop{outline:none}
+/* ---- Community ---- */
+.main{overflow:auto}
+.v{display:none}.v.on{display:block}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding-bottom:22px}
+.calc{padding:14px 16px}
+.cbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cbar h3{font-family:Montserrat,sans-serif;font-size:18px;font-weight:600;margin:0 6px}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #1a2d48;border-left:1px solid #1a2d48}
+.mg .dh{font-size:12px;color:#6f8196;font-weight:700;padding:6px 8px;border-right:1px solid #1a2d48;border-bottom:1px solid #1a2d48}
+.mg .dc{min-height:96px;padding:5px 6px;border-right:1px solid #1a2d48;border-bottom:1px solid #1a2d48;display:flex;flex-direction:column;gap:3px}
+.mg .dc .n{font-size:12px;color:#9aa8b6;font-weight:600}
+.mg .dc.out .n{color:#3c516c}
+.mg .dc.today{background:rgba(61,139,189,.10)}
+.mg .dc.today .n{color:#fff;background:#3d8bbd;border-radius:999px;width:22px;height:22px;display:grid;place-items:center}
+.ev{font-size:11px;line-height:1.2;border-radius:6px;padding:2px 6px;background:#14273f;border-left:3px solid var(--c,#7cc0ea)}
+.ev b{display:block;font-weight:400;font-size:10px;color:#9aa8b6}
+.ev span.en{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg span{white-space:nowrap}
+.ev.tli{background:#12304a;border-left-color:#3d8bbd;color:#cfe6f5}
+.ev.ct{background:#3a1a22;border-left-color:#c45b6c;color:#f3c7cf}
+.ev.sp{background:#2e2a14;border-left-color:#f2df74}
+.more{font-size:11px;color:#7cc0ea;padding-left:4px}
+.legend{display:flex;gap:14px;font-size:12px;color:#9aa8b6;margin-top:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i.sq{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rc{display:flex;flex-direction:column;gap:14px}
+.nm{padding:14px 16px}
+.nm .k{font-size:11px;font-weight:700;letter-spacing:.1em;color:#f2df74}
+.nm h4{font-family:Montserrat,sans-serif;font-size:17px;font-weight:600;margin:3px 0 2px}
+.roles{height:8px;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:10px 0 6px}
+.roles i{border-radius:3px;background:#2f9e6a}.roles i.o{background:#22385a}
+.ochips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ochip{font-size:12px;border:1px dashed #3d8bbd;color:#cfe6f5;border-radius:999px;padding:3px 10px}
+.ml{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #1a2d48;font-size:13px}
+.ml .d{font-family:Montserrat,sans-serif;text-align:center;line-height:1.05;background:#14273f;border-radius:8px;padding:5px 0;font-size:15px;font-weight:600}
+.ml .d small{display:block;font-family:inherit;font-size:10px;color:#9aa8b6;font-weight:700}
+.ml p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rf{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#14273f;color:#9aa8b6}
+.rf.full{background:#143826;color:#7fd8a6}
+/* find a club */
+.fw{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;gap:14px;padding-bottom:22px}
+.flt{padding:14px 16px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.lbl{font-size:12px;font-weight:700;color:#9aa8b6;letter-spacing:.03em;margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days span{font-size:12px;font-weight:700;text-align:center;border:1px solid #22385a;border-radius:8px;padding:5px 0;color:#9aa8b6}
+.days span.on{background:#1a3150;border-color:#3d8bbd;color:#e8edf2}
+.cc{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid #1a2d48}
+.cc .e{align-self:stretch;border-radius:3px}
+.cc.sel{background:#14273f}
+.cc p.t{font-weight:600;font-size:14px}
+.cc p.s{font-size:12px;color:#9aa8b6}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#14273f;color:#9aa8b6}
+.map{height:150px;border-radius:12px;background:radial-gradient(circle at 30% 40%,#1b3a5c 0,#0f1f33 60%);position:relative;border:1px solid #22385a;overflow:hidden}
+.map i.pin{position:absolute;color:#e58a99;font-size:22px}
+/* recognition */
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:22px}
+.rcol{padding:14px 16px}
+.rcol h4{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rclub{padding:10px 0;border-top:1px solid #1a2d48}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 4px}
+.dots i{height:7px;border-radius:2px;background:#22385a}.dots i.y{background:#2f9e6a}.dots i.n{background:#3d8bbd}
+/* leaders */
+.lw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:22px}
+.lt{padding:14px 16px}
+.pp{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #1a2d48;font-size:13px}
+.pp .a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#22385a;color:#c9d4de}
+.ab{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;color:#0b1828;margin-right:6px}
+body.tool .comm{visibility:hidden}
+/* maps */
+.mw2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding-bottom:22px;align-items:start}
+.mapc{padding:12px 14px}
+.mapc svg{width:100%;height:auto;display:block;border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#10243b 0,#0a1828 75%)}
+.mapbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.land{fill:#1a3150;stroke:#2c4a70;stroke-width:1.4}
+.land.sel{fill:#21406a;stroke:#7cc0ea;stroke-width:2}
+.rg{font:600 12px Inter,system-ui,sans-serif;fill:#6f8aa8}
+.bub circle{stroke:#0b1828;stroke-width:2}
+.bub text{font:700 11px Inter,system-ui,sans-serif;fill:#0b1828;text-anchor:middle}
+.bub .lb{font:600 11px Inter,system-ui,sans-serif;fill:#e8edf2;text-anchor:start}
+.d87 path{stroke:#0b1828;stroke-width:1.4}
+.d87t{font:700 13px Montserrat,sans-serif;fill:#0b1828;text-anchor:middle}
+.d87s{font:600 10px Inter,system-ui,sans-serif;fill:#e8edf2;text-anchor:middle}
+.mapv2{display:none}.mapv2.on{display:block}
+.key{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid #1a2d48}
+.key i{width:12px;height:12px;border-radius:3px;flex:none}
+.key small{color:#9aa8b6;font-size:11px;display:block}
+/* map view */
+.mapv{display:none}
+body.mapmode .mg,body.mapmode .legend{display:none}
+body.mapmode .mapv{display:block}
+.mapv svg{width:100%;height:auto;display:block;border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#10243b 0,#0a1828 70%)}
+.isl{fill:#1a3150;stroke:#2c4a70;stroke-width:1.5}
+.isl.bali{fill:#21406a;stroke:#3d8bbd}
+.pinl rect{rx:9;fill:#0b1828;stroke-width:1.5}
+.pinl text{font:600 11px Inter,system-ui,sans-serif;fill:#e8edf2}
+.pinl text.s{font-weight:400;font-size:10px;fill:#9aa8b6}
+/* meetings */
+.mw{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.mlist{padding:12px 0;align-self:start}
+.mrec{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid #1a2d48}
+.mrec .e{align-self:stretch;border-radius:3px}
+.mrec.sel{background:#14273f}
+.mrec p.t{font-weight:600;font-size:14px}.mrec p.s{font-size:12px;color:#9aa8b6}
+.steps{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:10px}
+.steps span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#14273f;color:#9aa8b6}
+.steps span.d{background:#143826;color:#7fd8a6}.steps span.c{background:#1a3150;color:#fff;border:1px solid #3d8bbd}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.tl{padding:14px;border-radius:14px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;gap:8px}
+.tl .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.tl p.t{font-weight:600;font-size:14px}.tl p.s{font-size:12px;color:#9aa8b6}
+.tl .acts{margin-top:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rl{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:13px}
+.rl .r{color:#9aa8b6}
+.rl .open{color:#f2df74;font-style:italic}
+.spk{padding:9px 0;border-top:1px solid #1a2d48;font-size:13px}
+#mk{position:fixed;left:16px;bottom:14px;z-index:50;display:flex;align-items:center;gap:4px;background:#0b1828;border:1px solid #22385a;border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#mk b{font-size:11px;letter-spacing:.08em;color:#f2df74;margin-right:6px}
+#mk a{font-size:13px;color:#c9d4de;text-decoration:none;padding:5px 10px;border-radius:999px}
+#mk a.on{background:#1a3150;color:#fff}
+</style></head><body>
+<!-- Synthetic clubs and people. Proposed Community screen in the approved v751 shell. Dashed yellow outline = new ideas to approve (add ?clean to hide). -->
+<div class="shell">
+  <aside class="sb">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 8px 14px">
+      <div class="h" style="width:32px;height:32px;border-radius:8px;background:#772432;display:flex;align-items:center;justify-content:center;font-size:14px">G</div>
+      <div><p class="h" style="font-size:14px">Hello Division G</p><p class="mut" style="font-size:13px">One Big Family</p></div>
+    </div>
+    <div class="it" style="border:1px solid #22385a"><i class="ti ti-search"></i><span class="mut">Search</span><span class="kb">⌘K</span></div>
+    <div class="it" style="margin-top:10px"><i class="ti ti-home"></i>Overview</div>
+    <p class="grp">Division</p>
+    <div class="it"><i class="ti ti-address-book"></i>Directory</div>
+    <div class="it"><i class="ti ti-checklist"></i>Tasks &amp; projects<span class="badge dn">3</span></div>
+    <div class="it"><i class="ti ti-map-2"></i>Area Directors</div>
+    <p class="grp">Programmes</p>
+    <div class="it on" id="sb-comm" style="cursor:pointer" onclick="location.hash='calendar'"><i class="ti ti-calendar-event"></i>Community</div>
+    <div class="it"><i class="ti ti-school"></i>TLI training</div>
+    <div class="it"><i class="ti ti-trophy"></i>Contests</div>
+    <p class="grp">Tools</p>
+    <div class="it"><i class="ti ti-presentation"></i>Presentations</div>
+    <div class="it prop" id="sb-meet" style="cursor:pointer" onclick="location.hash='meetings'"><i class="ti ti-users-group"></i>Meetings</div>
+    <div class="it"><i class="ti ti-brand-instagram"></i>IG calendar</div>
+    <div class="it prop"><i class="ti ti-photo"></i>Club posters</div>
+    <p class="grp">Recent</p>
+    <div class="it"><span class="dot" style="background:#e58a99;width:9px;height:9px;margin:0 5px"></span>Sunrise Speakers</div>
+    <div class="it"><span class="dot" style="background:#7cc0ea;width:9px;height:9px;margin:0 5px"></span>Harbour City</div>
+    <div style="flex:1"></div>
+    <div style="border-top:1px solid #1e3150;margin:12px 0 6px"></div>
+    <div class="it"><i class="ti ti-database"></i>Data<span class="badge yl">●</span></div>
+    <div class="it"><div style="width:28px;height:28px;border-radius:50%;background:#12405f;color:#7cc0ea;display:flex;align-items:center;justify-content:center;font-size:13px">AL</div>Ari L.<i class="ti ti-chevron-up" style="margin-left:auto"></i></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <p style="font-size:14px;white-space:nowrap" id="crumb"><span class="mut">Division G /</span> Community</p>
+      <div class="seg comm" id="tabs"><span data-v="calendar" class="on">Calendar</span><span data-v="map">Map</span><span data-v="clubs">Find a club</span><span data-v="recognition">Recognition</span><span data-v="leaders">Leaders</span></div>
+      <div class="comm" style="display:flex;gap:8px;align-items:center">
+        <div class="seg"><span class="on">All areas</span><span>G1</span><span>G2</span><span>G3</span><span>G4</span></div>
+        <div class="seg" data-tip="Show times in"><span>WIB</span><span class="on">WITA</span></div>
+      </div>
+    </div>
+
+    <!-- ============ CALENDAR ============ -->
+    <section class="v" id="v-calendar">
+      <div class="sum prop">
+        <span><b>11</b> <span class="mut">club meetings this week</span></span>
+        <span><b style="color:#f2df74">2</b> <span class="mut">special meetings</span></span>
+        <span><span class="dot" style="background:#3d8bbd"></span> <span class="mut">TLI Round 2</span> <b>18 Jan</b></span>
+        <span><span class="dot" style="background:#c45b6c"></span> <span class="mut">Area contests from</span> <b>8 Feb</b></span>
+        <span><b style="color:#f0928b">3</b> <span class="mut">meetings with open roles</span></span>
+      </div>
+      <div class="cw">
+        <div class="card calc">
+          <div class="cbar">
+            <button class="ib s" data-tip="Previous month"><i class="ti ti-chevron-left"></i></button>
+            <h3>January 2027</h3>
+            <button class="ib s" data-tip="Next month"><i class="ti ti-chevron-right"></i></button>
+            <button class="btn">Today</button>
+            <div class="seg" id="cview"><span data-h="calendar" class="on">Month</span><span>Week</span><span>List</span></div>
+            <div class="seg"><span class="on">All</span><span>Meetings</span><span>TLI</span><span>Contests</span></div>
+            <span style="flex:1"></span>
+            <button class="ib" data-tip="Region: all"><i class="ti ti-filter"></i></button>
+            <button class="ib" data-tip="Add to my calendar (.ics)"><i class="ti ti-calendar-down"></i></button>
+            <button class="ib" data-tip="Export editable PPTX"><i class="ti ti-presentation"></i></button>
+            <button class="ib" style="background:#3d8bbd;color:#fff" data-tip="Add a special meeting"><i class="ti ti-plus"></i></button>
+          </div>
+          <div class="mg">
+            <div class="dh">Mon</div><div class="dh">Tue</div><div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div><div class="dh">Sun</div>
+            <!-- row 1 -->
+            <div class="dc out"><span class="n">28</span><div class="ev" style="--c:#8fd0d6"><span class="en">Lotus Talks</span><b>19:00</b></div></div>
+            <div class="dc out"><span class="n">29</span><div class="ev" style="--c:#c7a6e8"><span class="en">Eastgate Leaders</span><b>19:30</b></div></div>
+            <div class="dc today"><span class="n">30</span><div class="ev" style="--c:#7cc0ea"><span class="en">Coral Bay</span><b>18:30</b></div></div>
+            <div class="dc out"><span class="n">31</span></div>
+            <div class="dc"><span class="n">1</span><span class="mut" style="font-size:11px">New Year</span></div>
+            <div class="dc"><span class="n">2</span><div class="ev" style="--c:#e58a99;cursor:pointer" onclick="location.hash='meetings'"><span class="en">Sunrise Speakers</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">3</span></div>
+            <!-- row 2 -->
+            <div class="dc"><span class="n">4</span><div class="ev" style="--c:#8fd0d6"><span class="en">Online Voices</span><b>09:00</b></div></div>
+            <div class="dc"><span class="n">5</span><div class="ev" style="--c:#7cc0ea"><span class="en">Harbour City</span><b>19:30</b></div><div class="ev" style="--c:#f2c48d"><span class="en">Riverside</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">6</span><div class="ev" style="--c:#c7a6e8"><span class="en">Hilltop Comm.</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">7</span><div class="ev" style="--c:#8fd0d6"><span class="en">Lotus Talks</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">8</span><div class="ev" style="--c:#e58a99"><span class="en">Sunrise Speakers</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">9</span><div class="ev sp"><span class="en">Joint meeting G3</span><b>10:00</b></div></div>
+            <div class="dc"><span class="n">10</span></div>
+            <!-- row 3 -->
+            <div class="dc"><span class="n">11</span><div class="ev" style="--c:#8fd0d6"><span class="en">Online Voices</span><b>09:00</b></div></div>
+            <div class="dc"><span class="n">12</span><div class="ev" style="--c:#c7a6e8"><span class="en">Eastgate Leaders</span><b>19:30</b></div><div class="ev" style="--c:#7cc0ea"><span class="en">Harbour City</span><b>19:30</b></div></div>
+            <div class="dc"><span class="n">13</span><div class="ev" style="--c:#7cc0ea"><span class="en">Coral Bay</span><b>18:30</b></div><div class="ev" style="--c:#c7a6e8"><span class="en">Hilltop Comm.</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">14</span><div class="ev" style="--c:#8fd0d6"><span class="en">Lotus Talks</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">15</span><div class="ev" style="--c:#e58a99"><span class="en">Sunrise Speakers</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">16</span><div class="ev sp"><span class="en">Open house · Riverside</span><b>15:00</b></div></div>
+            <div class="dc"><span class="n">17</span></div>
+            <!-- row 4 -->
+            <div class="dc"><span class="n">18</span><div class="ev tli"><span class="en">TLI Round 2 · Bali</span><b>09:00</b></div><div class="ev" style="--c:#8fd0d6"><span class="en">Online Voices</span><b>09:00</b></div></div>
+            <div class="dc"><span class="n">19</span><div class="ev" style="--c:#7cc0ea"><span class="en">Harbour City</span><b>19:30</b></div><div class="ev" style="--c:#f2c48d"><span class="en">Riverside</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">20</span><div class="ev" style="--c:#c7a6e8"><span class="en">Hilltop Comm.</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">21</span><div class="ev" style="--c:#8fd0d6"><span class="en">Lotus Talks</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">22</span><div class="ev" style="--c:#e58a99"><span class="en">Sunrise Speakers</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">23</span></div>
+            <div class="dc"><span class="n">24</span><div class="ev tli"><span class="en">TLI Round 2 · Online</span><b>13:00</b></div></div>
+            <!-- row 5 -->
+            <div class="dc"><span class="n">25</span><div class="ev" style="--c:#8fd0d6"><span class="en">Online Voices</span><b>09:00</b></div></div>
+            <div class="dc"><span class="n">26</span><div class="ev" style="--c:#c7a6e8"><span class="en">Eastgate Leaders</span><b>19:30</b></div><div class="ev" style="--c:#7cc0ea"><span class="en">Harbour City</span><b>19:30</b></div><span class="more">+1 more</span></div>
+            <div class="dc"><span class="n">27</span><div class="ev" style="--c:#7cc0ea"><span class="en">Coral Bay</span><b>18:30</b></div></div>
+            <div class="dc"><span class="n">28</span><div class="ev" style="--c:#8fd0d6"><span class="en">Lotus Talks</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">29</span><div class="ev" style="--c:#e58a99"><span class="en">Sunrise Speakers</span><b>19:00</b></div></div>
+            <div class="dc"><span class="n">30</span><div class="ev ct"><span class="en">Area G1 contest</span><b>14:00</b></div></div>
+            <div class="dc"><span class="n">31</span></div>
+          </div>
+
+          <div class="legend">
+            <span><i class="sq" style="background:#7cc0ea"></i>Club colour = which club</span>
+            <span><i class="sq" style="background:#f2df74"></i>Special meeting</span>
+            <span><i class="sq" style="background:#3d8bbd"></i>TLI</span>
+            <span><i class="sq" style="background:#c45b6c"></i>Contest</span>
+            <span class="mut">Times in WITA · click a club meeting to open it in Meetings</span>
+          </div>
+        </div>
+
+        <div class="rc">
+          <!-- approved phone design, on desktop -->
+          <div class="card nm">
+            <p class="k">YOUR CLUB · NEXT MEETING</p>
+            <h4>Sunrise Speakers</h4>
+            <p class="mut" style="font-size:13px">Thu 2 Jan · 19:00 WITA · Denpasar + online</p>
+            <p style="font-size:13px;margin-top:6px">Theme: <b>New beginnings</b></p>
+            <div class="roles"><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div>
+            <p style="font-size:13px"><b>6 / 8</b> <span class="mut">roles filled</span></p>
+            <div class="ochips"><span class="ochip">Timer</span><span class="ochip">Ah-counter</span></div>
+            <div class="acts" style="margin-top:12px"><button class="btn pri"><i class="ti ti-hand-finger"></i>Sign up</button><a href="#meetings" class="ib prop" data-tip="Open meeting (Tools → Meetings)"><i class="ti ti-arrow-up-right"></i></a><button class="ib" data-tip="Add to my calendar"><i class="ti ti-calendar-plus"></i></button></div>
+          </div>
+          <div class="card nm">
+            <p class="h" style="font-size:14px;margin-bottom:4px">More in Division G</p>
+            <div class="ml"><div class="d"><small>SAT</small>4</div><div><p style="font-weight:600">Online Voices</p><p class="mut" style="font-size:12px">09:00 WIB · Online</p></div><span class="rf">5/8</span></div>
+            <div class="ml"><div class="d"><small>TUE</small>5</div><div><p style="font-weight:600">Harbour City</p><p class="mut" style="font-size:12px">19:30 WITA · Makassar</p></div><span class="rf full">8/8</span></div>
+            <div class="ml"><div class="d"><small>TUE</small>5</div><div><p style="font-weight:600">Riverside</p><p class="mut" style="font-size:12px">19:00 WITA · Ubud</p></div><span class="rf">4/8</span></div>
+            <div class="ml"><div class="d"><small>SAT</small>9</div><div><p style="font-weight:600">Joint meeting · Area G3</p><p class="mut" style="font-size:12px">10:00 WITA · Denpasar</p></div><span class="rf" style="background:#2e2a14;color:#f2df74">Special</span></div>
+          </div>
+          <div class="card nm">
+            <p class="h" style="font-size:14px;margin-bottom:4px">Division events</p>
+            <div class="ml"><div class="d" style="background:#12304a"><small>MON</small>18</div><div><p style="font-weight:600">TLI Round 2 · Bali</p><p class="mut" style="font-size:12px">09:00 WITA · Denpasar</p></div><button class="ib s" data-tip="Open in TLI training"><i class="ti ti-arrow-up-right"></i></button></div>
+            <div class="ml"><div class="d" style="background:#3a1a22"><small>SAT</small>30</div><div><p style="font-weight:600">Area G1 contest</p><p class="mut" style="font-size:12px">14:00 WITA · Balikpapan</p></div><button class="ib s" data-tip="Open in Contests"><i class="ti ti-arrow-up-right"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============ MAP ============ -->
+    <section class="v" id="v-map">
+      <div class="mw2">
+        <div class="card mapc">
+          <div class="mapbar">
+            <div class="seg" id="mapsw"><span data-m="g" class="on">Division G</span><span data-m="d">District 87</span></div>
+            <div class="seg" id="d87mode" style="display:none"><span>Countries</span><span class="on">Divisions</span></div>
+            <span style="flex:1"></span>
+            <div class="acts"><button class="ib" data-tip="Zoom in"><i class="ti ti-plus"></i></button><button class="ib" data-tip="Zoom out"><i class="ti ti-minus"></i></button><button class="ib" data-tip="Fit all"><i class="ti ti-maximize"></i></button></div>
+          </div>
+          <div class="mapv2 on" id="mg">
+            <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+              <path class="land" d="M250 40 C330 20 420 35 450 90 C470 140 440 200 380 225 C320 245 250 230 215 190 C180 150 190 70 250 40Z"/>
+              <path class="land" d="M610 120 C640 100 660 110 655 140 C650 165 700 150 735 140 C760 135 765 160 735 172 C700 185 670 182 665 205 C660 230 700 250 690 275 C680 295 655 285 648 260 C640 240 630 225 615 240 C600 255 590 280 575 270 C560 258 580 230 595 210 C610 190 600 150 610 120Z"/>
+              <path class="land" d="M60 330 C140 312 260 318 380 330 C430 335 470 345 485 360 C470 372 420 375 360 372 C260 368 150 368 80 360 C55 356 45 340 60 330Z"/>
+              <path class="land sel" d="M500 352 C515 344 538 346 548 355 C552 362 540 370 522 370 C505 370 494 362 500 352Z"/>
+              <path class="land" d="M565 360 C590 352 630 352 680 358 C700 362 690 372 660 373 C620 374 585 372 570 369Z"/>
+              <path class="land" d="M770 372 C795 362 830 360 850 366 C845 376 815 382 785 382Z" stroke-dasharray="4 4"/>
+              <line x1="492" y1="20" x2="492" y2="470" stroke="#f2df74" stroke-dasharray="5 6" stroke-width="1.2" opacity=".55"/>
+              <line x1="758" y1="20" x2="758" y2="470" stroke="#f2df74" stroke-dasharray="5 6" stroke-width="1.2" opacity=".35"/>
+              <text x="478" y="40" text-anchor="end" font-size="12" font-weight="700" fill="#f2df74" opacity=".8">WIB</text>
+              <text x="506" y="40" font-size="12" font-weight="700" fill="#f2df74" opacity=".8">WITA</text>
+              <text x="772" y="40" font-size="12" font-weight="700" fill="#f2df74" opacity=".5">WIT · soon</text>
+              <text class="rg" x="300" y="128" text-anchor="middle">Kalimantan</text>
+              <text class="rg" x="760" y="215" text-anchor="middle">Sulawesi</text>
+              <text class="rg" x="200" y="352" text-anchor="middle">East Java</text>
+              <text class="rg" x="520" y="398" text-anchor="middle">Bali</text>
+              <text class="rg" x="630" y="398" text-anchor="middle">Nusa Tenggara</text>
+              <text class="rg" x="812" y="404" text-anchor="middle">Timor-Leste</text>
+              <text x="812" y="420" text-anchor="middle" font-size="10" fill="#6f8196">no club yet</text>
+              <g class="bub"><circle cx="420" cy="178" r="13" fill="#7cc0ea"/><text x="420" y="182">2</text><text class="lb" x="438" y="182">Balikpapan</text></g>
+              <g class="bub"><circle cx="395" cy="120" r="11" fill="#7cc0ea"/><text x="395" y="124">1</text><text class="lb" x="411" y="124">Samarinda</text></g>
+              <g class="bub"><circle cx="330" cy="62" r="11" fill="#7cc0ea"/><text x="330" y="66">1</text><text class="lb" x="346" y="66">Tarakan</text></g>
+              <g class="bub"><circle cx="600" cy="255" r="13" fill="#7cc0ea"/><text x="600" y="259">2</text><text class="lb" x="618" y="259">Makassar</text></g>
+              <g class="bub"><circle cx="370" cy="342" r="14" fill="#c7a6e8"/><text x="370" y="346">3</text><text class="lb" x="330" y="312">Surabaya</text></g>
+              <g class="bub"><circle cx="330" cy="358" r="11" fill="#c7a6e8"/><text x="330" y="362">2</text><text class="lb" x="292" y="392">Malang</text></g>
+              <g class="bub"><circle cx="522" cy="358" r="17" fill="#8fd0d6" stroke="#7cc0ea" stroke-width="3"/><text x="522" y="362">6</text><text class="lb" x="500" y="322">Bali · G3 + G4</text></g>
+              <g class="bub"><rect x="720" y="64" width="150" height="46" rx="10" fill="#0b1828" stroke="#8fd0d6" stroke-dasharray="4 4"/><text class="lb" x="734" y="84">Online · 1 club</text><text class="lb" x="734" y="100" style="fill:#9aa8b6;font-weight:400">no venue on the map</text></g>
+            </svg>
+            <div class="legend" style="display:flex"><span><i class="sq" style="background:#7cc0ea"></i>G1</span><span><i class="sq" style="background:#c7a6e8"></i>G2</span><span><i class="sq" style="background:#8fd0d6"></i>G3</span><span><i class="sq" style="background:#f2c48d"></i>G4</span><span class="mut">Number = clubs in that place · scroll to zoom, drag to move · Area Directors open on their island</span></div>
+          </div>
+          <div class="mapv2" id="md">
+            <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" class="d87">
+              <path fill="#6aa9d6" d="M40 60 C90 50 150 110 210 170 C250 210 270 250 255 270 C230 285 190 250 150 210 C100 160 50 110 40 60Z"/>
+              <path fill="#e2a85c" d="M230 330 C270 322 300 324 320 330 C318 344 290 350 255 348 C238 346 225 340 230 330Z"/>
+              <path fill="#c45b6c" d="M322 330 C400 318 470 330 490 350 C470 368 400 368 330 360 C318 352 316 340 322 330Z"/>
+              <path fill="#c45b6c" d="M330 110 C380 90 450 100 470 140 C485 190 450 240 390 255 C340 260 300 230 295 190 C292 160 300 125 330 110Z"/>
+              <path fill="#9b7bd0" d="M300 70 C330 55 360 58 380 70 C370 90 345 100 320 102 C305 95 296 82 300 70Z"/>
+              <path fill="#59b39a" d="M382 70 C400 58 420 56 432 64 C428 80 410 90 392 92 C384 86 380 78 382 70Z"/>
+              <path fill="#9b7bd0" d="M434 62 C450 50 470 46 480 52 C476 64 462 70 446 72Z"/>
+              <path fill="#d9c35c" d="M482 50 C505 30 545 30 570 45 C580 60 560 80 530 88 C505 92 485 80 480 66Z"/>
+              <path fill="#c45b6c" d="M600 120 C630 100 650 110 645 140 C640 165 690 150 725 140 C750 135 755 160 725 172 C690 185 660 182 655 205 C650 230 690 250 680 275 C670 295 645 285 638 260 C630 240 620 225 605 240 C590 255 580 280 565 270 C550 258 570 230 585 210 C600 190 590 150 600 120Z"/>
+              <path fill="#c45b6c" d="M500 352 C540 344 640 348 700 358 C690 370 600 374 520 370Z"/>
+              <path fill="#c45b6c" d="M760 372 C790 362 830 360 850 366 C845 376 815 382 780 382Z"/>
+              <text class="d87t" x="140" y="160">M</text><text class="d87s" x="140" y="300" style="fill:#9aa8b6">Sumatra</text>
+              <text class="d87t" x="272" y="342">J</text>
+              <text class="d87t" x="390" y="185">G</text><text class="d87t" x="405" y="350">G</text><text class="d87t" x="640" y="210">G</text><text class="d87t" x="600" y="366">G</text><text class="d87t" x="805" y="375">G</text>
+              <text class="d87t" x="340" y="86">D</text><text class="d87t" x="406" y="80">S</text><text class="d87t" x="457" y="64">D</text><text class="d87t" x="528" y="64">K</text>
+              <text class="d87s" x="350" y="40">Kuching · Miri</text><text class="d87s" x="420" y="112" style="fill:#0b1828">Sibu · Bintulu</text><text class="d87s" x="560" y="110">Sabah · Labuan · Brunei</text>
+            </svg>
+            <div class="legend" style="display:flex"><span class="mut">Read only · the same map for everyone · Timor-Leste, including Oecusse, is in Division G</span></div>
+          </div>
+          <p class="mut" style="font-size:11px;margin-top:8px">Mockup sketch: the real screen keeps today's map drawing and boundaries.</p>
+        </div>
+        <div class="rc">
+          <div class="card nm" id="pg">
+            <p class="k">BALI · 6 CLUBS</p>
+            <h4>Clubs here</h4>
+            <div class="ml"><span class="d"><small>THU</small>2</span><div><p><b>Sunrise Speakers</b></p><p class="mut">19:00 WITA · Denpasar</p></div><span class="rf">6/8</span></div>
+            <div class="ml"><span class="d"><small>TUE</small>5</span><div><p><b>Riverside</b></p><p class="mut">19:00 WITA · Ubud</p></div><span class="rf">4/8</span></div>
+            <div class="ml"><span class="d"><small>THU</small>7</span><div><p><b>Lotus Talks</b></p><p class="mut">19:00 WITA · Denpasar</p></div><span class="rf">3/8</span></div>
+            <div class="ml"><span class="d"><small>FRI</small>8</span><div><p><b>Island Voices</b></p><p class="mut">18:30 WITA · Sanur</p></div><span class="rf">–</span></div>
+            <div class="ml"><span class="d"><small>SAT</small>9</span><div><p><b>Coastline Club</b></p><p class="mut">10:00 WITA · Canggu</p></div><span class="rf full">8/8</span></div>
+            <p class="more" style="padding:8px 0 0">+ 1 more</p>
+          </div>
+          <div class="card nm" id="pd" style="display:none">
+            <p class="k">DISTRICT 87 · 6 DIVISIONS</p>
+            <h4>Divisions</h4>
+            <div class="key"><i style="background:#9b7bd0"></i><div>D<small>Sarawak: Kuching, Miri</small></div></div>
+            <div class="key"><i style="background:#c45b6c"></i><div>G · us<small>East Java, Bali, Kalimantan, Sulawesi, Nusa Tenggara, Timor-Leste</small></div></div>
+            <div class="key"><i style="background:#e2a85c"></i><div>J<small>Jakarta, Banten, West Java</small></div></div>
+            <div class="key"><i style="background:#d9c35c"></i><div>K<small>Sabah, Labuan, Brunei</small></div></div>
+            <div class="key"><i style="background:#6aa9d6"></i><div>M<small>All Sumatra</small></div></div>
+            <div class="key"><i style="background:#59b39a"></i><div>S<small>Sarawak: Sibu, Bintulu</small></div></div>
+            <a href="#clubs" class="btn" style="margin-top:10px;justify-content:center;text-decoration:none"><i class="ti ti-search"></i>Find a club in another division</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ MEETINGS ============ -->
+    <section class="v" id="v-meetings">
+      <div class="mw">
+        <div class="card mlist">
+          <div style="padding:0 14px 10px;display:flex;flex-direction:column;gap:8px">
+            <button class="btn pri" style="justify-content:center"><i class="ti ti-brand-whatsapp"></i>Paste WhatsApp roster</button>
+            <button class="btn" style="justify-content:center"><i class="ti ti-calendar-plus"></i>New from club schedule</button>
+          </div>
+          <p class="sec" style="padding:4px 14px">Coming up</p>
+          <div class="mrec sel"><span class="e" style="background:#e58a99"></span><div><p class="t">Sunrise Speakers</p><p class="s">Thu 2 Jan · meeting 412</p></div><span class="rf">6/8</span></div>
+          <div class="mrec"><span class="e" style="background:#8fd0d6"></span><div><p class="t">Lotus Talks</p><p class="s">Thu 7 Jan · draft</p></div><span class="rf">3/8</span></div>
+          <div class="mrec"><span class="e" style="background:#f2c48d"></span><div><p class="t">Riverside</p><p class="s">Tue 5 Jan · not started</p></div><span class="rf">–</span></div>
+          <p class="sec" style="padding:10px 14px 4px">Past</p>
+          <div class="mrec"><span class="e" style="background:#e58a99"></span><div><p class="t">Sunrise Speakers</p><p class="s">Thu 19 Dec · meeting 411</p></div><i class="ti ti-check" style="color:#7fd8a6"></i></div>
+          <div class="mrec"><span class="e" style="background:#8fd0d6"></span><div><p class="t">Lotus Talks</p><p class="s">Thu 17 Dec</p></div><i class="ti ti-check" style="color:#7fd8a6"></i></div>
+        </div>
+
+        <div>
+          <div class="card" style="padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+              <div>
+                <p style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#f2df74">SUNRISE SPEAKERS · MEETING 412</p>
+                <h3 style="font-family:Montserrat,sans-serif;font-size:21px;font-weight:600;margin:3px 0">New beginnings</h3>
+                <p class="mut" style="font-size:13px">Thu 2 Jan · 19:00 WITA · Denpasar + online · Word of the Day: <b style="color:#e8edf2">Resolute</b></p>
+              </div>
+              <div class="acts"><button class="ib" data-tip="Edit meeting details"><i class="ti ti-pencil"></i></button><button class="ib" data-tip="More"><i class="ti ti-dots"></i></button></div>
+            </div>
+            <div class="steps"><span class="d"><i class="ti ti-check"></i>1 Roster read</span><i class="ti ti-chevron-right mut"></i><span class="c">2 Review roles</span><i class="ti ti-chevron-right mut"></i><span>3 Generate</span></div>
+            <div class="tools">
+              <div class="tl"><span class="ic" style="background:#12304a;color:#7cc0ea"><i class="ti ti-file-text"></i></span><p class="t">Agenda</p><p class="s">A4 · club layout · ready</p><div class="acts"><button class="ib s" data-tip="Open agenda"><i class="ti ti-eye"></i></button><button class="ib s" data-tip="Download PNG / PDF"><i class="ti ti-download"></i></button></div></div>
+              <div class="tl"><span class="ic" style="background:#2c2148;color:#c7a6e8"><i class="ti ti-photo"></i></span><p class="t">Table Topics</p><p class="s">8 picture prompts</p><div class="acts"><button class="ib s" data-tip="Edit picture board"><i class="ti ti-layout-grid"></i></button><button class="ib s" data-tip="Import PDF / PPTX"><i class="ti ti-file-import"></i></button></div></div>
+              <div class="tl"><span class="ic" style="background:#3a1a22;color:#e58a99"><i class="ti ti-presentation"></i></span><p class="t">Slides</p><p class="s">24 slides · beta</p><div class="acts"><button class="ib s" data-tip="Present"><i class="ti ti-player-play"></i></button><button class="ib s" data-tip="Export PPTX"><i class="ti ti-file-export"></i></button></div></div>
+              <div class="tl"><span class="ic" style="background:#143826;color:#7fd8a6"><i class="ti ti-stopwatch"></i></span><p class="t">Timer &amp; Ballot</p><p class="s">Timing from the agenda</p><div class="acts"><button class="ib s" data-tip="Start timer"><i class="ti ti-player-play"></i></button><button class="ib s" data-tip="Open ballot"><i class="ti ti-checkbox"></i></button></div></div>
+            </div>
+          </div>
+          <div class="two" style="margin-top:14px">
+            <div class="card" style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><p class="h" style="font-size:14px;white-space:nowrap">Roles <span class="mut" style="font-weight:400">· 6 of 8</span></p><span class="chip prop" style="font-size:12px"><i class="ti ti-hand-finger"></i>2 sign-ups from Calendar</span></div>
+              <div class="rl"><span class="r">Toastmaster</span><span>Rina K.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">Table Topics Master</span><span>Dimas M.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">General Evaluator</span><span>Sari W.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">Grammarian</span><span>Kevin W.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">Ah-counter</span><span class="open">open</span><i class="ti ti-user-plus mut"></i></div>
+              <div class="rl"><span class="r">Timer</span><span class="open">open</span><i class="ti ti-user-plus mut"></i></div>
+              <div style="padding-top:10px;border-top:1px solid #1a2d48"><p class="r mut" style="font-size:13px;margin-bottom:6px">Meeting order</p><div class="seg" style="display:flex"><span class="on" style="flex:1;text-align:center">Speeches first</span><span style="flex:1;text-align:center">Topics first</span><span style="flex:1;text-align:center">Break first</span></div></div>
+            </div>
+            <div class="card" style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><p class="h" style="font-size:14px">Prepared speakers</p><button class="ib s" data-tip="Add speaker"><i class="ti ti-plus"></i></button></div>
+              <div class="spk"><p><b>Nadia P.</b> · <i>"Starting over"</i></p><p class="mut" style="font-size:12px">Presentation Mastery · Level 2 · 5–7 min · evaluator Budi H.</p></div>
+              <div class="spk"><p><b>Ayu S.</b> · <i>"Ten years from now"</i></p><p class="mut" style="font-size:12px">Dynamic Leadership · Level 1 Ice Breaker · 4–6 min · evaluator Maya T.</p></div>
+              <div class="spk"><p class="mut">Speaker 3 · <span style="color:#f2df74;font-style:italic">open slot</span></p></div>
+              <div class="spk prop"><p style="font-size:12px"><i class="ti ti-brand-whatsapp"></i> Copy the roster back to WhatsApp with open roles marked</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIND A CLUB ============ -->
+    <section class="v" id="v-clubs">
+      <div class="sum"><span><b>128</b> <span class="mut">clubs in District 87</span></span><span><b>24</b> <span class="mut">in Division G</span></span><span><b>31</b> <span class="mut">meet online</span></span><span class="mut">From Toastmasters' public Find a Club · checked 2 Nov 2026 <i class="ti ti-info-circle" data-tip="Always confirm with the club before travelling"></i></span></div>
+      <div class="fw">
+        <div class="card flt">
+          <div class="srch" style="border-radius:10px"><i class="ti ti-search"></i>Club, city or language</div>
+          <div><p class="lbl">DIVISION</p><div class="sel3" style="width:100%;justify-content:space-between;height:36px;border-radius:10px;background:#0f1f33;border:1px solid #22385a;display:flex;align-items:center;padding:0 12px;font-size:14px">All of District 87<i class="ti ti-chevron-down mut"></i></div></div>
+          <div><p class="lbl">MEETS ON</p><div class="days"><span>M</span><span class="on">T</span><span>W</span><span class="on">T</span><span>F</span><span>S</span><span>S</span></div></div>
+          <div><p class="lbl">TIME</p><div class="seg" style="display:flex"><span style="flex:1;text-align:center">Morning</span><span style="flex:1;text-align:center">Day</span><span class="on" style="flex:1;text-align:center">Evening</span></div></div>
+          <div><p class="lbl">HOW</p><div class="seg" style="display:flex"><span class="on" style="flex:1;text-align:center">Any</span><span style="flex:1;text-align:center">In-person</span><span style="flex:1;text-align:center">Online</span></div></div>
+          <div class="prop"><p class="lbl">LANGUAGE</p><div class="seg" style="display:flex"><span class="on" style="flex:1;text-align:center">Any</span><span style="flex:1;text-align:center">English</span><span style="flex:1;text-align:center">Bahasa</span></div></div>
+          <button class="btn"><i class="ti ti-external-link"></i>Toastmasters Find a Club</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><p style="font-weight:600;font-size:14px;white-space:nowrap">42 clubs <span class="mut" style="font-weight:400">· Tue, Thu evening</span></p><div class="seg"><span class="on">Soonest</span><span>A–Z</span></div></div>
+          <div class="cc sel"><span class="e" style="background:#e58a99"></span><div><p class="t">Sunrise Speakers</p><p class="s">Thu 19:00 WITA · Denpasar + online · English</p></div><span class="tag">G1</span></div>
+          <div class="cc"><span class="e" style="background:#7cc0ea"></span><div><p class="t">Harbour City</p><p class="s">Tue 19:30 WITA · Makassar · in person</p></div><span class="tag">G1</span></div>
+          <div class="cc"><span class="e" style="background:#c7a6e8"></span><div><p class="t">Eastgate Leaders</p><p class="s">Tue 19:30 WIB · Surabaya · English</p></div><span class="tag">G2</span></div>
+          <div class="cc"><span class="e" style="background:#8fd0d6"></span><div><p class="t">Lotus Talks</p><p class="s">Thu 19:00 WITA · Denpasar · Bahasa</p></div><span class="tag">G3</span></div>
+          <div class="cc"><span class="e" style="background:#f2c48d"></span><div><p class="t">Riverside</p><p class="s">Tue 19:00 WITA · Ubud · in person</p></div><span class="tag">G4</span></div>
+          <div class="cc"><span class="e" style="background:#5b6f86"></span><div><p class="t">Northbridge Orators</p><p class="s">Thu 19:00 WIB · Jakarta · hybrid</p></div><span class="tag">Div. C</span></div>
+          <div class="cc"><span class="e" style="background:#5b6f86"></span><div><p class="t">Garden City Speakers</p><p class="s">Tue 18:30 WIB · Bandung · online</p></div><span class="tag">Div. E</span></div>
+        </div>
+        <div class="card" style="padding:16px 18px;align-self:start">
+          <p class="k" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#f2df74">AREA G1 · DIVISION G</p>
+          <h4 style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:600;margin:4px 0 2px">Sunrise Speakers</h4>
+          <p class="mut" style="font-size:13px">Club 7720311 · chartered 2014</p>
+          <div class="kv" style="margin-top:12px"><span>Meets</span><span>1st and 3rd Thursday, 19:00 WITA</span><span>Where</span><span>Denpasar, and online</span><span>Language</span><span>English</span><span>Guests</span><span>Welcome, free</span></div>
+          <div class="map prop" style="margin-top:12px"><i class="ti ti-map-pin-filled pin" style="left:46%;top:40%"></i><span class="mut" style="position:absolute;left:10px;bottom:8px;font-size:11px">Map preview</span></div>
+          <div class="acts" style="margin-top:12px"><button class="btn pri"><i class="ti ti-calendar-plus"></i>Next meeting</button><button class="ib" data-tip="Club page on Toastmasters"><i class="ti ti-external-link"></i></button><button class="ib" data-tip="Copy guest invite"><i class="ti ti-share"></i></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECOGNITION ============ -->
+    <section class="v" id="v-recognition">
+      <div class="sum"><span><b style="color:#7fd8a6">3</b> <span class="mut">Distinguished or better now</span></span><span><b style="color:#7cc0ea">6</b> <span class="mut">within 2 goals</span></span><span><b>15</b> <span class="mut">further away</span></span><span class="mut">DCP report 8 Dec 2026</span></div>
+      <div class="rg">
+        <div class="card rcol"><h4><i class="ti ti-award" style="color:#7fd8a6"></i>Distinguished or better</h4>
+          <div class="rclub"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Online Voices</b><span class="pill up">Select</span></div><div class="dots"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div><p class="mut" style="font-size:12px">7 of 10 · 22 members · next: President's at 9 goals</p></div>
+          <div class="rclub"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Coral Bay</b><span class="pill up">Distinguished</span></div><div class="dots"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i></div><p class="mut" style="font-size:12px">5 of 10 · 24 members · next: 2 more goals for Select</p></div>
+        </div>
+        <div class="card rcol"><h4><i class="ti ti-target-arrow" style="color:#7cc0ea"></i>Close · within 2 goals</h4>
+          <div class="rclub"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Sunrise Speakers</b><span class="pill" style="background:#12304a;color:#7cc0ea">4 of 5</span></div><div class="dots"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i></div><p class="mut" style="font-size:12px">Next: one more Level 2 award</p></div>
+          <div class="rclub"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Eastgate Leaders</b><span class="pill" style="background:#12304a;color:#7cc0ea">3 of 5</span></div><div class="dots"><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i></div><p class="mut" style="font-size:12px">Next: 4 officers at TLI Round 2 on 18 Jan</p></div>
+        </div>
+        <div class="card rcol"><h4><i class="ti ti-route" style="color:#9aa8b6"></i>Further away</h4>
+          <div class="rclub"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Riverside</b><span class="pill dn">below 8</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="mut" style="font-size:12px">0 of 10 · first: reach 20 members or +5</p></div>
+          <div class="rclub"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Hilltop Communicators</b><span class="pill" style="background:#14273f;color:#9aa8b6">2 of 5</span></div><div class="dots"><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="mut" style="font-size:12px">Next: 2 Level 1 awards</p></div>
+          <p class="prop" style="font-size:12px;margin-top:8px;padding:6px 8px"><i class="ti ti-share"></i> "Recognise in a post": one-tap IG post for clubs that just reached a level</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEADERS ============ -->
+    <section class="v" id="v-leaders">
+      <div class="sum"><span><b>Division G</b> <span class="mut">2026–27 team</span></span><span><b>5</b> <span class="mut">Division and Area leaders</span></span><span><b>3</b> <span class="mut">support team</span></span><span><b>96</b> <span class="mut">club officers</span> <button class="ib s" data-tip="Open in Directory · Officers"><i class="ti ti-arrow-up-right"></i></button></span></div>
+      <div class="lw">
+        <div class="card lt">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><p class="h" style="font-size:15px">Division and Area leaders</p><button class="ib s" data-tip="Edit"><i class="ti ti-pencil"></i></button></div>
+          <div class="pp"><div class="a" style="background:#3d1c26;color:#e58a99">AL</div><div><p style="font-weight:600">Ari L.</p><p class="mut" style="font-size:12px">Division Director</p></div><button class="ib s" data-tip="Message"><i class="ti ti-message"></i></button></div>
+          <div class="pp"><div class="a">MT</div><div><p style="font-weight:600"><span class="ab" style="background:#7cc0ea">G1</span>Maya T.</p><p class="mut" style="font-size:12px">Area Director · 6 clubs</p></div><button class="ib s" data-tip="Message"><i class="ti ti-message"></i></button></div>
+          <div class="pp"><div class="a">DK</div><div><p style="font-weight:600"><span class="ab" style="background:#c7a6e8">G2</span>Dion K.</p><p class="mut" style="font-size:12px">Area Director · 6 clubs</p></div><button class="ib s" data-tip="Message"><i class="ti ti-message"></i></button></div>
+          <div class="pp"><div class="a">RS</div><div><p style="font-weight:600"><span class="ab" style="background:#8fd0d6">G3</span>Rina S.</p><p class="mut" style="font-size:12px">Area Director · 6 clubs</p></div><button class="ib s" data-tip="Message"><i class="ti ti-message"></i></button></div>
+          <div class="pp"><div class="a">BH</div><div><p style="font-weight:600"><span class="ab" style="background:#f2c48d">G4</span>Budi H.</p><p class="mut" style="font-size:12px">Area Director · 6 clubs</p></div><button class="ib s" data-tip="Message"><i class="ti ti-message"></i></button></div>
+        </div>
+        <div class="card lt">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><p class="h" style="font-size:15px">Support team</p><button class="btn"><i class="ti ti-user-plus"></i>Appoint</button></div>
+          <div class="pp"><div class="a">NP</div><div><p style="font-weight:600">Nadia P.</p><p class="mut" style="font-size:12px">Division Public Relations · from Sunrise Speakers</p></div><button class="ib s" data-tip="More"><i class="ti ti-dots"></i></button></div>
+          <div class="pp"><div class="a">KW</div><div><p style="font-weight:600">Kevin W.</p><p class="mut" style="font-size:12px">Contest coordinator · from Harbour City</p></div><button class="ib s" data-tip="More"><i class="ti ti-dots"></i></button></div>
+          <div class="pp"><div class="a">SA</div><div><p style="font-weight:600">Sari A.</p><p class="mut" style="font-size:12px">TLI coordinator · from Lotus Talks</p></div><button class="ib s" data-tip="More"><i class="ti ti-dots"></i></button></div>
+          <div class="prop" style="margin-top:10px;padding:10px 12px;border-radius:10px">
+            <p style="font-size:13px;font-weight:600">District 87 leaders</p>
+            <p class="mut" style="font-size:12px">The district team, for who-to-ask questions. Read-only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="mk"><b>MOCKUP</b><a href="#calendar">Calendar</a><a href="#map">Map · Division G</a><a href="#d87">Map · District 87</a><a href="#meetings">Meetings (Tools)</a><a href="#clubs">Find a club</a><a href="#recognition">Recognition</a><a href="#leaders">Leaders</a></div>
+<div id="tip"></div>
+<script>
+if(/clean/.test(location.search))document.body.classList.add('clean');
+function show(){let v=(location.hash||'#calendar').slice(1);const tool=v==='meetings';document.body.classList.toggle('tool',tool);document.getElementById('crumb').innerHTML=tool?'<span class="mut">Division G / Tools /</span> Meetings':'<span class="mut">Division G /</span> Community';document.getElementById('sb-comm').classList.toggle('on',!tool);document.getElementById('sb-meet').classList.toggle('on',tool);let m='g';if(v==='d87'){v='map';m='d';}setMap(m);document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs span').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('#mk a').forEach(a=>a.classList.toggle('on',a.hash===(location.hash||'#calendar')));}
+function setMap(m){document.querySelectorAll('#mapsw span').forEach(s=>s.classList.toggle('on',s.dataset.m===m));document.getElementById('mg').classList.toggle('on',m==='g');document.getElementById('md').classList.toggle('on',m==='d');document.getElementById('pg').style.display=m==='g'?'':'none';document.getElementById('pd').style.display=m==='d'?'':'none';document.getElementById('d87mode').style.display=m==='d'?'':'none';}
+document.getElementById('mapsw').addEventListener('click',e=>{const s=e.target.closest('[data-m]');if(s)location.hash=s.dataset.m==='d'?'d87':'map';});
+addEventListener('hashchange',show);show();
+document.getElementById('tabs').addEventListener('click',e=>{const s=e.target.closest('[data-v]');if(s)location.hash=s.dataset.v;});
+const tip=document.getElementById('tip');let tm;
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');clearTimeout(tm);tip.style.opacity=0;if(!el)return;tm=setTimeout(()=>{tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left+r.width/2-tip.offsetWidth/2,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.top-tip.offsetHeight-8)+'px';tip.style.opacity=1;},350);});
+</script>
+</body></html>
