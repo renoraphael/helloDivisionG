@@ -2,6 +2,35 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758
+
+- v758 plus Sonnet's e16af77 (cherry-picked as a8f6f84): Area colours are tokens --ds-area-1..4 (board column edge, Area badge outline, left edge on list rows; the Overview Area goals card reads the same ones); small text on the visit screen and its form at least 13px; "Exceptional ↗ R1" no longer wraps at 1280.
+- Built by deployment/app-patches/make_v759.py, which runs make_v758.py (parts stay in v758/) and renames the version. Then speed_build.py.
+- Files: v759-community.html 81afd9346d4bf71f288fb35372bda7a62796a7dcd0f395fe3f13aaa218f5e364 (+ .gz e5d8bd518b3615df5c0d6446f42d8edbc2c065d37ccee6c5298e7c3777cc57f7). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v759.html 686c1db07209… in Downloads.
+- Policies: deployment/storage-policy-v759.sql (2). hdg_releases: v759 current for community; member channel unchanged (v746).
+- Open design points from Sonnet, not changed: the approved mockup scrolls the page although the rules ask list-and-panel screens not to; import uses the mockup's envelope icon (the icon dictionary says tray with up arrow); the second download button's document icon is not in the dictionary.
+- The Contest Tracker build moves to v760.
+
+## v758 live (30 Dec 2026), leaders only, owner approved ("show me when sonnet is done / After that release"): AD visit reports are their own screen
+
+- Opus review against ad-visit-reports mockup: the last-import result is one plain line ("Last import · n imported · n duplicates skipped") instead of a box of tiny pills; board tiles, legend, "From the TI email" and score-change labels raised from 12px to 13px. Drafts stay yellow (the mockup had blue) because yellow already means draft elsewhere in the app.
+- Files: v758-community.html dd3d2ca194a45e268de0bf156b4ddefd8ca76f25e4b1b38b2c723fd3168285a6 (+ .gz 61ed3eb5578c4c5133ec975adce48f5fa83950d58ca39056b6f542563751d0f3). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v758.html be252324b662… in Downloads.
+- Policies: deployment/storage-policy-v758.sql (2). hdg_releases: v758 current for community; member channel unchanged (v746).
+- Checked by Opus: the live shared save (hdg_sync_private.save_web_state) only requires `reports` to be a list, so `followedUpAt` saves with no database change.
+- Change for Area Directors: the edit and delete functions now refuse for them on their own area's reports too (their buttons were already hidden).
+- Tested: made-up data offline at 1280, 1024 and phone width (both rounds, board, list chips, Needs follow-up, panel, phone sheet). Not tested: a real signed-in leader or Area Director, a real TI email, Safari, a real phone.
+
+### Sonnet's build notes
+
+- Sonnet coder, branch claude/v758-visit-reports from origin/main e73b893: make_v758.py + v758/ (visits.html, visits.js, visits.css), applied to the released v757 offline and community builds. Opus checks it against the visit reports mockup before release; run speed_build.py on the community build.
+- #visit-reports under Area Directors: Round 1 / Round 2 switch, visit board (a tile per club), report list, report panel; add and edit in the edit sheet. The import box, form and list on the Area Directors page are deleted. Every "open reports" link and AD-visit task "Opens" lands here.
+- Unchanged: email import and parser, report merge, visit rules, downloads, slides, AD-visit task generation.
+- New report field `followedUpAt` (Followed up tick). "Needs follow-up" = concern notes, or a Club Concerns score of Minor, Moderate or Major, with no followedUpAt. The shared save (031 guard) does not check report fields, so no database change.
+- "Turn this into a task" is offline only (the shared record refuses tasks); the website needs private task storage first.
+- Area Directors: read-only, own area. Buttons are not drawn and the import, edit, delete, save, download and source functions return early. They get in from a new "Visit reports" button on My Area.
+- Changelog line for the release: "v758: Area Director visit reports are one screen with a visit board, and you can tick off follow-ups."
+- Area colours are now design tokens (`--ds-area-1` to `--ds-area-4` in ds-tokens, by the Area's place in the list); the Overview Area goals card reads them too. Text on this screen is 13px or more.
+
 ## v757 live (30 Dec 2026), leaders only, owner approved ("release v757"): Tasks & projects is one screen
 - App: Sonnet's v755 (446e23b, cherry-picked as 1993477) rebuilt on v756 by deployment/app-patches/make_v757.py (renamed from make_v755.py; parts still in v755/, element ids v755-tasks). Then speed_build.py as for v756.
 - Opus review against tasks-projects-mockup.html (debcf7c): list and detail panels fill the window and the list scrolls inside with its note pinned; search and the first chips share one line; group headings in capitals; late due date red in the panel; Dismiss uses the hide icon; where-it-came-from lines carry icons; project status chips on one line; meeting facts one row of four.

@@ -17,8 +17,8 @@ The owner approved the mockup on 30 Dec 2026 ("Approve all three", proposals inc
 
 ## Version, base and branch
 - **Version:** use the next free number after the newest released or merged version when you start. Check origin/main, `project/HANDOFF.md` and the owner, and tell the owner which number you take.
-  - On 30 Dec 2026 v757 is live, Claude is building v758 (AD visit reports), and v759 (Contest Tracker) comes after it.
-  - So TLI is likely v760 or later. Rebuild on top of whatever is newest when you start.
+  - On 30 Dec 2026 v759 (AD visit reports) is live, and v760 is kept for the Contest Tracker, which is on hold.
+  - So TLI is likely v761 or later. Rebuild on top of whatever is newest when you start.
 - **Base files:**
   - The offline file of that version is `~/Downloads/HelloDivisionG_vNNN.html`.
   - Opus provides the community (website) base file through the owner.

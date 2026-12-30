@@ -1,0 +1,213 @@
+/* v758 AD visit reports. ds- tokens only, so it takes whichever colour theme is on. Area colours come from --area. */
+#visit-reports .vr{max-width:1280px;margin-inline:auto;color:var(--ds-text);font-family:var(--ds-font-body);font-size:var(--ds-type-body);line-height:1.45;font-variant-numeric:tabular-nums}
+html.browser-ios #visit-reports .vr,html.browser-ios #vrSheet{font-family:-apple-system,system-ui,sans-serif}
+:is(#visit-reports .vr,#vrTop,#vrSheet) *{box-sizing:border-box;min-width:0;letter-spacing:0;text-transform:none}
+:is(#visit-reports .vr,#vrTop,#vrSheet) [hidden],#vrTop[hidden],#vrCrumb[hidden],#vrCrumbSep[hidden]{display:none!important}
+html body :is(#visit-reports .vr,#vrSheet) :is(h2,h3,p,ul,li){margin:0;padding:0;color:inherit}
+html body :is(#visit-reports .vr,#vrSheet) ul{list-style:none}
+html body :is(#visit-reports .vr,#vrSheet) h2:not(#_){font:600 19px/1.3 var(--ds-font-display)!important;color:var(--ds-text)!important;overflow-wrap:anywhere}
+html body :is(#visit-reports .vr,#vrSheet) h3:not(#_){font:700 var(--ds-type-eyebrow)/1.4 var(--ds-font-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ds-text-2)!important}
+html body :is(#visit-reports .vr,#vrSheet) .vr-overall h3:not(#_){color:var(--ds-text)!important}
+:is(#visit-reports .vr,#vrTop,#vrSheet) svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:is(#visit-reports .vr,#vrSheet) :is(em,i){font-style:normal}
+:is(#visit-reports .vr,#vrSheet) small{font-size:var(--ds-type-eyebrow);color:var(--ds-text-2);line-height:1.45}
+.vr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* breadcrumb and top bar */
+html body #vrCrumb:not(#_):not(#_):not(#_){display:inline-flex;align-items:center;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:4px 2px!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text-2)!important;font:400 var(--ds-type-button)/1.3 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;transform:none}
+html body #vrCrumb:not(#_):not(#_):not(#_):hover{color:var(--ds-text)!important;text-decoration:underline!important}
+body.vr-on #hdgTop{flex-wrap:wrap}
+#vrTop{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--ds-2) var(--ds-3);min-width:0;font-family:var(--ds-font-body)}
+#vrTop .vr-switches{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-2) var(--ds-3)}
+#vrTop .vr-icons{display:flex;gap:6px}
+html body #vrTop .ds-seg>button:not(#_):not(#_):not(#_){padding-inline:12px!important}
+.vr-locked{color:var(--ds-text-2);font-size:var(--ds-type-2)}
+
+/* the result of the last import */
+#visit-reports #adVisitImportStatus{margin:0 0 var(--ds-2);padding:0;border:0;background:none;font-size:var(--ds-type-2);overflow-wrap:anywhere}
+#visit-reports #adVisitImportStatus:empty{display:none}
+#visit-reports #adVisitImportStatus .ad-import-result{display:flex;flex-wrap:wrap;gap:var(--ds-4);margin:0}
+/* Opus review: the last import as one plain line, not a box of tiny pills */
+#visit-reports #adVisitImportStatus .ad-import-result::before{content:"Last import";color:var(--ds-text-2);font-weight:600}
+html body #visit-reports #adVisitImportStatus .ad-import-result>span:not(#_):not(#_){display:inline-flex;align-items:center;gap:6px;min-height:0!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ds-text)!important;font:400 var(--ds-type-2)/1.4 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important}
+html body #visit-reports #adVisitImportStatus .ad-import-result>span:not(#_):not(#_)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ds-neutral-mark)}
+html body #visit-reports #adVisitImportStatus .ad-import-result>span.ok:not(#_):not(#_)::before{background:var(--ds-good)}
+html body #visit-reports #adVisitImportStatus .ad-import-result>span.warn:not(#_):not(#_)::before{background:var(--ds-warn)}
+html body #visit-reports #adVisitImportStatus .ad-import-result>span.bad:not(#_):not(#_)::before{background:var(--ds-bad)}
+#visit-reports.vr-drag .vr{outline:2px dashed var(--ds-accent);outline-offset:6px;border-radius:var(--ds-radius-card)}
+
+/* summary line */
+.vr-sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--ds-5);margin:0 0 var(--ds-3)!important;font-size:var(--ds-type-2)}
+.vr-sum>span{display:inline-flex;align-items:center;gap:6px}
+.vr-sum em{color:var(--ds-text-2)}
+.vr-sum b{font:600 var(--ds-type-body) var(--ds-font-display)}
+.vr-sum .is-late b,.vr-sum .is-late svg{color:var(--ds-bad)}
+.vr-mark{width:8px;height:8px;border-radius:50%;display:inline-block}
+.vr-mark.t-good{background:var(--ds-good)}.vr-mark.t-warn{background:var(--ds-warn)}.vr-mark.t-bad{background:var(--ds-bad)}
+
+/* two columns: board and list, then the chosen report */
+.vr-cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--ds-3);align-items:start}
+.vr-left{display:flex;flex-direction:column;gap:var(--ds-3)}
+.vr-card{background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card)}
+.vr-side{position:sticky;top:var(--ds-3);max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;padding:var(--ds-5) 22px}
+.vr-empty{padding:14px var(--ds-4)!important;color:var(--ds-text-2);font-size:var(--ds-type-2)}
+.vr-dim{color:var(--ds-text-2);font-size:var(--ds-type-2)}
+.vr-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--ds-type-2)}
+
+/* visit board */
+.vr-board{padding:14px var(--ds-4)}
+.vr-board header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--ds-3);margin-bottom:6px}
+html body .vr .vr-board h2:not(#_){font-size:15px!important}
+.vr-brow{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:var(--ds-3);align-items:center;padding:9px 0 9px 10px;border-top:1px solid var(--ds-hairline);box-shadow:inset 3px 0 0 var(--area)}
+.vr-board header+.vr-brow{border-top:0}
+.vr-who{display:flex;align-items:center;gap:10px}
+.vr-who p{font-size:var(--ds-type-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr-who>div{display:flex;flex-direction:column;line-height:1.3}
+.vr-ab{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid var(--area);border-radius:9px;color:var(--ds-text);font:600 var(--ds-type-pill) var(--ds-font-display)}
+.vr-tiles{display:flex;flex-wrap:wrap;gap:6px}
+html body .vr .vr-tile:not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;justify-content:center;gap:5px;width:auto!important;min-width:96px!important;max-width:100%;height:30px!important;min-height:30px!important;margin:0!important;padding:0 9px!important;border:1.5px solid transparent!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text-2)!important;font:600 13px/1 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;transform:none;--tone:var(--ds-text-2)}
+.vr-tile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr-tile svg{width:13px!important;height:13px!important}
+html body .vr .vr-tile.is-done:not(#_):not(#_):not(#_){--tone:var(--ds-good)}
+html body .vr .vr-tile.is-draft:not(#_):not(#_):not(#_){--tone:var(--ds-warn)}
+html body .vr .vr-tile.is-late:not(#_):not(#_):not(#_){--tone:var(--ds-bad)}
+html body .vr .vr-tile:is(.is-done,.is-draft,.is-late):not(#_):not(#_):not(#_){background:color-mix(in srgb,var(--tone) 18%,transparent)!important;color:color-mix(in srgb,var(--tone) 72%,#fff)!important}
+html body .vr .vr-tile.is-need:not(#_):not(#_):not(#_){border-style:dashed!important;border-color:var(--ds-btn-line)!important}
+html body .vr .vr-tile:not(#_):not(#_):not(#_):hover:not(:disabled){filter:brightness(1.18)}
+html body .vr .vr-tile:not(#_):not(#_):not(#_):disabled{cursor:default;opacity:1}
+html body .vr .vr-tile:not(#_):not(#_):not(#_)[aria-current="true"],html body .vr .vr-tile:not(#_):not(#_):not(#_)[data-mark]{outline:2px solid var(--ds-text)!important;outline-offset:1px}
+.vr-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px!important;color:var(--ds-text-2);font-size:13px}
+.vr-legend span{display:inline-flex;align-items:center;gap:5px}
+.vr-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.vr-legend .k-done{background:var(--ds-good)}.vr-legend .k-draft{background:var(--ds-warn)}.vr-legend .k-late{background:var(--ds-bad)}.vr-legend .k-need{border:1.5px dashed var(--ds-text-2)}
+
+/* pills */
+.vr-pill{display:inline-flex;align-items:center;justify-self:end;justify-content:center;gap:5px;min-height:22px;padding:1px 9px;border-radius:var(--ds-radius-pill);font:700 var(--ds-type-pill)/1.2 var(--ds-font-body);white-space:nowrap;--tone:var(--ds-text-2);color:var(--tone);background:color-mix(in srgb,var(--tone) 16%,transparent)}
+.vr-pill.p-good{--tone:var(--ds-good)}.vr-pill.p-warn{--tone:var(--ds-warn)}.vr-pill.p-bad{--tone:var(--ds-bad)}.vr-pill.p-blue{--tone:var(--ds-accent-2)}
+.vr-pill svg{width:13px!important;height:13px!important}
+
+/* list */
+.vr-list{overflow:visible}
+.vr-lh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-2);padding:var(--ds-3);border-bottom:1px solid var(--ds-hairline)}
+.vr-srch{display:flex;flex:1 1 220px;align-items:center;gap:var(--ds-2);height:40px;margin:0;padding:0 14px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-pill);background:var(--ds-btn-menu);color:var(--ds-text-2)}
+html body .vr .vr-srch input:not(#_):not(#_):not(#_){flex:1;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text)!important;font:400 var(--ds-type-2) var(--ds-font-body)!important;outline:0}
+.vr-srch:focus-within{outline:2px solid var(--ds-accent);outline-offset:1px}
+.vr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vr-popwrap{position:relative;display:inline-flex;margin-left:auto}
+.vr-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;gap:2px;width:220px;padding:6px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);background:var(--ds-panel);box-shadow:var(--ds-shadow-pop);text-align:left}
+html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_){display:flex!important;align-items:center;justify-content:flex-start;gap:10px;width:100%!important;height:40px!important;min-height:0!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text)!important;font:600 14px/1 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;text-align:left;cursor:pointer;transform:none}
+html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_):hover{background:var(--ds-panel-pressed)!important}
+html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_)[aria-checked="true"]{background:var(--ds-panel-pressed)!important}
+html body :is(#visit-reports .vr,#vrSheet) .vr-pop button.is-bad:not(#_):not(#_):not(#_){color:var(--ds-bad)!important}
+.vr-row{display:grid;grid-template-columns:34px minmax(0,1fr) 96px auto 22px;gap:var(--ds-3);align-items:center;min-height:58px;padding:9px var(--ds-4);border-top:1px solid var(--ds-hairline);box-shadow:inset 3px 0 0 var(--area);cursor:pointer;font-size:var(--ds-type-2)}
+#vrRows>.vr-row:first-child{border-top:0}
+.vr-row:hover{background:var(--ds-panel-2)}
+.vr-row[aria-current="true"]{background:var(--ds-panel-pressed)}
+.vr-row:focus-visible{outline:2px solid var(--ds-accent);outline-offset:-2px}
+.vr-tileicon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ds-tint-visits-bg);color:var(--ds-tint-visits)}
+.vr-tt{display:flex;flex-direction:column}
+.vr-tt b{display:flex;align-items:center;gap:6px;font-weight:600;overflow:hidden;white-space:nowrap}
+.vr-tt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr-scorebox{display:flex;justify-content:flex-end}
+.vr-score{display:flex;gap:3px}
+.vr-score i{width:12px;height:8px;border-radius:2px;background:var(--ds-neutral-mark);display:block}
+.vr-scale{display:flex;gap:3px;width:100%}
+.vr-scale i{flex:1;height:10px;border-radius:3px;background:var(--ds-neutral-mark);display:block}
+:is(.vr-score,.vr-scale).t-good i.on{background:var(--ds-good)}
+:is(.vr-score,.vr-scale).t-blue i.on{background:var(--ds-accent)}
+:is(.vr-score,.vr-scale).t-warn i.on{background:var(--ds-warn)}
+:is(.vr-score,.vr-scale).t-bad i.on{background:var(--ds-bad)}
+.vr-src{display:grid;place-items:center;color:var(--ds-text-2)}
+.vr-foot{padding:10px var(--ds-4)!important;border-top:1px solid var(--ds-hairline);color:var(--ds-text-2);font-size:var(--ds-type-eyebrow)}
+
+/* the chosen report */
+.vr-blank{display:flex;flex-direction:column;align-items:flex-start;gap:var(--ds-2);color:var(--ds-text-2);font-size:var(--ds-type-2)}
+.vr-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vr-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-2);margin:14px 0 var(--ds-3)}
+.vr-acts .vr-popwrap{margin-left:0}
+.vr-warn{display:flex;gap:var(--ds-2);align-items:flex-start;margin-bottom:var(--ds-3)!important;padding:9px var(--ds-3)!important;border:1px solid var(--ds-warn);border-radius:var(--ds-radius-inner);font-size:var(--ds-type-2)}
+.vr-warn svg{color:var(--ds-warn);margin-top:2px}
+.vr-overall{padding:var(--ds-3);border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner);background:var(--ds-panel-2)}
+.vr-overall>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.vr-ends{display:flex;justify-content:space-between;gap:var(--ds-3);margin-top:4px!important;color:var(--ds-text-2);font-size:13px}
+.vr-sec{margin:var(--ds-4) 0 4px!important}
+.vr-part{display:block;margin:0;border:0;background:none;box-shadow:none;padding:0}
+div.vr-part,html body .vr-part>summary:not(#_){display:grid;grid-template-columns:108px minmax(0,1fr) 128px;gap:10px;align-items:center;min-height:32px;margin:0;padding:4px 0;border:0;background:none;box-shadow:none;font:400 var(--ds-type-2)/1.3 var(--ds-font-body);color:var(--ds-text);list-style:none;text-align:left}
+html body .vr-part>summary:not(#_){cursor:pointer}
+html body .vr-part>summary:not(#_):focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px;border-radius:6px}
+.vr-part>summary::-webkit-details-marker{display:none}
+.vr-part>summary::after{content:none}
+.vr-pl{color:var(--ds-text-2)}
+.vr-part>summary .vr-pl{text-decoration:underline dotted;text-underline-offset:3px}
+.vr-pw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;line-height:1.2}
+.vr-pw.is-warn{color:var(--ds-warn)}
+.vr-r1{display:inline-flex;align-items:center;gap:2px;color:var(--ds-text-2);font-size:13px;font-weight:700}
+.vr-r1.is-up{color:var(--ds-good)}.vr-r1.is-dn{color:var(--ds-warn)}
+.vr-r1 svg{width:12px!important;height:12px!important}
+.vr-part>p{margin:0 0 var(--ds-2)!important;padding:8px var(--ds-3)!important;border-radius:var(--ds-radius-inner);background:var(--ds-btn-menu)}
+.vr-tx{margin-top:var(--ds-3);padding-top:var(--ds-3);border-top:1px solid var(--ds-hairline);font-size:var(--ds-type-2)}
+.vr-tx h3{margin-bottom:4px!important}
+.vr-from{display:flex;align-items:center;gap:6px;color:var(--ds-text-2);font-size:13px;margin-bottom:4px!important}
+.vr-from svg{width:14px!important;height:14px!important}
+.vr-items li{padding:6px 0;border-top:1px solid var(--ds-hairline)}
+.vr-items li:first-child{border-top:0}
+.vr-people li{padding:2px 0;overflow-wrap:anywhere}
+.vr-more{margin:4px 0 0;border:0;background:none;box-shadow:none;padding:0}
+html body .vr-more>summary:not(#_){cursor:pointer;margin:0;padding:4px 0;border:0;background:none;box-shadow:none;color:var(--ds-text-2);font:400 var(--ds-type-2)/1.45 var(--ds-font-body);list-style:none;text-align:left}
+.vr-more>summary::-webkit-details-marker{display:none}
+.vr-more>summary::after{content:none}
+html body .vr-more.is-clamp>summary:not(#_){color:var(--ds-text)}
+.vr-more:not([open]) .vr-less,.vr-more[open] .vr-short{display:none}
+html body :is(#visit-reports .vr,#vrSheet) .vr-tick:not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;justify-content:flex-start;gap:10px;width:auto!important;height:auto!important;min-height:36px!important;margin:var(--ds-2) 0 0!important;padding:0 6px 0 0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text)!important;font:600 var(--ds-type-2)/1.3 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;transform:none}
+.vr-tick i{display:grid;place-items:center;width:22px;height:22px;flex:none;border:2px solid var(--ds-btn-line);border-radius:7px;color:transparent}
+.vr-tick i svg{width:13px!important;height:13px!important;stroke-width:3!important}
+.vr-tick[aria-checked="true"] i{border-color:var(--ds-good);background:var(--ds-good);color:var(--ds-canvas)}
+.vr-turn{display:flex;align-items:center;gap:var(--ds-2);margin-top:var(--ds-2);padding:8px var(--ds-3);border:1px solid var(--ds-border);border-radius:var(--ds-radius-inner)}
+.vr-turn span{flex:1}
+.vr-log{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-2);margin-top:var(--ds-4);padding-top:var(--ds-3);border-top:1px solid var(--ds-hairline);color:var(--ds-text-2);font-size:var(--ds-type-eyebrow)}
+.vr-log span{flex:1 1 180px}
+
+/* narrow windows and phones: the report opens over the list */
+#vrSheet{width:min(480px,100%);height:100%;max-width:100%;max-height:100%;margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--ds-border);background:var(--ds-panel);color:var(--ds-text);font-family:var(--ds-font-body);font-size:var(--ds-type-body);line-height:1.45;overflow:hidden}
+#vrSheet::backdrop{background:rgba(0,0,0,.55)}
+#vrSheet .vr-sheet{height:100%;overflow:auto;overscroll-behavior:contain}
+#vrSheet .vr-close{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px 6px;background:var(--ds-panel)}
+#vrSheet .vr-panel{padding:0 20px calc(28px + env(safe-area-inset-bottom))}
+
+@media(max-width:1180px){
+ .vr-cols{grid-template-columns:minmax(0,1fr)}
+ .vr-side{display:none}
+}
+@media(min-width:1181px) and (max-width:1340px){
+ .vr-cols{grid-template-columns:minmax(0,1fr) 372px}
+ .vr-brow{grid-template-columns:150px minmax(0,1fr) 58px}
+ .vr-row{grid-template-columns:34px minmax(0,1fr) 87px auto 20px;gap:10px;padding-inline:var(--ds-3)}
+}
+@media(max-width:820px){
+ #vrTop{order:5;flex:1 1 100%;justify-content:flex-end;gap:var(--ds-2)}
+ /* the round switch and the area filter share one row that scrolls sideways */
+ #vrTop .vr-switches{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+ #vrTop .vr-switches>*{flex:none}
+ #vrTop .vr-icons{flex:none;gap:var(--ds-3)}
+ #vrSheet{width:100%;border-left:0}
+ .vr-brow{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--ds-2);padding-block:12px}
+ .vr-tiles{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+ .vr-brow>.vr-pill{grid-column:2;grid-row:1}
+ html body .vr .vr-tile:not(#_):not(#_):not(#_){width:100%!important;height:44px!important;min-height:44px!important}
+ .vr-row{grid-template-columns:34px minmax(0,1fr) auto 22px;gap:10px;padding-inline:var(--ds-3)}
+ .vr-scorebox{display:none}
+ .vr-tt b,.vr-tt small{white-space:normal}
+ .vr-srch{flex:1 1 100%;height:46px}
+ html body .vr .vr-chips .ds-chip:not(#_):not(#_):not(#_){height:44px!important}
+ html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_),html body :is(#visit-reports .vr,#vrSheet) .vr-tick:not(#_):not(#_):not(#_){height:auto!important;min-height:44px!important}
+ div.vr-part,html body .vr-part>summary:not(#_):not(#_):not(#_){min-height:44px}
+ html body .vr-more>summary:not(#_):not(#_):not(#_){min-height:44px}
+ html body #vrCrumb:not(#_):not(#_):not(#_){position:relative}
+ #vrCrumb::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+ /* the add and edit sheet: 44px tap areas */
+ html body #hdSheet #reportForm :is(select:not([data-seg]),input:not([type=hidden])):not(#_):not(#_){height:44px!important;min-height:44px!important}
+ html body #hdSheet #reportForm .hds-seg button:not(#_):not(#_):not(#_){min-height:44px!important}
+}
+/* the shared sheet draws field labels at 12px; this screen's form keeps the 13px floor */
+html body dialog[open] #reportForm :is(label.hdg-s1,.hds-f>label):not(#_):not(#_){font-size:13px!important}
+@media print{#vrTop{display:none}}
