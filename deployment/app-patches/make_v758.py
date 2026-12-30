@@ -141,6 +141,11 @@ swap("else openTaskTarget(t.target||'tasks',t.clubNumber||'');",
      "else if(t.target==='visit-reports'||(t.type==='auto'&&t.category==='AD Visit'))window.hdOpenVisitTask(t);\n"
      "  else openTaskTarget(t.target||'tasks',t.clubNumber||'');")
 
+# The Area colours become design tokens (DESIGN_LANGUAGE "Area colours"); the Overview card reads them too
+swap('--ds-soon:#F2DF74;\n', '--ds-soon:#F2DF74;\n--ds-area-1:#7CC0EA;--ds-area-2:#E58A99;--ds-area-3:#9FD3B8;--ds-area-4:#F2C48D;\n')
+swap('#overview{--ag-a1:#7cc0ea;--ag-a2:#e58a99;--ag-a3:#9fd3b8;--ag-a4:#f2c48d}\n', '')
+swap('style="--a:var(--ag-a${i%4+1})"', 'style="--a:var(--ds-area-${i%4+1})"')
+
 # 8. Style rules that can only match the removed markup
 DEAD = re.compile(r'\.(ad-visit-[\w-]+|ad-report-[\w-]+|ad-inbox|ad-import-drop|ad-source-badge|ad-round-complete|v730-[\w-]+|'
                   r'future-leaders?[\w-]*)(?![\w-])|'

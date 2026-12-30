@@ -39,9 +39,9 @@ const bare=v=>String(v||'').replace(/^0+/,'');
 const today=()=>cspCalendarDate();
 const deadlineOf=round=>round===1?hdgDeadlines().visitR1:hdgDeadlines().visitR2;
 const currentRound=()=>today()>=hdgDeadlines().visitR2Start?2:1;
-const TONES=['#7cc0ea','#c7a6e8','#8fd0d6','#f2c48d','#b9cc8a','#e58a99'];
 const areaCodes=()=>(db.areas||[]).map(a=>a.code);
-const toneOf=code=>TONES[Math.max(0,areaCodes().indexOf(code))%TONES.length];
+/* an Area's colour goes by its place in the Area list; it only marks which Area something is */
+const toneOf=code=>`var(--ds-area-${Math.max(0,areaCodes().indexOf(code))%4+1})`;
 const directorOf=code=>String((db.areas||[]).find(a=>a.code===code)?.director||'').trim();
 
 const ui={round:0,area:'',chip:'all',q:'',sel:'',sort:'new',legacy:false,open:false,pop:'',mark:''};
@@ -163,12 +163,12 @@ function boardHTML(){
 }
 const statusPill=r=>`<span class="vr-pill ${isDone(r)?'p-good':r.status==='Draft'?'p-warn':''}">${H(r.status||'Completed')}</span>`;
 function rowHTML(r){
- const at=`data-act="open" data-id="${H(r.id)}" role="button" tabindex="0"${r.id===ui.sel?' aria-current="true"':''}`;
+ const at=`data-act="open" data-id="${H(r.id)}" role="button" tabindex="0" style="--area:${toneOf(r.area)}"${r.id===ui.sel?' aria-current="true"':''}`;
  if(r.type!=='clubVisit')return `<div class="vr-row is-legacy" ${at}><span class="vr-tileicon">${svg('file')}</span><span class="vr-tt"><b>${H(r.area||'Area report')}</b><small>${H(r.period||'Legacy narrative report')}</small></span><span></span><span class="vr-pill">Legacy</span><span></span></div>`;
  const x=overall(r),mail=isEmail(r),number=hdgClubNo(r.clubNumber||clubOf(r)?.number);
  return `<div class="vr-row" ${at}>
   <span class="vr-tileicon">${svg('pin')}</span>
-  <span class="vr-tt"><b><i class="vr-dot" style="--area:${toneOf(r.area)}"></i>${H(rowName(r))} · Round ${n(r.round)||1}</b><small>${H([r.area,number?`Club ${number}`:'',r.date?prettyDate(r.date):'No date',authorOf(r)].filter(Boolean).join(' · '))}</small></span>
+  <span class="vr-tt"><b>${H(rowName(r))} · Round ${n(r.round)||1}</b><small>${H([r.area,number?`Club ${number}`:'',r.date?prettyDate(r.date):'No date',authorOf(r)].filter(Boolean).join(' · '))}</small></span>
   <span class="vr-scorebox" title="${H(`Overall: ${x.value||'not recorded yet'}`)}">${bar(x,'vr-score')}<span class="vr-sr">Overall: ${H(x.value||'not recorded')}</span></span>
   ${statusPill(r)}
   <span class="vr-src" role="img" aria-label="${mail?'From the TI email':'Added by hand'}" title="${mail?(r.rawEml?'Imported from the TI email · source saved':'Imported from the TI email'):'Added by hand'}">${svg(mail?'mail':'pen')}</span>

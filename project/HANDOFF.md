@@ -20,6 +20,7 @@ Updated 30 December 2026 (Asia/Makassar).
 - "Turn this into a task" is offline only (the shared record refuses tasks); the website needs private task storage first.
 - Area Directors: read-only, own area. Buttons are not drawn and the import, edit, delete, save, download and source functions return early. They get in from a new "Visit reports" button on My Area.
 - Changelog line for the release: "v758: Area Director visit reports are one screen with a visit board, and you can tick off follow-ups."
+- Area colours are now design tokens (`--ds-area-1` to `--ds-area-4` in ds-tokens, by the Area's place in the list); the Overview Area goals card reads them too. Text on this screen is 13px or more.
 
 ## v757 live (30 Dec 2026), leaders only, owner approved ("release v757"): Tasks & projects is one screen
 - App: Sonnet's v755 (446e23b, cherry-picked as 1993477) rebuilt on v756 by deployment/app-patches/make_v757.py (renamed from make_v755.py; parts still in v755/, element ids v755-tasks). Then speed_build.py as for v756.
