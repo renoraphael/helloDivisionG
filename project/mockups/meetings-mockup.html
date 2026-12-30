@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Meetings desktop mockup (v751 shell)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1b2e;font-family:'Source Sans 3',sans-serif;color:#e8edf2;font-size:15px}
+.h{font-family:Montserrat,sans-serif;font-weight:600;margin:0}
+.mut{color:#9aa8b6}p{margin:0}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh}
+.sb{background:#0b1828;border-right:1px solid #1a2d48;padding:16px 12px;display:flex;flex-direction:column}
+.it{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:14px}
+.it i{font-size:18px;color:#9aa8b6}.it.on{background:#17304a}.it.on i{color:#7cc0ea}
+.grp{font-size:13px;color:#9aa8b6;margin:14px 10px 4px}
+.kb{margin-left:auto;font-size:12px;color:#9aa8b6;border:1px solid #22385a;border-radius:5px;padding:0 5px}
+.badge{margin-left:auto;font-size:13px;padding:0 7px;border-radius:999px}
+.main{padding:0 28px;display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;border-bottom:1px solid #1a2d48;margin:0 -28px 16px;padding:0 28px;flex:none}
+.seg{display:inline-flex;background:#0f1f33;border:1px solid #22385a;border-radius:999px;padding:3px}
+.seg span{font-size:14px;padding:5px 14px;border-radius:999px;color:#9aa8b6;font-weight:600}
+.seg .on{background:#22385a;color:#e8edf2}
+.btn{height:34px;border:none;background:#1f3654;color:#e8edf2;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:#3d8bbd;color:#fff}
+.ib{width:34px;height:34px;border-radius:50%;border:none;background:#1f3654;color:#e8edf2;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.ib.s{width:28px;height:28px;font-size:14px}
+.card{background:#14263d;border:1px solid #22385a;border-radius:14px}
+.pill{font-size:13px;padding:1px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;border:1px solid #22385a;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip.on{background:#22385a;color:#e8edf2;border-color:#22385a}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.up{background:#143826;color:#7fd8a6}.dn{background:#3d1c1c;color:#f0928b}.yl{background:#3a3416;color:#f2df74}.nt{background:#1c2f48;color:#c9d4de}
+.body{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.list{display:flex;flex-direction:column;overflow:hidden}
+.lh{padding:12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1e3150}
+.srch{height:38px;border-radius:999px;background:#0f1f33;border:1px solid #22385a;display:flex;align-items:center;gap:8px;padding:0 14px;color:#9aa8b6;font-size:14px}
+.rows{overflow:hidden;flex:1}
+.li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #1e3150}
+.li:first-child{border-top:none}
+.li.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.cd{width:10px;height:10px;border-radius:50%;flex:none}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#22385a;flex:none}
+.marks{display:flex;gap:4px}.marks span{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;line-height:17px}
+.panel{padding:20px 22px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin:18px 0;padding:16px 0;border-top:1px solid #1e3150;border-bottom:1px solid #1e3150}
+.fact{display:flex;gap:8px;align-items:flex-start;font-size:14px}.fact i{font-size:18px;color:#9aa8b6;margin-top:1px}
+.sec{font-size:13px;color:#9aa8b6;margin:0 0 8px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.tile b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:600}
+.bar{height:7px;background:#22385a;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%}
+.sum{display:flex;gap:18px;align-items:center;font-size:14px;margin-bottom:14px;flex:none;flex-wrap:wrap}
+.sum b{font-family:Montserrat,sans-serif;font-weight:600}
+.prop{outline:1.5px dashed #fbb315;outline-offset:3px;border-radius:10px}
+.or{display:grid;grid-template-columns:34px minmax(0,1fr) 104px 104px 64px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #1e3150;font-size:14px}
+.t{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;justify-self:start}
+.ava{display:flex;padding-left:8px}.ava .av{width:30px;height:30px;margin-left:-8px;border:2px solid #14263d;font-size:12px}
+.foot{font-size:13px;color:#9aa8b6;padding:10px 14px;border-top:1px solid #1e3150}
+.view{display:none}.view.on{display:contents}
+/* ---- Tasks & projects additions ---- */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.tw.pj{grid-template-columns:340px minmax(0,1fr)}
+.gh{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font-size:13px;font-weight:700;color:#9aa8b6;letter-spacing:.02em}
+.gh b{font-weight:700;font-size:12px;padding:0 7px;border-radius:999px;background:#1c2f48;color:#c9d4de}
+.gh.late{color:#f0928b}.gh.late b{background:#3d1c1c;color:#f0928b}
+.tr{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto 30px 22px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid #1e3150;font-size:14px}
+.tr.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid #3a5577;display:inline-block}
+.ck.done{background:#2f9e6a;border-color:#2f9e6a;position:relative}
+.ck.done:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ty{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ty.mem{background:#3d1c1c;color:#f0928b}.ty.vis{background:#12304a;color:#7cc0ea}.ty.csp{background:#3a3416;color:#f2df74}
+.ty.tli{background:#123a3a;color:#8fd0d6}.ty.con{background:#3a2a12;color:#f2c48d}.ty.man{background:#22385a;color:#c9d4de}.ty.mtg{background:#2c2148;color:#c7a6e8}
+.tt{min-width:0}.tt p:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt p+p{font-size:13px;color:#9aa8b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.src{color:#9aa8b6;font-size:16px;text-align:center}
+.av.xs{width:28px;height:28px;font-size:11px}
+.why{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 12px;font-size:14px;margin:6px 0 16px}
+.kv span:nth-child(odd){color:#9aa8b6}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{border:1px dashed #2f4a6e;border-radius:12px;padding:10px 14px;color:#9aa8b6;font-size:14px}
+.log{font-size:13px;color:#9aa8b6;display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.pc{padding:12px 14px;border-top:1px solid #1e3150}
+.pc.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.pc .bar{margin:8px 0 6px}
+.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:60px;height:60px;border-radius:50%;background:#14263d;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.box{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.ai{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:14px}
+.ai:first-of-type{border-top:none}
+.ai.dn p{text-decoration:line-through;color:#6f8196}
+.up1{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:14px;padding:6px 0}
+.up1 span{color:#9aa8b6;font-size:13px}
+.mi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #1e3150}
+.mi.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.dt{width:52px;height:52px;border-radius:12px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dt small{font-size:11px;color:#9aa8b6;font-weight:700;text-transform:uppercase}.dt b{font-family:Montserrat,sans-serif;font-size:18px;font-weight:600}
+.ag{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.lock{font-size:13px;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px}
+#tip{position:fixed;background:#e8edf2;color:#0d1b2e;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9}
+body.clean .prop{outline:none}
+/* ---- Meetings ---- */
+.main{overflow:auto}
+.v{display:none}.v.on{display:block}
+.rf{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#14273f;color:#9aa8b6}
+.pick{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#14273f;border:1px solid #22385a;font-size:13px;font-weight:600;white-space:nowrap}
+.pick i.dot{width:9px;height:9px;border-radius:50%;background:#e58a99;display:inline-block}
+/* meetings */
+.mw{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.mlist{padding:12px 0;align-self:start}
+.mrec{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid #1a2d48}
+.mrec .e{align-self:stretch;border-radius:3px}
+.mrec.sel{background:#14273f}
+.mrec p.t{font-weight:600;font-size:14px}.mrec p.s{font-size:12px;color:#9aa8b6}
+.steps{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:10px}
+.steps span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#14273f;color:#9aa8b6}
+.steps span.d{background:#143826;color:#7fd8a6}.steps span.c{background:#1a3150;color:#fff;border:1px solid #3d8bbd}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.tl{padding:14px;border-radius:14px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;gap:8px}
+.tl .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.tl p.t{font-weight:600;font-size:14px}.tl p.s{font-size:12px;color:#9aa8b6}
+.tl .acts{margin-top:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rl{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:13px}
+.rl .r{color:#9aa8b6}
+.rl .open{color:#f2df74;font-style:italic}
+.spk{padding:9px 0;border-top:1px solid #1a2d48;font-size:13px}
+
+.tl{cursor:pointer}.tl:hover{border-color:#3d8bbd}
+.g3{display:grid;grid-template-columns:250px minmax(0,1fr) 260px;gap:14px;padding-bottom:22px;align-items:start}
+.pad{padding:14px 16px}
+.lbl{font-size:12px;color:#9aa8b6;margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+.lbl:first-child{margin-top:0}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.th div{aspect-ratio:1/1.41;border-radius:5px;background:#f4f1ea;border:2px solid transparent;position:relative;overflow:hidden}
+.th div::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:var(--h,#c0394f)}
+.th div::after{content:"";position:absolute;left:12%;right:12%;top:32%;height:50%;background:repeating-linear-gradient(#cfc8ba 0 2px,transparent 2px 7px)}
+.th div.on{border-color:#7cc0ea;box-shadow:0 0 0 2px rgba(124,192,234,.35)}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid #1a2d48}
+.tg{width:34px;height:20px;border-radius:999px;background:#2f9e6a;position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.off{background:#22385a}.tg.off::after{right:auto;left:2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:7px 0;border-top:1px solid #1a2d48}
+.chk i{margin-top:2px}
+.a4wrap{display:flex;justify-content:center;background:#0b1828;border-radius:14px;padding:16px}
+.a4{width:100%;max-width:430px;aspect-ratio:1/1.414;background:#fbf9f4;color:#1d2433;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;font-size:10px}
+.a4 .hd{background:#b8324a;color:#fff;padding:14px 18px 12px}
+.a4 .hd p.c{font-size:9px;letter-spacing:.14em;font-weight:700;opacity:.85}
+.a4 .hd h5{font-family:Montserrat,sans-serif;font-size:20px;margin:3px 0 2px;font-weight:700}
+.a4 .hd p.s{font-size:10px;opacity:.9}
+.a4 .wod{display:flex;gap:10px;margin:10px 18px 4px;padding:7px 10px;border-radius:6px;background:#f1e7d6;font-size:9.5px}
+.a4 table{border-collapse:collapse;margin:6px 18px;font-size:9.5px}
+.a4 td{padding:3.4px 4px;border-bottom:1px solid #e6e0d4;vertical-align:top}
+.a4 td.t{color:#8a7f6c;width:38px;font-variant-numeric:tabular-nums}
+.a4 td.r{color:#6b6253;width:118px}
+.a4 td.n{font-weight:600}
+.a4 tr.sec td{color:#b8324a;font-weight:700;letter-spacing:.08em;font-size:8.5px;padding-top:8px;border-bottom:1px solid #b8324a}
+.a4 .open{color:#c08a1a;font-style:italic;font-weight:400}
+.a4 .ft{margin-top:auto;padding:8px 18px;font-size:8.5px;color:#8a7f6c;display:flex;justify-content:space-between;border-top:1px solid #e6e0d4}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pic{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:600;cursor:pointer}
+.pic .n{position:absolute;top:7px;left:8px;width:22px;height:22px;border-radius:50%;background:rgba(11,24,40,.75);display:grid;place-items:center;font-size:11px}
+.pic .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;opacity:.55}
+.pic span.t{position:relative;background:rgba(11,24,40,.7);padding:2px 7px;border-radius:6px}
+.pic.on{outline:2px solid #7cc0ea;outline-offset:2px}
+.pic.empty{background:transparent;border:1.5px dashed #2c4a70;color:#6f8196;align-items:center;justify-content:center}
+.sl{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;gap:14px;padding-bottom:22px;align-items:start}
+.strip{display:flex;flex-direction:column;gap:8px;max-height:610px;overflow:auto;padding:10px}
+.strip .s{display:grid;grid-template-columns:16px 1fr;gap:6px;align-items:start;font-size:11px;color:#9aa8b6}
+.strip .s div{aspect-ratio:16/9;border-radius:5px;border:2px solid transparent;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff;padding:3px;text-align:center}
+.strip .s.on div{border-color:#7cc0ea}
+.stage{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#7d1f33,#b8324a 55%,#d9576b);display:flex;flex-direction:column;justify-content:center;padding:6% 8%;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative}
+.stage p.k{font-size:12px;letter-spacing:.2em;font-weight:700;opacity:.85}
+.stage h2{font-family:Montserrat,sans-serif;font-size:40px;margin:8px 0;font-weight:700;line-height:1.05}
+.stage p.s{font-size:15px;opacity:.9}
+.stage .lg{position:absolute;right:5%;bottom:7%;font-size:12px;opacity:.8}
+.tw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding-bottom:22px;align-items:start}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pp{display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:#14273f;border:1px solid #22385a;font-size:13px;cursor:pointer}
+.pp small{color:#9aa8b6;font-size:11px}
+.pp.on{border-color:#7fd8a6;background:#143826}
+.clock{border-radius:16px;background:linear-gradient(160deg,#1d7a4c,#2f9e6a);padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.clock .big{font-family:Montserrat,sans-serif;font-size:72px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.clock .st{font-size:12px;letter-spacing:.16em;font-weight:700;opacity:.9}
+.tbar{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.25) 0 71%,#f2df74 71% 86%,#e0566b 86%);margin:10px 0 4px}
+.tbar i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;left:62%}
+.tl2{display:flex;justify-content:space-between;font-size:11px;opacity:.9}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) 60px 70px 22px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:13px}
+.rec .tm{font-variant-numeric:tabular-nums;font-weight:600}
+.bsteps{display:flex;gap:6px;margin:10px 0 12px}
+.bsteps span{flex:1;text-align:center;padding:6px;border-radius:10px;background:#14273f;font-size:12px;color:#9aa8b6}
+.bsteps span.c{background:#1a3150;color:#fff;border:1px solid #3d8bbd}
+.cat{padding:10px 0;border-top:1px solid #1a2d48}
+.cat p.h{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;font-size:13px}
+.vc{display:inline-flex;align-items:center;gap:8px}
+.vc b{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.lock{display:flex;gap:8px;align-items:center;font-size:12px;color:#9aa8b6;background:#0b1828;border-radius:10px;padding:8px 10px;margin-top:10px}
+#mk{position:fixed;left:16px;bottom:14px;z-index:50;display:flex;align-items:center;gap:4px;background:#0b1828;border:1px solid #22385a;border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#mk b{font-size:11px;letter-spacing:.08em;color:#f2df74;margin-right:6px}
+#mk a{font-size:13px;color:#c9d4de;text-decoration:none;padding:5px 10px;border-radius:999px}
+#mk a.on{background:#1a3150;color:#fff}
+</style></head><body>
+<!-- Synthetic clubs and people. Proposed Tools → Meetings screen in the approved v751 shell. Dashed yellow outline = new ideas to approve (add ?clean to hide). -->
+<div class="shell">
+  <aside class="sb">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 8px 14px">
+      <div class="h" style="width:32px;height:32px;border-radius:8px;background:#772432;display:flex;align-items:center;justify-content:center;font-size:14px">G</div>
+      <div><p class="h" style="font-size:14px">Hello Division G</p><p class="mut" style="font-size:13px">One Big Family</p></div>
+    </div>
+    <div class="it" style="border:1px solid #22385a"><i class="ti ti-search"></i><span class="mut">Search</span><span class="kb">⌘K</span></div>
+    <div class="it" style="margin-top:10px"><i class="ti ti-home"></i>Overview</div>
+    <p class="grp">Division</p>
+    <div class="it"><i class="ti ti-address-book"></i>Directory</div>
+    <div class="it"><i class="ti ti-checklist"></i>Tasks &amp; projects<span class="badge dn">3</span></div>
+    <div class="it"><i class="ti ti-map-2"></i>Area Directors</div>
+    <p class="grp">Programmes</p>
+    <div class="it"><i class="ti ti-calendar-event"></i>Community</div>
+    <div class="it"><i class="ti ti-school"></i>TLI training</div>
+    <div class="it"><i class="ti ti-trophy"></i>Contests</div>
+    <p class="grp">Tools</p>
+    <div class="it"><i class="ti ti-presentation"></i>Presentations</div>
+    <div class="it on"><i class="ti ti-users-group"></i>Meetings</div>
+    <div class="it"><i class="ti ti-brand-instagram"></i>IG calendar</div>
+    <div class="it"><i class="ti ti-photo"></i>Club posters</div>
+    <p class="grp">Recent</p>
+    <div class="it"><span class="dot" style="background:#e58a99;width:9px;height:9px;margin:0 5px"></span>Sunrise Speakers</div>
+    <div class="it"><span class="dot" style="background:#7cc0ea;width:9px;height:9px;margin:0 5px"></span>Harbour City</div>
+    <div style="flex:1"></div>
+    <div style="border-top:1px solid #1e3150;margin:12px 0 6px"></div>
+    <div class="it"><i class="ti ti-database"></i>Data<span class="badge yl">●</span></div>
+    <div class="it"><div style="width:28px;height:28px;border-radius:50%;background:#12405f;color:#7cc0ea;display:flex;align-items:center;justify-content:center;font-size:13px">AL</div>Ari L.<i class="ti ti-chevron-up" style="margin-left:auto"></i></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <p style="font-size:14px;white-space:nowrap"><span class="mut">Division G / Tools /</span> Meetings</p>
+      <div class="seg" id="tabs"><span data-v="overview" class="on">Overview</span><span data-v="agenda">Agenda</span><span data-v="topics">Table Topics</span><span data-v="slides">Slides</span><span data-v="timer">Timer &amp; Ballot</span></div>
+      <span class="pick" data-tip="Change meeting"><i class="dot"></i>Sunrise Speakers · Thu 2 Jan<i class="ti ti-chevron-down mut"></i></span>
+    </div>
+<section class="v" id="v-overview">
+      <div class="mw">
+        <div class="card mlist">
+          <div style="padding:0 14px 10px;display:flex;flex-direction:column;gap:8px">
+            <button class="btn pri" style="justify-content:center"><i class="ti ti-brand-whatsapp"></i>Paste WhatsApp roster</button>
+            <button class="btn" style="justify-content:center"><i class="ti ti-calendar-plus"></i>New from club schedule</button>
+          </div>
+          <p class="sec" style="padding:4px 14px">Coming up</p>
+          <div class="mrec sel"><span class="e" style="background:#e58a99"></span><div><p class="t">Sunrise Speakers</p><p class="s">Thu 2 Jan · meeting 412</p></div><span class="rf">6/8</span></div>
+          <div class="mrec"><span class="e" style="background:#8fd0d6"></span><div><p class="t">Lotus Talks</p><p class="s">Thu 7 Jan · draft</p></div><span class="rf">3/8</span></div>
+          <div class="mrec"><span class="e" style="background:#f2c48d"></span><div><p class="t">Riverside</p><p class="s">Tue 5 Jan · not started</p></div><span class="rf">–</span></div>
+          <p class="sec" style="padding:10px 14px 4px">Past</p>
+          <div class="mrec"><span class="e" style="background:#e58a99"></span><div><p class="t">Sunrise Speakers</p><p class="s">Thu 19 Dec · meeting 411</p></div><i class="ti ti-check" style="color:#7fd8a6"></i></div>
+          <div class="mrec"><span class="e" style="background:#8fd0d6"></span><div><p class="t">Lotus Talks</p><p class="s">Thu 17 Dec</p></div><i class="ti ti-check" style="color:#7fd8a6"></i></div>
+        </div>
+
+        <div>
+          <div class="card" style="padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+              <div>
+                <p style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#f2df74">SUNRISE SPEAKERS · MEETING 412</p>
+                <h3 style="font-family:Montserrat,sans-serif;font-size:21px;font-weight:600;margin:3px 0">New beginnings</h3>
+                <p class="mut" style="font-size:13px">Thu 2 Jan · 19:00 WITA · Denpasar + online · Word of the Day: <b style="color:#e8edf2">Resolute</b></p>
+              </div>
+              <div class="acts"><button class="ib" data-tip="Edit meeting details"><i class="ti ti-pencil"></i></button><button class="ib" data-tip="More"><i class="ti ti-dots"></i></button></div>
+            </div>
+            <div class="steps"><span class="d"><i class="ti ti-check"></i>1 Roster read</span><i class="ti ti-chevron-right mut"></i><span class="c">2 Review roles</span><i class="ti ti-chevron-right mut"></i><span>3 Generate</span></div>
+            <div class="tools">
+              <div class="tl" onclick="location.hash='agenda'"><span class="ic" style="background:#12304a;color:#7cc0ea"><i class="ti ti-file-text"></i></span><p class="t">Agenda</p><p class="s">A4 · club layout · ready</p><div class="acts"><button class="ib s" data-tip="Open agenda"><i class="ti ti-eye"></i></button><button class="ib s" data-tip="Download PNG / PDF"><i class="ti ti-download"></i></button></div></div>
+              <div class="tl" onclick="location.hash='topics'"><span class="ic" style="background:#2c2148;color:#c7a6e8"><i class="ti ti-photo"></i></span><p class="t">Table Topics</p><p class="s">8 picture prompts</p><div class="acts"><button class="ib s" data-tip="Edit picture board"><i class="ti ti-layout-grid"></i></button><button class="ib s" data-tip="Import PDF / PPTX"><i class="ti ti-file-import"></i></button></div></div>
+              <div class="tl" onclick="location.hash='slides'"><span class="ic" style="background:#3a1a22;color:#e58a99"><i class="ti ti-presentation"></i></span><p class="t">Slides</p><p class="s">24 slides · beta</p><div class="acts"><button class="ib s" data-tip="Present"><i class="ti ti-player-play"></i></button><button class="ib s" data-tip="Export PPTX"><i class="ti ti-file-export"></i></button></div></div>
+              <div class="tl" onclick="location.hash='timer'"><span class="ic" style="background:#143826;color:#7fd8a6"><i class="ti ti-stopwatch"></i></span><p class="t">Timer &amp; Ballot</p><p class="s">Timing from the agenda</p><div class="acts"><button class="ib s" data-tip="Start timer"><i class="ti ti-player-play"></i></button><button class="ib s" data-tip="Open ballot"><i class="ti ti-checkbox"></i></button></div></div>
+            </div>
+          </div>
+          <div class="two" style="margin-top:14px">
+            <div class="card" style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><p class="h" style="font-size:14px;white-space:nowrap">Roles <span class="mut" style="font-weight:400">· 6 of 8</span></p><span class="chip prop" style="font-size:12px"><i class="ti ti-hand-finger"></i>2 sign-ups from Calendar</span></div>
+              <div class="rl"><span class="r">Toastmaster</span><span>Rina K.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">Table Topics Master</span><span>Dimas M.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">General Evaluator</span><span>Sari W.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">Grammarian</span><span>Kevin W.</span><i class="ti ti-pencil mut"></i></div>
+              <div class="rl"><span class="r">Ah-counter</span><span class="open">open</span><i class="ti ti-user-plus mut"></i></div>
+              <div class="rl"><span class="r">Timer</span><span class="open">open</span><i class="ti ti-user-plus mut"></i></div>
+              <div style="padding-top:10px;border-top:1px solid #1a2d48"><p class="r mut" style="font-size:13px;margin-bottom:6px">Meeting order</p><div class="seg" style="display:flex"><span class="on" style="flex:1;text-align:center">Speeches first</span><span style="flex:1;text-align:center">Topics first</span><span style="flex:1;text-align:center">Break first</span></div></div>
+            </div>
+            <div class="card" style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><p class="h" style="font-size:14px">Prepared speakers</p><button class="ib s" data-tip="Add speaker"><i class="ti ti-plus"></i></button></div>
+              <div class="spk"><p><b>Nadia P.</b> · <i>"Starting over"</i></p><p class="mut" style="font-size:12px">Presentation Mastery · Level 2 · 5–7 min · evaluator Budi H.</p></div>
+              <div class="spk"><p><b>Ayu S.</b> · <i>"Ten years from now"</i></p><p class="mut" style="font-size:12px">Dynamic Leadership · Level 1 Ice Breaker · 4–6 min · evaluator Maya T.</p></div>
+              <div class="spk"><p class="mut">Speaker 3 · <span style="color:#f2df74;font-style:italic">open slot</span></p></div>
+              <div class="spk prop"><p style="font-size:12px"><i class="ti ti-brand-whatsapp"></i> Copy the roster back to WhatsApp with open roles marked</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="v" id="v-agenda">
+      <div class="g3">
+        <div class="card pad">
+          <p class="lbl"><i class="ti ti-layout"></i>Design <span class="chip" style="font-size:11px;margin-left:auto">Auto · club</span></p>
+          <div class="th"><div style="--h:#b8324a" class="on"></div><div style="--h:#111"></div><div style="--h:#1f5f9e"></div><div style="--h:#2f7d5a"></div><div style="--h:#6b3fa0"></div><div style="--h:#c0762b"></div><div style="--h:#0d3b66"></div><div style="--h:#8a1c2b"></div><div style="--h:#335c67"></div><div style="--h:#444"></div><div style="--h:#a23e48"></div></div>
+          <p class="mut" style="font-size:11px;margin-top:6px">11 A4 layouts · the club's own is picked first</p>
+          <p class="lbl"><i class="ti ti-list-details"></i>Structure</p>
+          <button class="btn" style="width:100%;justify-content:space-between">Regular meeting<i class="ti ti-chevron-down"></i></button>
+          <p class="lbl"><i class="ti ti-arrows-sort"></i>Meeting order</p>
+          <div class="seg" style="display:flex"><span class="on" style="flex:1;text-align:center">Speeches</span><span style="flex:1;text-align:center">Topics</span><span style="flex:1;text-align:center">Break</span></div>
+          <div class="sw" style="margin-top:12px"><span>TM / DTM before names <i class="ti ti-info-circle mut" data-tip="Agenda only; Exco keeps official names. Never doubled."></i></span><span class="tg"></span></div>
+          <div class="sw"><span>Word of the Day box</span><span class="tg"></span></div>
+          <div class="sw"><span>Club logo</span><span class="tg"></span></div>
+        </div>
+        <div class="a4wrap">
+          <div class="a4">
+            <div class="hd"><p class="c">SUNRISE SPEAKERS · MEETING 412</p><h5>New beginnings</h5><p class="s">Thursday 2 January 2027 · 19:00–21:00 WITA · Denpasar &amp; online</p></div>
+            <div class="wod"><b>Word of the Day</b><span><b>Resolute</b> (adj.) · admirably purposeful, determined</span></div>
+            <table>
+              <tr class="sec"><td colspan="3">OPENING</td></tr>
+              <tr><td class="t">19:00</td><td class="r">Call to order</td><td class="n">Sergeant at Arms · Dewi A.</td></tr>
+              <tr><td class="t">19:03</td><td class="r">President's welcome</td><td class="n">Hendra L.</td></tr>
+              <tr><td class="t">19:08</td><td class="r">Toastmaster of the Meeting</td><td class="n">Rina K.</td></tr>
+              <tr><td class="t">19:12</td><td class="r">GE team</td><td class="n">Sari W. · Kevin W. · <span class="open">Ah-counter open</span> · <span class="open">Timer open</span></td></tr>
+              <tr class="sec"><td colspan="3">PREPARED SPEECHES</td></tr>
+              <tr><td class="t">19:20</td><td class="r">Speech 1 · 5–7 min</td><td class="n">Nadia P. · "Starting over"</td></tr>
+              <tr><td class="t">19:28</td><td class="r">Speech 2 · 4–6 min</td><td class="n">Ayu S. · "Ten years from now"</td></tr>
+              <tr><td class="t">19:36</td><td class="r">Speech 3</td><td class="n"><span class="open">open slot</span></td></tr>
+              <tr class="sec"><td colspan="3">EVALUATIONS</td></tr>
+              <tr><td class="t">19:44</td><td class="r">Evaluator 1 · 2–3 min</td><td class="n">Budi H.</td></tr>
+              <tr><td class="t">19:48</td><td class="r">Evaluator 2 · 2–3 min</td><td class="n">Maya T.</td></tr>
+              <tr class="sec"><td colspan="3">BREAK · 10 MIN</td></tr>
+              <tr class="sec"><td colspan="3">TABLE TOPICS</td></tr>
+              <tr><td class="t">20:02</td><td class="r">Table Topics Master</td><td class="n">Dimas M. · 8 pictures</td></tr>
+              <tr class="sec"><td colspan="3">GENERAL EVALUATION &amp; CLOSING</td></tr>
+              <tr><td class="t">20:30</td><td class="r">General Evaluator</td><td class="n">Sari W.</td></tr>
+              <tr><td class="t">20:45</td><td class="r">Awards &amp; closing</td><td class="n">Rina K. · Hendra L.</td></tr>
+            </table>
+            <div class="ft"><span>Club 1234567 · Area G4 · Division G</span><span>Guests welcome</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card pad">
+            <p class="h" style="font-size:14px;margin-bottom:10px">Export</p>
+            <div class="acts"><button class="btn pri"><i class="ti ti-download"></i>PNG</button><button class="ib" data-tip="Download PDF"><i class="ti ti-file-type-pdf"></i></button><button class="ib" data-tip="Print"><i class="ti ti-printer"></i></button><button class="ib prop" data-tip="Share image to WhatsApp"><i class="ti ti-brand-whatsapp"></i></button></div>
+          </div>
+          <div class="card pad">
+            <p class="h" style="font-size:14px;margin-bottom:4px">Before you print <span class="mut" style="font-weight:400">· 3</span></p>
+            <div class="chk"><i class="ti ti-alert-circle" style="color:#f2df74"></i><span>Ah-counter and Timer are open · <a href="#overview" style="color:#7cc0ea">assign</a></span></div>
+            <div class="chk"><i class="ti ti-alert-circle" style="color:#f2df74"></i><span>Speech 3 has no speaker</span></div>
+            <div class="chk"><i class="ti ti-alert-circle" style="color:#f2df74"></i><span>Runs to 21:00 · 10 min over the plan</span></div>
+            <div class="chk"><i class="ti ti-circle-check" style="color:#7fd8a6"></i><span>Word of the Day definition found</span></div>
+            <div class="chk"><i class="ti ti-circle-check" style="color:#7fd8a6"></i><span>Pathway projects confirmed</span></div>
+          </div>
+          <div class="card pad prop">
+            <p class="h" style="font-size:14px;margin-bottom:4px">Move a block</p>
+            <p class="mut" style="font-size:12px">Drag a section on the agenda; the times after it shift by themselves.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v" id="v-topics">
+      <div class="g3" style="grid-template-columns:minmax(0,1fr) 280px">
+        <div class="card pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px">
+            <div><p class="h" style="font-size:15px">Picture board <span class="mut" style="font-weight:400">· 8 of 10 filled</span></p><p class="mut" style="font-size:12px">Each picture becomes its own slide. Click a picture during the meeting to jump to it.</p></div>
+            <div class="acts" style="flex-wrap:nowrap;flex:none"><div class="seg" data-tip="Pictures on the board"><span>8</span><span>9</span><span class="on">10</span></div><button class="ib" data-tip="Import PDF / PPTX"><i class="ti ti-file-import"></i></button><button class="ib" data-tip="Use number board"><i class="ti ti-number"></i></button><button class="ib" data-tip="Clear board"><i class="ti ti-eraser"></i></button></div>
+          </div>
+          <div class="board"><div class="pic on" style="background:linear-gradient(135deg,#2c4a70,#0b1828)"><span class="n">1</span><span class="ic"><i class="ti ti-plane"></i></span><span class="t">Your dream trip</span></div><div class="pic" style="background:linear-gradient(135deg,#5a3d1e,#0b1828)"><span class="n">2</span><span class="ic"><i class="ti ti-coffee"></i></span><span class="t">Morning ritual</span></div><div class="pic" style="background:linear-gradient(135deg,#1e5a3c,#0b1828)"><span class="n">3</span><span class="ic"><i class="ti ti-plant"></i></span><span class="t">Something you grew</span></div><div class="pic" style="background:linear-gradient(135deg,#5a1e3a,#0b1828)"><span class="n">4</span><span class="ic"><i class="ti ti-gift"></i></span><span class="t">Best gift ever</span></div><div class="pic" style="background:linear-gradient(135deg,#3a2c5a,#0b1828)"><span class="n">5</span><span class="ic"><i class="ti ti-music"></i></span><span class="t">Song of your year</span></div><div class="pic" style="background:linear-gradient(135deg,#1e4a5a,#0b1828)"><span class="n">6</span><span class="ic"><i class="ti ti-beach"></i></span><span class="t">A perfect day off</span></div><div class="pic" style="background:linear-gradient(135deg,#5a4a1e,#0b1828)"><span class="n">7</span><span class="ic"><i class="ti ti-bike"></i></span><span class="t">First time you…</span></div><div class="pic" style="background:linear-gradient(135deg,#3c3c3c,#0b1828)"><span class="n">8</span><span class="ic"><i class="ti ti-door"></i></span><span class="t">A door you opened</span></div><div class="pic empty"><span><i class="ti ti-plus"></i> picture 9</span></div><div class="pic empty"><span><i class="ti ti-plus"></i> picture 10</span></div></div>
+          <div class="lock prop" style="margin-top:14px"><i class="ti ti-sparkles" style="color:#f2df74"></i><span style="color:#e8edf2">Suggest prompts from the theme "New beginnings"</span><button class="btn" style="margin-left:auto">Suggest</button></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card pad">
+            <p class="lbl"><i class="ti ti-photo"></i>Picture 1</p>
+            <div class="pic" style="background:linear-gradient(135deg,#2c4a70,#0b1828);margin-bottom:10px"><span class="ic"><i class="ti ti-plane"></i></span></div>
+            <p class="lbl">Prompt</p>
+            <div style="background:#0b1828;border:1px solid #22385a;border-radius:10px;padding:9px 11px;font-size:13px">If you could leave tomorrow, where would your dream trip take you, and why now?</div>
+            <div class="acts" style="margin-top:10px"><button class="ib s" data-tip="Replace picture"><i class="ti ti-replace"></i></button><button class="ib s" data-tip="Move"><i class="ti ti-arrows-move"></i></button><button class="ib s" data-tip="Remove"><i class="ti ti-trash"></i></button><span class="mut" style="font-size:12px;margin-left:auto">Slide 15</span></div>
+          </div>
+          <div class="card pad">
+            <p class="h" style="font-size:14px;margin-bottom:4px">Spoken so far</p>
+            <div class="rec" style="grid-template-columns:minmax(0,1fr) auto"><span>Guest · Lina</span><span class="mut">picture 3</span></div>
+            <div class="rec" style="grid-template-columns:minmax(0,1fr) auto"><span>Agus P.</span><span class="mut">picture 6</span></div>
+            <p class="mut" style="font-size:12px;margin-top:6px">Names come from the Timer, so the ballot knows who spoke.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v" id="v-slides">
+      <div class="sl">
+        <div class="card strip"><div class="s"><span>1</span><div style="background:#b8324a">Title</div></div><div class="s"><span>2</span><div style="background:#b8324a">Welcome</div></div><div class="s"><span>3</span><div style="background:#7d1f33">Agenda</div></div><div class="s on"><span>4</span><div style="background:#c0762b">Word of the Day</div></div><div class="s"><span>5</span><div style="background:#7d1f33">Roles</div></div><div class="s"><span>6</span><div style="background:#1f5f9e">Speech 1</div></div><div class="s"><span>7</span><div style="background:#1f5f9e">Speech 2</div></div><div class="s"><span>8</span><div style="background:#1f5f9e">Speech 3</div></div><div class="s"><span>9</span><div style="background:#444">Break</div></div><div class="s"><span>10</span><div style="background:#2c4a70">Table Topics</div></div><p class="mut" style="font-size:11px;text-align:center">+ 14 more</p></div>
+        <div>
+          <div class="stage"><p class="k">WORD OF THE DAY</p><h2>Resolute</h2><p class="s">/ˈrɛz.ə.luːt/ · adjective</p><p class="s" style="margin-top:14px;max-width:70%">Admirably purposeful, determined and unwavering.</p><span class="lg">Sunrise Speakers · 412</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="acts"><button class="ib" data-tip="Previous"><i class="ti ti-chevron-left"></i></button><span class="mut" style="font-size:13px">4 / 24</span><button class="ib" data-tip="Next"><i class="ti ti-chevron-right"></i></button></div>
+            <p class="mut" style="font-size:12px">Text comes from the meeting; change it in Overview</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card pad">
+            <div class="acts" style="margin-bottom:12px"><button class="btn pri"><i class="ti ti-player-play"></i>Present</button><button class="ib" data-tip="Export PPTX"><i class="ti ti-file-export"></i></button><span class="chip" style="font-size:11px;margin-left:auto">Beta</span></div>
+            <p class="lbl"><i class="ti ti-palette"></i>Template</p>
+            <button class="btn" style="width:100%;justify-content:space-between">Auto · club preset<i class="ti ti-chevron-down"></i></button>
+            <p class="lbl"><i class="ti ti-stack-2"></i>In this deck</p>
+            <div class="sw"><span>Agenda &amp; roles</span><span class="tg"></span></div>
+            <div class="sw"><span>Speakers &amp; evaluators</span><span class="tg"></span></div>
+            <div class="sw"><span>Table Topics · 8 pictures</span><span class="tg"></span></div>
+            <div class="sw"><span>Timer cards</span><span class="tg off"></span></div>
+          </div>
+          <div class="card pad prop">
+            <p class="h" style="font-size:14px;margin-bottom:4px">Presenter view</p>
+            <p class="mut" style="font-size:12px">The laptop shows the next slide, notes and the clock; the projector shows the slide only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v" id="v-timer">
+      <div class="tw">
+        <div class="card pad">
+          <div style="display:flex;justify-content:space-between;align-items:center"><p class="h" style="font-size:15px">Timer</p><button class="ib prop" data-tip="Full-screen colour card for the room"><i class="ti ti-maximize"></i></button></div>
+          <div class="seg" style="display:flex;margin-top:10px"><span class="on" style="flex:1;text-align:center">Prepared</span><span style="flex:1;text-align:center">Evaluations</span><span style="flex:1;text-align:center">Table Topics</span><span style="flex:1;text-align:center">Other</span></div>
+          <div class="who"><div class="pp on"><b>Nadia P.</b><small>5–7 min</small></div><div class="pp"><b>Ayu S.</b><small>4–6 min</small></div><div class="pp" style="border-style:dashed"><b class="mut">+ name</b><small>Table Topics speaker</small></div></div>
+          <div class="clock"><div style="display:flex;justify-content:space-between"><span class="st">GREEN · NADIA P.</span><span class="st">5–7 MIN</span></div><span class="big">05:12</span><div class="tbar"><i></i></div><div class="tl2"><span>Green 5:00</span><span>Yellow 6:00</span><span>Red 7:00</span></div></div>
+          <div class="acts" style="margin-top:12px;justify-content:center"><button class="btn pri"><i class="ti ti-player-pause"></i>Pause</button><button class="ib" data-tip="Reset"><i class="ti ti-refresh"></i></button><button class="btn"><i class="ti ti-flag-check"></i>Finish &amp; save</button><button class="ib" data-tip="Type a time (715 → 7:15)"><i class="ti ti-keyboard"></i></button></div>
+          <p class="lbl" style="margin-top:16px">Recorded tonight</p>
+          <div class="rec"><span>Guest · Lina <span class="mut">· Topics</span></span><span class="tm">1:48</span><span class="chip" style="font-size:11px;color:#7fd8a6">in time</span><i class="ti ti-pencil mut"></i></div>
+          <div class="rec"><span>Agus P. <span class="mut">· Topics</span></span><span class="tm">2:41</span><span class="chip" style="font-size:11px;color:#e58a99">over</span><i class="ti ti-pencil mut"></i></div>
+        </div>
+        <div class="card pad">
+          <div style="display:flex;justify-content:space-between;align-items:center"><p class="h" style="font-size:15px">Ballot</p><div class="acts"><button class="ib" data-tip="Preview the voter ballot"><i class="ti ti-eye"></i></button><button class="ib" data-tip="Add a candidate"><i class="ti ti-user-plus"></i></button></div></div>
+          <div class="bsteps"><span>1 Build</span><span class="c">2 Enter votes</span><span>3 Results</span></div>
+          <div class="cat"><p class="h">Best Speaker <span class="mut" style="font-weight:400">11 votes</span></p>
+            <div class="cand"><span>Nadia P.</span><span class="vc"><button class="ib s"><i class="ti ti-minus"></i></button><b>6</b><button class="ib s"><i class="ti ti-plus"></i></button></span></div>
+            <div class="cand"><span>Ayu S.</span><span class="vc"><button class="ib s"><i class="ti ti-minus"></i></button><b>5</b><button class="ib s"><i class="ti ti-plus"></i></button></span></div></div>
+          <div class="cat"><p class="h">Best Evaluator <span class="mut" style="font-weight:400">9 votes</span></p>
+            <div class="cand"><span>Budi H.</span><span class="vc"><button class="ib s"><i class="ti ti-minus"></i></button><b>4</b><button class="ib s"><i class="ti ti-plus"></i></button></span></div>
+            <div class="cand"><span>Maya T.</span><span class="vc"><button class="ib s"><i class="ti ti-minus"></i></button><b>5</b><button class="ib s"><i class="ti ti-plus"></i></button></span></div></div>
+          <div class="cat"><p class="h">Best Table Topics <span class="mut" style="font-weight:400">10 votes</span></p>
+            <div class="cand"><span>Guest · Lina</span><span class="vc"><button class="ib s"><i class="ti ti-minus"></i></button><b>7</b><button class="ib s"><i class="ti ti-plus"></i></button></span></div>
+            <div class="cand"><span style="text-decoration:line-through;color:#e58a99">Agus P.</span><span class="mut" style="font-size:12px">over time · not eligible</span></div></div>
+          <div class="lock"><i class="ti ti-lock"></i>Only the ballot counter sees this. Results never appear on the slides.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="mk"><b>MOCKUP</b><a href="#overview">Overview</a><a href="#agenda">Agenda</a><a href="#topics">Table Topics</a><a href="#slides">Slides</a><a href="#timer">Timer &amp; Ballot</a></div>
+<div id="tip"></div>
+<script>
+if(/clean/.test(location.search))document.body.classList.add('clean');
+function show(){const v=(location.hash||'#overview').slice(1);document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs span').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('#mk a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));}
+addEventListener('hashchange',show);show();
+document.getElementById('tabs').addEventListener('click',e=>{const s=e.target.closest('[data-v]');if(s)location.hash=s.dataset.v;});
+const tip=document.getElementById('tip');let tm;
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');clearTimeout(tm);tip.style.opacity=0;if(!el)return;tm=setTimeout(()=>{tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left+r.width/2-tip.offsetWidth/2,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.top-tip.offsetHeight-8)+'px';tip.style.opacity=1;},350);});
+</script>
+</body></html>
