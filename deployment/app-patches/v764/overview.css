@@ -15,7 +15,7 @@
 #overview .rn-who>div{display:grid;min-width:0}
 #overview .rn-who strong{font-size:var(--ds-type-body);overflow-wrap:anywhere}
 #overview :is(.rn-who,.ag-div .ag-who) small{font-size:var(--ds-type-eyebrow);color:var(--ds-text-2)}
-#overview .rn-badge{display:grid;place-items:center;width:36px;height:36px;flex:none;border:2px solid var(--a,var(--ds-btn-line));border-radius:10px;color:var(--ds-text);font:600 14px/1 var(--ds-font-display)}
+#overview :is(.rn-badge,.ag-badge){display:grid;place-items:center;width:36px;height:36px;flex:none;border:2px solid var(--a,var(--ds-btn-line));border-radius:10px;color:var(--ds-text);font:600 14px/1 var(--ds-font-display)}
 #overview .rn-num p{margin:0 0 6px;white-space:nowrap}
 #overview .rn-num b{font:600 20px/1.2 var(--ds-font-display)}
 #overview .rn-num em{font-style:normal;font-size:var(--ds-type-2);color:var(--ds-text-2)}

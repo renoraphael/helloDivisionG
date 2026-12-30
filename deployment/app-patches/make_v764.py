@@ -34,6 +34,9 @@ cut("$('ovMore').addEventListener('toggle'",'\n')
 swap('+(out?`<div class="ag-legend" aria-hidden="true">','+(out?divisionLine(rows)+`<div class="ag-legend" aria-hidden="true">')
 swap('/* renewal figures (the More row and the situation report) */','/* renewal figures (the situation report) */')
 
+# Area goals badges become outlined like the Renewals ones (one shared rule in overview.css)
+swap('#overview .ag-badge{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);font:700 var(--ds-type-body)/1 var(--ds-font-display)}\n','')
+
 # Style rules that only matched the removed More box
 cut('#overview .ov-more>summary{','#overview .ov-foot{')
 k=s.rindex('</body>')
