@@ -63,7 +63,7 @@ html body .vr .vr-board h2:not(#_){font-size:15px!important}
 .vr-who{display:flex;align-items:center;gap:10px}
 .vr-who p{font-size:var(--ds-type-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vr-who>div{display:flex;flex-direction:column;line-height:1.3}
-.vr-ab{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:var(--area);color:#0d1b2e;font:600 12px var(--ds-font-display)}
+.vr-ab{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid var(--area);border-radius:9px;color:var(--ds-text);font:600 var(--ds-type-pill) var(--ds-font-display)}
 .vr-tiles{display:flex;flex-wrap:wrap;gap:6px}
 html body .vr .vr-tile:not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;justify-content:center;gap:5px;width:auto!important;min-width:96px!important;max-width:100%;height:30px!important;min-height:30px!important;margin:0!important;padding:0 9px!important;border:1.5px solid transparent!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text-2)!important;font:600 13px/1 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;transform:none;--tone:var(--ds-text-2)}
 .vr-tile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -99,16 +99,15 @@ html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_
 html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_):hover{background:var(--ds-panel-pressed)!important}
 html body :is(#visit-reports .vr,#vrSheet) .vr-pop button:not(#_):not(#_):not(#_)[aria-checked="true"]{background:var(--ds-panel-pressed)!important}
 html body :is(#visit-reports .vr,#vrSheet) .vr-pop button.is-bad:not(#_):not(#_):not(#_){color:var(--ds-bad)!important}
-.vr-row{display:grid;grid-template-columns:34px minmax(0,1fr) 96px auto 22px;gap:var(--ds-3);align-items:center;min-height:58px;padding:9px var(--ds-4);border-top:1px solid var(--ds-hairline);cursor:pointer;font-size:var(--ds-type-2)}
+.vr-row{display:grid;grid-template-columns:34px minmax(0,1fr) 96px auto 22px;gap:var(--ds-3);align-items:center;min-height:58px;padding:9px var(--ds-4);border-top:1px solid var(--ds-hairline);box-shadow:inset 3px 0 0 var(--area);cursor:pointer;font-size:var(--ds-type-2)}
 #vrRows>.vr-row:first-child{border-top:0}
 .vr-row:hover{background:var(--ds-panel-2)}
-.vr-row[aria-current="true"]{background:var(--ds-panel-pressed);box-shadow:inset 3px 0 0 var(--ds-primary)}
+.vr-row[aria-current="true"]{background:var(--ds-panel-pressed)}
 .vr-row:focus-visible{outline:2px solid var(--ds-accent);outline-offset:-2px}
 .vr-tileicon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ds-tint-visits-bg);color:var(--ds-tint-visits)}
 .vr-tt{display:flex;flex-direction:column}
 .vr-tt b{display:flex;align-items:center;gap:6px;font-weight:600;overflow:hidden;white-space:nowrap}
 .vr-tt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vr-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--area);display:inline-block}
 .vr-scorebox{display:flex;justify-content:flex-end}
 .vr-score{display:flex;gap:3px}
 .vr-score i{width:12px;height:8px;border-radius:2px;background:var(--ds-neutral-mark);display:block}
@@ -133,7 +132,7 @@ html body :is(#visit-reports .vr,#vrSheet) .vr-pop button.is-bad:not(#_):not(#_)
 .vr-ends{display:flex;justify-content:space-between;gap:var(--ds-3);margin-top:4px!important;color:var(--ds-text-2);font-size:13px}
 .vr-sec{margin:var(--ds-4) 0 4px!important}
 .vr-part{display:block;margin:0;border:0;background:none;box-shadow:none;padding:0}
-div.vr-part,html body .vr-part>summary:not(#_){display:grid;grid-template-columns:112px minmax(0,1fr) 112px;gap:10px;align-items:center;min-height:32px;margin:0;padding:4px 0;border:0;background:none;box-shadow:none;font:400 var(--ds-type-2)/1.3 var(--ds-font-body);color:var(--ds-text);list-style:none;text-align:left}
+div.vr-part,html body .vr-part>summary:not(#_){display:grid;grid-template-columns:108px minmax(0,1fr) 128px;gap:10px;align-items:center;min-height:32px;margin:0;padding:4px 0;border:0;background:none;box-shadow:none;font:400 var(--ds-type-2)/1.3 var(--ds-font-body);color:var(--ds-text);list-style:none;text-align:left}
 html body .vr-part>summary:not(#_){cursor:pointer}
 html body .vr-part>summary:not(#_):focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px;border-radius:6px}
 .vr-part>summary::-webkit-details-marker{display:none}
@@ -142,7 +141,7 @@ html body .vr-part>summary:not(#_):focus-visible{outline:2px solid var(--ds-acce
 .vr-part>summary .vr-pl{text-decoration:underline dotted;text-underline-offset:3px}
 .vr-pw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;line-height:1.2}
 .vr-pw.is-warn{color:var(--ds-warn)}
-.vr-r1{display:inline-flex;align-items:center;gap:2px;color:var(--ds-text-2);font-size:12px;font-weight:700}
+.vr-r1{display:inline-flex;align-items:center;gap:2px;color:var(--ds-text-2);font-size:13px;font-weight:700}
 .vr-r1.is-up{color:var(--ds-good)}.vr-r1.is-dn{color:var(--ds-warn)}
 .vr-r1 svg{width:12px!important;height:12px!important}
 .vr-part>p{margin:0 0 var(--ds-2)!important;padding:8px var(--ds-3)!important;border-radius:var(--ds-radius-inner);background:var(--ds-btn-menu)}
@@ -209,4 +208,6 @@ html body :is(#visit-reports .vr,#vrSheet) .vr-tick:not(#_):not(#_):not(#_){disp
  html body #hdSheet #reportForm :is(select:not([data-seg]),input:not([type=hidden])):not(#_):not(#_){height:44px!important;min-height:44px!important}
  html body #hdSheet #reportForm .hds-seg button:not(#_):not(#_):not(#_){min-height:44px!important}
 }
+/* the shared sheet draws field labels at 12px; this screen's form keeps the 13px floor */
+html body dialog[open] #reportForm :is(label.hdg-s1,.hds-f>label):not(#_):not(#_){font-size:13px!important}
 @media print{#vrTop{display:none}}
