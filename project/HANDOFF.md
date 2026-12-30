@@ -2,6 +2,15 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v772 live (31 Dec 2026), leaders only, owner approved ("Release v772"): Meetings agenda button
+
+- make_v772.py (Sonnet, reviewed by Opus) on top of v771: on the Tools → Meetings sheet the agenda card's button says "Open agenda" and lands on the agenda preview when the meeting has one, or says "Make agenda" and brings the Generate button into view when it does not (before, it opened the builder at step 1). The builder, parser and PDF code are unchanged. "Generated" is only remembered while the app is open, as before.
+- Opus added: the Community tabs are hidden on Tools → Meetings again (v770's tab rule outranked v767's hide rule).
+- Checked with made-up data: Sonnet, both button cases at 1280 and 375; Opus, tabs hidden on Tools → Meetings and shown on Community, leak 0. Known: on phones the builder's own Generate button runs past its card (as in v770); fixed with the agenda builder redesign.
+- Files: v772-community.html 6fd3ed6a8afdcad27837c25f5bcd62635c52a33bfbb1694192576501f0c1177b (+ .gz b65f4dab31a7e5c98195795b12295d4a366d6c50c45d025c693f49007965837a). Extras unchanged. Offline HelloDivisionG_v772.html d9e0c45fba5f930bf9755b6c84f11189ab27947042d25fa0ccb2854187d60d4e in Downloads.
+- Policies: deployment/storage-policy-v772.sql (2). hdg_releases: v772 current for community; member channel unchanged (v746).
+- Numbering: My Area v773, old pop-ups v774, then the agenda builder redesign (owner: "it can as long as it is actually part of redesign"; mockup first). Next: database stages 3 to 6 (owner, 31 Dec 2026).
+
 ## v771 live (31 Dec 2026), leaders only, owner approved ("Release v771"): database plan stage 2
 
 - Database plan approved by the owner 31 Dec 2026 ("approve, start stage 1 and 2"): project/briefs/database-plan.md (7 stages).
