@@ -217,8 +217,9 @@ function nextMeeting(c){
  clubRecurringSeries(c).forEach(series=>{
   for(let k=0;k<3;k++){
    const d=new Date(base.getFullYear(),base.getMonth()+k,1);
+   const h=meetingHours(series.schedule);
    recurringMeetingDays(series.schedule,d.getFullYear(),d.getMonth()).forEach(day=>add(isoOf(d.getFullYear(),d.getMonth(),day),
-    meetingTimeLabel(series.schedule),meetingEndTimeLabel(series.schedule),series.timezone||clubTimezoneInfo(c,p).alias,
+    h.start,h.end,series.timezone||clubTimezoneInfo(c,p).alias,
     {title:series.primary?shortName(c):series.title,mode:series.meetingMode,place:series.location,special:false}));
   }
  });
@@ -422,7 +423,8 @@ function appoint(){
 /* ---------- find a club ---------- */
 const DAYS=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
 const daysIn=s=>DAYS.map((d,i)=>new RegExp(d,'i').test(s||'')?i:-1).filter(i=>i>=0);
-const timeBand=s=>{const m=parseClockMinutes(meetingTimeLabel(s));return m==null?'':m<720?'morning':m<1020?'day':'evening';};
+const zoneOf=x=>x.zone||(x.schedule.match(/GMT[+-]\d{1,2}(?::\d{2})?/i)||[''])[0];
+const timeBand=s=>{const m=parseClockMinutes(meetingHours(s).start);return m==null?'':m<720?'morning':m<1020?'day':'evening';};
 /* next date from a schedule; the year-end break is Division G's own, so other divisions are not paused */
 function nextDate(schedule,recess){
  const s=String(schedule||''),days=daysIn(s);if(!days.length)return '';
@@ -525,7 +527,7 @@ function drawClubs(){
  if(!rows.some(x=>x.number===state.club))state.club=rows[0]?.number||'';
  const y=host.scrollTop;
  host.innerHTML=rows.map(x=>`<button type="button" class="cm-crow" data-cm="club-row" data-v="${H(x.number)}" aria-current="${!narrow()&&x.number===state.club}" style="--c:${x.own?toneOf(x.own.area):'var(--ds-border)'}">
-   <span class="cm-txt"><b>${H(x.name)}</b><small>${H([x.schedule?`${x.next?fmt(x.next,{weekday:'short'}):''} ${meetingTimeLabel(x.schedule)} ${x.zone}`.trim():'Meeting time not listed',placeText(x)].filter(Boolean).join(' · '))}</small></span>
+   <span class="cm-txt"><b>${H(x.name)}</b><small>${H([x.schedule?`${x.next?fmt(x.next,{weekday:'short'}):''} ${meetingHours(x.schedule).start} ${zoneOf(x)}`.trim():'Meeting time not listed',placeText(x)].filter(Boolean).join(' · '))}</small></span>
    ${x.own?badge(x.own.area):`<span class="cm-badge">Div. ${H(x.division)}</span>`}</button>`).join('')||'<p class="cm-empty">No clubs match these filters.</p>';
  host.scrollTop=y;
  $('cmDetail').innerHTML=detailHTML(rows.find(x=>x.number===state.club));
@@ -675,7 +677,7 @@ function onClick(e){
  else if(act==='reset')resetClubs();
  else if(act==='find')district87OpenFindAClub();
  else if(act==='visit')district87VisitClub(v);
- else if(act==='ics-club'){const x=clubRow(v);if(x){const t=clock24(meetingTimeLabel(x.schedule)),zone=x.zone;saveIcs({title:`${x.name} — meeting`,date:x.next,start:t,end:clock24(meetingEndTimeLabel(x.schedule)),location:x.online?'Online':x.d?.publicLocation,timezone:zone,ianaTimezone:x.d?.ianaTimezone||IANA[zone]},`club-${norm(v)}`);}}
+ else if(act==='ics-club'){const x=clubRow(v);if(x){const t=meetingHours(x.schedule),zone=x.zone;saveIcs({title:`${x.name} — meeting`,date:x.next,start:clock24(t.start),end:clock24(t.end),location:x.online?'Online':x.d?.publicLocation,timezone:zone,ianaTimezone:x.d?.ianaTimezone||IANA[zone]},`club-${norm(v)}`);}}
  else if(act==='invite'){const x=clubRow(v);if(x)copyText([`Come and visit ${x.name}!`,x.schedule?`We meet ${x.schedule}${x.zone?` ${x.zone}`:''}.`:'',x.online?'We meet online.':x.d?.publicLocation?`Venue: ${x.d.publicLocation}`:'',x.d?.officialUrl||''].filter(Boolean).join('\n'),'Invite copied');}
  else if(act==='appoint')appoint();
  else if(act==='unappoint'){removeLeadershipTeamMember(v);drawCouncil();}

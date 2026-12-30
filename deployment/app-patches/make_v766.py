@@ -151,6 +151,29 @@ NEXT=" const sub=e.special?e.specialTitle:e.extraSeries?e.parentClubName:"
 swap(NEXT," const del=window.hdgSpecialDelete&&window.hdgSpecialDelete(e);\n"
      " if(del){acts.del=del;btns.push('<button type=\"button\" class=\"ds-btn ds-m ds-quiet ds-ico cm-del\" data-v682-act=\"del\" aria-label=\"Delete special meeting\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13\"/></svg></button>');}\n"+NEXT)
 
+# One start/end reader for every v766 view. meetingTimeLabel reads "6:30–8:30 PM" as 8:30 PM;
+# it is left alone for the agenda, posters and the other screens that call it.
+HOURS=r"""/* v766: start and end from the schedule text */
+function meetingHours(schedule){
+  const s=String(schedule||'');
+  const m=s.match(/(\d{1,2}(?:[.:]\d{2})?)\s*(AM|PM)?\s*(?:[–—-]|\bto\b)\s*(\d{1,2}(?:[.:]\d{2})?)\s*(AM|PM)/i);
+  if(!m){
+    const start=meetingTimeLabel(s),end=meetingEndTimeLabel(s);
+    return {start,end:parseClockMinutes(end)>parseClockMinutes(start)?end:''};
+  }
+  const t=(v,half)=>`${/[.:]/.test(v)?v.replace('.',':'):`${v}:00`} ${half.toUpperCase()}`;
+  const end=t(m[3],m[4]);let start=t(m[1],m[2]||m[4]);
+  if(!m[2]&&parseClockMinutes(start)>parseClockMinutes(end))start=t(m[1],/pm/i.test(m[4])?'AM':'PM');
+  return {start,end};
+}
+
+"""
+END_FN="function meetingEndTimeLabel(schedule){"
+swap(END_FN,HOURS+END_FN)
+# the calendar (month, week, list, PPTX)
+swap("const sourceTime=meetingTimeLabel(series.schedule);\n        const sourceEnd=meetingEndTimeLabel(series.schedule);",
+     "const {start:sourceTime,end:sourceEnd}=meetingHours(series.schedule);")
+
 k=s.rindex('</body>')
 s=s[:k]+'<style id="v766">'+part('community.css')+'</style>\n<script id="v766-js">\n'+part('community.js')+'</script>\n'+s[k:]
 assert 'Hello Division G! v765' in s
