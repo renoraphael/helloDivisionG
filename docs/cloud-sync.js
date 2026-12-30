@@ -321,6 +321,9 @@ async function currentAppFile(channel,fallback,known){
 }
 /* Hosted archives keep their original storage bytes. Update the inline
    adapter when opening a pre-move release so rollback stays on Singapore. */
+/* Points the app's built-in sync code at the current backend. The session-key swap only touches a real declaration on its
+   own line: since the Singapore move the app's code already names the backend in its key, and an unanchored swap hit a copy
+   of this text inside a string and stopped the whole built-in sync code from running (27 Nov - 30 Dec 2026). */
 function useCurrentBackend(html){
  const tag='<script id="hdg-cloud-adapter">';
  const start=html.indexOf(tag);
@@ -332,7 +335,7 @@ function useCurrentBackend(html){
  const adapter=archived.replace(/const CONFIG=\{url:['"]https:\/\/[a-z0-9]+\.supabase\.co['"],key:['"][A-Za-z0-9_.-]+['"]\};/g,()=>{
   configs++;
   return 'const CONFIG='+JSON.stringify(CONFIG)+';';
- }).replace("const sessionKey='hdg.cloud.session.v1';","const sessionKey="+JSON.stringify(sessionKey)+";")
+ }).replace(/^const sessionKey='hdg\.cloud\.session\.v1';$/m,()=>"const sessionKey="+JSON.stringify(sessionKey)+";")
    .replace(/'hdg\.cloud\.recovery\.v1'/g,()=>JSON.stringify(recoveryKey));
  if(configs!==1)throw new Error('The stored leader release has an unrecognized backend configuration.');
  return html.slice(0,start)+keepSessionInAdapter(adapter)+html.slice(end);
