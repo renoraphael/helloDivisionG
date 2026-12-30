@@ -1,7 +1,8 @@
 """Build v753 from a verified v752 offline or community file.
 Clubs, Officers and Members become one Directory screen: three tabs over a list and a details panel, to the
-owner-approved mockup. The three hash links, the engine figures, the saving functions and the editors are the app's
-own; the old list and table code is deleted. No engine data, database or renderer change.
+owner-approved mockup, and every add and edit form in it becomes one right-side sheet. The three hash links, the
+engine figures, the fields and the saving functions are the app's own; the old list, table and form code is deleted.
+No engine data, database or renderer change.
 Usage: python3 make_v753.py <verified v752 offline or community file> <private output path>"""
 import argparse, re
 from hashlib import sha256
@@ -64,7 +65,12 @@ def replace_function(name, new=''):
     html = html[:m.start()] + new + html[m.end():]
 
 
-# 1. The three screens. Their forms and filter values stay, hidden, because the app's own save and role code reads them
+# 1. The three screens. Their filter values stay, hidden, because the app's own role code reads them. The four forms
+# are written anew for the edit sheet (v753/forms.html) with the same field ids, so the app's saving reads them as before
+forms = dict(zip(*[iter(re.split(r'<!--form:(\w+)-->\n', part('forms.html'))[1:])] * 2))
+assert list(forms) == ['club', 'officer', 'member', 'prospect']
+
+
 def section(ident, keep):
     global html
     old = one(html, '<section id="%s"' % ident)
@@ -74,18 +80,14 @@ def section(ident, keep):
     swap(old, new)
 
 
-section('clubs', lambda s: '\n'.join((one(s, '<details class="editor-disclosure" id="clubEditor">'),
-                                      one(s, '<div hidden><select id="clubFilterArea'),
-                                      one(s, '<details class="card editor-disclosure" id="prospectEditor">'))))
-section('officers', lambda s: '\n'.join((one(s, '<details class="editor-disclosure" id="excoEditor">'),
-                                         '<div hidden>' + one(s, '<div class="filters no-print">') + '</div>')))
+section('clubs', lambda s: '\n'.join((forms['club'], one(s, '<div hidden><select id="clubFilterArea'), forms['prospect'])))
+section('officers', lambda s: '\n'.join((forms['officer'], '<div hidden>' + one(s, '<div class="filters no-print">') + '</div>')))
 
 
 def members(s):
     toolbar = one(s, '<div class="member-directory-toolbar no-print">')
     button = one(toolbar, '<button class="btn ghost member-add-button"')
-    return '\n'.join((one(s, '<details class="editor-disclosure member-editor-secondary" id="memberEditor">'),
-                      '<div hidden><h2 id="memberDirectoryTitle"></h2>' + toolbar.replace(button, '') + '</div>'))
+    return '\n'.join((forms['member'], '<div hidden><h2 id="memberDirectoryTitle"></h2>' + toolbar.replace(button, '') + '</div>'))
 
 
 section('members', members)
@@ -97,7 +99,8 @@ for name in ('renderOfficerDirectory', 'renderMemberDirectory', 'renderProspects
     replace_function(name, redraw(name))
 for name in ('renderMembershipPaymentSummary', 'memberInlineEditorHTML', 'toggleMemberClub', 'collapseAllMemberClubs',
              'expandAllMemberClubs', 'togglePastMembers', 'toggleExcoClub', 'collapseAllExcoClubs',
-             'expandAllExcoClubs', 'togglePastExco', 'tliBadge', 'openMemberEditorForNew'):
+             'expandAllExcoClubs', 'togglePastExco', 'tliBadge', 'openMemberEditorForNew',
+             'editClub', 'editMemberRecord', 'editOfficerRecord', 'resetOfficerForm'):
     replace_function(name)
 swap(" if(page==='clubs'){$('clubTable').innerHTML=shown.length?hdgTable(page,shown):hdgEmpty(all.length?'No clubs match these filters.':'No clubs yet.');return;}\n", '')
 # the member pop-up's previous / next walks the list that is on screen
@@ -110,12 +113,31 @@ a = html.index("  if(tab==='clubs'&&clubNumber){")
 b = html.index('\n}\n', a)
 swap(html[a:b], "  if(tab==='clubs'&&clubNumber)window.hdDirSelect?.('clubs',clubNumber);")
 
-# 4. The editors: a new club, and a new officer for a chosen club
-swap("if(!club)return; /* clubs come from the Toastmasters club list; there is no manual 'new club' */",
-     "if(!club&&id!=='__new')return; /* clubs come from the Toastmasters club list; '__new' is the Directory's add button */")
-swap('pickValue:club.id,body:null,del:true,', "pickValue:club?.id||'',body:null,del:!!club,")
-swap(' window.v663NewOfficer=()=>openOfficer(null,null);\n',
-     " window.v663NewOfficer=no=>openOfficer(null,no||null);\n window.hdNewClub=()=>openClub('__new');\n")
+# 4. The old editors go: the club, member and officer pop-ups, the officer form's handler and the old form styling.
+# v753/sheets.js sets the same global names, so every Edit button in the app opens the sheet
+def cut(start, end, label):
+    global html
+    assert html.count(start) == 1, (html.count(start), start)
+    a = html.index(start)
+    b = html.index(end, a)
+    removed[label] = len(html[a:b].encode())
+    html = html[:a] + html[b:]
+
+
+cut('/* ---------- Clubs: the existing club form, shown in the pop-up ---------- */', '/* ---------- TLI page ---------- */', 'v663 club, member and officer editors')
+cut("$('officerForm').addEventListener('submit'", "['officerAreaFilter',", 'old officer form handler')
+swap(" window.editClub=id=>openClub(id);\n if(typeof saveInlineMemberEdit==='function')window.editMemberRecord=key=>openMember(key);\n"
+     " if(typeof deleteOfficerRecord==='function'&&$i('officerForm'))window.editOfficerRecord=id=>openOfficer(id);\n", '')
+swap(' window.v663NewOfficer=()=>openOfficer(null,null);\n', '')
+a = html.index(" const xa=document.querySelector('#officers .directory-title-actions');")
+b = html.index('\n', a)
+html = html[:a] + html[b + 1:]
+# an older script wrote its own hint under the name field; the sheet's information button says it now
+cut("    const canonical=document.getElementById('memberNameEdit');\n", "  }\n  document.addEventListener('DOMContentLoaded',()=>{\n    simplifyChineseIdentityUI();", 'old name hint')
+# a redraw while a sheet is open must not move the chosen club
+swap("['memberClubEdit','officerClubEdit'].forEach(id=>$(id).innerHTML=clubOpts);",
+     "['memberClubEdit','officerClubEdit'].forEach(id=>{const e=$(id),v=e.value;e.innerHTML=clubOpts;if(v)e.value=v;});")
+swap("const MANUAL_FORM_IDS=['memberForm','officerForm','clubForm','prospectForm',", "const MANUAL_FORM_IDS=[")
 # one person's memberships and main record are decided by the profile's own rules
 swap('  function manageIdentity(rows){',
      '  window.hdMemberRows={identity:identityRowsFromRecordV331,visible:visibleRows,canonical:canonicalRow};\n'
@@ -136,8 +158,8 @@ swap("if(id==='growth'){id='clubs';", "if(id==='growth'){id='clubs';window.hdGro
 # 6. The new screen
 close = html.rfind('</body>')
 assert close > 0
-html = html[:close] + '<style id="v753-directory">\n%s</style>\n<script id="v753-directory-js">\n%s</script>\n' % (
-    part('directory.css'), part('directory.js')) + html[close:]
+html = html[:close] + ''.join('<style id="v753-%s">\n%s</style>\n<script id="v753-%s-js">\n%s</script>\n' % (
+    name, part(name + '.css'), name, part(name + '.js')) for name in ('directory', 'sheets')) + html[close:]
 
 for name in ('Hello Division G! v752', 'v752-community'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v752', 'v753'), html)

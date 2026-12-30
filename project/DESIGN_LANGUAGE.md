@@ -207,7 +207,8 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Summary card** | Shown after a choice or upload instead of a form, as one card with no boxes inside: the file row (icon tile, file name with an ellipsis, size, "Replace" as a secondary button), a hairline, one line of counts ("195 members · 14 clubs · file from 29 Dec 2026"), a green "✓ Columns recognised" line or one amber line, the one primary action, then "More options". |
 | **Menu / pop-up** | At least 320px wide (460px for lists of work), `--ds-radius-card`, `--ds-shadow-pop`, rows at least 48px tall. Header with a title and one text action. Scrolls inside at most 70vh. Keyboard: arrows, Enter, Esc. On phone, full width minus 16px each side. |
 | **Deck card** | A card with the deck's cover slide as a 16:9 thumbnail (an icon tile until it is drawn), the card title, one grey line, meta lines with 16px icons (slide count and time, data date), then "Present" (primary) and "PPTX" (secondary) pinned to the bottom. The deck menu uses the same list: thumbnail, title, line, meta. |
-| **Sheet / drawer** | From the right on desktop (480px) and from the bottom on phone. Title, content, and actions pinned at the bottom. |
+| **Sheet / drawer** | From the right on desktop (480px) and from the bottom on phone. Title, content, and actions pinned at the bottom. Forms use the **Edit sheet** below. |
+| **Edit sheet** | The standard for every add and edit form from v753 on (`hdSheet.open`). See *Edit sheet* below. |
 | **Warning** | One amber line with an icon, never a box. Errors that stop an action are one red line next to the action. |
 | **Empty state** | A 24px icon, one sentence saying what will appear here, and the one action that fills it. |
 | **Table** | Sticky header, fixed column widths, figures right-aligned and tabular, no wrapping inside a cell. On phone, tables become rows. |
@@ -282,6 +283,23 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Facts and tiles** | Up to four icon facts between hairlines (2 across when narrow), then up to three tiles (1 across when narrow). |
 | **Avatar stack** (shared) | Initials only, never photos. Three circles then "+N" (four show all), grey, a lighter Loyal Blue circle marks "you", the total in words beside it. Tapping opens the full list with roles. |
 
+| **Officer row** | One line per officer: initials, name over the role, a TLI 1 and a TLI 2 mark under one column heading (icon and word; round icon marks when narrow), then the ⋯ menu. |
+
+### Edit sheet (v753)
+
+Every add and edit form is this one sheet. A screen rebuild includes its forms.
+
+| Part | Spec |
+|---|---|
+| **Frame** | From the right, 560px, inset 12px; 820px and under it takes the full height from the bottom. A modal dialog: Esc, the backdrop and a page change close it. |
+| **Head** | Eyebrow (where the record lives), title (the record's name, or "Add a …"), one muted line, a close circle. |
+| **Body** | Sections with an icon and a title, a short note on the right where the source matters. Fields in two or three columns, one on a narrow phone. Explanations sit behind an ⓘ hover label. |
+| **Controls** | Two to six choices are segments or a grid; yes/no is a switch; several names are chips; a staged choice shows a step bar. Good and bad choices take their status colour. |
+| **Read-only facts** | Values that come from Toastmasters data are dashed tiles, never inputs. A club number from that data cannot be typed over. |
+| **Foot** | Delete as a red icon on the left (only for a saved record), Clear as an icon where a form can be emptied, "N changes" in amber, Cancel, then one primary button named for the action. |
+| **Leaving** | With unsaved changes, any way of closing asks "Discard your unsaved changes?". |
+| **Help while typing** | A person's name suggests matching members. A new record that looks like an existing one says so in one amber card with the action that links them. |
+
 ---
 
 ## 5. Words
@@ -341,17 +359,20 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
    - the same inputs give the same stored results as the previous version.
 6. **Update this file** if the rebuild added or changed a component.
 
-**Rebuild order** (owner, 29 Dec 2026). Every screen is rewritten from the ground up, one screen per release. No old markup is kept, and the old code is deleted.
+**Rebuild order** (owner, 29 Dec 2026, final order 30 Dec 2026). Every screen is rewritten from the ground up, one screen per release. No old markup is kept, and the old code is deleted.
+
 1. Data hub (v750)
-2. Sidebar and top bar shell (v751), then Overview (v752), to the approved `overview-target-mockup.html`
-3. Directory: Clubs, Officers / Exco and Members become one screen with three tabs, as on the iPhone
+2. Sidebar and top bar shell (v751), then Overview (v752)
+3. Directory: Clubs, Officers / Exco and Members on one screen with three tabs (v753)
 4. Tasks and Projects
-5. Area Director home and AD visit reports
+5. AD visit reports
 6. Contest Tracker
-7. IG Calendar Generator
-8. TLI Training Center
-9. Community: events, calendar and meetings
+7. Website sign-in speed and experience (GitHub Pages `docs/`, done by Opus)
+8. IG Calendar Generator
+9. TLI Training Center
 10. Settings
+11. Community: events, calendar and meetings
+12. Area Director home (owner, 30 Dec 2026: moved last, no AD uses it yet)
 
 Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+), the club profile sheet (v723), the slides and Table Topics tool, and the Presentation page (v749).
 
@@ -362,3 +383,4 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 | Sidebar and top bar shell | v751 | 29 Dec 2026 | Built to the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings; 232px; only the groups scroll on a short window. Deep navy added as a fourth theme. Until Directory is rebuilt the Division group lists Clubs, Officers and Members. |
 | Overview | v752 | 29 Dec 2026 | Built to the decorated mockup (v3b) with the figures the app records. Left out until the data exists: Term and Compare menus, sparklines and "from Nov" pills, monthly and last-term trend (the chart shows areas or clubs now against 1 July), guest-to-member funnel, Club contests card (TI payments takes its place), health arrow. A closed More row keeps renewals paid ahead and recognition progress. Page controls sit in the top bar, and at the top of the page on a phone. State classes are `st-good`, `st-soon`, `st-warn`, `st-bad`: plain `good`, `warn` and `bad` are restyled by old global rules. |
 | Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. | Advanced and the import options rebuilt the same day. Still old: the Guided import wizard and the Erase confirmation.
+| Directory | v753 | 30 Dec 2026 | Built to the Directory and edit-sheet mockups: Clubs, Officers and Members on one screen, list and panel, and one edit sheet for every add and edit form. The member edit sheet waits for its own mockup. Built, not released. |

@@ -191,7 +191,7 @@ function clubPanel(r){
 function prospectPanel(p){
  return `<header class="hd-ph"><span class="hd-tile-ic" aria-hidden="true">${esc(initials(p.name))}</span>
    <div class="hd-who"><h2>${esc(p.name)}</h2><p>Potential new club</p></div>${pill(p.stage||'No stage',p.stage==='Demo meeting'?'good':p.stage==='Planning'?'warn':'')}
-   <span class="hd-pop-host">${ico('menu','More','more')}<span class="hd-pop" hidden>${btn('del-prospect','Delete prospect','trash',` data-id="${attr(p.id)}"`,'ds-danger')}</span></span></header>
+   ${ico('edit-prospect','Edit '+p.name,'edit',` data-id="${attr(p.id)}"`)}<span class="hd-pop-host">${ico('menu','More','more')}<span class="hd-pop" hidden>${btn('del-prospect','Delete prospect','trash',` data-id="${attr(p.id)}"`,'ds-danger')}</span></span></header>
   <div class="hd-facts">${fact('pin','Area',esc(p.area||'To be decided'))}${fact('mode','Location and format',esc([p.city,p.island,p.mode].filter(Boolean).join(' · ')||'To be decided'))}
    ${fact('role','PIC / lead',esc(p.lead||'—'))}${fact('cal','Target charter date',esc(p.date?prettyDate(p.date):'—'))}</div>
   <div class="hd-tiles two">${tile('Next action',`<p>${esc(p.notes||'—')}</p>`)}${tile('Estimated members',`<strong class="hd-big">${n(p.members)}</strong>`)}</div>`;
@@ -423,14 +423,12 @@ function skeleton(t){
     <div class="hd-rows" aria-label="${NOUN[t]}"></div>
     <div class="hd-foot"></div>
    </div>
-   <div class="hd-card hd-panel"><div class="hd-back">${btn('back',NOUN[t],'back','','ds-quiet')}</div><div class="hd-editor"></div><div class="hd-view"></div></div>
+   <div class="hd-card hd-panel"><div class="hd-back">${btn('back',NOUN[t],'back','','ds-quiet')}</div><div class="hd-view"></div></div>
   </div>`;
  r.addEventListener('click',e=>onClick(t,e));
  r.addEventListener('input',e=>{if(e.target.dataset.f==='q'){S[t].q=e.target.value;draw();}});
  r.addEventListener('change',e=>{const f=e.target.dataset.f;if(f&&f!=='q'){S[t][f]=e.target.value;draw();}});
  r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-alias]')){e.preventDefault();act(t,'alias-add',e.target);}});
- /* when an editor closes, the details come back */
- new MutationObserver(()=>{const host=r.querySelector('.hd-editor');if(r.classList.contains('editing')&&!host.childElementCount){r.classList.remove('editing');draw();}}).observe(r.querySelector('.hd-editor'),{childList:true});
  return r;
 }
 function topbar(){
@@ -441,7 +439,7 @@ function topbar(){
   box.innerHTML='<div class="ds-seg hd-tabs" role="group" aria-label="Directory"></div><div class="ds-seg hd-areas" role="group" aria-label="Area"></div>';
   bar.insertBefore(box,bar.querySelector('.hs-controls'));
   box.addEventListener('click',e=>{
-   const b=e.target.closest('button');if(!b||!leaveEditor(current()))return;
+   const b=e.target.closest('button');if(!b)return;
    if(b.dataset.tab)go(b.dataset.tab);
    else setArea(b.dataset.area);
   });
@@ -481,7 +479,7 @@ function draw(){
  drawTop(t);
  if(!t||typeof db==='undefined'||!db)return;
  if(!tabAllowed(t)){go('clubs');return;}
- const r=skeleton(t),st=S[t],view=LIST[t](),editing=r.classList.contains('editing');
+ const r=skeleton(t),st=S[t],view=LIST[t]();
  views[t]=view;
  r.querySelector('.hd-sum').innerHTML=SUMMARY[t]();
  const box=r.querySelector('[data-f="q"]');if(box!==document.activeElement)box.value=st.q;
@@ -490,14 +488,13 @@ function draw(){
  r.querySelector('.hd-menus').innerHTML=view.menus;
  r.querySelector('.hd-menus').hidden=!view.menus;
  const items=view.rows.filter(x=>x.id);
- if(!items.some(x=>x.id===st.sel)){st.sel=items[0]?.id||'';if(!editing)st.open=false;}
+ if(!items.some(x=>x.id===st.sel)){st.sel=items[0]?.id||'';st.open=false;}
  const list=r.querySelector('.hd-rows'),top=list.scrollTop;
  list.innerHTML=view.rows.length?view.rows.map(x=>x.group?x.html:`<button type="button" class="hd-row" data-id="${attr(x.id)}" aria-current="${x.id===st.sel}">${x.html}</button>`).join(''):`<p class="hd-none">${esc(view.empty)}</p>`;
  list.scrollTop=top;
  r.querySelector('.hd-foot').innerHTML=view.foot;r.querySelector('.hd-foot').hidden=!view.foot;
- r.classList.toggle('open',st.open||editing);
+ r.classList.toggle('open',st.open);
  const sel=items.find(x=>x.id===st.sel),panel=r.querySelector('.hd-view');
- if(editing)return;
  const typing=panel.contains(document.activeElement)&&document.activeElement.matches('input[type="text"]')?document.activeElement.value:null;
  panel.innerHTML=!sel?`<p class="hd-none">${esc(view.empty)}</p>`:t==='clubs'?(sel.p?prospectPanel(sel.p):clubPanel(sel.r)):t==='officers'?officerPanel(sel.x):memberPanel(sel.p,[...new Set(items.map(x=>x.id))]);
  if(typing!==null){const field=panel.querySelector('[data-alias]');if(field){field.value=typing;field.focus();}}
@@ -505,59 +502,16 @@ function draw(){
 let queued=0;
 const redraw=()=>{if(!queued)queued=setTimeout(()=>{queued=0;try{draw();}catch(e){console.error('v753',e);}},0);};
 
-/* ---------- editors: the app's own forms, shown in place of the details ---------- */
-let restore=null;
-function hostDialog(t){
- const d=[...document.querySelectorAll('.v663-dlg')].find(x=>!x.hidden);if(!d)return;
- const r=root(t);r.classList.add('editing','open');r.querySelector('.hd-editor').replaceChildren(d);
- r.querySelector('.hd-panel').scrollIntoView({block:'nearest'});
-}
-/* a plain form (new member, new prospect) is borrowed from its hidden home and put back afterwards */
-function hostForm(t,form,title,onSaved){
- const r=root(t),home=form.parentNode,after=form.nextSibling,box=document.createElement('div');
- box.className='hd-sheet';
- box.innerHTML=`<header class="hd-ph"><div class="hd-who"><h2>${esc(title)}</h2></div>${ico('cancel','Close without saving','close')}</header>`;
- box.appendChild(form);
- let dirty=false;const touch=()=>{dirty=true;};
- const done=()=>{form.removeEventListener('submit',saved);form.removeEventListener('input',touch);home.insertBefore(form,after);restore=null;box.remove();};
- const saved=()=>setTimeout(()=>{if(onSaved()){dirty=false;done();redraw();}},0);
- form.addEventListener('submit',saved);form.addEventListener('input',touch);
- restore=()=>{if(dirty&&!confirm('Discard your unsaved changes?'))return false;done();return true;};
- r.classList.add('editing','open');r.querySelector('.hd-editor').replaceChildren(box);
- form.querySelector('input:not([type="hidden"])')?.focus();
-}
-function leaveEditor(t){
- const r=t&&root(t);if(!r||!r.classList.contains('editing'))return true;
- if(restore)return restore();
- const d=r.querySelector('.hd-editor .v663-dlg');
- d?.querySelector('[data-act="close"]')?.click();
- return !d||d.hidden;
-}
-function addClub(){window.hdNewClub?.();hostDialog('clubs');}
-function addMember(){
- refreshSelectOptions();resetMemberForm();
- const c=(db.clubs||[]).find(x=>x.id===S.members.club);if(c)$('memberClubEdit').value=c.id;
- $('memberStatusEdit').value='active';
- /* the app's own handler clears the name once it has saved */
- hostForm('members',$('memberForm'),'Add a member',()=>!$('memberNameEdit').value);
-}
-function addProspect(){
- refreshSelectOptions();$('prospectForm').reset();
- if(area())$('prospectArea').value=area();
- hostForm('clubs',$('prospectForm'),'Add a potential new club',()=>!$('prospectName').value);
-}
-
 /* ---------- actions ---------- */
 function onClick(t,e){
  const st=S[t],row=e.target.closest('.hd-row'),c=e.target.closest('[data-chip]'),a=e.target.closest('[data-act]');
  if(row){
-  if(!leaveEditor(t))return;
   st.sel=row.dataset.id;st.open=true;st.paths=false;draw();
   if(phone())window.scrollTo({top:0,behavior:'instant'});
   return;
  }
- if(c){if(!leaveEditor(t))return;st.chip=c.dataset.chip;st.open=false;draw();return;}
- if(a&&!a.closest('.v663-dlg')&&!a.disabled)act(t,a.dataset.act,a);
+ if(c){st.chip=c.dataset.chip;st.open=false;draw();return;}
+ if(a&&!a.disabled)act(t,a.dataset.act,a);
  else if(!e.target.closest('.hd-pop-host'))closePops();
 }
 const closePops=except=>document.querySelectorAll('.hd .hd-pop').forEach(p=>{if(p!==except)p.hidden=true;});
@@ -575,25 +529,25 @@ function act(t,name,el){
  const p=member(t);
  const saveMember=()=>{saveData();draw();};
  switch(name){
-  case 'back':if(leaveEditor(t)){st.open=false;draw();}break;
-  case 'cancel':leaveEditor(t);break;
+  case 'back':st.open=false;draw();break;
   case 'order':st.down=!st.down;draw();break;
   case 'why':break;
   case 'open-club':openClubDirectory(no);break;
   case 'report':hdgOpenVisit(id);break;
-  case 'edit-club':if(leaveEditor(t)){editClub(id);hostDialog(t);}break;
+  case 'edit-club':editClub(id);break;
   case 'del-club':deleteClub(id);draw();break;
-  case 'add-club':if(leaveEditor(t))addClub();break;
-  case 'add-prospect':if(leaveEditor(t))addProspect();break;
+  case 'add-club':window.hdNewClub?.();break;
+  case 'add-prospect':window.hdEditProspect?.(null,area());break;
+  case 'edit-prospect':window.hdEditProspect?.(id);break;
   case 'del-prospect':deleteProspect(id);draw();break;
   case 'to-officers':S.officers.chip='all';S.officers.q='';select('officers',views.clubs.rows.find(x=>x.id===st.sel)?.r.number);break;
   case 'to-members':{const c=clubOfNo(no);S.members.club=c?.id||'';S.members.q='';S.members.chip='active';go('members');break;}
   case 'tli':cycleTliAttendance(id,el.dataset.field);draw();break;
-  case 'edit-officer':if(leaveEditor(t)){editOfficerRecord(id);hostDialog(t);}break;
+  case 'edit-officer':editOfficerRecord(id);break;
   case 'del-officer':deleteOfficerRecord(id);draw();break;
-  case 'add-officer':if(leaveEditor(t)){const c=views.officers.rows.find(x=>x.id===st.sel)?.x.c;window.v663NewOfficer(no||c?.number||null);hostDialog(t);}break;
-  case 'add-member':if(leaveEditor(t))addMember();break;
-  case 'edit-member':if(leaveEditor(t)){editMemberRecord(id);hostDialog(t);}break;
+  case 'add-officer':window.v663NewOfficer?.(no||views.officers.rows.find(x=>x.id===st.sel)?.x.c?.number||null);break;
+  case 'add-member':window.hdNewMember?.(S.members.club);break;
+  case 'edit-member':editMemberRecord(id);break;
   case 'del-member':deleteMemberRecord(id);draw();break;
   case 'group':st.group=!st.group;draw();break;
   case 'fold':st.fold.has(id)?st.fold.delete(id):st.fold.add(id);draw();break;
@@ -636,7 +590,7 @@ window.addEventListener('keydown',e=>{
  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown'&&!(t==='members'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')))return;
  const at=e.target;
  if(at!==document.body&&!root(t)?.contains(at))return;
- if(/^(INPUT|SELECT|TEXTAREA)$/.test(at.tagName)||root(t)?.classList.contains('editing'))return;
+ if(/^(INPUT|SELECT|TEXTAREA)$/.test(at.tagName)||window.hdSheet?.isOpen())return;
  if(document.querySelector('dialog[open],#clubProfileSheet.open:not([hidden]),.modal-backdrop.open'))return;
  e.preventDefault();e.stopImmediatePropagation();
  step(t,e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:1);

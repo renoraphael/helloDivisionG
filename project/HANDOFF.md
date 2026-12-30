@@ -4,14 +4,19 @@ Updated 30 December 2026 (Asia/Makassar).
 
 ## v753 built, not released (30 Dec 2026): one Directory screen
 
-- Sonnet coder, branch claude/v753-directory (from claude/v752-overview 2652397): make_v753.py + v753/ (directory.js, directory.css), applied to the v752 offline and community builds. Waiting for the coordinator's review.
+- Sonnet coder, branch claude/v753-directory on top of origin/main abac0d9: make_v753.py + v753/ (directory.js, directory.css, forms.html, sheets.js, sheets.css), applied to the released v752 offline and community builds. Opus checks it against the mockups and fixes it before any release (owner, 30 Dec 2026).
 - Clubs, Officers and Members are three tabs of one Directory screen: list on the left, details on the right; on phone the list fills the screen and a row opens full screen. The area buttons apply to all three. #clubs, #officers, #members, #growth, search and task links still land in the right place. The phone tab bar is unchanged.
+- Officers list each officer on one compact row with TLI 1 and TLI 2 marks (owner: the large chips wasted space).
+- Every add and edit form is one edit sheet (club, officer, member, prospect), built to the owner-approved directory-edit-sheets mockup with its three additions: officer name suggestions from members, a similar-name warning with "Link to that member", and an "N changes" marker with a discard question. Same fields, saving, checks and delete questions as before.
+- Waiting on a mockup: the member edit sheet (owner, 30 Dec: it needs one from Opus). The approved mockup draws "Add a member" only; officer editing is not drawn either. Do not restyle these without one.
+- "Link to that member": the app has no separate merge; it recognises one person by member ID, else identical name. Linking copies the name, ID, Chinese name, nicknames, credential and main Pathway onto the new membership. In the same club it opens that member instead.
+- New: a prospect can be edited (before, only added and deleted).
 - "+" is back for adding a club (Division Director only) and a member; the brief asked for it, although v663 had removed manual add. To confirm.
-- Edit and add forms are still today's forms inside the right panel (same fields, saving and checks). No mockup exists for them yet; the owner asked about this on 30 Dec. Do not restyle them without one.
-- Removed: the old Clubs, Officers and Members tables and their folding, past-record and payment-card code. No engine, database or import change.
-- Checked with made-up data: the same club, officer and member edit stores identical records in v752 and v753; summary figures match; Director and Area Director views keep their edit rights and members get no Directory; no sideways overflow at 1280, 1024 and 390; WhatsApp parser 25/25; the community build reaches sign-in.
+- Differences from the mockup: club meeting figures are editable fields (today's editor hid them); "Secured for Mar 2027" shows where the mockup had "Paid until"; "Last seen" stays a field on a new member, because nothing fills it from agendas.
+- Removed: the old Clubs, Officers and Members tables and their folding, past-record and payment-card code; the old club, officer, member and prospect form markup; the v663 club, member and officer pop-ups and their record pickers. No engine, database or import change.
+- Checked with made-up data: eleven saves (unchanged, edited and new club, officer, member and prospect) store identical records in v752 and v753; summary figures match; Director and Area Director views keep their edit rights and members get no Directory; no sideways overflow at 1280, 1024 and 390; WhatsApp parser 25/25; the community build reaches sign-in.
 - Lapsed now counts people (a person with any current membership is Active). The old "past/lapsed" line counted membership records, so its number was larger.
-- Not tested: signed-in community app, a real phone or Safari, the Area Director simple view.
+- Not tested: signed-in community app, a real phone or Safari.
 - Changelog line for the release: "v753: Clubs, Officers and Members are now one Directory screen with a list and a details panel."
 
 ## v752 live (30 Dec 2026), leaders only, owner approved ("Release both now"): Overview rebuilt, with v751

@@ -142,19 +142,6 @@ html body .hd .hd-input:not(#_):not(#_):not(#_){flex:1;width:100%!important;min-
 .hd-check{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:var(--ds-type-2)}
 html body .hd .hd-check input{width:18px!important;height:18px!important;min-height:0!important;margin:0!important}
 
-/* editors, shown in place of the details */
-.hd.editing .hd-view{display:none}
-html body .hd .hd-editor .v663-dlg{margin:0!important}
-html body .hd .hd-editor:not(#_) .v663-picker{display:none!important}
-.hd-sheet form{margin:var(--ds-4) 0 0}
-html body .hd .hd-sheet .form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--ds-3)!important}
-html body .hd .hd-sheet .field{grid-column:auto!important;margin:0!important}
-html body .hd .hd-sheet :is(.span3,.span4){grid-column:1/-1!important}
-html body .hd .hd-sheet label:not(#_){display:block;margin:0 0 4px;font:600 var(--ds-type-eyebrow) var(--ds-font-body)!important;color:var(--ds-text-2)!important}
-html body .hd .hd-sheet :is(input,select,textarea):not([type="hidden"]):not(#_):not(#_){width:100%!important;min-height:40px!important;margin:0!important;padding:8px 12px!important;border:1px solid var(--ds-border)!important;border-radius:var(--ds-radius-inner)!important;background-color:var(--ds-btn-menu)!important;box-shadow:none!important;color:var(--ds-text)!important;font:400 var(--ds-type-2) var(--ds-font-body)!important}
-html body .hd .hd-sheet input.hd-file{width:auto!important}
-html body .hd .hd-sheet form .btn:not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:var(--ds-btn-l)!important;min-height:0!important;margin:0 8px 0 0!important;padding:0 20px!important;border:0!important;border-radius:var(--ds-radius-pill)!important;background:var(--ds-btn-fill)!important;box-shadow:none!important;color:var(--ds-text)!important;font:600 15px var(--ds-font-body)!important}
-html body .hd .hd-sheet form .btn.primary:not(#_):not(#_):not(#_){background:var(--ds-primary)!important;color:#fff!important}
 
 /* narrower: the panel's columns fold before the list does */
 @container hdp (max-width:520px){
@@ -187,7 +174,6 @@ html body .hd .hd-sheet form .btn.primary:not(#_):not(#_):not(#_){background:var
  html body #hdTop .ds-seg:not(#_):not(#_):not(#_){display:flex}
  html body #hdTop .ds-seg>button:not(#_):not(#_):not(#_){flex:1;padding:0 6px!important}
  .hd-marks{flex-direction:row}
- html body .hd .hd-sheet .form-grid{grid-template-columns:minmax(0,1fr)!important}
  html body .hd :is(.hd-tli):not(#_):not(#_):not(#_){position:relative;height:32px!important;min-height:32px!important}
 }
 @media(max-width:420px){.hd-marks{flex-direction:column;align-items:flex-end;gap:2px}}
