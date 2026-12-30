@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Area mockup (Area Director home)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+/* Synthetic people and clubs only. Same tokens as the live app (Division G blue) and the approved Area Directors v2 mockup. */
+:root{--canvas:#002A63;--panel:#063B78;--panel-2:#073F80;--pressed:#0A4688;--border:rgba(255,255,255,.14);--hair:rgba(255,255,255,.12);--text:#fff;--text-2:#BDD0EA;
+--good:#4FCC97;--warn:#FBB315;--bad:#EB6263;--accent:#76AFFF;--primary:#2A5FB0;--line:rgba(255,255,255,.24);--menu:color-mix(in srgb,#000 16%,#063B78);
+--a1:#7CC0EA;--a2:#E58A99;--a3:#9FD3B8;--a4:#F2C48D;--disp:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#001A40;font:400 16px/1.45 'Source Sans 3',system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+p,h1,h2,h3{margin:0}button{font:inherit;color:inherit}
+/* mockup chrome */
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:20;background:#001A40}
+.bar h1{font:800 19px var(--disp)}.bar .s{color:var(--text-2);font-size:14px}.bar .sp{flex:1}
+.tg{display:inline-flex;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:2px}
+.tg button{border:0;background:none;border-radius:10px;padding:6px 14px;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer}
+.tg button.on{background:var(--primary);color:#fff}
+.pz{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2);cursor:pointer}
+.stagewrap{padding:20px 24px;display:flex;justify-content:center}
+.stage{width:min(1280px,100%);height:900px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--canvas);flex:none}
+.stage.ph{width:390px;height:844px;border-radius:36px}
+/* app shell */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}
+.sb{background:color-mix(in srgb,#000 10%,var(--canvas));border-right:1px solid var(--hair);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 14px}.brand .g{width:32px;height:32px;border-radius:8px;background:#772432;display:grid;place-items:center;font:600 14px var(--disp)}
+.brand b{font:600 15px var(--disp);display:block}.brand small{color:var(--text-2);font-size:13px}
+.it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:15px}
+.it i{font-size:19px;color:var(--text-2)}.it.on{background:var(--pressed)}.it .lk{margin-left:auto;font-size:14px}
+.srch0{border:1px solid var(--border);color:var(--text-2);margin-bottom:8px}
+.grp{font-size:13px;color:var(--text-2);margin:12px 10px 2px}
+.main{overflow:auto;padding:0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;position:sticky;top:0;background:var(--canvas);z-index:3}
+.crumb{font-size:15px}.crumb span{color:var(--text-2)}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;display:inline-grid;place-items:center;font-size:17px;cursor:pointer;position:relative}
+.ib.pri{background:var(--primary);border-color:var(--primary)}
+.ib .nb{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);font:700 11px/18px 'Source Sans 3';padding:0 4px}
+.menu-ic{display:none}
+/* hero (Overview style) */
+.hero{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--border);padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;
+ background:radial-gradient(120% 140% at 100% 0%,rgba(118,175,255,.32),transparent 55%),linear-gradient(120deg,#5a1b2a 0%,#3a1f4d 38%,#0A4688 100%)}
+.hero .eb{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#F2DF74}
+.ab{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;flex:none;border:2px solid var(--area);border-radius:9px;color:var(--text);font:600 13px var(--disp)}
+.ab.sm{min-width:26px;height:24px;border-radius:7px;font-size:12px;border-width:1.5px}
+.hero h2{font:700 28px var(--disp);margin:6px 0 4px}
+.hero .sub{color:var(--text-2);font-size:15px}
+.hn{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap}
+.hn div{display:flex;flex-direction:column}.hn b{font:600 26px/1.1 var(--disp)}.hn b small{font-size:15px;color:var(--text-2);font-weight:500}.hn span{font-size:14px;color:var(--text-2)}
+.dial{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;
+ background:conic-gradient(var(--accent) 0 62%,rgba(255,255,255,.14) 62% 100%)}
+.dial>div{width:108px;height:108px;border-radius:50%;background:#1c2f6b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial b{font:700 30px/1 var(--disp)}.dial span{font-size:13px;color:var(--text-2);text-align:center;line-height:1.2;margin-top:3px}
+.dial em{font-style:normal;font-size:12px;color:var(--good);margin-top:2px}
+/* goals strip (Area Directors status-bar style) */
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--border);border-radius:18px;margin:12px 0;overflow:hidden}
+.kc{padding:14px 18px;border-left:1px solid var(--hair);display:flex;flex-direction:column;gap:6px}
+.kc:first-child{border-left:0}
+.kl{display:flex;align-items:center;gap:10px;font-size:15px}
+.gi{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);color:var(--text-2);font-size:16px;flex:none}
+.kv{font:600 26px/1 var(--disp)}.kv small{font-size:15px;color:var(--text-2);font-weight:500}
+.segs{display:flex;gap:4px}.segs i{flex:1;height:8px;border-radius:3px;background:transparent;border:1.5px solid var(--line)}
+.segs i.ok{background:var(--good);border-color:var(--good)}.segs i.cl{background:var(--accent);border-color:var(--accent)}.segs i.bad{background:var(--bad);border-color:var(--bad)}.segs i.dr{background:var(--warn);border-color:var(--warn)}
+.kopen{display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--hair)}
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:1px 9px;border-radius:999px;font:700 13px/1.2 'Source Sans 3',sans-serif;white-space:nowrap;--tone:var(--text-2);color:var(--tone);background:color-mix(in srgb,var(--tone) 16%,transparent);align-self:flex-start}
+.pill.g{--tone:var(--good)}.pill.w{--tone:var(--warn)}.pill.b{--tone:var(--bad)}.pill.p{--tone:#9CC6FF}.pill.n{background:var(--pressed);color:var(--text)}
+/* columns */
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:12px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 8px}
+.ch h3{font:600 17px var(--disp)}.ch .hint{font-size:14px;color:var(--text-2)}
+.gl{font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);padding:10px 16px 4px;display:flex;align-items:center;gap:8px}
+.gl.late{color:var(--bad)}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:58px;padding:9px 16px;border-top:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--area,transparent);font-size:15px;cursor:pointer}
+.row:hover{background:var(--panel-2)}
+.ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;font-size:18px;--tone:var(--accent);color:var(--tone);background:color-mix(in srgb,var(--tone) 18%,transparent)}
+.ico.visit{--tone:#9CC6FF}.ico.task{--tone:#F2DF74}.ico.meet{--tone:#9FD3B8}.ico.tli{--tone:var(--accent)}.ico.contest{--tone:var(--bad)}
+.row p{font-weight:600;line-height:1.3}.row small{display:block;color:var(--text-2);font-size:13px;line-height:1.35;margin-top:2px}
+.act{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--text-2);background:none;cursor:pointer}
+.side{display:flex;flex-direction:column;gap:12px}
+.club{padding:12px 16px;border-top:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--area);display:flex;flex-direction:column;gap:6px}
+.club:first-of-type{border-top:0}
+.club .t{display:flex;align-items:center;gap:8px}.club .t b{font-size:15px}.club .t .sp{flex:1}
+.club .why{font-size:14px;color:var(--text-2)}
+.dcp{display:flex;gap:3px}.dcp i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line)}.dcp i.on{background:var(--good);border-color:var(--good)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) 72px 52px;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--area);font-size:14px}
+.mini b{font-size:15px;display:block}.mini small{color:var(--text-2);font-size:13px;display:block}
+.rb{height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.rb div{height:100%;border-radius:4px}
+.rt{font-size:13px;color:var(--text-2);text-align:right}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:0}
+.prop{position:relative;outline:1.5px dashed #F2DF74;outline-offset:3px;border-radius:12px}
+.prop::after{content:'Proposal ' attr(data-p);position:absolute;top:-11px;right:10px;background:#F2DF74;color:#3a2c00;font:700 11px/18px 'Source Sans 3';padding:0 7px;border-radius:9px}
+.prop.act::after{content:attr(data-p);top:-9px;right:-9px;padding:0 6px}
+body.noprop .prop{outline:0}body.noprop .prop::after{display:none}body.noprop .prop.opt{display:none}
+.since{font-size:13px;color:#F2DF74;display:flex;gap:6px;align-items:center;margin-top:6px;padding:2px 6px;width:max-content;max-width:100%}
+/* health parts popover */
+.parts{position:absolute;right:24px;top:166px;width:300px;background:#0b2f66;border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;z-index:5}
+.parts.open{display:block}
+.parts h4{margin:0 0 8px;font:600 15px var(--disp)}
+.pr{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:13px;padding:4px 0}
+.pr .rb div{background:var(--accent)}.pr.weak .rb div{background:var(--warn)}.pr.weak span:first-child{color:#F2DF74}
+.wrapm{position:relative}
+#tip{position:fixed;z-index:30;background:#fff;color:#0b2a55;font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap}
+.cap{max-width:1280px;margin:0 auto;padding:0 24px 30px;color:var(--text-2);font-size:15px;line-height:1.55}
+.cap b{color:#fff}.cap ul{margin:6px 0 0;padding-left:20px}
+/* phone */
+.ph .shell{grid-template-columns:1fr}.ph .sb{display:none}
+.ph .main{padding:0 14px 90px}
+.ph .top{height:56px}.ph .menu-ic{display:inline-grid}
+.ph .crumb span{display:none}
+.ph .tools .ib.hide-ph{display:none}
+.ph .hero{grid-template-columns:1fr auto;padding:16px;gap:12px;border-radius:18px}
+.ph .hero h2{font-size:22px}.ph .hero .sub{font-size:14px}
+.ph .hn{gap:16px;grid-column:1/-1;margin-top:4px}.ph .hn b{font-size:21px}.ph .hn span{font-size:13px}
+.ph .hero{display:block;position:relative}.ph .hero .eb,.ph .hero h2,.ph .hero .sub{max-width:calc(100% - 92px)}
+.ph .hn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.ph .dial{position:absolute;top:16px;right:14px;width:80px;height:80px}.ph .dial>div{width:64px;height:64px}.ph .dial b{font-size:21px}.ph .dial span{font-size:11px}.ph .dial em{display:none}
+.ph .kg{grid-template-columns:1fr 1fr}
+.ph .kc{padding:12px 14px;border-top:1px solid var(--hair)}.ph .kc:nth-child(odd){border-left:0}.ph .kc:nth-child(-n+2){border-top:0}
+.ph .kopen{grid-column:1/-1;border-left:0;border-top:1px solid var(--hair);padding:10px 14px;justify-content:center}
+.ph .kv{font-size:22px}
+.ph .cols{grid-template-columns:1fr}
+.ph .row{grid-template-columns:36px minmax(0,1fr) auto;padding:9px 12px}.ph .row .act{display:none}
+.ph .mini{grid-template-columns:minmax(0,1fr) 70px 54px;padding:10px 12px}
+.ph .parts{left:14px;right:14px;width:auto;top:200px}
+.tabbar{display:none}
+.ph .tabbar{display:flex;position:absolute;left:0;right:0;bottom:0;height:78px;padding:8px 10px 22px;background:color-mix(in srgb,#000 22%,var(--canvas));border-top:1px solid var(--hair);justify-content:space-around}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--text-2)}.tabbar i{font-size:22px}.tabbar .on{color:#fff}
+.ph{position:relative}
+</style>
+</head>
+<body>
+<div class="bar">
+ <h1>My Area</h1><span class="s">Area Director home · synthetic data · Dion K., Area G2</span>
+ <span class="sp"></span>
+ <label class="pz"><input type="checkbox" id="propT" checked> Show proposals</label>
+ <div class="tg" id="viewT"><button class="on" data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+
+<div class="stagewrap"><div class="stage" id="stage">
+<div class="shell">
+<aside class="sb">
+ <div class="brand"><span class="g">G</span><div><b>Hello Division G</b><small>One Big Family</small></div></div>
+ <div class="it srch0"><i class="ti ti-search"></i>Search</div>
+ <div class="it on"><i class="ti ti-home"></i>My Area</div>
+ <p class="grp">Division</p>
+ <div class="it"><i class="ti ti-address-book"></i>Directory</div>
+ <div class="it"><i class="ti ti-checklist"></i>Tasks &amp; projects</div>
+ <div class="it"><i class="ti ti-map-2"></i>Area Directors<i class="ti ti-lock lk" data-tip="Shows Area G2 only"></i></div>
+ <p class="grp">Programmes</p>
+ <div class="it"><i class="ti ti-calendar-event"></i>Community</div>
+ <div class="it"><i class="ti ti-school"></i>TLI training</div>
+ <div class="it"><i class="ti ti-trophy"></i>Contests</div>
+ <p class="grp">Tools</p>
+ <div class="it"><i class="ti ti-presentation"></i>Presentations</div>
+ <div class="it"><i class="ti ti-users-group"></i>Meetings</div>
+ <div class="it"><i class="ti ti-brand-instagram"></i>IG calendar</div>
+ <div class="it"><i class="ti ti-photo"></i>Club posters</div>
+</aside>
+
+<main class="main wrapm">
+ <div class="top">
+  <div style="display:flex;align-items:center;gap:10px"><button class="ib menu-ic" data-tip="Menu"><i class="ti ti-menu-2"></i></button><p class="crumb"><span>Area G2 /</span> My Area</p></div>
+  <div class="tools">
+   <button class="ib pri" data-tip="Write a visit report"><i class="ti ti-file-plus"></i></button>
+   <button class="ib" data-tip="Full Area view (Area Directors · G2)"><i class="ti ti-map-2"></i></button>
+   <button class="ib hide-ph" data-tip="Area calendar"><i class="ti ti-calendar"></i></button>
+   <button class="ib hide-ph" data-tip="Open Meetings"><i class="ti ti-users-group"></i></button>
+   <button class="ib" data-tip="Notifications"><i class="ti ti-bell"></i><span class="nb">3</span></button>
+  </div>
+ </div>
+
+ <section class="hero" style="--area:var(--a2)">
+  <div>
+   <span class="eb"><span class="ab sm">G2</span>Area Director · Bali (WITA)</span>
+   <h2>Good morning, Dion</h2>
+   <p class="sub">2 visits are late and Palm Grove still owes dues. Everything else is on pace.</p>
+   <div class="hn">
+    <div><b>69</b><span>members · +0 since July</span></div>
+    <div><b>59<small> / 75</small></b><span>renewed to March</span></div>
+    <div><b>1<small> / 4</small></b><span>clubs Distinguished</span></div>
+   </div>
+  </div>
+  <div class="dial" id="dial" data-tip="Tap to see the five parts"><div><b>62</b><span>Area health</span><em>▲ 4 vs Nov</em></div></div>
+ </section>
+ <div class="parts" id="parts">
+  <h4>Area G2 health · 62</h4>
+  <div class="pr"><span>Membership</span><div class="rb"><div style="width:79%"></div></div><span>79</span></div>
+  <div class="pr"><span>Club strength</span><div class="rb"><div style="width:50%"></div></div><span>50</span></div>
+  <div class="pr"><span>Club goals</span><div class="rb"><div style="width:58%"></div></div><span>58</span></div>
+  <div class="pr"><span>Officer training</span><div class="rb"><div style="width:72%"></div></div><span>72</span></div>
+  <div class="pr weak"><span>AD visits ← weakest</span><div class="rb"><div style="width:44%"></div></div><span>44</span></div>
+  <p style="font-size:13px;color:var(--text-2);margin-top:6px">Same five parts as the Division health dial on Overview, for Area G2 only, against where we should be at this point in the term.</p>
+ </div>
+
+ <section class="kg">
+  <div class="kc"><div class="kl"><span class="gi"><i class="ti ti-receipt"></i></span>Dues paid</div><div class="kv">3<small> / 4</small></div><div class="segs"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="bad"></i></div><span class="pill b">Palm Grove unpaid</span></div>
+  <div class="kc"><div class="kl"><span class="gi"><i class="ti ti-clipboard-check"></i></span>Success Plans</div><div class="kv">3<small> / 4</small></div><div class="segs"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div><span class="pill w">1 missing</span></div>
+  <div class="kc"><div class="kl"><span class="gi"><i class="ti ti-map-pin"></i></span>Round 1 visits</div><div class="kv">2<small> / 4</small></div><div class="segs"><i class="ok"></i><i class="ok"></i><i class="bad"></i><i class="bad"></i></div><span class="pill b">2 late · due 30 Nov</span></div>
+  <div class="kc"><div class="kl"><span class="gi"><i class="ti ti-flag"></i></span>Round 2 visits</div><div class="kv">1<small> / 4</small></div><div class="segs"><i class="ok"></i><i></i><i></i><i></i></div><span class="pill n">By 31 May · 151 days</span></div>
+  </section>
+
+ <div class="cols">
+  <section class="card">
+   <div class="ch"><h3>This week</h3><span class="hint">Your visits, tasks and Area events</span></div>
+   <p class="gl late"><i class="ti ti-alert-triangle"></i>Late</p>
+   <div class="row" style="--area:var(--a2)"><span class="ico visit"><i class="ti ti-map-pin"></i></span><div><p>Round 1 visit · Palm Grove</p><small>Was due 30 Nov · next meeting Sat 2 Jan, 7:00 PM WITA</small></div><span class="pill b">32 days late</span><button class="act" data-tip="Write the report"><i class="ti ti-file-plus"></i></button></div>
+   <div class="row" style="--area:var(--a2)"><span class="ico visit"><i class="ti ti-map-pin"></i></span><div><p>Round 1 visit · Harbour City</p><small>Was due 30 Nov · next meeting Tue 5 Jan, 7:30 PM WITA</small></div><span class="pill b">32 days late</span><button class="act" data-tip="Write the report"><i class="ti ti-file-plus"></i></button></div>
+   <p class="gl">This week</p>
+   <div class="row" style="--area:var(--a2)"><span class="ico task"><i class="ti ti-receipt"></i></span><div><p>Palm Grove: dues still unpaid</p><small>Task from the Division Director · ask the Treasurer for a payment date</small></div><span class="pill w">Due Fri 1 Jan</span><button class="act" data-tip="Open task"><i class="ti ti-arrow-right"></i></button></div>
+   <div class="row" style="--area:var(--a2)"><span class="ico meet"><i class="ti ti-users-group"></i></span><div><p>Hilltop · regular meeting</p><small>Sun 3 Jan, 3:00 PM WITA · 6 / 8 roles filled</small></div><span class="pill p">Sun</span><button class="act" data-tip="Open in Meetings"><i class="ti ti-arrow-right"></i></button></div>
+   <div class="row" style="--area:var(--a2)"><span class="ico task"><i class="ti ti-clipboard-check"></i></span><div><p>Eastgate: Success Plan not in</p><small>Remind the President · TI deadline passed</small></div><span class="pill w">Due Sun 3 Jan</span><button class="act" data-tip="Open task"><i class="ti ti-arrow-right"></i></button></div>
+   <p class="gl">Coming up</p>
+   <div class="row"><span class="ico tli"><i class="ti ti-school"></i></span><div><p>TLI Round 2 · Bali</p><small>Sun 17 Jan · 4 of your 32 officers registered</small></div><span class="pill n">17 Jan</span><button class="act" data-tip="Open in TLI"><i class="ti ti-arrow-right"></i></button></div>
+   <div class="row" style="--area:var(--a2)"><span class="ico contest"><i class="ti ti-trophy"></i></span><div><p>Area G2 contest · International Speech</p><small>Sat 13 Feb · you are the contest chair · venue not set</small></div><span class="pill w">Venue missing</span><button class="act" data-tip="Open in Contests"><i class="ti ti-arrow-right"></i></button></div>
+  </section>
+
+  <div class="side">
+   <section class="card">
+    <div class="ch"><h3>Clubs to watch</h3><span class="hint">Most need first</span></div>
+    <div class="club" style="--area:var(--a2)">
+     <div class="t"><b>Palm Grove</b><span class="sp"></span><span class="pill b">Suspension risk</span><button class="act prop" data-p="1" data-tip="Message the President on WhatsApp"><i class="ti ti-brand-whatsapp"></i></button></div>
+     <p class="why">Dues unpaid, 9 members (−5 since July), no Round 1 visit.</p>
+     <div class="dcp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="club" style="--area:var(--a2)">
+     <div class="t"><b>Eastgate</b><span class="sp"></span><span class="pill w">Behind</span><button class="act prop" data-p="1" data-tip="Message the President on WhatsApp"><i class="ti ti-brand-whatsapp"></i></button></div>
+     <p class="why">13 members (−1), Success Plan missing, 1 of 10 club goals.</p>
+     <div class="dcp"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="club" style="--area:var(--a2)">
+     <div class="t"><b>Harbour City</b><span class="sp"></span><span class="pill p">Close</span><button class="act prop" data-p="1" data-tip="Message the President on WhatsApp"><i class="ti ti-brand-whatsapp"></i></button></div>
+     <p class="why">2 goals from Distinguished. Round 1 visit is late.</p>
+     <div class="dcp"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+   </section>
+
+   <section class="card">
+    <div class="ch"><h3>Your 4 clubs</h3><button class="lnk">Directory <i class="ti ti-arrow-right"></i></button></div>
+    <div class="mini" style="--area:var(--a2)"><div><b>Hilltop</b><small>26 members · Sun 3 Jan</small><span class="since prop opt" data-p="2"><i class="ti ti-history"></i>Since your visit: +2 members, +1 goal</span></div><div class="rb"><div style="width:96%;background:var(--good)"></div></div><span class="rt">25 / 26</span></div>
+    <div class="mini" style="--area:var(--a2)"><div><b>Harbour City</b><small>21 members · Tue 5 Jan</small></div><div class="rb"><div style="width:95%;background:var(--good)"></div></div><span class="rt">20 / 21</span></div>
+    <div class="mini" style="--area:var(--a2)"><div><b>Eastgate</b><small>13 members · Thu 7 Jan</small><span class="since prop opt" data-p="2"><i class="ti ti-history"></i>Since your visit: −1 member</span></div><div class="rb"><div style="width:71%;background:var(--warn)"></div></div><span class="rt">10 / 14</span></div>
+    <div class="mini" style="--area:var(--a2)"><div><b>Palm Grove</b><small>9 members · Sat 2 Jan</small></div><div class="rb"><div style="width:29%;background:var(--bad)"></div></div><span class="rt">4 / 14</span></div>
+    <p style="font-size:13px;color:var(--text-2);padding:8px 16px 14px">Bar: renewed to March out of last term's members.</p>
+   </section>
+  </div>
+ </div>
+</main>
+</div>
+<nav class="tabbar"><span class="on"><i class="ti ti-home"></i>My Area</span><span><i class="ti ti-checklist"></i>Tasks</span><span><i class="ti ti-calendar-event"></i>Community</span><span><i class="ti ti-users-group"></i>Meetings</span><span><i class="ti ti-dots"></i>More</span></nav>
+</div></div>
+
+<div class="cap">
+ <b>What this is.</b> The home an Area Director sees when they sign in. It uses Overview's look (banner, health dial, number cells) and the Area Directors screen's data, for their own Area only. The Area Directors screen stays the place for detail, and the map icon at the top right opens it on their Area.
+ <ul>
+  <li><b>Banner:</b> greeting, Area badge and time zone, one plain sentence on what needs them, three headline numbers, and the Area health dial. Tap the dial to see its five parts, the same formula as Overview.</li>
+  <li><b>Goal cells:</b> Dues, Success Plans, Round 1 and Round 2, one block per club (green done, red late or unpaid, outline still to do).</li>
+  <li><b>This week:</b> late items first, then this week, then coming up. Visits, tasks assigned to them, their clubs' meetings, TLI and contests. Each row has one action.</li>
+  <li><b>Clubs to watch:</b> up to 3 clubs, most need first, with one line on why and the 10 club-goal squares.</li>
+  <li><b>Your clubs:</b> all their clubs with members, next meeting and a renewals bar.</li>
+  <li><b>Removed:</b> the Simplified / Full choice in Settings. There is one My Area for everyone.</li>
+  <li><b>Phone:</b> the same order in one column, goal cells 2 × 2, and the bottom bar.</li>
+ </ul>
+ <p style="margin-top:8px"><b>Proposals</b> (dashed yellow):</p>
+ <ul>
+  <li><b>1</b> A WhatsApp icon on each club to watch, which messages the club President. It only shows when the phone number is known.</li>
+  <li><b>2</b> A "Since your visit" line under a club: what changed since the last visit report. It uses data the app already has.</li>
+ </ul>
+</div>
+<div id="tip"></div>
+<script>
+const st=document.getElementById('stage');
+document.getElementById('viewT').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('ph',b.dataset.v==='p')};
+document.getElementById('propT').onchange=e=>document.body.classList.toggle('noprop',!e.target.checked);
+document.getElementById('dial').onclick=()=>document.getElementById('parts').classList.toggle('open');
+const tip=document.getElementById('tip');
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;const r=t.getBoundingClientRect();tip.style.left=Math.max(8,r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.bottom+8)+'px';tip.style.opacity=1});
+</script>
+</body>
+</html>
