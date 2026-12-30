@@ -83,3 +83,34 @@ On an approved rollout apply 028, run `select hdg_dcp_private.refresh()`, verify
 ## Official CSP column (029)
 
 The daily Division G report includes `cspSubmitted`, taken from the official club row’s CSP column. Only Y and N are accepted. An unexpected value rejects the report and the previous verified snapshot remains available. This migration replaces the existing private parser and refreshes the report in the same transaction. Reader permissions and the daily schedule are unchanged.
+
+## Leader records (021, 022) and the unapplied 023–025
+
+021 (bulk division roles) and 022 (per-record leader data: `hdg_leader_records`, TLI attendance, personal tasks) were written on the `feat/division-g-leader-cutover` branch and are live in production. Their files were brought to main on 31 December 2026, after a check that every function body in production matches these files. 023 (leader cutover), 024 (safe error reports) and 025 (late leader edits) stay on that branch. They are not applied in production. The test project has 023 applied, so its Division G leader-record writes pass through the cutover mirror trigger. Production has no such trigger.
+
+## Stage 3: visit reports and agenda templates (034)
+
+- Visit reports become one `hdg_leader_records` row each, kind `visit_report`. The whole report from the shared record is kept in `details`, and its `id` keeps one copy per report. Only the maintainer, the Division Director and that Area's Area Director can read or write them (`visit_report_scope`). Division council members and district roles still read other leader records but not visit reports. Writes go through the existing `hdg_save_leader_record`. A trigger narrows its wider leader scope for this kind.
+- Agenda templates get `hdg_agenda_templates`, written only by `hdg_save_agenda_template`, which a NOLOGIN writer role owns (030 pattern). Division templates are read by approved leaders of that division, as the shared record is today. Club templates (rule 22, only designs the owner names) are read by that club's officers, its Division Director and the maintainer. They are written by the Division Director, the maintainer or that club's officers. A late edit answers like a save and returns the newer copy. The late copy is kept in `hdg_templates_private.late_edits` (rule 33). The preview picture is its own column, so lists can leave it out.
+- `hdg_sync_private.copy_stage3(division, database, club_owned)` copies from the shared record's `database` object. `club_owned` maps a template id to its club number, for the templates the owner names as club designs; every other template is division-wide. The copy is server-side only, and re-running adds only what is new. Reports it cannot place (no date, a club outside the division) are listed under `skipped`, not copied. `compare_stage3` proves the tables equal the shared record field for field (rule 31). The shared record is only read. For production: `select hdg_sync_private.copy_stage3('G', payload->'database', '{}') from hdg_sync_state where division_code = 'G'`, then the same with `compare_stage3`.
+- Every template version is kept in `hdg_templates_private.history`, so an edit can be undone (rule 12).
+- Undo: `034_visit_reports_agenda_templates_rollback.sql`. It removes only the copies. The shared record still holds the originals.
+
+## Task notes (033)
+
+A fifth private item kind, `tasknote`, in the personal workspace (030): `task_id`, `snooze_until` (a date) and `note`. It backs the website's "Remind me later" and dashboard task notes. As with the other kinds, only the signed-in owner of the item can read or write it. Undo: `033_task_notes_rollback.sql`. It keeps a copy of any task notes in `hdg_sync_private.rollback_033_kept`.
+
+## Stage 4: leader-only club fields (035)
+
+- `hdg_club_leader_fields` holds the club fields that only leaders see: one row per club, program year and field (renewal and suspension state, DCP goals, visit dates, notes, aliases and the rest). The club's number, name and city stay in `hdg_clubs`. Leaders of the club's division read them, through `leader_scope` of the club's area, the same as other leader records. Officers, members and outsiders don't read them.
+- Writes go through `hdg_save_club_leader_fields(club, year, fields, loaded_at)`. Each field is its own record, so two leaders editing different fields keep both changes. A field changed by someone else after `loaded_at` keeps the other edit, and the late value is set aside in `hdg_sync_private.superseded_edits` (rule 33). A JSON `null` removes a field. Every change is in the edit history (rule 12).
+- Copy: `select hdg_sync_private.copy_stage4('G', 2026, payload->'database') from hdg_sync_state where division_code = 'G'`, then `compare_stage4` with the same arguments. Both are server-side only.
+- Undo: `035_club_leader_fields_rollback.sql`. It keeps every row a leader saved in `hdg_sync_private.rollback_035_kept` first.
+
+## Stage 5: older saved meetings (036)
+
+`hdg_meetings` (015) already holds the meetings the app saved since it moved there. `copy_stage5` copies the older saved agendas, timer logs, ballots and topics that are still only in the shared record. It is insert only: a meeting already in the table is never changed. `compare_stage5` lists each meeting as equal, missing, or changed in the table. A meeting is changed in the table when the table holds the newer copy. Copy: `select hdg_sync_private.copy_stage5('G', payload->'database') from hdg_sync_state where division_code = 'G'`. Undo: `036_meetings_copy_rollback.sql` removes only copied meetings that no one has saved since.
+
+## Stage 6: changes since the last visit (037)
+
+`hdg_changes_since(since)` returns rows changed after `since` from the club, alignment, leader club field, leader record, template and meeting tables. It runs with the caller's own read rules, so each reader gets only what they may already read. Meetings come as codes only, to load with `hdg_meetings_list`, which applies the meeting rights. It also returns the keys of rows removed since, again only those the caller could read. People and memberships are left out: they keep their logged reads. A table with more than 2,000 changes answers `more_<table>`, and a visit older than 400 days answers `full: true`. In both cases the app loads the data in full. Undo: `037_changes_since_rollback.sql`.

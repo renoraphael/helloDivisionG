@@ -2,6 +2,15 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## Database stages 3 to 6, database side (31 Dec 2026): TEST only, nothing in production
+
+- Owner: "now do database improvement stage 3 till 6", then "continue database stage 4 - 6, if there is a problem skip first and i'll review tomorrow".
+- Migrations 034 (visit reports, agenda templates), 035 (leader-only club fields), 033 (task notes), 036 (older saved meetings, insert-only copy) and 037 (changes since the last visit) are written, each with a rollback. All are applied on the TEST project, with every rollback tested. See deployment/schema/README.md.
+- 021/022 (live in production since the leader cutover) were brought to main unchanged.
+- Points left for the owner: project/briefs/db-review-2027-01-01.md. Most important: production has no Division Director, Area Director or council roles in hdg_roles, so leader roles must be set before 034/035 are of use.
+- App side: project/briefs/sonnet-db-stages-4-6-app-side.md. Send after v773.
+- Nothing is applied in production; each migration and copy needs the owner's yes.
+
 ## v772 live (31 Dec 2026), leaders only, owner approved ("Release v772"): Meetings agenda button
 
 - make_v772.py (Sonnet, reviewed by Opus) on top of v771: on the Tools → Meetings sheet the agenda card's button says "Open agenda" and lands on the agenda preview when the meeting has one, or says "Make agenda" and brings the Generate button into view when it does not (before, it opened the builder at step 1). The builder, parser and PDF code are unchanged. "Generated" is only remembered while the app is open, as before.

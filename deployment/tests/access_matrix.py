@@ -1201,6 +1201,285 @@ for role in ('anon', 'authenticated'):
                  f"has_function_privilege('{role}', 'hdg_dcp_private.refresh()', 'execute') as executable")
     check('028 scheduler is private: ' + role, not grants[0]['visible'] and not grants[0]['executable'])
 
+# 034. Stage 3: visit reports (one leader record each) and agenda templates (their own table).
+import json as _json
+TEST_TPL = "source_id like 'tpl-%' or name like 'T34 %'"
+sql("delete from public.hdg_leader_records where kind = 'visit_report'; "
+    f"delete from public.hdg_agenda_templates where {TEST_TPL}; "
+    "delete from public.hdg_leader_records where title in ('Stage 3 regression', 'Stage 3 save')")
+rep = lambda rid, club, area, day: {'id': rid, 'type': 'clubVisit', 'clubNumber': '00' + club, 'clubName': 'Test club',
+                                    'area': area, 'date': day, 'round': 1, 'status': 'Completed', 'subject': 'Visit ' + rid,
+                                    'sections': [{'title': 'Observations', 'text': 'Synthetic'}]}
+DBG = {'reports': [rep('vr-g1', '9000001', 'G1', '2026-09-01'),
+                   rep('vr-wrong', '9000003', 'G1', '2026-09-01'),     # a Division K club: skipped, not guessed
+                   {'id': 'vr-nodate', 'clubNumber': '9000001'}],
+       'agendaTemplateLibrary': [{'id': 'tpl-a', 'name': 'T34 Grid', 'kind': 'built-in', 'club': 'Test Alpha Club',
+                                  'preview': 'data:image/jpeg;base64,AAAA'},
+                                 {'id': 'tpl-b', 'name': 'T34 Table', 'kind': 'built-in'},
+                                 {'id': 'tpl-c', 'name': 'T34 Alpha own', 'kind': 'built-in'}]}
+OWNED = {'tpl-c': '9000001'}
+DBK = {'reports': [rep('vr-k2', '9000004', 'K2', '2026-09-02')], 'agendaTemplateLibrary': []}
+lit = lambda d: "'" + _json.dumps(d).replace("'", "''") + "'::jsonb"
+js = lambda x: _json.loads(x) if isinstance(x, str) else x
+first = js(sql(f"select hdg_sync_private.copy_stage3('G', {lit(DBG)}, {lit(OWNED)}) c")[0]['c'])
+again = js(sql(f"select hdg_sync_private.copy_stage3('G', {lit(DBG)}, {lit(OWNED)}) c")[0]['c'])
+sql(f"select hdg_sync_private.copy_stage3('K', {lit(DBK)})")
+check('034 the copy takes every good report and template once', first.get('reports') == 1 and first.get('templates') == 3, str(first))
+check('034 reports that cannot be placed are listed, not guessed',
+      sorted(x.get('report') for x in first.get('skipped', [])) == ['vr-nodate', 'vr-wrong'], str(first.get('skipped')))
+check('034 copying again adds nothing', again.get('reports') == 0 and again.get('templates') == 0, str(again))
+cmp = js(sql(f"select hdg_sync_private.compare_stage3('G', {lit(DBG)}, {lit(OWNED)}) c")[0]['c'])
+check('034 the tables equal the shared record both ways',
+      cmp.get('reports_expected') == cmp.get('reports_table') == 1 and cmp.get('templates_expected') == cmp.get('templates_table') == 3
+      and not cmp.get('reports_missing') and not cmp.get('reports_extra') and not cmp.get('templates_missing')
+      and not cmp.get('templates_extra') and cmp.get('duplicates') == 0, str(cmp))
+sql("update public.hdg_agenda_templates set name = 'T34 Grid changed' where source_id = 'tpl-a'")
+cmp2 = js(sql(f"select hdg_sync_private.compare_stage3('G', {lit(DBG)}, {lit(OWNED)}) c")[0]['c'])
+check('034 the compare notices a changed template name', cmp2.get('templates_missing') == ['tpl-a'], str(cmp2))
+sql("update public.hdg_agenda_templates set name = 'T34 Grid' where source_id = 'tpl-a'")
+cmp3 = js(sql(f"select hdg_sync_private.compare_stage3('G', {lit(DBG)}) c")[0]['c'])
+check('034 the compare notices a template copied with the wrong owner', cmp3.get('templates_missing') == ['tpl-c'], str(cmp3))
+priv = sql("select r.rolname, has_function_privilege(r.rolname, p.oid, 'execute') x from pg_roles r, pg_proc p "
+           "where r.rolname in ('anon','authenticated','service_role') and p.proname in ('copy_stage3','compare_stage3','stage3_expected')")
+check('034 no app role can run the copy or compare', priv and not any(x['x'] for x in priv), str(priv))
+for role in ('admin', 'officer', 'dd_g', 'signed_out'):
+    s, _ = rpc('copy_stage3', T[role], {'p_division': 'G', 'p_db': DBG})
+    check(f'034 {role} cannot run the copy', s != 200, str(s))
+sql("insert into public.hdg_leader_records(kind,year_start,division_code,area_code,club_number,title,occurred_on) "
+    "values('club_performance',2026,'K','K2','9000004','Stage 3 regression','2026-09-03')")
+
+def seen(role, q):
+    s, rows = request('GET', '/rest/v1/' + q, KEY, T[role])
+    check(f'034 {role} list answers', role == 'signed_out' or s == 200, f'{s} {q[:40]}')
+    return rows if s == 200 and isinstance(rows, list) else []
+reads = {'admin': {'9000001', '9000004'}, 'dd_g': {'9000001'}, 'ad_g1': {'9000001'}, 'officer': set(), 'member': set(),
+         'past_ad': set(), 'cross': set(), 'am': set(), 'prm': set(), 'chair': set(), 'council_k': set(),
+         'dd_k': {'9000004'}, 'outsider': set(), 'signed_out': set()}
+for role, want in reads.items():
+    got = {x['club_number'] for x in seen(role, 'hdg_leader_records?kind=eq.visit_report&select=club_number')}
+    check(f'034 visit reports {role} reads {sorted(want) or "none"}', got == want, str(sorted(got)))
+check('034 a council member still reads other Division K leader records',
+      any(x['title'] == 'Stage 3 regression' for x in seen('council_k', 'hdg_leader_records?kind=eq.club_performance&select=title')))
+save = lambda role, club, area, kind='visit_report': rpc('hdg_save_leader_record', T[role], {
+    'p_kind': kind, 'p_id': None, 'p_year': 2026, 'p_division': area[0], 'p_area': area, 'p_club': club,
+    'p_title': 'Stage 3 save', 'p_date': '2026-09-04', 'p_details': {'id': f'new-{role}-{club}-{kind}'}})
+s, res = save('ad_g1', '9000001', 'G1')
+check('034 the G1 Area Director saves a visit report in G1', s == 200 and res.get('applied') is True, str(res)[:120])
+s, _ = save('ad_g1', '9000002', 'G2')
+check('034 the G1 Area Director cannot save a G2 visit report', s != 200, str(s))
+s, res = save('dd_k', '9000004', 'K2')
+check('034 the Division K Director saves a K2 visit report', s == 200 and res.get('applied') is True, str(res)[:120])
+for role, club, area in (('cross', '9000004', 'K2'), ('officer', '9000001', 'G1'), ('council_k', '9000004', 'K2'),
+                         ('am', '9000001', 'G1'), ('prm', '9000001', 'G1'), ('chair', '9000001', 'G1')):
+    s, _ = save(role, club, area)
+    check(f'034 {role} cannot save a visit report', s != 200, str(s))
+s, res = save('ad_g1', '9000001', 'G1', 'club_performance')
+check('034 other leader records still save as before', s == 200 and res.get('applied') is True, str(res)[:120])
+vr = {x['source_id']: x for x in sql("select id, source_id, year_start, division_code, area_code, club_number from public.hdg_leader_records "
+                                     "where source_id in ('vr-g1','vr-k2')")}
+stale = lambda role, r: rpc('hdg_save_leader_record', T[role], {
+    'p_kind': 'visit_report', 'p_id': r['id'], 'p_year': r['year_start'], 'p_division': r['division_code'],
+    'p_area': r['area_code'], 'p_club': r['club_number'], 'p_title': 'x', 'p_date': '2026-09-01', 'p_details': {},
+    'p_expected_at': '2000-01-01T00:00:00Z'})
+for role, key in (('am', 'vr-g1'), ('prm', 'vr-g1'), ('chair', 'vr-g1'), ('council_k', 'vr-k2'), ('cross', 'vr-k2'), ('past_ad', 'vr-g1')):
+    s, res = stale(role, vr[key])
+    check(f'034 {role} gets nothing back from a late save of a visit report', s != 200 and 'Synthetic' not in str(res), str(s))
+s, res = stale('ad_g1', vr['vr-g1'])
+check('034 the Area Director gets the newer report back on a late save',
+      s == 200 and res.get('applied') is False and res['record']['source_id'] == 'vr-g1', str(res)[:120])
+s, _ = request('POST', '/rest/v1/hdg_leader_records', KEY, T['dd_g'], {'kind': 'visit_report', 'year_start': 2026, 'division_code': 'G',
+               'area_code': 'G1', 'club_number': '9000001', 'title': 'Direct', 'occurred_on': '2026-09-05'})
+check('034 nobody writes visit reports around the save function', s >= 400, str(s))
+hist = sql(f"select count(*) n from hdg_sync_private.edit_history where table_name = 'hdg_leader_records' and row_key = '{vr['vr-g1']['id']}'")
+check('034 visit report changes are kept in the edit history', hist and int(hist[0]['n']) >= 1, str(hist))
+
+tpl = lambda role: {x['source_id'] or x['name'] for x in seen(role, 'hdg_agenda_templates?select=source_id,name')}
+tsave = lambda role, scope, club, name, tid=None, ver=None, delete=False, details=None: rpc('hdg_save_agenda_template', T[role], {
+    'p_id': tid, 'p_division': 'G', 'p_scope': scope, 'p_club': club, 'p_name': name, 'p_details': details or {'layout': 'grid'},
+    'p_preview': None, 'p_expected_version': ver, 'p_delete': delete})
+check('034 a Division Director without approval reads no templates', tpl('dd_g') == set(), str(tpl('dd_g')))
+s, _ = tsave('dd_g', 'division', None, 'T34 Unapproved')
+check('034 a Division Director without approval cannot save a division template', s != 200, str(s))
+sql(f"insert into public.hdg_officer_access(user_id, division_code, app_role, active) values "
+    f"('{cfg['accounts']['dd_g']['id']}', 'G', 'officer', true) on conflict do nothing")
+for role, want in {'admin': {'tpl-a', 'tpl-b', 'tpl-c'}, 'officer': {'tpl-a', 'tpl-b', 'tpl-c'}, 'dd_g': {'tpl-a', 'tpl-b', 'tpl-c'},
+                   'member': set(), 'dd_k': set(), 'cross': set(), 'outsider': set(), 'signed_out': set()}.items():
+    check(f'034 Division G templates {role} reads {len(want)}', tpl(role) == want, str(sorted(tpl(role))))
+check('034 template lists can leave out the preview picture',
+      (rows := seen('officer', 'hdg_agenda_templates?select=id,name,details')) and all('preview' not in x for x in rows))
+s, res = tsave('dd_g', 'division', None, 'T34 Director design')
+check('034 the approved Division Director saves a division template', s == 200 and res.get('applied') is True, str(res)[:120])
+did = res.get('template', {}).get('id') if isinstance(res, dict) else None
+for role in ('officer', 'ad_g1', 'dd_k'):
+    s, _ = tsave(role, 'division', None, 'T34 Not allowed')
+    check(f'034 {role} cannot save a Division G division template', s != 200, str(s))
+s, res = tsave('officer', 'club', '9000001', 'T34 Alpha club design')
+check('034 a club officer saves their own club template', s == 200 and res.get('applied') is True, str(res)[:120])
+s, _ = tsave('officer', 'club', '9000002', 'T34 Beta club design')
+check('034 a club officer cannot save another club template', s != 200, str(s))
+s, _ = tsave('admin', 'club', '9000003', 'T34 K club as G')
+check('034 a Division K club cannot hold a Division G template', s != 200, str(s))
+for role, want in {'officer': True, 'dd_g': True, 'admin': True, 'ad_g1': False, 'member': False, 'dd_k': False}.items():
+    check(f'034 club-owned template {"visible" if want else "hidden"} to {role}', ('T34 Alpha club design' in tpl(role)) == want)
+s, _ = rpc('hdg_save_agenda_template', T['dd_k'], {'p_id': did, 'p_division': 'G', 'p_scope': 'division', 'p_club': None,
+           'p_name': 'x', 'p_details': {}, 'p_preview': None, 'p_expected_version': 0})
+check('034 an outsider gets nothing back from a late template save', s != 200, str(s))
+# Late edits: fields merge, real clashes are set aside quietly.
+s, res = tsave('dd_g', 'division', None, 'T34 Director design v2', did, 1, details={'layout': 'grid', 'colour': 'blue'})
+s2, late = tsave('admin', 'division', None, 'T34 Director design', did, 1, details={'layout': 'list'})
+t = late.get('template', {}) if isinstance(late, dict) else {}
+check('034 a late template edit keeps both people\'s separate changes',
+      s2 == 200 and t.get('name') == 'T34 Director design v2' and t.get('details') == {'layout': 'list', 'colour': 'blue'}
+      and late.get('newer') is False, str(late)[:200])
+s3, late2 = tsave('admin', 'division', None, 'T34 Late name', did, 2, details={'layout': 'table', 'colour': 'blue'})
+t = late2.get('template', {}) if isinstance(late2, dict) else {}
+check('034 a late clash answers like a save and keeps the newer value of that field only',
+      s3 == 200 and late2.get('newer') is True and t.get('name') == 'T34 Late name'
+      and t.get('details') == {'layout': 'list', 'colour': 'blue'} and 'preview' in t, str(late2)[:200])
+kept = sql(f"select attempted from hdg_templates_private.late_edits where template_id = '{did}'")
+check('034 the late clashing value is set aside, not lost',
+      len(kept) == 1 and js(kept[0]['attempted']) == {'details': {'layout': 'table'}}, str(kept))
+s, res = tsave('dd_g', 'division', None, 'gone', did, 4, True)
+check('034 a removed template disappears for readers', s == 200 and 'T34 Late name' not in tpl('officer'), str(res)[:120])
+s, late3 = tsave('admin', 'division', None, 'T34 After removal', did, 2)
+check('034 a late edit after removal is quiet and set aside', s == 200 and late3.get('newer') is True
+      and late3['template'].get('deleted_at'), str(late3)[:160])
+vers = sql(f"select count(*) n from hdg_templates_private.history where template_id = '{did}'")
+check('034 every template version is kept for undo', vers and int(vers[0]['n']) == 5, str(vers))
+s, _ = request('POST', '/rest/v1/hdg_agenda_templates', KEY, T['dd_g'], {'division_code': 'G', 'name': 'Direct'})
+check('034 nobody writes templates around the save function', s >= 400, str(s))
+s, _ = request('GET', '/rest/v1/hdg_agenda_templates?select=id', KEY, None)
+check('034 signed out: no templates', s >= 400 or _ == [], str(s))
+sql("delete from public.hdg_leader_records where kind = 'visit_report' or title in ('Stage 3 regression', 'Stage 3 save'); "
+    f"delete from public.hdg_agenda_templates where {TEST_TPL}; "
+    f"delete from public.hdg_officer_access where user_id = '{cfg['accounts']['dd_g']['id']}'")
+
+# 033. Private task notes ("Remind me later" and notes on dashboard tasks).
+tn_id = str(uuid.uuid4())
+tn_save = lambda role, fields, item=None, version=0: rpc('hdg_save_personal_workspace', T[role], {
+    'p_request_id': str(uuid.uuid4()), 'p_import': False,
+    'p_changes': [{'id': item or str(uuid.uuid4()), 'kind': 'tasknote', 'version': version, 'patch': fields, 'base': {}}]})
+s, res = tn_save('officer', {'task_id': 'renewal-9000001', 'snooze_until': '2027-01-15', 'note': 'Call the treasurer'}, tn_id)
+check('033 a leader saves a private task note', s == 200 and isinstance(res, dict) and res.get('status') == 'saved', f'{s} {str(res)[:120]}')
+s, rows = request('GET', f'/rest/v1/hdg_personal_workspace_items?kind=eq.tasknote&id=eq.{tn_id}&select=id', KEY, T['officer'])
+check('033 the leader reads their own task note', s == 200 and len(rows) == 1, f'{s} {rows}')
+for role in ('admin', 'dd_g', 'member', 'outsider'):
+    s, rows = request('GET', f'/rest/v1/hdg_personal_workspace_items?kind=eq.tasknote&select=id', KEY, T[role])
+    check(f'033 {role} sees no one else\'s task notes', s != 200 or not any(x['id'] == tn_id for x in rows), str(s))
+s, _ = tn_save('officer', {'task_id': 'x', 'snooze_until': 'next week'})
+check('033 a snooze date must be a date', s != 200, str(s))
+s, _ = tn_save('officer', {'task_id': 'x', 'colour': 'red'})
+check('033 a task note takes only its own fields', s != 200, str(s))
+s, _ = tn_save('officer', {'task_id': 'x', 'note': 'y' * 17000})
+check('033 a task note is 16384 bytes at most', s != 200, str(s))
+s, _ = tn_save('member', {'task_id': 'x', 'note': 'member'})
+check('033 a member without leader access cannot save task notes', s != 200, str(s))
+sql(f"delete from hdg_personal_workspace_private.receipts where user_id = '{cfg['accounts']['officer']['id']}'; "
+    "delete from public.hdg_personal_workspace_items where kind = 'tasknote'")
+
+# 035. Stage 4: leader-only club fields, one record per club, year and field.
+sql("delete from public.hdg_club_leader_fields")
+DB4 = {'clubs': [{'id': 'c1', 'number': '009000001', 'name': 'Test Alpha', 'city': 'Test City', 'area': 'G1',
+                  'renewalStatus': 'On track', 'dcpGoals': 3, 'notes': 'Synthetic note', 'aliases': ['TA']},
+                 {'id': 'c2', 'number': '9000003', 'name': 'Test Kappa', 'area': 'K1', 'notes': 'Not Division G'}]}
+c4 = js(sql(f"select hdg_sync_private.copy_stage4('G', 2026, {lit(DB4)}) c")[0]['c'])
+again4 = js(sql(f"select hdg_sync_private.copy_stage4('G', 2026, {lit(DB4)}) c")[0]['c'])
+check('035 the copy takes each Division G club field once', c4.get('fields') == 4 and again4.get('fields') == 0, f'{c4} {again4}')
+check('035 a club of another division is listed, not copied', [x.get('club') for x in c4.get('skipped', [])] == ['9000003'], str(c4))
+cmp4 = js(sql(f"select hdg_sync_private.compare_stage4('G', 2026, {lit(DB4)}) c")[0]['c'])
+check('035 the table equals the shared record both ways', cmp4.get('fields_expected') == cmp4.get('fields_table') == 4
+      and not cmp4.get('missing') and not cmp4.get('extra'), str(cmp4))
+priv4 = sql("select bool_or(has_function_privilege(r.rolname, p.oid, 'execute')) x from pg_roles r, pg_proc p "
+            "where r.rolname in ('anon','authenticated','service_role') and p.proname in ('copy_stage4','compare_stage4','stage4_expected')")
+check('035 no app role can run the copy or compare', priv4 and not priv4[0]['x'], str(priv4))
+sql("insert into public.hdg_club_leader_fields(club_number, year_start, field, value) values ('9000004', 2026, 'notes', '\"K2 note\"')")
+f4 = lambda role: {(x['club_number'], x['field']) for x in seen(role, 'hdg_club_leader_fields?select=club_number,field')}
+for role, want in {'admin': 5, 'dd_g': 4, 'ad_g1': 4, 'dd_k': 1, 'council_k': 1, 'cross': 0, 'officer': 0, 'member': 0,
+                   'past_ad': 0, 'outsider': 0, 'signed_out': 0}.items():
+    check(f'035 {role} reads {want} leader club fields', len(f4(role)) == want, str(sorted(f4(role))))
+csave = lambda role, club, fields, loaded=None: rpc('hdg_save_club_leader_fields', T[role],
+    {'p_club': club, 'p_year': 2026, 'p_fields': fields, 'p_loaded_at': loaded})
+s, r1 = csave('ad_g1', '9000001', {'renewalStatus': 'Renewed'}, '2999-01-01T00:00:00Z')
+check('035 the Area Director saves a field of their club', s == 200 and r1.get('late') == [] and r1['fields']['renewalStatus'] == 'Renewed', str(r1)[:160])
+loaded = r1.get('updated_at') if isinstance(r1, dict) else None
+s, r2 = csave('dd_g', '9000001', {'notes': 'Director note'}, loaded)
+s3, r3 = csave('ad_g1', '9000001', {'dcpGoals': 4, 'notes': 'Late AD note'}, loaded)
+check('035 two leaders editing different fields keep both changes', s3 == 200 and r3['fields'].get('dcpGoals') == 4
+      and r3['fields'].get('notes') == 'Director note' and r3.get('late') == ['notes'], str(r3)[:200])
+kept4 = sql("select count(*) n from hdg_sync_private.superseded_edits where table_name = 'hdg_club_leader_fields'")
+check('035 the late value is set aside, not lost', kept4 and int(kept4[0]['n']) >= 1, str(kept4))
+for role, club in (('ad_g1', '9000002'), ('cross', '9000004'), ('officer', '9000001'), ('member', '9000001'),
+                   ('dd_k', '9000001'), ('past_ad', '9000002'), ('signed_out', '9000001')):
+    s, _ = csave(role, club, {'notes': 'x'}, '2999-01-01T00:00:00Z')
+    check(f'035 {role} cannot save fields of club {club}', s != 200, str(s))
+s, _ = csave('admin', '9000001', {'bad name!': 1})
+check('035 field names are checked', s != 200, str(s))
+s, _ = request('POST', '/rest/v1/hdg_club_leader_fields', KEY, T['dd_g'], {'club_number': '9000001', 'year_start': 2026, 'field': 'x', 'value': 1})
+check('035 nobody writes club fields around the save function', s >= 400, str(s))
+s, r5 = csave('admin', '9000001', {'aliases': None}, '2999-01-01T00:00:00Z')
+check('035 a field can be removed', s == 200 and 'aliases' not in r5.get('fields', {}), str(r5)[:160])
+h4 = sql("select count(*) n from hdg_sync_private.edit_history where table_name = 'hdg_club_leader_fields'")
+check('035 every change is in the edit history', h4 and int(h4[0]['n']) >= 8, str(h4))
+sql("delete from public.hdg_club_leader_fields")
+
+# 036. Stage 5: saved meetings only in the shared record are copied to hdg_meetings, insert only.
+sql("delete from public.hdg_meetings where meeting_id like 'agenda-09000001-2026-%' or meeting_id like 'agenda-09000003-2026-%'")
+sql("insert into public.hdg_meetings(meeting_id, club_number, meeting_date, agenda) values "
+    "('agenda-09000001-2026-10-02', '9000001', '2026-10-02', '{\"theme\": \"Saved in the table\"}')")
+DB5 = {'meetingAgendaRecords': [
+         {'id': 'agenda-09000001-2026-10-01', 'clubNumber': '09000001', 'meetingDate': '2026-10-01', 'theme': 'Old one', 'warnings': ['x']},
+         {'id': 'agenda-09000001-2026-10-02', 'clubNumber': '09000001', 'meetingDate': '2026-10-02', 'theme': 'Shared copy'},
+         {'id': 'agenda-09000003-2026-10-03', 'clubNumber': '09000003', 'meetingDate': '2026-10-03', 'theme': 'Division K'}],
+       'meetingTools': {'agenda-09000001-2026-10-01': {'timerLog': [{'name': 'Synthetic', 'seconds': 300}], 'ballots': [], 'topics': []}}}
+c5 = js(sql(f"select hdg_sync_private.copy_stage5('G', {lit(DB5)}) c")[0]['c'])
+a5 = js(sql(f"select hdg_sync_private.copy_stage5('G', {lit(DB5)}) c")[0]['c'])
+check('036 the copy adds each missing meeting once', c5.get('meetings') == 1 and a5.get('meetings') == 0, f'{c5} {a5}')
+check('036 a meeting of another division is listed, not copied',
+      [x.get('meeting') for x in c5.get('skipped', [])] == ['agenda-09000003-2026-10-03'], str(c5))
+row = sql("select agenda, timer_log from public.hdg_meetings where meeting_id = 'agenda-09000001-2026-10-01'")
+check('036 the copied meeting has its agenda and timer log, without the importer warnings',
+      row and 'warnings' not in js(row[0]['agenda']) and js(row[0]['timer_log'])[0]['seconds'] == 300, str(row)[:160])
+kept5 = sql("select agenda->>'theme' t from public.hdg_meetings where meeting_id = 'agenda-09000001-2026-10-02'")
+check('036 a meeting already in the table is never changed', kept5 and kept5[0]['t'] == 'Saved in the table', str(kept5))
+m5 = js(sql(f"select hdg_sync_private.compare_stage5('G', {lit(DB5)}) c")[0]['c'])
+check('036 the compare shows equal, missing and changed meetings', m5.get('equal') == 1 and m5.get('missing') == []
+      and m5.get('changed_in_table') == ['agenda-09000001-2026-10-02'], str(m5))
+priv5 = sql("select bool_or(has_function_privilege(r.rolname, p.oid, 'execute')) x from pg_roles r, pg_proc p "
+            "where r.rolname in ('anon','authenticated','service_role') and p.proname in ('copy_stage5','compare_stage5','stage5_expected')")
+check('036 no app role can run the copy or compare', priv5 and not priv5[0]['x'], str(priv5))
+sql("delete from public.hdg_meetings where meeting_id like 'agenda-09000001-2026-%'")
+
+# 037. Stage 6: download only what changed since the last visit, within each reader's own rights.
+since = sql("select (now() - interval '1 second')::text t")[0]['t']
+sql("insert into public.hdg_club_leader_fields(club_number, year_start, field, value) values "
+    "('9000001', 2026, 't37', '\"G change\"'), ('9000004', 2026, 't37', '\"K change\"')")
+gone = sql("select id::text i from public.hdg_club_leader_fields where club_number = '9000001' and field = 't37'")[0]['i']
+sql("delete from public.hdg_club_leader_fields where field = 't37' and club_number = '9000001'")
+def changes(role, since_at=since):
+    s, r = rpc('hdg_changes_since', T[role], {'p_since': since_at})
+    if s != 200 or not isinstance(r, dict):
+        return s, set(), set()
+    rows = {(x['club_number'], x['field']) for x in r.get('rows', {}).get('hdg_club_leader_fields', [])}
+    removed = {x['key'] for x in r.get('removed', []) if x.get('table') == 'hdg_club_leader_fields'}
+    return s, rows, removed
+s, rows, removed = changes('dd_g')
+check('037 a leader gets the removal in their division since their last visit', s == 200 and gone in removed, f'{s} {removed}')
+s, rows, removed = changes('dd_k')
+check('037 another division gets its own change and not the removal', s == 200 and rows == {('9000004', 't37')} and gone not in removed, f'{rows} {removed}')
+for role in ('officer', 'member', 'outsider'):
+    s, rows, removed = changes(role)
+    check(f'037 {role} gets no leader club fields and no removals', s == 200 and not rows and not removed, f'{s} {rows} {removed}')
+s, _ = rpc('hdg_changes_since', T['signed_out'], {'p_since': since})
+check('037 signed out gets nothing', s != 200, str(s))
+s, r = rpc('hdg_changes_since', T['dd_g'], {'p_since': '2020-01-01T00:00:00Z'})
+check('037 a very old visit is told to load everything', s == 200 and r.get('full') is True, str(r)[:120])
+sql("insert into public.hdg_meetings(meeting_id, club_number, meeting_date) values ('agenda-09000001-2026-12-29', '9000001', '2026-12-29')")
+mcodes = lambda role: {x['meeting_id'] for x in (rpc('hdg_changes_since', T[role], {'p_since': since})[1] or {}).get('rows', {}).get('hdg_meetings', [])}
+check('037 a changed meeting is listed by code for those who may open it',
+      'agenda-09000001-2026-12-29' in mcodes('admin') and not mcodes('outsider'), f"{mcodes('admin')} {mcodes('outsider')}")
+sql("delete from public.hdg_meetings where meeting_id = 'agenda-09000001-2026-12-29'")
+sql("delete from public.hdg_club_leader_fields where field = 't37'")
+
 failed =[r for r in results if not r[0]]
 for ok, name, detail in results:
     print(('PASS ' if ok else 'FAIL ') + name + (f'  [{detail}]' if not ok and detail else ''))
