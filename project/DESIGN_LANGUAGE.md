@@ -25,9 +25,11 @@ From now on, old screens are **rebuilt**, not patched (section 9). Rebuilt scree
 
 All values are CSS custom properties with the `--ds-` prefix, defined once in `<style id="ds-tokens">`. Screens never hard-code a colour, size or radius that exists here. Themes override the same tokens and never add new ones.
 
-### Colour (navy theme, the default)
+### Colour (four themes)
 
-**Deep navy shell (owner-approved mockups, 29 Dec 2026; ships with the sidebar rebuild, v751).** Every approved rebuild mockup (Data, Overview, Directory, Community) uses a deeper navy than the old royal blue. The surface and accent tokens below change to it in v751, so every screen that uses the tokens follows at once. Status and type tokens do not change.
+**Owner, 29 Dec 2026: "keep those 3 color for the app intact, you can make the current color as the 4th options."** Division G blue (the default), Loyal Blue and True Maroon keep their colours. Deep navy is a fourth theme in Settings (`html.theme-navy`, v751). The table below is the deep navy theme; the values marked "was" are Division G blue's, which stay. Components use the tokens, so each one takes whichever theme is on. Older screens keep their hard-coded blues in the three older themes and are pointed at the tokens only under deep navy.
+
+**Deep navy (owner-approved mockups, 29 Dec 2026).** Every approved rebuild mockup (Data, Overview, Directory, Community) uses a deeper navy than the old royal blue. Status and type tokens do not change between themes.
 
 | Token | Value | Use |
 |---|---|---|
@@ -156,10 +158,10 @@ Decoration never carries meaning: status still comes only from the status colour
 ### Icons
 
 - **Style:** outline SVG with a 1.75 stroke and round caps and joins, in `currentColor`.
-- **Sizes:** 16px inside buttons and pills, 20px in rows and menus, 24px in icon tiles and empty states.
+- **Sizes:** in buttons the icon follows the button size (L 16px, M 14px, S 12px, plus 2px when it has no bubble); 20px in rows and menus, 24px in icon tiles and empty states.
 - **Placement:** one icon set, inline, with the icon always on the left of its label.
-- **Words come first.** An icon never replaces a word unless the button also has an `aria-label` and a tooltip.
-- **Same thing, same icon:** agenda = clipboard, timer = stopwatch, vote = ballot, present = play, download = arrow-down-to-tray, import = arrow-up-from-tray, members = people, club = building, task = check-circle, date = calendar.
+- **Icons first (owner, 29 Dec 2026): "using icons only or with minimal text whenever possible".** Secondary, toolbar and row actions are icon-only round buttons. The one main action on a card keeps one or two words ("Import", "Upload CSV"). Words stay where an icon can't carry the meaning: menu values ("This term"), filter chips, segmented choices and invitations ("Sign up"). Every icon-only button has an `aria-label` and a hover/long-press tooltip with the same words.
+- **Same thing, same icon** (the icon dictionary; add an icon here before using it): paste table = clipboard-text, upload CSV = file-spreadsheet, what changed = history, open / view = arrow-up-right, official site = external-link, replace = arrows-exchange, edit = pencil, add = plus, refresh = refresh, filter = adjustments-horizontal, more = dots, close = x, erase = trash, agenda = clipboard, timer = stopwatch, vote = ballot, present = play, download = arrow-down-to-tray, import = arrow-up-from-tray, members = people, club = building, task = check-circle, date = calendar, save / confirm = check, notifications (top bar tasks) = bell, settings = gear (settings), export = arrow-down-to-tray.
 
 ---
 
@@ -183,17 +185,16 @@ Each component has one look. A screen that needs something new adds it here firs
 |---|---|
 | **Card** | `--ds-panel`, 1px `--ds-border`, `--ds-radius-card`. Padding 24px desktop, 16px phone. Title `--ds-type-card` or `--ds-type-section`, then an optional one-line `--ds-text-2` subtitle. One card style per page. |
 | **Summary pill line** | Under the page title: one pill with a 7px dot and the counts joined by " · " (for example "16 clubs · 195 members · 111 officer roles · last import today"). The dot takes the worst freshness among the page's stat tiles. It wraps on phone. |
-| **Stat tile** | A card (`--ds-radius-inner`, 14px padding): icon tile in the type colour top left, freshness pill with a dot top right, muted label, big `--ds-type-stat` number with a muted total ("195 / 239"), a neutral change pill with a muted "· when", and one full-width outline button. Three across, one column on phone. While its import or detail is open, the border takes the type colour; otherwise it is neutral. |
-| **Icon-led history row** | 30px type-tinted icon tile, a title ("Members imported"), one muted summary line, the time on the right, and a small outline "What changed" button only where the detail exists (otherwise the space stays empty so times line up). On phone the time moves under the title and the button stays at the right. Rows are separated by hairlines inside one card headed by a neutral icon tile and the card title. |
+| **Stat tile** | A card (`--ds-radius-inner`, 14px padding): icon tile in the type colour top left, freshness pill with a dot top right, muted label, big `--ds-type-stat` number with a muted total ("195 / 239"), a neutral change pill with a muted "· when", and one primary "Import" button, full width on phone (Buttons v2, v751). Three across, one column on phone. While its import or detail is open, the border takes the type colour; otherwise it is neutral. |
+| **Icon-led history row** | 30px type-tinted icon tile, a title ("Members imported"), one muted summary line, the time on the right, and a small icon-only "What changed" button (history) only where the detail exists (otherwise the space stays empty so times line up). On phone the time moves under the title and the button stays at the right. Rows are separated by hairlines inside one card headed by a neutral icon tile and the card title. |
 | **Collapsed Advanced row** | One closed card row: neutral icon tile, "Advanced", one muted line listing what is inside, chevron on the right. Rarely used tools live here. It opens into one card of **tool rows**, never a stack of boxes. |
 | **Tool row** | A closed row inside that card: 30px icon tile, title, one muted line, its status pill, chevron. Its content opens below it, with no card inside the card. On narrow widths the pill goes under the title. |
 | **Setting line** | One setting per line, hairlines between: muted label on the left, the value on the right. A pick from a list is the value with a chevron and no box; an unused one is muted. A choice between two is a segmented control showing both. Used for column matching and read-only facts. Two columns when wide, one when narrow. |
-| **Name row** | Name and one muted "club · ID" line, then its inputs. "Save" appears only once the row is edited. |
+| **List row that opens** | Long lists (names, records) are closed rows: title, one muted line, the saved value on the right, chevron. Tapping opens the inputs or the details under it. 20 at a time, then "Show more". Never a wall of empty inputs or labelled values. |
+| **Action row** | Replaced for tool menus by **Action tiles** (see *Buttons (v2)*, v751): a grid of tiles, not rows and not a cluster of buttons. |
 | **Eyebrow** | `--ds-type-eyebrow` in `--ds-accent`, above a title. Use it sparingly, at most one per card. |
-| **Primary button** | `--ds-primary` fill, white text, `--ds-radius-inner`, 40px tall on desktop and 44px on phone, padding 0 18px, with an optional 16px icon on the left. One per card. |
-| **Secondary button** | Transparent, 1px `--ds-border`, white text, same size as primary. |
+| **Primary / secondary button** | See *Buttons (v2)* below: sizes L/M/S, pill shape, icons first. |
 | **Text action** | `--ds-accent` text with no underline. For "Change", "Open all", "Show more". |
-| **Destructive** | Secondary style with `--ds-bad` text. It always asks to confirm and says what is lost. |
 | **Pill** | `--ds-type-pill`, at least 22px tall, padding 0 9px, `--ds-radius-pill`. Fill is the tone at 16%, text the tone at full strength. Tones: amber = needs you, green = done, red = late/lapsed, grey (`--ds-text-2`) = information, blue outline = action. Pills are short and never cut off. |
 | **Icon tile** | 36px (rows) or 44px (cards); 30px in history rows and 34px in stat tiles with a 9px radius. A data type uses its `-bg` fill and icon colour; a neutral tile uses white at 6% with a border. |
 | **Row** | At least 56px tall, padding 12px 16px: icon tile or club badge, title (`--ds-type-body` 600, one line with an ellipsis or at most two), one grey detail line, value or pill on the right, chevron if it opens something. Separated by a 1px hairline, not separate boxes. |
@@ -212,12 +213,43 @@ Each component has one look. A screen that needs something new adds it here firs
 | **Table** | Sticky header, fixed column widths, figures right-aligned and tabular, no wrapping inside a cell. On phone, tables become rows. |
 | **Avatar stack** | Up to 4 round initials avatars (28px, overlapping by 8px, 2px `--ds-panel` ring), then a "+N" chip in the same size with "+N people" as its label. Initials on `--ds-tint-members-bg` with `--ds-tint-members` text; no photos unless the owner approves a screen for photos. |
 
+### Buttons (v2, from the template references)
+
+**Owner approved 29 Dec 2026** (mockup: buttons-v2-mockup.html in the coder's notes folder). Fully rounded pills, filled instead of outlined, with the icon in a round bubble. Applies from v751: the shell and the Data page first, every other screen when it is rebuilt.
+
+**Three sizes only.** Height, text, bubble, icon and padding always change together. Buttons in one row are the same size.
+
+| Size | Desktop | Phone | Text | Bubble / icon | Padding | Use |
+|---|---|---|---|---|---|---|
+| **L** | 40px | 44px | 15px 600 | 28 / 16px | 0 18px | Card and form actions, split buttons, destructive |
+| **M** | 34px | 38px | 14px 600 | 24 / 14px | 0 14px | Top bar, card headers, menu pills, segmented controls, chips |
+| **S** | 28px | 30px | 13px 700 | 20 / 12px | 0 11px | Inside list and table rows only |
+
+- A bubble sits the same distance from the top, side and bottom of its pill: the padding on its side is (height − bubble) / 2.
+- An icon-only button is a circle exactly as wide as its height.
+- On phone every button also gets a 44px tap area, even S.
+- The phone floating search (52px circle) is the one fixed exception.
+- **Hover labels (owner, 29 Dec 2026).** Hovering the mouse over any icon-only button shows its label: a small light pill (`--ds-text` fill, `--ds-canvas` text, 12px 600) above the icon, after about 0.35 s. The same label appears on keyboard focus and on long press on phone. Near a screen or card edge the label lines up inward so it is never cut off.
+
+| Kind | Look |
+|---|---|
+| **Primary** | `--ds-primary` pill, white text, icon in a white-20% bubble. One per card. |
+| **Secondary** | Dark filled (`#1F3654`) circle or pill, no outline, `--ds-accent-2` icon. |
+| **Quiet** | Transparent with a 1px `#2F4A6E` inset line. For Close and Add filter. |
+| **Menu pill** | `#0F1F33` with a 1px `--ds-border` inset; the value, then the chevron in its own bubble on the right. |
+| **Arrow button** | Primary pill with a white arrow-up-right bubble on the right, or the arrow circle alone. Means "go and see more". |
+| **Hero** | White pill with a blue bubble. Overview hero and Presentations only (decoration rule). |
+| **Destructive** | `#3D1C1C` circle with `--ds-bad`-tinted trash icon. Always confirms and says what is lost. |
+| **Segmented** | M-height pill track; the choice is a pill that slides. Blue for page filters, grey inside charts. Every choice keeps its word ("Months", "Areas", "Clubs"), with an optional icon in front; never icons alone (owner, 29 Dec 2026). |
+| **Filter chip** | M-height pill; selected turns light (`--ds-text`) with its count in a blue bubble. |
+| **Action tile** | Soft filled tile (16px radius, no border): coloured icon tile, one-word name, arrow circle. For tool menus. |
+
 ### Shell (sidebar and top bar, v751)
 
 | Component | Spec |
 |---|---|
 | **Sidebar** | 232px, `--ds-sidebar`, full height, scrolls inside. Top: the app tile (32px, `--ds-maroon`, white "G") with "Hello Division G" and the tagline "One Big Family"; not clickable. Then a search field that opens the ⌘K palette, then **Overview**, then labelled groups: **Division** (Directory, Tasks & projects, Area Directors), **Programmes** (Community, TLI training, Contests), **Tools** (Presentations, IG calendar), **Recent** (the last 3 clubs opened, each with its club colour dot). Bottom, under a hairline: **Data** with a freshness dot only when not green, then the account row. Item: 36px tall, 20px icon, 15px text, `--ds-radius-inner`; selected = `--ds-panel-pressed` fill with `--ds-text`; count badge on the right (red pill for overdue, neutral otherwise). Group labels 13px `--ds-text-2`. |
-| **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only. |
+| **Account row and menu** | Bottom of the sidebar: 28px initials avatar, short name, chevron up. The menu opens upward: name and role, Settings, Switch account, a rare "Viewing Division G · Change" line only for people with more than one division, and Sign out. Division switching is rare, so it never sits at the top. In the offline build the menu shows Settings only (and "Back to my own view" while previewing). |
 | **Top bar** | 56px, hairline below, no fill. Left: breadcrumb ("Division G / Overview", the last part in `--ds-text`). Right: that page's own controls (filters, period, one primary action), then the notifications bell. The account, search and theme switch are not in the top bar. |
 | **Phone shell** | No sidebar. The bottom tab bar stays (Overview, Clubs, Members, Community, More); Data, Settings and the account live under More. When Directory is rebuilt, Clubs and Members become one Directory tab. |
 
@@ -273,7 +305,7 @@ Each component has one look. A screen that needs something new adds it here firs
 ## 8. Accessibility
 
 - **Keyboard.** Every control can be reached and used with a keyboard, with a visible `--ds-accent` focus ring (2px, 2px offset).
-- **Icon-only controls** have an `aria-label`.
+- **Icon-only controls** have an `aria-label` and a tooltip with the same words, shown on hover, keyboard focus and long press.
 - **Short labels.** Where a phone label is shortened, `aria-label` keeps the full text.
 - **Text size.** Text can be zoomed to 200% without content being cut off.
 - **Colour** is never the only signal: pair it with a word or icon.
@@ -314,6 +346,6 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 
 | Screen | Version | Date | Notes |
 |---|---|---|---|
-| Sidebar and top bar shell | v751 | planned | To the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings. Deep navy tokens. |
-| Overview | v752 | planned | To the approved decorated mockup (v3b): hero with health dial, summary note, KPI grid, trend chart, term-goal rings, clubs to watch with tick meters, member status donut, area goals, this week / AD visits / coming up. |
+| Sidebar and top bar shell | v751 | 29 Dec 2026 | Built to the approved sidebar: groups, Recent, Data at the bottom, account menu with Settings; 232px; only the groups scroll on a short window. Deep navy added as a fourth theme. Until Directory is rebuilt the Division group lists Clubs, Officers and Members. |
+| Overview | v752 | 29 Dec 2026 | Built to the decorated mockup (v3b) with the figures the app records. Left out until the data exists: Term and Compare menus, sparklines and "from Nov" pills, monthly and last-term trend (the chart shows areas or clubs now against 1 July), guest-to-member funnel, Club contests card (TI payments takes its place), health arrow. A closed More row keeps renewals paid ahead and recognition progress. Page controls sit in the top bar, and at the top of the page on a phone. State classes are `st-good`, `st-soon`, `st-warn`, `st-bad`: plain `good`, `warn` and `bad` are restyled by old global rules. |
 | Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. | Advanced and the import options rebuilt the same day. Still old: the Guided import wizard and the Erase confirmation.

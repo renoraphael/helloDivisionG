@@ -1,0 +1,96 @@
+/* Design tokens (project/DESIGN_LANGUAGE.md section 2). Defined once; themes override the same names.
+   :root is Division G blue, the default; deep navy is the fourth theme. */
+:root{
+--ds-canvas:#002A63;--ds-sidebar:#00317C;--ds-panel:#063B78;--ds-panel-2:#073F80;--ds-panel-pressed:#0A4688;--ds-border:rgba(255,255,255,.14);--ds-hairline:rgba(255,255,255,.12);
+--ds-text:#FFFFFF;--ds-text-2:#BDD0EA;--ds-accent:#76AFFF;--ds-accent-2:#9CC6FF;--ds-primary:#2A5FB0;--ds-neutral-mark:rgba(255,255,255,.14);--ds-maroon:#772432;--ds-highlight:#F2DF74;
+--ds-good:#4FCC97;--ds-warn:#FBB315;--ds-bad:#EB6263;
+--ds-soon:#F2DF74;
+--ds-tint-members:#7CC0EA;--ds-tint-members-bg:#12405F;--ds-tint-officers:#E58A99;--ds-tint-officers-bg:#3D1820;--ds-tint-visits:#C3CCD3;--ds-tint-visits-bg:#253240;
+--ds-tint-dashboard:#E8A87C;--ds-tint-dashboard-bg:#43281A;--ds-tint-export:#7FCFC4;--ds-tint-export-bg:#133F3D;--ds-tint-clubs:#C9B79C;--ds-tint-clubs-bg:#3A3325;
+--ds-tint-events:#D9A0D0;--ds-tint-events-bg:#3E2140;--ds-tint-tasks:#A9B4F0;--ds-tint-tasks-bg:#262C55;--ds-tint-contests:#B9CC8A;--ds-tint-contests-bg:#2C3A1C;--ds-tint-tli:#D2C0E8;--ds-tint-tli-bg:#35294A;
+--ds-font-display:"AgendaMontserratV415",Montserrat,"Segoe UI",system-ui,sans-serif;
+--ds-font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+--ds-type-page:22px;--ds-type-section:24px;--ds-type-card:18px;--ds-type-body:16px;--ds-type-2:14px;--ds-type-button:15px;--ds-type-eyebrow:13px;--ds-type-pill:13px;--ds-type-stat:26px;
+--ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:24px;--ds-6:32px;--ds-7:48px;
+--ds-radius-card:18px;--ds-radius-inner:12px;--ds-radius-chip:30%;--ds-radius-pill:999px;
+--ds-shadow-pop:0 18px 50px rgba(0,0,0,.45);
+}
+html.theme-ti{--ds-sidebar:#00354F}
+html.theme-maroon{--ds-sidebar:#431319}
+html.theme-ti{--ds-canvas:#003d63;--ds-panel:#064c78;--ds-panel-2:#075280;--ds-panel-pressed:#0a5888}
+html.theme-maroon{--ds-canvas:#4d161f;--ds-panel:#5e202a;--ds-panel-2:#65222d;--ds-panel-pressed:#6c2632}
+html.theme-navy{--ds-canvas:#0D1B2E;--ds-sidebar:#0B1828;--ds-panel:#14263D;--ds-panel-2:#172B44;--ds-panel-pressed:#1C3350;--ds-border:#22385A;--ds-hairline:#1E3150;
+--ds-text:#E8EDF2;--ds-text-2:#9AA8B6;--ds-accent:#3D8BBD;--ds-accent-2:#7CC0EA;--ds-primary:#3D8BBD;--ds-neutral-mark:#2A3D57}
+@media(max-width:639px){:root{--ds-type-section:20px;--ds-type-card:17px}}
+
+/* ---- Buttons v2 (DESIGN_LANGUAGE "Buttons"; owner approved 29 Dec 2026). Sizes and colours are tokens here; kinds and
+   sizes only set variables, and one strong rule draws every button. Each theme's fills come from its own panel. ---- */
+:root{
+--ds-btn-l:40px;--ds-btn-m:34px;--ds-btn-s:28px;
+--ds-btn-fill:color-mix(in srgb,#fff 10%,var(--ds-panel));--ds-btn-fill-hover:color-mix(in srgb,#fff 16%,var(--ds-panel));--ds-btn-bubble:color-mix(in srgb,#fff 18%,var(--ds-panel));
+--ds-btn-line:rgba(255,255,255,.24);--ds-btn-menu:color-mix(in srgb,#000 16%,var(--ds-panel));
+--ds-btn-danger:#3D1C1C;--ds-btn-danger-bubble:#5A2626;--ds-btn-danger-text:#F0928B;
+}
+html.theme-navy{--ds-btn-fill:#1F3654;--ds-btn-fill-hover:#26405F;--ds-btn-bubble:#2B4669;--ds-btn-line:#2F4A6E;--ds-btn-menu:#0F1F33}
+@media(max-width:820px){:root{--ds-btn-l:44px;--ds-btn-m:38px;--ds-btn-s:30px}}
+
+/* sizes: L is the default; height, text, bubble, icon and padding always move together */
+.ds-btn{--b-h:var(--ds-btn-l);--b-f:15px;--b-bub:28px;--b-ic:16px;--b-px:18px;--b-gap:9px;--b-weight:600;
+--b-bg:var(--ds-btn-fill);--b-over:var(--ds-btn-fill-hover);--b-fg:var(--ds-text);--b-icon:var(--ds-accent-2);--b-bubble:var(--ds-btn-bubble);--b-line:transparent}
+.ds-btn.ds-m{--b-h:var(--ds-btn-m);--b-f:14px;--b-bub:24px;--b-ic:14px;--b-px:14px;--b-gap:7px}
+.ds-btn.ds-s{--b-h:var(--ds-btn-s);--b-f:13px;--b-bub:20px;--b-ic:12px;--b-px:11px;--b-gap:5px;--b-weight:700}
+/* kinds (colour only). Secondary is the default. */
+.ds-btn.ds-ico[aria-expanded="true"]{--b-bg:var(--ds-btn-fill-hover)}
+.ds-btn.ds-pri{--b-bg:var(--ds-primary);--b-over:color-mix(in srgb,#fff 10%,var(--ds-primary));--b-fg:#fff;--b-icon:#fff;--b-bubble:rgba(255,255,255,.2)}
+.ds-btn.ds-arrow{--b-bubble:#fff;--b-icon:var(--ds-primary)}
+.ds-btn.ds-quiet{--b-bg:transparent;--b-over:var(--ds-btn-fill);--b-line:var(--ds-btn-line)}
+.ds-btn.ds-menu{--b-bg:var(--ds-btn-menu);--b-over:var(--ds-btn-fill);--b-line:var(--ds-border)}
+.ds-btn.ds-hero{--b-bg:#F4F7FA;--b-over:#fff;--b-fg:#0D1B2E;--b-icon:#fff;--b-bubble:var(--ds-primary)}
+.ds-btn.ds-danger{--b-bg:var(--ds-btn-danger);--b-over:var(--ds-btn-danger-bubble);--b-fg:var(--ds-btn-danger-text);--b-icon:var(--ds-btn-danger-text);--b-bubble:var(--ds-btn-danger-bubble)}
+
+/* the :not(#_) chain outranks the old app-wide button rules without naming any screen */
+html body .ds-btn:not(#_):not(#_):not(#_){position:relative;display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:var(--b-gap);box-sizing:border-box;
+width:auto!important;min-width:0!important;height:var(--b-h)!important;min-height:var(--b-h)!important;margin:0!important;padding:0 var(--b-px)!important;border:0!important;border-radius:var(--ds-radius-pill)!important;
+background:var(--b-bg)!important;box-shadow:inset 0 0 0 1px var(--b-line)!important;color:var(--b-fg)!important;font:var(--b-weight) var(--b-f)/1 var(--ds-font-body)!important;
+letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;cursor:pointer;list-style:none;transform:none;-webkit-tap-highlight-color:transparent}
+html body .ds-btn.ds-btn:not(#_):not(#_):not(#_):hover{background:var(--b-over)!important}
+html body .ds-btn.ds-btn:not(#_):not(#_):not(#_):active{transform:scale(.98)}
+html body .ds-btn.ds-ico:not(#_):not(#_):not(#_){width:var(--b-h)!important;min-width:var(--b-h)!important;padding:0!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html body .ds-btn.ds-wide:not(#_):not(#_):not(#_){width:100%!important}
+html body .ds-btn.ds-btn:not(#_):not(#_):not(#_):has(>.ds-bub:first-child){padding-left:calc((var(--b-h) - var(--b-bub))/2)!important}
+html body .ds-btn.ds-btn:not(#_):not(#_):not(#_):has(>.ds-bub:last-child){padding-right:calc((var(--b-h) - var(--b-bub))/2)!important}
+html body .ds-btn.ds-btn:not(#_):not(#_):not(#_)[hidden]{display:none!important}
+html body .ds-btn:not(#_):not(#_):not(#_) svg{width:calc(var(--b-ic) + 2px)!important;height:calc(var(--b-ic) + 2px)!important;flex:none;color:var(--b-icon);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ds-btn>.ds-bub{display:grid;place-items:center;width:var(--b-bub);height:var(--b-bub);flex:none;border-radius:50%;background:var(--b-bubble)}
+html body .ds-btn:not(#_):not(#_):not(#_)>.ds-bub svg{width:var(--b-ic)!important;height:var(--b-ic)!important}
+html body .ds-btn:not(#_):not(#_):not(#_):focus-visible{outline:2px solid var(--ds-accent)!important;outline-offset:2px!important}
+/* phone: every size keeps a 44px tap area */
+@media(max-width:820px){.ds-btn::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}}
+
+/* segmented control: an M track; every choice keeps its word */
+html body .ds-seg:not(#_):not(#_):not(#_){display:inline-flex;gap:2px;box-sizing:border-box;height:var(--ds-btn-m);margin:0;padding:3px;border:0;border-radius:var(--ds-radius-pill);background:var(--ds-btn-menu);box-shadow:inset 0 0 0 1px var(--ds-border)}
+html body .ds-seg>button:not(#_):not(#_):not(#_){position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:auto!important;min-width:0!important;height:calc(var(--ds-btn-m) - 6px)!important;min-height:0!important;margin:0!important;padding:0 13px!important;border:0!important;border-radius:var(--ds-radius-pill)!important;background:transparent!important;box-shadow:none!important;color:var(--ds-text-2)!important;font:600 14px/1 var(--ds-font-body)!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;cursor:pointer;transform:none}
+html body .ds-seg>button:not(#_):not(#_):not(#_):is([aria-pressed="true"],[aria-checked="true"],[aria-selected="true"]){background:var(--ds-primary)!important;color:#fff!important}
+@media(max-width:820px){html body .ds-seg>button:not(#_):not(#_):not(#_)::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}
+
+/* filter chip */
+html body .ds-chip:not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;gap:8px;height:var(--ds-btn-m)!important;min-height:0!important;margin:0!important;padding:0 5px 0 14px!important;border:0!important;border-radius:var(--ds-radius-pill)!important;background:var(--ds-btn-fill)!important;box-shadow:none!important;color:var(--ds-text)!important;font:600 14px/1 var(--ds-font-body)!important;white-space:nowrap;cursor:pointer}
+.ds-chip b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 8px;box-sizing:border-box;border-radius:var(--ds-radius-pill);background:var(--ds-btn-bubble);font-size:12px}
+html body .ds-chip:not(#_):not(#_):not(#_)[aria-pressed="true"]{background:var(--ds-text)!important;color:var(--ds-canvas)!important}
+.ds-chip[aria-pressed="true"] b{background:var(--ds-primary);color:#fff}
+
+/* action tile: a tool menu entry with a coloured icon, a short name and an arrow circle */
+.ds-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:var(--ds-2)}
+html body .ds-tool:not(#_):not(#_):not(#_){display:flex!important;align-items:center;gap:var(--ds-3);box-sizing:border-box;width:100%!important;min-width:0!important;height:auto!important;min-height:62px!important;margin:0!important;padding:10px 12px 10px 14px!important;border:0!important;border-radius:16px!important;background:var(--ds-panel-2)!important;box-shadow:none!important;color:var(--ds-text)!important;font-family:var(--ds-font-body)!important;text-align:left!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;transform:none}
+html body .ds-tool.ds-tool:not(#_):not(#_):not(#_):hover{background:var(--ds-panel-pressed)!important}
+.ds-tool-t{display:flex;flex:1;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.ds-tool-t b{font:600 var(--ds-type-button)/1.35 var(--ds-font-body);color:var(--ds-text)}
+.ds-tool-t small{font:400 var(--ds-type-pill)/1.4 var(--ds-font-body);color:var(--ds-text-2)}
+.ds-go{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--ds-btn-bubble);color:var(--ds-text)}
+html body .ds-tool:not(#_):not(#_):not(#_) .ds-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.ds-go.ds-danger{background:var(--ds-btn-danger);color:var(--ds-btn-danger-text)}
+
+/* hover label of an icon-only button (drawn by the shell script from its aria-label) */
+#dsTip{position:fixed;left:0;top:0;z-index:2147483000;max-width:calc(100vw - 16px);padding:4px 9px;border-radius:8px;background:var(--ds-text);color:var(--ds-canvas);font:600 12px/1.4 var(--ds-font-body);white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.35);opacity:0;visibility:hidden}
+#dsTip.show{opacity:1;visibility:visible;transition:opacity .12s ease-out}
+@media print{#dsTip{display:none}}

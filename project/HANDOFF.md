@@ -2,6 +2,36 @@
 
 Updated 29 December 2026 (Asia/Makassar).
 
+## v752 live (30 Dec 2026), leaders only, owner approved ("Release both now"): Overview rebuilt, with v751
+
+- Release: includes v751 (sidebar and top bar, Deep navy 4th theme, buttons v2, Data rows). Files: v752-community.html 3c7bcc0adbfe944caab3273f8a5154e6e776bc960f72dc2e313104bfcb964917 (+ .gz 9ab3cc746e493f3f3d34c393a991637fdb7a516afb7ba194968a8610b966497e); offline HelloDivisionG_v752.html 0bb6c2c62022b1d0eb36372c50caee17536a89dbce11fb6bd166a6448e3ca45c (v751 offline 2c2ff35a263f). Members stay on v746-member.html.
+- Policies: deployment/storage-policy-v752.sql (2). hdg_releases: v752 current for community; member channel unchanged (v746). A leader test account resolves to v752 and can read it; a member test account resolves to v746 and cannot.
+- Next: v753 Directory (Sonnet coder, branch claude/v753-directory on top of 2652397), then Tasks & projects.
+
+
+- Sonnet coder, branch claude/v752-overview (from claude/v751-shell c2a3813): make_v752.py + v752/ (overview.html, overview.css, overview.js, health.css, health.js), applied to the v751 offline and community builds. Members stay on v746. Waiting for the coordinator's review.
+- Page: hero with the Division health dial, summary note, figure cards, membership by area or club, term goals, clubs to watch, member status, area goals, this week, AD visits, coming up, and a closed More row (renewals paid ahead, recognition progress). The area buttons filter the whole page. Takes all four colour themes.
+- Division health (project/OVERVIEW_HEALTH.md) is its own style and script (v752-health, v752-health-js, mount #hdgHealth): delete those and the page works without it.
+- Removed: the old Overview markup; v708-overview-lower, v710-renewal-outlook and v711-recognition-compact (style and script each); renderKpis, renderRenewalPerformance, renderAreaChart, renderHealthDonut, renderAreaProgress, renderAttentionList and renderAnalysis; the v742 greeting painter; 41 KB of Overview rules in shared style blocks. The situation report still gets its attention and renewal figures (window.__v728Attention and __v728Renewal, now in overview.js).
+- No engine, database or renderer change. The same synthetic imports store the same records and officers as v751.
+- Buttons v2: the area filter and Areas/Clubs are segmented controls; Situation report is the one primary button; View all, the row Open and Calendar are icon-only circles with hover labels; the health sheet keeps its hover label inside the dialog.
+- Area goals card (owner approved the mockup 29 Dec): one row per area with Paid clubs, Distinguished clubs, AD visits (R1, R2) and Good standing, a status pill, next step and progress ring; cards below 860px of card width. Figures are today's areaRecognition rules; the ring is the same percentage as before. Level chips switch between the three existing levels. Display choices to confirm: "close" = not yet listed Distinguished, CSP not missed, 4 or more goals; yellow ring = more than 10 points behind the share of the year passed. An area opens Clubs with that area filter.
+- Not tested: signed-in community app, a real phone or Safari.
+- Changelog line for the release: "v752: new Overview with a Division health score, area filter and a phone layout."
+
+## v751 released inside v752 (30 Dec 2026): new sidebar and top bar, deep navy as a 4th theme
+
+- Sonnet coder, branch claude/v751-shell (from origin/main 2ddd4d8, the released v750): make_v751.py + v751/ (sidebar.html, topbar.html, shell.css, shell.js, tokens.css, data.html, data.css, data.js), applied to the released v750 offline (a175dbef) and community (72254c99) builds. Members stay on v746. Waiting for the coordinator's review.
+- Data: names and records became rows that open (20 at a time; search covers every record and every member) and tool actions became rows. v750/ stays as released.
+- Owner, mid-build: Division G blue, Loyal Blue and True Maroon stay intact; deep navy is a fourth theme and Division G blue stays the default. This replaces the brief's "navy in the Classic theme". Checked at 1280: background, gradient and border colours on all 14 screens match v750 in all three older themes; the only new ones are the fourth theme's swatch in Settings.
+- Sidebar: Overview; Division (Clubs, Officers, Members, Tasks & projects, Area Directors); Programmes; Tools; Recent (last 3 clubs, localStorage hdgRecentClubs, UI only); Data with a dot when not up to date; account menu. Settings left the list and the theme switch is in Settings. ⌘K, the bell and the simplified view toggle still work. Phone tabs unchanged; Data, Settings and the account are under More; extra bottom padding keeps the search button off the last card.
+- Removed: the old sidebar and top bar markup, the v734 presentation launcher and its menu (Presentations is in the sidebar), most of the v742 account styles, the top-bar theme button and search field, and 68 KB of shell rules in shared style blocks. The "Dashboard updated" line under the page title is no longer shown.
+- Not there: "Viewing Division G · Change" (the app has no division switching). "Switch account" does the same as Sign out. In the offline build Profile left the account menu.
+- Not tested: signed-in community app, a real phone or Safari. Old and unchanged: the members list chips run 15px past a 390 screen and the Officers table is wider than a 1024 window, in v750 too.
+- Buttons v2 (owner approved 29 Dec): shared tokens and classes in v751/tokens.css (L/M/S 40/34/28, phone 44/38/30, 44px tap area), hover labels on every icon-only button, applied to the shell and the whole Data page (Import primary, District dashboard = Upload CSV + paste and official-site icons, tool menus as action tiles). Clearing a member's nicknames now asks first. Each theme keeps its own colours; the three bright blues left in deep navy (IG week stepper, "Central calendar" badge, Tasks Grouped/Individual) now use navy tokens.
+- Checked with made-up people: button heights 28/34/40 at 1280 and 30/38/44 at 390, every icon-only button has a label, no sideways scroll, WhatsApp parser 25/0. Not restyled: Guided import and Erase pop-ups, meeting workspace, Presentation buttons.
+- Changelog lines for the release: "v751: new sidebar and top bar; Deep navy added as a fourth colour theme." · "Data: rows that open replace forms and button clusters." · "New buttons on the sidebar, top bar and Data: icons first, with hover labels."
+
 ## v750 live (29 Dec 2026), leaders only, owner approved ("Release v748–v750 now"): Data screen rebuilt to the approved mockup
 
 - Release: includes v748 (import tidy) and v749 (presentation launcher). Files: v750-community.html 72254c99136e0eb32ff1bb9d7afce4095500c0a2f29128b987f8b699c385db0f (+ .gz 59c6e82ac90bca6cc53f437f84ed64b6f6a2a0959dcaaa3b9b7eefc55b7bdc94); offline HelloDivisionG_v750.html a175dbeff643e667094deeea347f1139f888875402d9590a372bde0d38aa9bf8. Members stay on v746-member.html.
