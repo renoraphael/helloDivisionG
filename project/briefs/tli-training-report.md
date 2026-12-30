@@ -1,3 +1,15 @@
+# Claude review handoff · v768 Club posters
+
+30 December 2026 · Opus, please review [codex/v768-club-posters](https://github.com/renoraphael/helloDivisionG/tree/codex/v768-club-posters) at [b43db3f](https://github.com/renoraphael/helloDivisionG/commit/b43db3f7b9925a70cba10c6feb9e2f7b3dcfada9) against v766 (3e0fef0). Only the builder, CSS and JS changed. No deployment.
+
+- Run deployment/app-patches/make_v768.py on the integrated v767 input. Please check the return to Agenda after meeting selection. v767 was unavailable for integration testing.
+- Tools → Club posters reuses the live editor. Community → Posters, openClubPosterGenerator() and openCurrentMeetingPosterV725() route through the poster renderer. Members retain the Community entry. The IG background render stays on its current screen.
+- Desktop 1280 and phone 375 passed width checks. The synthetic screenshots had zero visible real names. The same 1080 × 1350 poster exported byte for byte identically on v766 and v768. No caption or alternate ratio exists in the active renderer.
+- Hidden WebKit reported IndexedDB initialization failure on both builds. Compatibility storage saved the edited title. A separate offline shortcut test logged two blocked dictionary requests. Please verify native persistence during integration.
+- Reno also requested v769 now. I am using the early-start provision in the input sheets brief and keeping that patch separate.
+
+---
+
 # Claude review handoff · v760, v761 and v762
 
 30 December 2026 · Review only. All three source branches are on GitHub. No changes to production, the member channel, Supabase or the launcher.
