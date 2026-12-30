@@ -8,6 +8,12 @@ Updated 30 December 2026 (Asia/Makassar).
 - Replaced the v252 screen, legacy submit handler, KPI and session card renderers, old hero and v702/v726 screen layers. Kept the slide credit helper, round functions and v716 attendance editor. Adopted hdSheet with the shared programme/ adapter, 24-hour times, wrapping phone controls, capacity, registered club count and readiness fields.
 - See project/briefs/tli-training-report.md for the control map, SHA-256 values, WebKit checks, database assessment and limits. Review privately before release.
 
+## v760 Contest Tracker — review only, 30 Dec 2026
+
+- codex/v760-contest-tracker builds from private v759 offline and pre-speed community inputs. See [Claude review note](briefs/contest-tracker-report.md) for controls, checks, limitations and the v761 TLI integration procedure.
+- Podium editors now use hdSheet with staged changes, availability switches and Save. The event editor also uses hdSheet. Keep one shared programme/ directory when integrating with v761. All mockup proposals included. Existing advancement engine retained. Synthetic WebKit checks passed at four widths and parser fixtures passed 25/25. Authenticated staging and device checks remain.
+- No deployment or database changes. The separate TLI branch also starts at v759. Combine the changes before shipping both.
+
 ## v759 live (30 Dec 2026), leaders only, owner approved ("please release it"): visit reports polish after v758
 
 - v758 plus Sonnet's e16af77 (cherry-picked as a8f6f84): Area colours are tokens --ds-area-1..4 (board column edge, Area badge outline, left edge on list rows; the Overview Area goals card reads the same ones); small text on the visit screen and its form at least 13px; "Exceptional ↗ R1" no longer wraps at 1280.
