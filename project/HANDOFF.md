@@ -2,6 +2,15 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v762 live (30 Dec 2026), leaders only, owner approved ("Polish, then release"): Contests, TLI training and IG calendar rebuilt
+
+- Codex built the three screens as v760 (Contests), v761 (TLI training) and v762 (IG calendar) on separate branches; all three are merged here and ship together as v762. Opus reviewed them against the approved mockups with made-up data (desktop 1280 and phone 390, no sideways scroll, Area Director scope on Contests checked).
+- Built by deployment/app-patches/make_v762_release.py: runs make_v761.py, make_v760.py --integration-test and make_v762.py in that order, then adds Opus polish (v762-release/polish.css): Division G short club names on the Contests board (full name in the hover label); solid Area colour badges on the TLI goal board; TLI detail panel shows date, place, Areas and lead as one row of icon facts, with the tools beside the status pill. Then speed_build.py.
+- Files: v762-community.html 31139bb85e1d2d2b0f0be29386da30826eb91c0090552bfb27a2745358cdec33 (+ .gz 783c5c7444888fc380f37513fc040b54ec4b49d0701c74fd40a5e9d364c5df37). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v762.html in Downloads.
+- Policies: deployment/storage-policy-v762.sql (2). hdg_releases: v762 current for community; member channel unchanged (v746).
+- Not checked by Codex or Opus: saving while signed in on the website, browser downloads and clipboard on a real device, a physical iPhone. Check these on the live site first.
+- The Codex entries below (v760, v761, v762 review notes) are kept as written.
+
 ## v761 built, not released · TLI training · 30 Dec 2026
 
 - Built offline and pre-speed community files from v759 with deployment/app-patches/make_v761.py and v761/. The member channel, docs and Supabase are unchanged. v760 is reserved.
