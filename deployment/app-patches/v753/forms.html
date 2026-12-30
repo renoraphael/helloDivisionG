@@ -1,0 +1,112 @@
+<!--form:club-->
+<form id="clubForm" class="hds-form" autocomplete="off">
+<input type="hidden" id="clubId">
+<section><h3 data-ic="club">Club</h3><div class="hds-g3 hds-wide1">
+ <div class="hds-f"><label for="clubName">Name</label><input id="clubName" required></div>
+ <div class="hds-f"><label for="clubNumber">Number</label><input id="clubNumber" inputmode="numeric"></div>
+ <div class="hds-f"><label for="clubArea">Area</label><select id="clubArea"></select></div>
+ <div class="hds-f full"><label for="clubAliases">Short names</label><button type="button" class="hds-i ds-ico" aria-label="Other names used in WhatsApp and calendars. All stay linked to the same club number.">i</button><input id="clubAliases" data-chips></div>
+ <div class="hds-f full"><label for="clubStatus">Status</label><select id="clubStatus" data-seg><option data-tone="good">Active</option><option data-tone="soon">Watch</option><option data-tone="bad">At risk</option><option data-tone="bad">Suspended</option><option data-tone="bad">Closing</option></select></div>
+ <div class="hds-f full"><label for="clubMode">Meeting mode</label><select id="clubMode" data-seg><option value="In-person">In person</option><option>Hybrid</option><option>Online</option></select></div>
+ <div class="hds-f" data-place><label for="clubCity">City</label><input id="clubCity"></div>
+ <div class="hds-f" data-place><label for="clubIsland">Island / region</label><input id="clubIsland"></div>
+</div></section>
+<section><h3 data-ic="chart">From Toastmasters data <small>updates with each import</small></h3>
+ <div class="hds-tiles" id="hdsClubTiles"></div>
+ <div class="hds-g2"><div class="hds-f"><label for="mar27Override">Override renewed count until Mar 2027</label><input id="mar27Override" type="number" min="0"></div></div>
+ <input type="hidden" id="clubCurrentMembers"><input type="hidden" id="baseMembers"><input type="hidden" id="newMembers"><input type="hidden" id="renewedMembers"><input type="hidden" id="lostMembers"><input type="hidden" id="dcpGoals"><input type="hidden" id="officersTrained">
+</section>
+<section><h3 data-ic="cal">Club meetings <small>typed by the Area Director</small></h3><div class="hds-g3">
+ <div class="hds-f"><label for="meetings">Meetings held</label><input id="meetings" type="number" min="0"></div>
+ <div class="hds-f"><label for="attendance">Average attendance</label><input id="attendance" type="number" min="0"></div>
+ <div class="hds-f"><label for="guests">Guests</label><input id="guests" type="number" min="0"></div>
+ <div class="hds-f"><label for="conversions">Guests who joined</label><input id="conversions" type="number" min="0"></div>
+ <div class="hds-f"><label for="educationAwards">Education awards</label><input id="educationAwards" type="number" min="0"></div>
+</div></section>
+<section><h3 data-ic="check">Checklist</h3>
+ <div class="hds-g2">
+  <select id="duesPaid" data-switch="Dues paid"><option value="true">Yes</option><option value="false">No</option></select>
+  <select id="officerList" data-switch="Officer list submitted"><option value="true">Yes</option><option value="false">No</option></select>
+  <select id="cspSubmitted" data-switch="Club Success Plan submitted"><option value="true">Yes</option><option value="false">No</option></select>
+  <select id="suspensionRisk" data-switch="Risk of suspension" data-tone="bad"><option value="false">No</option><option value="true">Yes</option></select>
+ </div>
+ <div class="hds-f"><label for="suspensionReason">Why at risk</label><button type="button" class="hds-i ds-ico" aria-label="Clubs with 2 or fewer members, or under 8 after 31 Mar 2027, are flagged automatically. Use the switch only for another reason.">i</button><input id="suspensionReason"></div>
+ <div class="hds-f"><label for="renewalStatus">Renewal</label><select id="renewalStatus" data-seg><option>Not started</option><option data-tone="soon">In progress</option><option value="Completed" data-tone="good">Done</option><option data-tone="bad">Issue</option></select></div>
+</section>
+<section><h3 data-ic="report">Notes and current priorities</h3><div class="hds-f"><textarea id="clubNotes" rows="3" aria-label="Notes and current priorities"></textarea></div></section>
+</form>
+<!--form:officer-->
+<form id="officerForm" class="hds-form" autocomplete="off" novalidate>
+<input type="hidden" id="officerRecordId"><input type="hidden" id="officerMemberIdEdit" data-count>
+<p class="hds-err" role="alert" hidden></p>
+<section><h3 data-ic="people">Who</h3>
+ <div class="hds-f"><label for="officerNameEdit">Officer name</label><input id="officerNameEdit" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hdsSuggest" placeholder="Search a member or type a name">
+  <div class="hds-sug" id="hdsSuggest" role="listbox" aria-label="Matching members" hidden></div>
+  <div class="hds-linked" hidden></div></div>
+ <div class="hds-g2"><div class="hds-f"><label for="officerClubEdit">Club</label><select id="officerClubEdit"></select></div>
+  <div class="hds-f"><label for="officerTermEdit">Term</label><input id="officerTermEdit" placeholder="1 Jul 2026 – 30 Jun 2027"></div></div>
+</section>
+<section><h3 data-ic="role">Role</h3><div class="hds-f"><select id="officerRoleEdit" data-seg="grid" aria-label="Role">
+ <option value="Club President" data-short="CP" data-sub="President">Club President</option><option value="Club VP Education" data-short="VPE" data-sub="Education">VP Education</option><option value="Club VP Membership" data-short="VPM" data-sub="Membership">VP Membership</option><option value="Club VP PR" data-short="VPPR" data-sub="Public rel.">VP Public Relations</option><option value="Club Secretary" data-short="SEC" data-sub="Secretary">Secretary</option><option value="Club Treasurer" data-short="TRE" data-sub="Treasurer">Treasurer</option><option value="Club Sergeant at Arms" data-short="SAA" data-sub="Sergeant">Sergeant at Arms</option><option value="Other">Other</option></select></div></section>
+<section><h3 data-ic="cal">Training</h3><div class="hds-g2">
+ <div class="hds-f"><label for="officerTli1Edit">TLI 1</label><select id="officerTli1Edit" data-seg><option value="">Unknown</option><option value="true" data-tone="good">Attended</option><option value="false" data-tone="bad">Missed</option></select></div>
+ <div class="hds-f"><label for="officerTli2Edit">TLI 2</label><select id="officerTli2Edit" data-seg><option value="">Unknown</option><option value="true" data-tone="good">Attended</option><option value="false" data-tone="bad">Missed</option></select></div>
+</div></section>
+<section><h3 data-ic="phone">Contact</h3><div class="hds-f"><input id="officerContactEdit" placeholder="Phone or email" aria-label="Phone or email"></div></section>
+</form>
+<!--form:member-->
+<form id="memberForm" class="hds-form" autocomplete="off">
+<input type="hidden" id="memberKeyEdit"><input type="hidden" id="memberCycleEdit">
+<section><h3 data-ic="people">Name</h3>
+ <div class="hds-g2">
+  <div class="hds-f"><label for="memberNameEdit">Registered name</label><button type="button" class="hds-i ds-ico" aria-label="Exactly as registered with Toastmasters">i</button><input id="memberNameEdit" required></div>
+  <div class="hds-f"><label for="memberChineseNameEdit">Chinese name / 中文名</label><button type="button" class="hds-i ds-ico" aria-label="Shared across all of this person's clubs">i</button><input id="memberChineseNameEdit" placeholder="Hanzi"></div>
+ </div>
+ <div class="hds-f"><label for="memberNicknameEdit">Nicknames</label><button type="button" class="hds-i ds-ico" aria-label="Used to recognise them in agendas and WhatsApp messages">i</button><input id="memberNicknameEdit" data-chips></div>
+ <div class="hds-dup" id="hdsDup" role="status" hidden></div>
+</section>
+<section><h3 data-ic="club">Membership</h3>
+ <div class="hds-g3">
+  <div class="hds-f full"><label for="memberClubEdit">Club</label><select id="memberClubEdit"></select></div>
+  <div class="hds-f"><label for="memberIdEdit">Member ID</label><input id="memberIdEdit"></div>
+  <div class="hds-f"><label for="memberRenewEdit">Paid through</label><input id="memberRenewEdit" placeholder="Mar 2027"></div>
+  <div class="hds-f"><label for="memberJoinDateEdit">Joined the club</label><input id="memberJoinDateEdit" type="date"></div>
+  <div class="hds-f"><label for="memberLastSeenEdit">Last seen</label><input id="memberLastSeenEdit" type="date"></div>
+  <div class="hds-f wide"><label for="memberPathwayEdit">Main Pathway</label><button type="button" class="hds-i ds-ico" aria-label="Used by the Agenda. Other paths are on the member's profile.">i</button><select id="memberPathwayEdit"></select></div>
+ </div>
+ <datalist id="memberPathwayNames"></datalist>
+ <div class="hds-g2">
+  <div class="hds-f"><label for="memberStatusEdit">Status</label><select id="memberStatusEdit" data-seg><option value="active" data-tone="good">Active</option><option value="inactive" data-tone="bad">Lapsed</option></select></div>
+  <div class="hds-f"><label for="memberDesignationEdit">Credential</label><select id="memberDesignationEdit" data-seg><option value="">TM</option><option value="DTM">DTM</option></select></div>
+ </div>
+</section>
+<section><h3 data-ic="phone">Contact</h3><div class="hds-g2">
+ <div class="hds-f"><label for="memberPhoneEdit">Phone</label><input id="memberPhoneEdit" type="tel"></div>
+ <div class="hds-f"><label for="memberEmailEdit">Email</label><input id="memberEmailEdit" type="email"></div>
+ <div class="hds-f full"><label for="memberAddressEdit">Address</label><input id="memberAddressEdit"></div>
+ <div class="hds-f full"><label for="memberNotesEdit">Notes</label><textarea id="memberNotesEdit" rows="3"></textarea></div>
+</div></section>
+</form>
+<!--form:prospect-->
+<form id="prospectForm" class="hds-form" autocomplete="off">
+<section><h3 data-ic="club">Prospect</h3>
+ <div class="hds-f"><label for="prospectName">Club or organisation</label><input id="prospectName" required></div>
+ <div class="hds-f"><label for="prospectArea">Area</label><select id="prospectArea" data-seg="values"></select></div>
+</section>
+<section><h3 data-ic="path">Stage <small data-stage-note></small></h3>
+ <div class="hds-f"><select id="prospectStage" data-steps aria-label="Stage"><option>Planning</option><option>Lead</option><option>Contacted</option><option>Meeting planned</option><option>Demo meeting</option><option>Building membership</option><option>Charter preparation</option></select></div>
+</section>
+<section><h3 data-ic="pin">Where and how</h3>
+ <div class="hds-g3">
+  <div class="hds-f"><label for="prospectCity">City</label><input id="prospectCity"></div>
+  <div class="hds-f"><label for="prospectIsland">Island / region</label><input id="prospectIsland"></div>
+  <div class="hds-f"><label for="prospectMembers">Estimated members</label><input id="prospectMembers" type="number" min="0" value="0"></div>
+ </div>
+ <div class="hds-f"><label for="prospectMode">Mode</label><select id="prospectMode" data-seg><option value="TBD">Not decided</option><option value="In-person">In person</option><option>Hybrid</option><option>Online</option></select></div>
+ <div class="hds-g2">
+  <div class="hds-f"><label for="prospectDate">Target charter date</label><input id="prospectDate" type="date"></div>
+  <div class="hds-f"><label for="prospectLead">Lead / sponsor / contact</label><input id="prospectLead"></div>
+ </div>
+ <div class="hds-f"><label for="prospectNotes">Notes / next action</label><textarea id="prospectNotes" rows="3"></textarea></div>
+</section>
+</form>
