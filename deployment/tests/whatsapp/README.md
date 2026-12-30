@@ -9,7 +9,7 @@ The Agenda's WhatsApp parser is the original `agendaMeetingFromWhatsApp` plus ab
 
 ## Known-good parser code
 
-`known-good/whatsapp-parser-v766.js` is the parser code taken from the v766 leader app (30 Dec 2026), when all 25 saved rosters passed. It holds the base functions and each layer that wraps `agendaMeetingFromWhatsApp`, in load order. One club contact default is blank and names in comments are made up, because this repository is public.
+`deployment/known-good/whatsapp-parser-v766.js` is the parser code taken from the v766 leader app (30 Dec 2026), when all 25 saved rosters passed. It holds the base functions and each layer that wraps `agendaMeetingFromWhatsApp`, in load order. One club contact default is blank and names in comments are made up, because this repository is public.
 
 Owner rule (30 Dec 2026): don't run this test on every release. Run it only when a change edits the parser itself. If the parser breaks later, restore its code from the known-good copy.
 
