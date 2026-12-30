@@ -2,7 +2,16 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
-## v758 built by Sonnet (30 Dec 2026), not released: AD visit reports are their own screen
+## v758 live (30 Dec 2026), leaders only, owner approved ("show me when sonnet is done / After that release"): AD visit reports are their own screen
+
+- Opus review against ad-visit-reports mockup: the last-import result is one plain line ("Last import · n imported · n duplicates skipped") instead of a box of tiny pills; board tiles, legend, "From the TI email" and score-change labels raised from 12px to 13px. Drafts stay yellow (the mockup had blue) because yellow already means draft elsewhere in the app.
+- Files: v758-community.html dd3d2ca194a45e268de0bf156b4ddefd8ca76f25e4b1b38b2c723fd3168285a6 (+ .gz 61ed3eb5578c4c5133ec975adce48f5fa83950d58ca39056b6f542563751d0f3). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v758.html be252324b662… in Downloads.
+- Policies: deployment/storage-policy-v758.sql (2). hdg_releases: v758 current for community; member channel unchanged (v746).
+- Checked by Opus: the live shared save (hdg_sync_private.save_web_state) only requires `reports` to be a list, so `followedUpAt` saves with no database change.
+- Change for Area Directors: the edit and delete functions now refuse for them on their own area's reports too (their buttons were already hidden).
+- Tested: made-up data offline at 1280, 1024 and phone width (both rounds, board, list chips, Needs follow-up, panel, phone sheet). Not tested: a real signed-in leader or Area Director, a real TI email, Safari, a real phone.
+
+### Sonnet's build notes
 
 - Sonnet coder, branch claude/v758-visit-reports from origin/main e73b893: make_v758.py + v758/ (visits.html, visits.js, visits.css), applied to the released v757 offline and community builds. Opus checks it against the visit reports mockup before release; run speed_build.py on the community build.
 - #visit-reports under Area Directors: Round 1 / Round 2 switch, visit board (a tile per club), report list, report panel; add and edit in the edit sheet. The import box, form and list on the Area Directors page are deleted. Every "open reports" link and AD-visit task "Opens" lands here.
