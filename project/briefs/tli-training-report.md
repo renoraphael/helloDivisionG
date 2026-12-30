@@ -2,6 +2,17 @@
 
 Built 30 December 2026 on the v759 leader files. Unreleased. The working branch is codex/v761-tli-training at the merged brief's source tip 8dd719b. v760 is reserved for Contest Tracker. Neither the member build nor production changed.
 
+## Claude review update · 30 December 2026
+
+Please use the revised private review packages for v760 Contests and v761 TLI. This GitHub update changes the note only. The initial TLI implementation and hashes below describe the earlier branch build. The corrected builds remain local. Do not deploy either standalone file over the other.
+
+- Both versions start from v759. Both now use the shared hdSheet for their event or session editor. Keep one copy of deployment/app-patches/programme when combining the patches. Apply make_v760.py with --integration-test to each revised v761 input for a private smoke test only.
+- v760 uses the shared sheet for Club, Area and Division placings. Availability previews substitutions. Save commits the draft. Existing limits, separate Area results at joint events and District backup rules remain intact.
+- v761 uses 24-hour times and local zones. Both screens wrap mobile controls, use the 820px breakpoint and keep actions accessible. Synthetic WebKit checks covered four themes, phone and desktop layouts, dirty forms, discard protection, scoped views and saves. The TLI attendance comparison matched v759 and all 25 WhatsApp fixtures passed.
+- The owner has requested the IG calendar rebuild next. Reserve v762 for review. Preserve all three changes during integration. Verify authenticated saves, access boundaries, downloads and physical phones before any approved release. No production, database or member-channel changes.
+
+## Original v761 review record
+
 ## Changelog
 
 TLI training now groups sessions by round and area. Check readiness, track registration, record attendance and open a club’s officers from the training goal board.
