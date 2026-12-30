@@ -1,0 +1,100 @@
+#posterTools768{display:flex;align-items:center;gap:8px;margin-left:auto}
+#actions768 svg,#posterTools768 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#feedback768{font:400 13px var(--ds-font-body);color:var(--ds-text-2)}
+#posterTools768[hidden],#club-posters #communityPanelPoster [hidden]{display:none!important}
+#club-posters #communityPanelPoster{display:block!important;--touch768:34px;--studio768:calc(100dvh - 106px);margin:0!important;padding:0!important}
+#club-posters #communityPanelPoster .poster-generator-shell{
+ display:grid!important;grid-template-columns:340px minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important;margin:0!important}
+#club-posters #communityPanelPoster :is(.poster-generator-controls,.poster-generator-preview-wrap){
+ display:flex!important;flex-direction:column;gap:14px!important;position:static!important;min-width:0!important;width:100%!important;box-sizing:border-box;
+ background:var(--ds-panel)!important;border:1px solid var(--ds-border)!important;border-radius:var(--ds-radius-card)!important;
+ height:var(--studio768)!important;max-height:none!important;padding:16px!important;overflow:auto!important;box-shadow:none!important}
+#club-posters #communityPanelPoster :is(.poster-generator-head,.v580-refresh,.poster-quick-heading-v393,.poster-quick-divider-v393,
+ #clubPosterQuickStylesV393,.poster-quick-grid-v393:has(#clubPosterClub),#clubPosterMeetingSource,.poster-auto-design-v355,
+ .ig-preview-toolbar,.poster-preview-support,.poster-near-actions-v460,.poster-design-heading-v460,.poster-generator-actions,.ig-source-note,
+ .poster-control-hub-head-v395,.poster-tool-symbol-v395,.poster-agenda-link-v360,.v485-hint,.poster-quick-photo-v393 summary small,
+ .poster-tool-label-v395 small,.v483-pick small,.poster-source-link-v356,.menu768 .v483-pick,
+ #setup768:not(.brandOpen) :is(#v484Palette,#v494Logo,#v498Brand)){display:none!important}
+#club-posters #communityPanelPoster.online768 :is(div:has(>#clubPosterVenue),div:has(>#clubPosterLocationNote),#clubPosterLoadedSummary){display:none!important}
+#club-posters #communityPanelPoster .poster-generator-controls>*{flex-shrink:0}
+#club-posters #communityPanelPoster :is(.poster-quick-panel-v393,.poster-control-hub-v395,.poster-quick-grid-v393,#setup768,#design768){
+ display:flex!important;flex-direction:column;gap:12px!important;padding:0!important;margin:0!important;border:none!important;background:none!important;box-shadow:none!important}
+#club-posters #communityPanelPoster #setup768 [hidden]{display:none!important}
+#club-posters #communityPanelPoster .poster-generator-controls :is(label,summary,strong,small,button,span,p):not(svg *){
+ font:400 13px/1.35 var(--ds-font-body)!important;letter-spacing:normal!important;text-transform:none!important;color:var(--ds-text)!important;overflow-wrap:anywhere}
+#club-posters #communityPanelPoster .poster-generator-controls label:not(:has(input)){display:block!important;margin:0 0 5px!important;color:var(--ds-text-2)!important}
+#club-posters #communityPanelPoster #setup768 :is(label[for=choose768],#design768>label){margin-bottom:-7px!important}
+html body #club-posters #communityPanelPoster .poster-generator-controls :is(select,input:not([type]),input[type=text],input[type=date],input[type=time],textarea):not(#_){
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;height:38px!important;min-height:var(--touch768)!important;
+ background:var(--ds-panel-2)!important;color:var(--ds-text)!important;border:1px solid var(--ds-border)!important;border-radius:10px!important;
+ padding:7px 10px!important;font:400 13px/1.35 var(--ds-font-body)!important;box-shadow:none!important;margin:0!important}
+html body #club-posters #communityPanelPoster .poster-generator-controls select:not(#_):not(#_){
+ appearance:none!important;cursor:pointer;padding-right:28px!important;
+ background-image:linear-gradient(45deg,transparent 50%,var(--ds-text-2) 50%),linear-gradient(135deg,var(--ds-text-2) 50%,transparent 50%)!important;
+ background-position:calc(100% - 16px) center,calc(100% - 11px) center!important;background-size:5px 5px!important;background-repeat:no-repeat!important}
+#club-posters #communityPanelPoster .club768{position:relative}
+#club-posters #communityPanelPoster .club768 i{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;pointer-events:none}
+#online768{font:400 13px var(--ds-font-body);overflow-wrap:anywhere}
+#club-posters #communityPanelPoster :is(details,.v725-poster-editor,#posterDesignChoicesV460,#v484Palette,#v494Logo,#v498Brand){
+ background:none!important;border:none!important;box-shadow:none!important;margin:0!important;padding:0!important;min-width:0!important}
+#club-posters #communityPanelPoster .poster-generator-controls summary{cursor:pointer;border-top:1px solid var(--ds-border)!important;background:none!important;padding:10px 0!important;min-height:var(--touch768)!important}
+#club-posters #communityPanelPoster .poster-quick-photo-v393{order:1}
+#club-posters #communityPanelPoster .v725-poster-editor{order:2}
+#club-posters #communityPanelPoster #v483Picker{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
+#club-posters #communityPanelPoster #v483Picker:has(.v483-pick:nth-child(4)),#club-posters #communityPanelPoster #v483Picker:not(:has(.v483-pick:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#club-posters #communityPanelPoster .poster-generator-controls button:not(.v484-sw){
+ background:transparent!important;border:1px solid var(--ds-border)!important;min-height:var(--touch768)!important;box-shadow:none!important;cursor:pointer;border-radius:10px!important}
+#club-posters #communityPanelPoster #v483Picker .v483-pick{display:grid!important;grid-template-rows:auto 1fr;align-items:start;padding:4px!important;min-width:0!important;text-align:center!important}
+#club-posters #communityPanelPoster #posterDesignChoicesV460.menu768 #v483Picker .v483-pick{display:none!important}
+#club-posters #communityPanelPoster #v483Picker .v640-more{grid-column:1/-1;margin:0!important;padding:5px!important}
+#club-posters #communityPanelPoster .poster-generator-controls button:is(.active,.on,:hover):not(.v484-sw){border-color:var(--ds-accent-2)!important}
+#club-posters #communityPanelPoster .poster-generator-controls label:has(input[type=checkbox]){display:flex!important;align-items:center;gap:10px;min-height:var(--touch768)}
+#club-posters #communityPanelPoster .poster-generator-controls input[type=checkbox]{
+ appearance:none!important;flex:none;width:36px!important;height:22px!important;min-height:0!important;border-radius:22px!important;background:var(--ds-panel-2)!important;border:1px solid var(--ds-border)!important;padding:3px!important}
+#club-posters #communityPanelPoster input[type=checkbox]::before{content:'';display:block;width:14px;height:14px;border-radius:50%;background:var(--ds-text)}
+#club-posters #communityPanelPoster input[type=checkbox]:checked::before{transform:translateX(14px);background:var(--ds-accent-2)}
+#format768{display:flex;gap:10px;align-items:center;font:400 13px var(--ds-font-body);color:var(--ds-text-2)}
+#format768 strong{font:600 15px var(--ds-font-display);color:var(--ds-text);margin-right:auto}
+#format768 b{border-radius:20px;border:1px solid var(--ds-border);padding:5px 12px;color:var(--ds-text)}
+#club-posters #communityPanelPoster #clubPosterPreview{
+ display:grid!important;place-items:center;flex:1;min-height:0!important;background:var(--ds-panel-2)!important;border:none!important;
+ padding:14px!important;box-shadow:none!important;border-radius:12px!important;container-type:size}
+#club-posters #clubPosterPreview .v483-stage{width:min(100cqw,80cqh)!important;max-width:none!important;box-shadow:none!important;border-radius:0!important}
+#club-posters #clubPosterPreview .poster-empty-preview{color:var(--ds-text-2)!important;font:400 13px var(--ds-font-body);text-align:center}
+@media(max-width:960px){
+ #club-posters #communityPanelPoster .poster-generator-shell{grid-template-columns:1fr!important}
+ #club-posters #communityPanelPoster :is(.poster-generator-controls,.poster-generator-preview-wrap){height:auto!important;overflow:visible!important;padding:12px!important}
+ #club-posters #communityPanelPoster #clubPosterPreview{container-type:normal;flex:none;padding:0!important;aspect-ratio:4/5;width:100%!important}
+ #club-posters #clubPosterPreview .v483-stage{width:100%!important}
+ #club-posters #communityPanelPoster{--touch768:44px}
+ body.posters768 #hdgTop{flex-wrap:wrap;gap:6px}
+ #posterTools768{gap:4px}
+ #feedback768:not(:empty){position:absolute;top:100%;right:10px;background:var(--ds-panel);padding:8px}
+}
+#club-posters #communityPanelPoster #contact768{order:2}
+#contact768>div{display:grid;gap:12px;padding-bottom:12px}
+#club-posters #communityPanelPoster .poster-quick-grid-v393>.v485-sub{display:none!important}
+html body #club-posters #communityPanelPoster #setup768 .club768 select#choose768:not(#_){padding-left:32px!important}
+
+#club-posters #communityPanelPoster #v483Picker .v640-more{width:100%!important}
+@media(max-width:960px){
+ html body #hdgTop #posterTools768 .ds-btn.ds-ico:not(#_):not(#_),
+ html body #club-posters #communityPanelPoster :is(#brand768,#actions768 button).ds-btn:not(#_){--b-h:44px;height:44px!important}
+ html body #club-posters #communityPanelPoster .poster-generator-controls select:not(#_):not(#_){height:44px!important}
+ html body #club-posters #communityPanelPoster #v483Picker:not(#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body #club-posters #communityPanelPoster #v483Picker:has(.v483-pick:nth-child(4)):not(#_):not(#_),
+ html body #club-posters #communityPanelPoster #v483Picker:not(:has(.v483-pick:nth-child(3))):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.posters768 #hdgTop{padding-inline:8px;gap:4px}
+ body.posters768 #hdgTop .hs-crumb{flex:1;min-width:0}
+ body.posters768 #hdgTop .hs-crumb>:is(span,i){display:none}
+}
+#club-posters #communityPanelPoster .poster-control-hub-v395 .poster-tool-section-v395>summary{
+ display:flex!important;align-items:center;gap:8px!important;border-radius:0!important}
+#club-posters #communityPanelPoster .poster-tool-label-v395{flex:1;min-width:0}
+#club-posters #communityPanelPoster #clubPosterLoadedStatus{width:auto!important;background:none!important;color:var(--ds-text-2)!important}
+#club-posters #communityPanelPoster .poster-tool-chevron-v395{margin-left:auto}
+#club-posters #communityPanelPoster .poster-generator-controls :is(.v485-when,.poster-generator-fields){min-width:0}
+#club-posters #communityPanelPoster #meeting768 select{opacity:1!important}
+#club-posters #communityPanelPoster #meeting768:not(.canChoose){color:var(--ds-text-2)}
+#actions768{display:flex;gap:8px;justify-content:flex-end}
+#club-posters #communityPanelPoster #actions768 .ds-btn{width:var(--touch768)!important;min-width:var(--touch768)!important}
