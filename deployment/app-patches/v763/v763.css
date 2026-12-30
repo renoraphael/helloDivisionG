@@ -56,3 +56,5 @@ html body :is(#panel761,#phone761) button.seat761.tile763.some:not(#_):not(#_):n
 @media(max-width:820px){html body #phone761 .area761 button.seat761.tile763:not(#_):not(#_):not(#_):not(#_):not(#_){height:44px!important}}
 /* Overview number grid: icon at the top right (owner, 30 Dec) */
 .ov-kpi .ov-kl{flex-direction:row-reverse;justify-content:space-between;align-self:stretch;width:100%;text-align:left}
+/* Sidebar keyboard focus: draw the ring inside the link, so the scrolling list does not cut it off (owner, 30 Dec) */
+.hs-scroll :is(a,button,[tabindex]):focus-visible{outline-offset:-2px !important}
