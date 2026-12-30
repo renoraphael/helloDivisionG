@@ -90,6 +90,19 @@ if s == 200 and rows:
     s2, now_rows = request('GET', '/rest/v1/hdg_sync_state?select=revision,payload', KEY, T['officer'])
     check('a late save does not change the newer shared data',
           now_rows[0]['revision'] == rows[0]['revision'] and now_rows[0]['payload']['settings'].get('divisionDirector') != 'Late Edit', '')
+    # v771 (database plan stage 2): the app leaves its built-in logos out of the shared record.
+    cur = now_rows[0]
+    slim = dict(cur['payload']); slim['database'] = dict(slim['database'], assets={})
+    s, body = rpc('hdg_save_web_state', T['officer'], {'p_expected_revision': cur['revision'],
+                  'p_payload': slim, 'p_request_id': str(uuid.uuid4())})
+    s2, after = request('GET', '/rest/v1/hdg_sync_state?select=revision,payload', KEY, T['officer'])
+    check('a save without the built-in logos is accepted and keeps an empty assets list',
+          s == 200 and isinstance(body, dict) and not body.get('superseded') and after[0]['revision'] == cur['revision'] + 1
+          and after[0]['payload']['database'].get('assets') == {}, str(body)[:120])
+    gone = dict(after[0]['payload']); gone['database'] = {k: v for k, v in gone['database'].items() if k != 'assets'}
+    s, body = rpc('hdg_save_web_state', T['officer'], {'p_expected_revision': after[0]['revision'],
+                  'p_payload': gone, 'p_request_id': str(uuid.uuid4())})
+    check('a save that drops the assets field altogether is still refused', s != 200, str(s))
 for schema, table in (('hdg_sync_private', 'revision_history'), ('hdg_community_private', 'votes'), ('hdg_private', 'web_imports')):
     for r in ('admin', 'member', 'signed_out'):
         s, body = request('GET', f'/rest/v1/{table}?select=*', KEY, T[r], headers={'Accept-Profile': schema})
