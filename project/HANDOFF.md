@@ -2,6 +2,14 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v770 live (31 Dec 2026), leaders only, owner approved ("release v770"): Community section tabs
+
+- make_v770.py (Opus) on top of v769: the Community tabs (Calendar, Find a club, Recognition, Leaders) are drawn as the standard pill switch, like Month / Week / List, sized to their labels and left-aligned, instead of a full-width bar of stretched buttons; on phones the switch is full width with four equal tabs and 44 px touch targets. CSS only (v770/community-tabs.css), all themes.
+- Checked with made-up data at 1280 and 375: tab switching, no sideways scroll, leak 0. Not checked: the four themes one by one.
+- Files: v770-community.html b08199f7cf3fead94a0c2a64030cb4fbc3e2ad20d4aca71cab200fce35559134 (+ .gz 0f6c8527b66be7149a1e2899297b485b04886c9301b620c8a844ee23838175d9). Extras unchanged (extras-729e36e11faa91b2, v756 policy). Offline HelloDivisionG_v770.html 3dc5f53e22415490ba53d15a5052428ea19e4fd33129472d02ec56e8c5bd9e64 in Downloads.
+- Policies: deployment/storage-policy-v770.sql (2). hdg_releases: v770 current for community; member channel unchanged (v746).
+- Numbering: My Area becomes v771 and the old pop-ups v772. Next: database work (owner, 31 Dec 2026, "start database work").
+
 ## v769 live (31 Dec 2026), leaders only, owner approved ("after sonnet done, release v767 to v769"): Meetings in Tools, Club posters, input sheets
 
 - One leader file carries three builds in order, all on top of v766: v767 (make_v767.py, Sonnet, e0855b3 + af6fea3: Tools → Meetings to the approved mockup, reusing the known-good parser, agenda builder, timer and ballot unchanged; the meeting details sheet replaces the calendar pop-up, delete asks in a red bar inside the sheet; the sheet leads with the club's own time zone; Find a club .ics uses the club's zone; Community has four tabs, Posters moved to Tools), v768 (make_v768.py, Codex: Tools → Club posters with the existing editor and PNG renderer) and v769 (make_v769.py, Codex: the 18 input sheets on one template; Opus fix project-chips.css so the Projects filter pills wrap instead of squeezing their counts).
