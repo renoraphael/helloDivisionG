@@ -235,7 +235,7 @@ added = ''.join('<%s id="%s">\n%s</%s>\n' % (tag, ident, part(name), tag) for ta
 html = html[:close] + added + html[close:]
 # the health sheet is a modal dialog, which sits above the page: a hover label has to live inside it
 swap(" tip.textContent=el.getAttribute('aria-label');\n",
-     " (el.closest('dialog[open]')||document.body).appendChild(tip);\n tip.textContent=el.getAttribute('aria-label');\n")
+     " (el.closest('dialog[open]')||document.body).appendChild(tip);\n tip.textContent=el.getAttribute('aria-label');\n const long=tip.textContent.length>60;tip.style.whiteSpace=long?'normal':'';tip.style.width=long?'260px':'';\n")
 
 for name in ('Hello Division G! v751', 'v751-community'):
     html = re.sub(re.escape(name) + r'(?![-\w])', name.replace('v751', 'v752'), html)

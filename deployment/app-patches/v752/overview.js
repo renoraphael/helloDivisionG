@@ -210,17 +210,66 @@ function status(){
   <p class="ov-sub">By area · renewed against July base</p><dl class="ov-nums ov-byarea">${rows.map(r=>`<div class="${r.v===worst&&r.v<100&&rows.length>1?'st-bad':''}"><dt>${esc(r.code)}</dt><dd>${r.v}%</dd></div>`).join('')}</dl>`:'<p class="ov-empty">No member records yet.</p>');
 }
 
+/* Area goals: today's Distinguished Area rules (areaRecognition). Good standing is shown beside them, as before,
+   and does not count towards the percentage. The level chips pick which of today's three levels is measured. */
+const TIERS=[['d','Distinguished'],['s','Select'],['p',"President's"]];
+let tier='d',explainGoals=false;
+const elapsedPct=()=>{const end=new Date(hdgDeadlines().yearEnd+'T23:59:59'),start=new Date(end.getFullYear()-1,6,1);return Math.min(100,Math.max(0,(Date.now()-start)/(end-start)*100));};
+const blocks=(n,done,close,need)=>Array.from({length:n},(_,i)=>`<i class="${i<done?'ok':i<done+close?'part':i<need?'need':''}"></i>`).join('');
+const ICON=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const MET='<svg class="ag-met" viewBox="0 0 24 24" role="img" aria-label="Met"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>';
+const goal=(label,big,marks,note,warn)=>`<div class="ag-goal" data-label="${label}"><span class="ag-sr">${label}:</span><div class="ag-big">${big}</div><div class="ag-ticks" aria-hidden="true">${marks}</div>${note?`<p${warn?' class="ag-warn"':''}>${note}</p>`:''}</div>`;
+function areaRow(a,row,today,dl){
+ const list=(db.clubs||[]).filter(c=>c.area===a.code),d=row.data,t=recognitionTarget(row,tier);
+ const met=recognitionTierMet(d,tier,false),lock=met?'':recognitionRosterLimit(row,tier),v=recognitionCurrentReadiness(row,tier);
+ const st=met?['Done','good']:lock?['Out of reach','bad']:['In progress','warn'];
+ const min=goodMin(),below=list.filter(c=>currentClubMemberCount(c)<min).length;
+ const good=list.filter(c=>clubAnalytics(c).goodStanding&&!isSuspensionRisk(c)).length;
+ const atRisk=list.filter(c=>currentClubMemberCount(c)>=min&&isSuspensionRisk(c)).length;
+ const open=list.filter(c=>!clubOfficialRecognition(c)&&clubCspRecognitionStatus(c).state!=='missed').map(c=>hdgDcpGoals(c));
+ const close=open.filter(g=>g>=4).length,best=open.length?Math.max(...open):0;
+ const paidShort=Math.max(0,t.paidTarget-d.paid),distShort=Math.max(0,t.distTarget-d.dist),unpaid=list.filter(c=>!currentPaidClub(c)).length;
+ const r1=Math.max(0,t.visitTarget-d.round1Count),r2=Math.max(0,t.visitTarget-d.round2Count),n=Math.max(list.length,d.base);
+ const big=(value,unit,done)=>`<b>${value}</b><em>${unit}</em>${done?MET:''}`;
+ const cells=goal('Paid clubs',big(d.paid,`/ ${t.paidTarget}`,!paidShort),blocks(Math.max(n,t.paidTarget,d.paid),d.paid,0,t.paidTarget),
+    paidShort?(unpaid?`${plural(unpaid,'club')} unpaid`:`${plural(paidShort,'more paid club')} needed`):'',true)
+  +goal('Distinguished clubs',big(d.dist,`/ ${t.distTarget} needed`,!distShort),blocks(Math.max(n,t.distTarget,d.dist),d.dist,close,t.distTarget),
+    distShort&&open.length?(close?`${plural(close,'club')} at 4+ goals`:`best club at ${plural(best,'goal')}`):'')
+  +goal('AD visits',`<b>${d.round1Count}</b><em>R1</em><em>·</em><b>${d.round2Count}</b><em>R2</em>${r1||r2?'':MET}`,
+    blocks(n,d.round1Count,0,t.visitTarget)+'<i class="gap"></i>'+blocks(n,d.round2Count,0,t.visitTarget),
+    r1?`R1 needs ${r1} ${today>dl.visitR1?'more':'by '+short(dl.visitR1)}`:r2?`R2 needs ${r2} by ${short(dl.visitR2)}`:'',r1&&today>dl.visitR1)
+  +goal('Good standing',big(good,`/ ${list.length}`,list.length&&good===list.length),blocks(list.length,good,0,list.length),
+    below?`${plural(below,'club')} below ${min}`:atRisk?`${plural(atRisk,'club')} at suspension risk`:'',true);
+ const next=met?'All goals met':lock?lock.replace(/^Current roster: /,'').replace(/\.$/,'').replace(/^a/,'A')
+  :paidShort?(unpaid?`Get ${plural(Math.min(paidShort,unpaid),'club')} paid`:`${plural(paidShort,'more paid club')} to find`)
+  :r1?`${plural(r1,'Round 1 visit')} to go`:distShort?`${plural(distShort,'club')} to Distinguished`:`${plural(r2,'Round 2 visit')} by ${short(dl.visitR2)}`;
+ const tone=met?'good':v<elapsedPct()-10?'behind':'pace';
+ const region=a.region||[...new Set(list.map(c=>c.island).filter(Boolean))].join(' · ');
+ const i=(db.areas||[]).indexOf(a);
+ return `<li><div class="ag-row" role="button" tabindex="0" data-area-open="${esc(a.code)}" style="--a:var(--ag-a${i%4+1})">
+  <div class="ag-who"><span class="ag-badge">${esc(a.code)}</span><div><strong>${esc(a.director||'Director not set')}</strong><small>${esc([plural(list.length,'club'),region].filter(Boolean).join(' · '))}</small></div></div>
+  ${cells}
+  <div class="ag-end"><div>${pill(st[0],st[1])}<p class="ag-next">${ICON('<path d="M5 12h14M13 6l6 6-6 6"/>')}<span>${esc(next)}</span></p></div>
+   <span class="ag-ring ag-${tone}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/>${v?`<circle class="v" cx="18" cy="18" r="15" stroke-dasharray="${(v*.9425).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/>`:''}</svg><b>${v}%</b></span></div>
+  <span class="ag-sr">Open ${esc(a.code)} clubs</span></div></li>`;
+}
 function areaGoals(){
- const {rows}=recognitionUnifiedRows();
- const out=areas().map(a=>{
-  const row=rows.find(r=>r.entity===`Area ${a.code}`);if(!row)return '';
-  const d=row.data,t=recognitionTarget(row,'d'),met=recognitionTierMet(d,'d',false),lock=!met&&recognitionRosterLimit(row,'d');
-  const v=recognitionCurrentReadiness(row,'d'),st=met?['Done','good']:lock?['Out of reach','bad']:['In progress','warn'];
-  const good=(db.clubs||[]).filter(c=>c.area===a.code&&clubAnalytics(c).goodStanding&&!isSuspensionRisk(c)).length,n=(db.clubs||[]).filter(c=>c.area===a.code).length;
-  return `<li><b>${esc(a.code)}</b><span class="ov-who"><i>${esc(initials(a.director))}</i>${esc(a.director||'Not set')}</span>
-  <span class="ov-goal">Distinguished Area<small>${d.paid}/${t.paidTarget} paid clubs · ${d.dist}/${t.distTarget} Distinguished · visits: round 1 ${d.round1Count}, round 2 ${d.round2Count} (${t.visitTarget} needed each) · ${good}/${n} in good standing</small></span>
-  <span class="ov-prog">${bar(v,st[1]==='good'?'good':st[1]==='bad'?'bad':'soon')}${v}%</span><span>${pill(st[0],st[1])}</span></li>`;}).join('');
- $('ovAreas').innerHTML=head('Area goals',"Each area's progress towards Distinguished Area")+(out?`<ul class="ov-areas"><li class="ov-th" aria-hidden="true"><span>Area</span><span>Director</span><span>Goal</span><span>Progress</span><span>Status</span></li>${out}</ul>`:'<p class="ov-empty">No areas yet.</p>');
+ const {rows}=recognitionUnifiedRows(),now=new Date(),today=iso(now),dl=hdgDeadlines(),year=+dl.yearEnd.slice(0,4);
+ const out=areas().map(a=>{const row=rows.find(r=>r.entity===`Area ${a.code}`);return row?areaRow(a,row,today,dl):'';}).join('');
+ const dcp=clubs().map(c=>(hdgDcpFacts(c)||{}).date).filter(Boolean).sort().pop();
+ const why=`Paid clubs: October dues paid. Distinguished: clubs listed as Distinguished or higher. AD visits: 75% of clubs, each round. The ring averages these and is yellow when more than 10 points behind the year. Good standing (${goodMin()}+ members) is not counted.`;
+ const seg=`<div class="ds-seg" role="group" aria-label="Level measured">${TIERS.map(([k,l])=>`<button type="button" data-tier="${k}" aria-pressed="${tier===k}">${l}</button>`).join('')}</div>`;
+ const info=`<button type="button" class="ds-btn ds-m ds-quiet ds-ico" data-why aria-expanded="${explainGoals}" aria-label="${esc(why)}">${ICON('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>')}</button>`;
+ const legend=[['Area',''],['Paid clubs','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'],['Distinguished clubs','<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/>'],['AD visits','<path d="M12 21s-6-5.500-6-11a6 6 0 0 1 12 0c0 5.500-6 11-6 11z"/><path d="m9.500 10 2 2 3.500-4"/>'],['Good standing','<path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>'],['Progress','']];
+ $('ovAreas').innerHTML=head('Area goals',`${TIERS.find(t=>t[0]===tier)[1]} Area · ${year-1}–${String(year).slice(2)} · as of ${short(today)}`,`<div class="ag-tools">${seg}${info}</div>`)
+  +(explainGoals?`<p class="ag-why">${esc(why)}</p>`:'')
+  +(out?`<div class="ag-legend" aria-hidden="true">${legend.map(([l,d])=>`<span>${d?ICON(d):''}${l}</span>`).join('')}</div><ul class="ag-list">${out}</ul>
+  <footer class="ag-foot"><span><i class="ok"></i>done <i class="part"></i>close <i class="need"></i>still needed · tap an area to see its clubs</span><span>Source: ${dcp?`DCP report ${short(String(dcp).slice(0,10))} · `:''}visit reports</span></footer>`:'<p class="ov-empty">No areas yet.</p>');
+}
+/* an area row opens Clubs with the same area filter the Clubs page chips use */
+function openArea(code){
+ db.ui.activeAreaFilter=code;const select=$('clubFilterArea');if(select)select.value=code;
+ go('clubs');try{window.render&&window.render();}catch(e){console.error('Overview area',e&&e.message);}
 }
 
 function events(){
@@ -299,12 +348,15 @@ window.hdgRenderOverview=render;
 
 const root=$('overview');
 function press(e){
+ const ar=e.target.closest('[data-area-open]');if(ar){openArea(ar.dataset.areaOpen);return;}
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(t.id==='ovNoteClose'){try{localStorage.setItem(CLOSED,iso(new Date()));}catch(_){}$('ovSummary').innerHTML='';return;}
  if(t.id==='ovAll'){go('clubs');return;}
  if(d.area!==undefined){area=d.area;allWatch=allPaid=false;render();return;}
  if(d.trend){trendBy=d.trend;trend();return;}
+ if(d.tier){tier=d.tier;areaGoals();return;}
+ if(d.why!==undefined){explainGoals=!explainGoals;areaGoals();return;}
  if(d.more==='watch'){allWatch=!allWatch;watch();return;}
  if(d.more==='paid'){allPaid=!allPaid;more();return;}
  if(d.go){go(d.go);return;}
@@ -313,6 +365,7 @@ function press(e){
   const c=(db.clubs||[]).find(x=>String(x.number)===d.club);if(c&&typeof window.openClub==='function')window.openClub(c.id);}
 }
 root.addEventListener('click',press);
+root.addEventListener('keydown',e=>{const ar=e.target.matches('[data-area-open]')&&e.target;if(ar&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openArea(ar.dataset.areaOpen);}});
 function go(tab){const link=document.querySelector(`#hdgSide .nav-link[data-tab="${tab}"]`);if(link)link.click();else location.hash='#'+tab;}
 $('ovSearch').addEventListener('input',e=>{query=e.target.value;watch();});
 $('ovMore').addEventListener('toggle',()=>{try{more();}catch(err){console.error('Overview more',err&&err.message);}});
