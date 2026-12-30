@@ -66,7 +66,12 @@ if(typeof global.agendaGeneratedRecordId==='undefined')global.agendaGeneratedRec
 const cloud={SyncQueue,shared,signature,afterRemoteApply:[]};
 global.HDGCloud=cloud;
 function el(id){return document.getElementById(id);}
-function setSession(value){if(value&&!value.expires_at)value.expires_at=Math.floor(Date.now()/1000)+(value.expires_in||3600);session=value;if(value)sessionStorage.setItem(sessionKey,JSON.stringify(value));else{sessionStorage.removeItem(sessionKey);try{caches.delete('hdg-app-v1');}catch(_){}}}
+/* "Keep me signed in on this device" (speed plan, 30 Dec 2026): off unless chosen. When on, the session is also kept in
+   localStorage so a new tab or tomorrow's visit skips the password. Sign-out removes both copies and the kept app files.
+   setSession and refresh are self-contained: useCurrentBackend copies them into the app's own adapter. */
+function setSession(value){if(value&&!value.expires_at)value.expires_at=Math.floor(Date.now()/1000)+(value.expires_in||3600);session=value;let keep=false;try{keep=localStorage.getItem('hdg.keep.v1')==='1';}catch(_){}if(value){sessionStorage.setItem(sessionKey,JSON.stringify(value));try{if(keep)localStorage.setItem(sessionKey,JSON.stringify(value));else localStorage.removeItem(sessionKey);}catch(_){}}else{sessionStorage.removeItem(sessionKey);try{localStorage.removeItem(sessionKey);localStorage.removeItem('hdg.keep.v1');}catch(_){}try{caches.delete('hdg-app-v1');}catch(_){}}}
+function keptNewer(){let kept=null;try{if(localStorage.getItem('hdg.keep.v1')==='1')kept=JSON.parse(localStorage.getItem(sessionKey)||'null');}catch(_){}return kept&&kept.refresh_token&&session&&kept.refresh_token!==session.refresh_token&&kept.expires_at*1000>Date.now()+60000?kept:null;}
+function storedSession(){let value=null;try{value=JSON.parse(sessionStorage.getItem(sessionKey)||'null');}catch(_){}if(!value){try{if(localStorage.getItem('hdg.keep.v1')==='1')value=JSON.parse(localStorage.getItem(sessionKey)||'null');}catch(_){}}return value;}
 /* Loads a protected app file. Tries the gzip copy first (about 40% of the size), shows progress, and reuses the copy kept in
    this browser only when the server answers "not modified" (HTTP 304), so access is still checked on every sign-in.
    If the gzip copy is missing or the browser cannot unzip, it falls back to the plain file. The kept copy is deleted on sign-out. */
@@ -95,7 +100,7 @@ async function fetchAppHtml(name,onProgress){
     bytes=new Uint8Array(got);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}
    }else bytes=new Uint8Array(await response.arrayBuffer());
    const tag=response.headers.get('etag');
-   if(cache&&tag){try{for(const k of await cache.keys())await cache.delete(k);await cache.put(key,new Response(bytes,{headers:{'x-etag':tag}}));}catch(_){}}
+   if(cache&&tag){try{for(const k of await cache.keys())if(k.url.startsWith('https://hdg.invalid/app/'))await cache.delete(k);await cache.put(key,new Response(bytes,{headers:{'x-etag':tag}}));}catch(_){}}
   }else if(i<tries.length-1&&(response.status===400||response.status===404)){
    continue;
   }else throw new Error('The protected app could not be loaded (status '+response.status+'). Please refresh and try again.');
@@ -104,7 +109,63 @@ async function fetchAppHtml(name,onProgress){
  }
  throw new Error('The protected app could not be loaded (status '+lastStatus+').');
 }
-function appProgress(label){return (got,total)=>{const m=el('hdg-auth-message');if(m)m.textContent=label+(total?' '+(got/1048576).toFixed(1)+' of '+(total/1048576).toFixed(1)+' MB':'');};}
+function appProgress(label){return (got,total)=>{opening.progress(got,total);const m=el('hdg-auth-message');if(m)m.textContent=label+(total?' '+(got/1048576).toFixed(1)+' of '+(total/1048576).toFixed(1)+' MB':'');};}
+/* Extra files (speed plan stage 2): big libraries and pictures that the app needs only after it opens. Each is named by its
+   content (extras-<sha>.json.gz) and kept in this browser across releases; a copy is used only if its sha256 matches. */
+const EXTRAS_PREFIX='https://hdg.invalid/extras/';
+async function sha256Hex(text){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('');}
+async function loadExtras(name,sha){
+ if(!/^extras-[0-9a-f]{16}\.json$/.test(name)||!/^[0-9a-f]{64}$/.test(sha))throw new Error('Unexpected extras file name');
+ let cache=null;try{cache=await caches.open(APP_CACHE);}catch(_){}
+ const key=EXTRAS_PREFIX+name;
+ try{const hit=cache&&await cache.match(key);if(hit){const text=await hit.text();if(await sha256Hex(text)===sha)return text;}}catch(_){}
+ // Called from inside the opened app, whose own adapter keeps the session current in sessionStorage. Read it from there and
+ // never refresh from here: this copy's refresh token may already be replaced, and sending an old one signs everyone out.
+ let current=null;try{current=JSON.parse(sessionStorage.getItem(sessionKey)||'null');}catch(_){}
+ if(!current||!current.access_token||(current.expires_at&&current.expires_at*1000<Date.now()+30000))throw new Error('Extras need a fresh sign-in; they load on the next visit.');
+ const base=CONFIG.url+'/storage/v1/object/authenticated/hdg-private-app/';
+ const headers={apikey:CONFIG.key,Authorization:'Bearer '+current.access_token};
+ let text=null;
+ if(typeof DecompressionStream==='function'){const r=await fetch(base+name+'.gz',{headers,cache:'no-store'});if(r.ok)text=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();}
+ if(text==null){const r=await fetch(base+name,{headers,cache:'no-store'});if(!r.ok)throw new Error('Extras could not be loaded (status '+r.status+')');text=await r.text();}
+ if(await sha256Hex(text)!==sha)throw new Error('Extras file did not match its checksum');
+ try{if(cache){for(const k of await cache.keys())if(k.url.startsWith(EXTRAS_PREFIX))await cache.delete(k);await cache.put(key,new Response(text,{headers:{'content-type':'application/json'}}));}}catch(_){}
+ return text;
+}
+global.HDGLoadExtras=loadExtras;
+/* Opening screen (speed plan stage 1): from Sign in until the app is ready, a solid screen with real steps instead of a
+   blurred half-built page. The app shows the same screen (added at release by speed_build.py) until its data is open. */
+const timing={t0:0,marks:{},visit:'password',sent:false};
+function mark(step){if(timing.t0)timing.marks[step]=Math.round(performance.now()-timing.t0);}
+const OPENING_STEPS=[['signin','Signed in'],['access','Access checked'],['download','Downloading the app'],['open','Opening your Division data']];
+const opening={
+ show(name){
+  const gate=el('hdg-cloud-gate');if(!gate)return;
+  let box=el('hdg-opening');
+  if(!box){
+   box=document.createElement('div');box.id='hdg-opening';box.setAttribute('role','status');box.setAttribute('aria-live','polite');
+   box.innerHTML='<div class="hdg-op-logo"><i>G</i><span><b>Hello Division G</b><em>One Big Family</em></span></div><h2 id="hdg-op-title"></h2><p class="hdg-op-sub">Getting your dashboard ready…</p><ol class="hdg-op-steps">'+OPENING_STEPS.map(([id,label])=>'<li data-step="'+id+'" data-state="wait"><span class="hdg-op-dot"></span><span class="hdg-op-label">'+label+'</span><small></small>'+(id==='download'?'<span class="hdg-op-bar"><i></i></span>':'')+'</li>').join('')+'</ol><p class="hdg-op-note" id="hdg-op-note"></p>';
+   gate.appendChild(box);
+  }
+  el('hdg-op-title').textContent=name?'Welcome back, '+name:'Welcome back';
+  gate.dataset.view='opening';gate.hidden=false;
+  this.step('signin','done');this.step('access','now');
+ },
+ step(id,state,detail){const li=document.querySelector('#hdg-opening [data-step="'+id+'"]');if(!li)return;li.dataset.state=state;if(detail!=null)li.querySelector('small').textContent=detail;},
+ progress(got,total){const li=document.querySelector('#hdg-opening [data-step="download"]');if(!li)return;if(li.dataset.state==='wait')this.step('download','now');li.querySelector('small').textContent=total?(got/1048576).toFixed(1)+' of '+(total/1048576).toFixed(1)+' MB':(got/1048576).toFixed(1)+' MB';const bar=li.querySelector('.hdg-op-bar i');if(bar)bar.style.width=total?Math.min(100,got/total*100).toFixed(1)+'%':'40%';},
+ note(text){const n=el('hdg-op-note');if(n)n.textContent=text||'';},
+ hide(){const gate=el('hdg-cloud-gate');if(gate)gate.dataset.view='form';}
+};
+function displayName(){const raw=session&&session.user&&session.user.user_metadata&&session.user.user_metadata.display_name;return typeof raw==='string'?raw.replace(/[\u0000-\u001f<>]/g,'').trim().split(/\s+/)[0].slice(0,24):'';}
+/* Timing note: seconds per step, no names or account (deployment/schema/032). Sent once, after the app says it is ready. */
+function sendTiming(release){
+ if(timing.sent||!timing.t0)return;timing.sent=true;mark('total');
+ let current=null;try{current=JSON.parse(sessionStorage.getItem(sessionKey)||'null');}catch(_){}
+ if(!current||!current.access_token)return;
+ const c=globalThis.navigator&&navigator.connection;
+ const conn=c?[c.effectiveType||'',c.downlink?c.downlink+'Mbps':'',c.rtt?c.rtt+'ms':''].filter(Boolean).join(' '):'';
+ try{fetch(CONFIG.url+'/rest/v1/rpc/hdg_report_timing',{method:'POST',keepalive:true,headers:{apikey:CONFIG.key,Authorization:'Bearer '+current.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_release:String(release||'').slice(0,40),p_visit:timing.visit,p_steps:timing.marks,p_connection:conn})}).catch(()=>{});}catch(_){}
+}
 /* A visible Sign out button in the top toolbar of the Leader app (the Member app has its own). It triggers the same sign-out as the status-bar button. */
 function mountToolbarSignOut(){
  let tries=0;
@@ -183,19 +244,31 @@ cloud.signOutMember=async()=>{
  }
 };
 async function refresh(){
- if(!refreshing)refreshing=(async()=>{if(!session?.refresh_token)throw Object.assign(new Error('Please sign in again.'),{status:401});const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token},false);setSession(next);})().finally(()=>refreshing=null);
+ // With "Keep me signed in", tabs share one kept session. A tab that finds a newer session kept by another tab uses it
+ // instead of sending its own older refresh token (the server treats a reused token as stolen and signs everyone out).
+ if(!refreshing)refreshing=(async()=>{{const kept=keptNewer();if(kept){setSession(kept);return;}}if(!session?.refresh_token)throw Object.assign(new Error('Please sign in again.'),{status:401});const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token},false);setSession(next);})().finally(()=>refreshing=null);
  return refreshing;
 }
 function mount(){
+ // Inside the opened app this file's code runs again (the app's own copy has not started since the Singapore move), and
+ // the app only carries an old inline copy of the styles. Load the current stylesheet so the sign-in form looks right.
+ if(!global.HDG_ENTRY_LOADER&&!document.querySelector('link[data-hdg-signin-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='cloud-sync.css?v=v756';link.dataset.hdgSigninCss='1';document.head.appendChild(link);}
  if(el('hdg-cloud-gate'))return;
  const gate=document.createElement('section');gate.id='hdg-cloud-gate';
- gate.innerHTML=`<div class="hdg-auth-card"><aside class="hdg-signup-aside" aria-label="How sign-up works"><span class="hdg-signup-brand">HELLO DIVISION G</span><strong class="hdg-signup-title">Join your Division G community</strong><ol class="hdg-signup-steps"><li><b>Use your membership email</b><span>The one on your Toastmasters record.</span></li><li><b>Choose a password</b><span>At least 8 characters.</span></li><li><b>Confirm by email</b><span>Open the link we send you to continue.</span></li></ol><p class="hdg-signup-note">Leadership dashboards also need officer approval.</p></aside><small>HELLO DIVISION G</small><h1>Sign in</h1><p id="hdg-auth-intro"></p><form id="hdg-auth-form"><label>Email<input id="hdg-email" type="email" autocomplete="username" required></label><label>Password<input id="hdg-password" type="password"></label><p id="hdg-password-help" class="hdg-small" hidden>Use at least 8 characters.</p><button id="hdg-sign-in" class="hdg-main-action" type="submit">Sign in</button><div id="hdg-auth-alternatives"><button id="hdg-forgot" type="button">Forgot password?</button><button id="hdg-email-link" type="button">Email me a sign-in link</button></div></form><p id="hdg-auth-message" role="status" aria-live="polite"></p><div class="hdg-auth-switch"><span id="hdg-auth-prompt"></span> <button id="hdg-create" type="button"></button></div></div>`;
+ // Sign-in page (owner-approved mockup, 30 Dec 2026): the form on the left in the app's own dark colours, and a panel on
+ // the right saying who the site is for. The panel shows sample numbers only, never member data.
+ gate.innerHTML=`<div class="hdg-shell"><div class="hdg-form-panel"><div class="hdg-logo"><i>G</i><span><b>Hello Division G</b><em>One Big Family</em></span></div><div class="hdg-auth-card"><div class="hdg-tabs" role="tablist"><button type="button" role="tab" id="hdg-tab-signin">Sign in</button><button type="button" role="tab" id="hdg-tab-create">Create account</button></div><aside class="hdg-signup-aside" aria-label="How sign-up works"><span class="hdg-signup-brand">HELLO DIVISION G</span><strong class="hdg-signup-title">Join your Division G community</strong><ol class="hdg-signup-steps"><li><b>Use your membership email</b><span>The one on your Toastmasters record.</span></li><li><b>Choose a password</b><span>At least 8 characters.</span></li><li><b>Confirm by email</b><span>Open the link we send you to continue.</span></li></ol><p class="hdg-signup-note">Leadership dashboards also need officer approval.</p></aside><small>WELCOME BACK</small><h1>Sign in</h1><p id="hdg-auth-intro"></p><form id="hdg-auth-form"><label>Email<span class="hdg-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="hdg-email" type="email" autocomplete="username" required></span></label><label>Password<span class="hdg-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input id="hdg-password" type="password"><button type="button" id="hdg-eye" class="hdg-eye" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><p id="hdg-password-help" class="hdg-small" hidden>Use at least 8 characters.</p><div class="hdg-row" id="hdg-keep-row"><label class="hdg-keep" title="Skips the password on this device until you sign out. Leave off on shared computers."><input id="hdg-keep" type="checkbox"><span>Keep me signed in</span></label><button id="hdg-forgot" type="button">Forgot password?</button></div><button id="hdg-sign-in" class="hdg-main-action" type="submit">Sign in</button><div id="hdg-auth-alternatives"><span>Prefer no password?</span><button id="hdg-email-link" type="button">Email me a sign-in link</button></div></form><p id="hdg-auth-message" role="status" aria-live="polite"></p><div class="hdg-auth-switch"><span id="hdg-auth-prompt"></span> <button id="hdg-create" type="button"></button></div></div><footer class="hdg-form-foot"><span>Toastmasters District 87 · Division G</span></footer></div><div class="hdg-brand-panel" aria-hidden="true"><h2>Your club, your division,<br><em>one place.</em></h2><p>Meetings, roles and recognition for members. Dashboard, Directory, visits and contests for leaders.</p><div class="hdg-peek"><div class="hdg-peek-head"><b>Division overview</b><span>Preview · sample numbers</span></div><div class="hdg-peek-tiles"><div class="t1">Members<b>412</b></div><div class="t2">Paid this term<b>78%</b></div><div class="t3">Distinguished<b>5</b></div><div class="t4">Need renewal<b>23</b></div></div><div class="hdg-peek-row"><div>Membership by month<span class="hdg-bars"><i style="height:40%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:63%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:82%"></i><i style="height:90%"></i></span></div><div>Next meetings<p><i style="background:#3d8bbd"></i>Your club · Tue</p><p><i style="background:#c7a6e8"></i>Area meeting · Wed</p><p><i style="background:#f2c48d"></i>TLI training · Sat</p></div></div></div><div class="hdg-who"><div><b>Members</b><span>Next meetings, sign up for roles, your speeches.</span></div><div><b>Leaders</b><span>Division dashboard, Directory, visits and contests.</span></div></div><div class="hdg-trust"><span class="hdg-dots"><i style="background:#f2df74"></i><i style="background:#3d8bbd"></i><i style="background:#c7a6e8"></i><i style="background:#6fcf97"></i><i style="background:#f0928b"></i></span><span><b>Every club in Division G</b> · WIB + WITA</span></div></div></div>`;
+ gate.dataset.view='form';
  document.body.appendChild(gate);
  const bar=document.createElement('aside');bar.id='hdg-cloud-bar';bar.innerHTML=`<span id="hdg-cloud-status" role="status" aria-live="polite">Connecting…</span><button id="hdg-retry">Retry / refresh</button><button id="hdg-signout">Sign out</button><div id="hdg-conflict" hidden><p>A newer web version was saved. Your local edits have been kept.</p><button id="hdg-download-local">Download my local edits</button><button id="hdg-use-shared">Keep edits in recovery and load shared version</button></div>`;document.body.appendChild(bar);
  el('hdg-auth-form').addEventListener('submit',async event=>{event.preventDefault();await login(creatingAccount);});
  el('hdg-email-link').onclick=()=>emailSignIn();
  el('hdg-forgot').onclick=()=>sendPasswordReset();
  el('hdg-create').onclick=()=>showAuthMode(!creatingAccount);
+ el('hdg-tab-signin').onclick=()=>showAuthMode(false);
+ el('hdg-tab-create').onclick=()=>showAuthMode(true);
+ el('hdg-eye').onclick=()=>{const f=el('hdg-password'),show=f.type==='password';f.type=show?'text':'password';el('hdg-eye').setAttribute('aria-label',show?'Hide password':'Show password');el('hdg-eye').title=show?'Hide password':'Show password';el('hdg-eye').dataset.on=show?'yes':'';};
+ try{el('hdg-keep').checked=localStorage.getItem('hdg.keep.v1')==='1';}catch(_){}
  el('hdg-password').addEventListener('input',()=>{el('hdg-password-help').dataset.ok=el('hdg-password').value.length>=8?'yes':'no';});
  showAuthMode(global.HDG_ENTRY_LOADER&&new URLSearchParams(location.search).get('view')==='signup');
  el('hdg-retry').onclick=async()=>{await queue.flush();await poll();};
@@ -222,6 +295,9 @@ function showAuthMode(create){
  el('hdg-password-help').dataset.ok=el('hdg-password').value.length>=8?'yes':'no';
  const signIn=el('hdg-sign-in'), password=el('hdg-password'), toggle=el('hdg-create');
  el('hdg-cloud-gate').querySelector('h1').textContent=create?'Create your account':'Sign in';
+ const eyebrow=el('hdg-cloud-gate').querySelector('.hdg-auth-card>small');if(eyebrow)eyebrow.textContent=create?'NEW HERE':'WELCOME BACK';
+ el('hdg-tab-signin').setAttribute('aria-selected',String(!create));el('hdg-tab-create').setAttribute('aria-selected',String(!!create));
+ el('hdg-keep-row').dataset.create=create?'yes':'';
  el('hdg-auth-intro').textContent=create
   ?'Use the email on your Toastmasters membership record. Verify it to open Community.'
   :'Sign in to Community or your approved leadership dashboard.';
@@ -236,15 +312,18 @@ function showAuthMode(create){
 }
 /* Which protected file to load: the release the maintainer made current (hdg_releases, one-step rollback), or the
    built-in names below if the database has no release list yet. Rolling back needs no new launcher. */
-async function currentAppFile(channel,fallback){
+async function currentAppFile(channel,fallback,known){
  try{
-  const r=await request('/rest/v1/rpc/hdg_current_release',{});
+  const r=known!==undefined&&known!==null?known:await request('/rest/v1/rpc/hdg_current_release',{});
   if(r&&r.channel===channel&&/^v[0-9]{3,4}$/.test(r.version)&&r.file===r.version+'-'+channel+'.html')return{file:r.file,release:r.version+'-'+channel};
  }catch(_){}
  return{file:fallback,release:fallback.replace(/\.html$/,'')};
 }
 /* Hosted archives keep their original storage bytes. Update the inline
    adapter when opening a pre-move release so rollback stays on Singapore. */
+/* Points the app's built-in sync code at the current backend. The session-key swap only touches a real declaration on its
+   own line: since the Singapore move the app's code already names the backend in its key, and an unanchored swap hit a copy
+   of this text inside a string and stopped the whole built-in sync code from running (27 Nov - 30 Dec 2026). */
 function useCurrentBackend(html){
  const tag='<script id="hdg-cloud-adapter">';
  const start=html.indexOf(tag);
@@ -256,14 +335,26 @@ function useCurrentBackend(html){
  const adapter=archived.replace(/const CONFIG=\{url:['"]https:\/\/[a-z0-9]+\.supabase\.co['"],key:['"][A-Za-z0-9_.-]+['"]\};/g,()=>{
   configs++;
   return 'const CONFIG='+JSON.stringify(CONFIG)+';';
- }).replace("const sessionKey='hdg.cloud.session.v1';","const sessionKey="+JSON.stringify(sessionKey)+";")
+ }).replace(/^const sessionKey='hdg\.cloud\.session\.v1';$/m,()=>"const sessionKey="+JSON.stringify(sessionKey)+";")
    .replace(/'hdg\.cloud\.recovery\.v1'/g,()=>JSON.stringify(recoveryKey));
  if(configs!==1)throw new Error('The stored leader release has an unrecognized backend configuration.');
- return html.slice(0,start)+adapter+html.slice(end);
+ return html.slice(0,start)+keepSessionInAdapter(adapter)+html.slice(end);
 }
-async function showMemberCommunity(data){
+/* The app's adapter keeps its own copy of setSession and refresh. Its setSession is replaced with this file's version so
+   that, with "Keep me signed in", refreshed sessions are kept for the next tab, and its refresh first looks for a newer kept
+   session. A release whose adapter differs keeps its own code, and the kept copy is dropped so no tab sends an old token. */
+const OLD_SET_SESSION="function setSession(value){if(value&&!value.expires_at)value.expires_at=Math.floor(Date.now()/1000)+(value.expires_in||3600);session=value;if(value)sessionStorage.setItem(sessionKey,JSON.stringify(value));else{sessionStorage.removeItem(sessionKey);try{caches.delete('hdg-app-v1');}catch(_){}}}";
+const OLD_REFRESH_START="refreshing=(async()=>{if(!session?.refresh_token)";
+function keepSessionInAdapter(adapter){
+ if(adapter.split(OLD_SET_SESSION).length===2&&adapter.split(OLD_REFRESH_START).length===2)
+  return adapter.replace(OLD_SET_SESSION,()=>setSession.toString()+'\n'+keptNewer.toString())
+   .replace(OLD_REFRESH_START,()=>'refreshing=(async()=>{{const kept=keptNewer();if(kept){setSession(kept);return;}}if(!session?.refresh_token)');
+ try{localStorage.removeItem(sessionKey);localStorage.removeItem('hdg.keep.v1');}catch(_){}
+ return adapter;
+}
+async function showMemberCommunity(data,rel){
  const m=el('hdg-auth-message');if(m)m.textContent='Opening Hello Division G…';
- const app=await currentAppFile('member','v746-member.html');
+ const app=await currentAppFile('member','v746-member.html',rel);
  const html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
  const marker='/* HDG_MEMBER_V632_CONTEXT */';
  if(!html.includes('<script id="hdg-member-context">'+marker+'</script>')||html.indexOf(marker)!==html.lastIndexOf(marker)){
@@ -400,7 +491,8 @@ async function emailSignIn(){
 }
 async function login(create){
  const form=el('hdg-auth-form');if(!form.reportValidity())return;
- ready=false;
+ ready=false;timing.t0=performance.now();timing.marks={};timing.visit='password';
+ try{const keep=el('hdg-keep');if(keep){if(keep.checked)localStorage.setItem('hdg.keep.v1','1');else{localStorage.removeItem('hdg.keep.v1');localStorage.removeItem(sessionKey);}}}catch(_){}
  const email=el('hdg-email').value.trim(),password=el('hdg-password').value;
  if(!password){el('hdg-auth-message').textContent='Enter your app password, or use Email me a sign-in link instead.';return;}
  if(create&&password.length<8){el('hdg-auth-message').textContent='For a new login, choose a password with at least 8 characters. For an existing login, use Sign in with its current password.';return;}
@@ -409,10 +501,11 @@ async function login(create){
  try{
   const result=await request(create?'/auth/v1/signup?redirect_to='+encodeURIComponent(redirectUrl()):'/auth/v1/token?grant_type=password',{email,password},false);
   el('hdg-password').value='';el('hdg-password-help').dataset.ok='no';
+  mark('signin');
   if(create&&!result.access_token){el('hdg-auth-message').textContent='Check your email and open the confirmation link to finish setting up your account.';return;}
   setSession(result);await connect();
- }catch(error){el('hdg-auth-message').textContent=error.message;}
- finally{el('hdg-sign-in').disabled=el('hdg-create').disabled=false;}
+ }catch(error){opening.hide();el('hdg-auth-message').textContent=error.message;}
+ finally{const a=el('hdg-sign-in'),b=el('hdg-create');if(a)a.disabled=false;if(b)b.disabled=false;}
 }
 async function readState(){
  const fields=global.HDG_ENTRY_LOADER?'revision':'revision,payload,updated_at';
@@ -500,7 +593,7 @@ function showDivisionSetup(ctx){
 }
 function privacyRpc(name, args={}){
  // The protected app and launcher share the same session. Use its latest refresh token.
- session=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
+ session=storedSession()||session;
  return request('/rest/v1/rpc/'+name,args);
 }
 function mountPrivacy(){
@@ -511,21 +604,49 @@ function mountPrivacy(){
 }
 async function connect(){
  if(global.HDG_ENTRY_LOADER){
+  if(!timing.t0)timing.t0=performance.now();
+  opening.show(displayName());
+  // Speed plan stage 1: the checks run together, and the leader app starts downloading as soon as the current release
+  // is known. Storage still serves the file only to approved leaders; nothing opens before the checks and the privacy
+  // notice are done.
+  const relP=request('/rest/v1/rpc/hdg_current_release',{}).catch(()=>null);
+  const modeP=request('/rest/v1/rpc/hdg_access_mode',{});modeP.catch(()=>{});
+  let downloadStart=0;
+  const appP=relP.then(async rel=>{
+   if(!rel||rel.channel!=='community')return null;
+   const app=await currentAppFile('community','v756-community.html',rel);
+   downloadStart=performance.now();
+   const html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
+   return {app,html};
+  });
+  appP.catch(()=>{});
   if(global.HDGPrivacy)await global.HDGPrivacy.review(privacyRpc,cloud.signOutMember);
-  const mode=await request('/rest/v1/rpc/hdg_access_mode',{});
+  const mode=await modeP;mark('access');
   if(mode==='member'){
-   await showMemberCommunity(await request('/rest/v1/rpc/hdg_member_community',{}));
+   opening.step('access','done');
+   const [data,rel]=await Promise.all([request('/rest/v1/rpc/hdg_member_community',{}),relP]);
+   await showMemberCommunity(data,rel);
    return;
   }
-  if(mode==='setup'){if(await openDivisionApp())return;showDivisionSetup(await request('/rest/v1/rpc/hdg_my_context',{}));mountPrivacy();return;}
-  if(mode!=='leader'){mountPrivacy();throw new Error('Your verified email is not matched to an active membership. Use the email on your Toastmasters record or contact your club.');}
-  await readState();
-  el('hdg-auth-message').textContent='Opening Hello Division G…';
-  const app=await currentAppFile('community','v754-community.html');
-  const html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
+  if(mode==='setup'){opening.hide();if(await openDivisionApp())return;showDivisionSetup(await request('/rest/v1/rpc/hdg_my_context',{}));mountPrivacy();return;}
+  if(mode!=='leader'){opening.hide();mountPrivacy();throw new Error('Your verified email is not matched to an active membership. Use the email on your Toastmasters record or contact your club.');}
+  const [,got]=await Promise.all([readState(),appP]);
+  opening.step('access','done');
+  let app,html;
+  if(got){({app,html}=got);}
+  else{
+   app=await currentAppFile('community','v756-community.html');
+   downloadStart=performance.now();
+   html=await fetchAppHtml(app.file,appProgress('Opening Hello Division G…'));
+  }
+  mark('download');timing.marks.download_ms=Math.round(performance.now()-downloadStart);
+  opening.step('download','done');opening.step('open','now');
   if(!html.includes('hdg-cloud-adapter')||!html.includes('window.__HDG_APP_RELEASE__="'+app.release+'";'))throw new Error('The protected app file is not a connected '+app.release.replace('-community','')+' build.');
   global.HDG_ENTRY_LOADER=false;
   const connectedHtml=useCurrentBackend(html);
+  // The app calls this when its data is open (speed_build.py adds the call); the note is sent then.
+  global.HDGAppReady=()=>sendTiming(app.release);
+  timing.marks.app_mb=Math.round(html.length/104857.6)/10;
   document.open();document.write(connectedHtml);document.close();
   mountPrivacy();
   return;
@@ -596,16 +717,21 @@ cloud.boot=async function(){
   };
  }
  try{
-  session=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
+  session=global.HDG_ENTRY_LOADER?storedSession():JSON.parse(sessionStorage.getItem(sessionKey)||'null');
+  if(global.HDG_ENTRY_LOADER&&session&&!sessionStorage.getItem(sessionKey)){timing.visit='kept';setSession(session);}
+  else if(global.HDG_ENTRY_LOADER&&session)timing.visit='refresh';
+  if(global.HDG_ENTRY_LOADER&&session&&!timing.t0)timing.t0=performance.now();
   const fragment=new URLSearchParams(location.hash.slice(1));
   if(fragment.has('error_description')){el('hdg-auth-message').textContent=fragment.get('error_description');history.replaceState({},'',location.pathname+location.search);}
   if(fragment.has('access_token')){
+   timing.t0=performance.now();timing.visit='link';
    setSession({access_token:fragment.get('access_token'),refresh_token:fragment.get('refresh_token'),expires_in:Number(fragment.get('expires_in'))||3600});
    history.replaceState({},'',location.pathname+location.search);
   }
+  if(session&&global.HDG_ENTRY_LOADER&&fragment.get('type')!=='recovery'&&!sessionStorage.getItem(recoveryKey))opening.show(displayName());
   if(session){if(!session.user){session.user=await request('/auth/v1/user');setSession(session);}if(fragment.get('type')==='recovery'||sessionStorage.getItem(recoveryKey))showPasswordRecovery();else await connect();}
  }
- catch(error){el('hdg-auth-message').textContent=error.message;}
+ catch(error){opening.hide();if(timing.visit==='kept'&&[400,401,403].includes(error.status))setSession(null);el('hdg-auth-message').textContent=error.message;}
  setInterval(async()=>{await queue.flush();await poll();},30000);
  window.addEventListener('online',async()=>{await queue.flush();await poll();});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
