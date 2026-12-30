@@ -187,3 +187,6 @@ html body .hd .hd-check input{width:18px!important;height:18px!important;min-hei
 html body .hd .hd-ph h2:not(#_){font-size:22px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
 .hd a[href^="mailto:"],.hd a[href^="tel:"]{text-decoration:none}
 .hd a[href^="mailto:"]:hover,.hd a[href^="tel:"]:hover{text-decoration:underline}
+
+/* v753 (owner-approved option B): Overview Area goals "still needed" blocks are hollow with a thin solid line, not dashed */
+#overview :is(.ag-ticks,.ag-foot) i.need{outline:0;background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ds-text-2) 60%,transparent)}

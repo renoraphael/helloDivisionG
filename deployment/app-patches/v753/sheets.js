@@ -21,6 +21,12 @@ const ICON={
  role:'<rect x="4" y="5" width="16" height="15" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M8 17c.8-1.7 2.2-2.5 4-2.5s3.2.8 4 2.5M10 3h4"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
  pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ open:'<path d="M7 17 17 7M9 7h8v8"/>',
+ swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ archive:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ star:'<path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7L8.2 13.3l-4-3.7L9.6 9z"/>',
+ wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 1.8 1.8 3.6 4 4.5l1-1 1.8.8c-.2 1-1 1.6-2 1.6A6 6 0 0 1 8 9.6c0-1 .6-1.8 1.6-2l.8 1.8z"/>',
  path:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
@@ -34,9 +40,9 @@ function make(){
  if(dlg)return dlg;
  dlg=document.createElement('dialog');dlg.id='hdSheet';dlg.className='hds';dlg.setAttribute('aria-labelledby','hdSheetTitle');
  dlg.innerHTML=`<div class="hds-panel" tabindex="-1">
-  <header class="hds-head"><div><p class="hds-eye"></p><h2 id="hdSheetTitle"></h2><p class="hds-sub"></p></div><button type="button" class="ds-btn ds-m ds-quiet ds-ico" data-hds="close" aria-label="Close">${svg('close')}</button></header>
+  <header class="hds-head"><span class="hds-lead" aria-hidden="true" hidden></span><div><p class="hds-eye"></p><h2 id="hdSheetTitle"></h2><p class="hds-sub"></p><p class="hds-pills" hidden></p></div><button type="button" class="ds-btn ds-m ds-quiet ds-ico" data-hds="close" aria-label="Close">${svg('close')}</button></header>
   <div class="hds-body"></div>
-  <footer class="hds-foot"><button type="button" class="ds-btn ds-m ds-danger ds-ico" data-hds="del">${svg('trash')}</button><button type="button" class="ds-btn ds-m ds-quiet ds-ico" data-hds="clear" aria-label="Clear all fields">${svg('clear')}</button><span class="hds-n" role="status"></span><span class="hds-grow"></span><button type="button" class="ds-btn ds-quiet" data-hds="close">Cancel</button><button type="submit" class="ds-btn ds-pri" data-hds="save">${svg('check')}<span></span></button></footer>
+  <footer class="hds-foot"><button type="button" class="ds-btn ds-m ds-danger ds-ico" data-hds="del">${svg('trash')}</button><button type="button" class="ds-btn ds-m ds-quiet ds-ico" data-hds="clear" aria-label="Clear all fields">${svg('clear')}</button><button type="button" class="ds-btn ds-m ds-quiet" data-hds="extra" hidden></button><span class="hds-n" role="status"></span><span class="hds-grow"></span><button type="button" class="ds-btn ds-quiet" data-hds="close">Cancel</button><button type="submit" class="ds-btn ds-pri" data-hds="save">${svg('check')}<span></span></button></footer>
  </div>`;
  document.body.appendChild(dlg);
  dlg.addEventListener('cancel',e=>{e.preventDefault();close();});
@@ -46,7 +52,7 @@ function make(){
   if(e.target===dlg){if(downOnBackdrop)close();return;}
   const b=e.target.closest('[data-hds]');if(!b||!cur)return;
   const what=b.dataset.hds;
-  if(what==='close')close();else if(what==='del')cur.del?.();else if(what==='clear'){cur.clear?.();enhance(cur.form);count();}
+  if(what==='close')close();else if(what==='del')cur.del?.();else if(what==='clear'){cur.clear?.();enhance(cur.form);count();}else if(what==='extra')cur.extra?.run();
  });
  dlg.addEventListener('input',count);dlg.addEventListener('change',count);
  return dlg;
@@ -88,10 +94,13 @@ function open(o){
  dlg.querySelector('.hds-eye').textContent=o.eyebrow||'';
  dlg.querySelector('h2').textContent=o.title||'';
  dlg.querySelector('.hds-sub').textContent=o.sub||'';
+ const lead=dlg.querySelector('.hds-lead');lead.hidden=!o.lead;lead.textContent=o.lead||'';
+ const pills=dlg.querySelector('.hds-pills');pills.hidden=!o.pills;pills.innerHTML=o.pills||'';
+ const extra=dlg.querySelector('[data-hds="extra"]');extra.hidden=!o.extra;extra.innerHTML=o.extra?`${svg(o.extra.icon||'archive')}<span>${H(o.extra.label)}</span>`:'';if(o.extra?.tip)extra.title=o.extra.tip;else extra.removeAttribute('title');
  const del=dlg.querySelector('[data-hds="del"]');del.hidden=!o.del;del.setAttribute('aria-label',o.delLabel||'Delete');
  dlg.querySelector('[data-hds="clear"]').hidden=!o.clear;
  const save=dlg.querySelector('[data-hds="save"]');save.setAttribute('form',o.form.id);save.querySelector('span').textContent=o.saveLabel||'Save';
- cur={form:o.form,home,del:o.del,clear:o.clear,closed:o.closed,start:new Map()};
+ cur={form:o.form,home,del:o.del,clear:o.clear,extra:o.extra,closed:o.closed,start:new Map()};
  enhance(o.form);
  cur.start=snapshot(o.form);count();
  document.documentElement.classList.add('hds-lock');
@@ -108,7 +117,7 @@ function ui(after,cls,html){
 }
 function enhance(form){
  form.querySelectorAll('.hds-ui').forEach(x=>x.remove());
- form.querySelectorAll('h3[data-ic]').forEach(h=>{if(!h.querySelector('svg'))h.insertAdjacentHTML('afterbegin',svg(h.dataset.ic));});
+ form.querySelectorAll('h3[data-ic]').forEach(h=>{if(!h.querySelector(':scope>svg'))h.insertAdjacentHTML('afterbegin',svg(h.dataset.ic));});
  form.querySelectorAll('select[data-seg]').forEach(segment);
  form.querySelectorAll('select[data-switch]').forEach(toggle);
  form.querySelectorAll('input[data-chips]').forEach(chips);
@@ -229,11 +238,34 @@ const personKey=m=>String(m.memberId||'').trim()?'id:'+normalized(m.memberId):'n
 const memberNames=m=>[m.name,...memberNicknames(m),memberChineseName(m)].filter(Boolean);
 const clubByNo=no=>(db.clubs||[]).find(c=>normalized(c.number)===normalized(no));
 const where=m=>[clubByNo(m.clubNumber)?.name||m.clubName,m.active===false?'lapsed':m.renewThrough?'paid through '+nice(m.renewThrough):''].filter(Boolean).join(' · ');
+/* v753 polish: shared bits for the edit sheets (approved Edit member / Edit officer mockup) */
+const inits=n=>String(n||'').trim().split(/\s+/).filter(w=>/\p{L}/u.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?';
+function renew(m){
+ if(m.active===false)return 'bad';
+ const r=String(m.renewThrough||'').match(/^(\d{4})-(\d{2})/);if(!r)return 'good';
+ const now=new Date(),month=now.getFullYear()*12+now.getMonth(),through=+r[1]*12+(+r[2]-1);
+ return month<through?'good':month<=through+1?'soon':'bad';
+}
+const monthYear=v=>{const r=String(v||'').match(/^(\d{4})-(\d{2})/);return r?new Date(+r[1],+r[2]-1,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';};
+const pill=(text,tone='',tip='')=>`<span class="hds-pill${tone?' t-'+tone:''}"${tip?` title="${H(tip)}"`:''}>${tone&&tone!=='plain'?'<i></i>':''}${H(text)}</span>`;
+function clubLook(c){
+ let b=null;try{b=c?calendarClubBrand(c.number):null;}catch(_){}
+ return {name:(b&&b.shortName)||String(c?.name||'Club').replace(/\s*\btoastmasters( club)?\b/ig,'').trim()||String(c?.name||'Club'),
+  colour:b&&b.known&&/^[0-9a-f]{6}$/i.test(b.fill)?'#'+b.fill:''};
+}
+const termYears=t=>{const y=String(t||'').match(/\b(?:19|20)\d{2}\b/g)||[];const a=y[0],b=y[y.length-1];return a&&b&&a!==b?`${a}–${b.slice(2)}`:(a||'');};
+const tliPill=(v,n)=>pill(`TLI ${n} ${v===true?'✓':v===false?'✗':'?'}`,v===true?'good':v===false?'bad':'plain',v===true?'Attended':v===false?'Missed':'Not known yet');
+const phoneOf=m=>String(m?.phone||'').trim();
 function linkedNote(member){
  const box=$('officerForm').querySelector('.hds-linked'),id=$('officerMemberIdEdit').value;
  const m=member||(id?memberList().find(x=>normalized(x.memberId||'')===normalized(id)):null);
  box.hidden=!m&&!id;
- box.innerHTML=box.hidden?'':`<span>${svg('check')}Linked to member${m?': <b>'+H(m.name)+'</b> · '+H(where(m)):' ID <b>'+H(id)+'</b>'}</span><button type="button" class="ds-btn ds-s ds-quiet" data-unlink>Unlink</button>`;
+ box.closest('.hds-f').classList.toggle('is-linked',!box.hidden);
+ const look=m?clubLook(clubByNo(m.clubNumber)):null,st=m?renew(m):'';
+ box.innerHTML=box.hidden?'':`<span class="hds-mcard"${look?.colour?` style="--edge:${look.colour}"`:''}><i class="hds-av">${H(inits(m?.name||$('officerNameEdit').value))}</i><span class="hds-mc-t"><b>${H(m?.name||$('officerNameEdit').value||'Member')}</b><small>${m?H(look.name)+' member · <em class="t-'+st+'">'+(st==='bad'?'lapsed':'paid through '+H(monthYear(m.renewThrough)||'—'))+'</em>':'Member ID '+H(id)}</small></span>`
+  +(m?`<button type="button" class="ds-btn ds-s ds-quiet ds-ico" data-open-member="${H(m.key)}" aria-label="Open member" title="Open member">${svg('open')}</button>`:'')
+  +`<button type="button" class="ds-btn ds-s ds-quiet ds-ico" data-unlink aria-label="Change person" title="Change person">${svg('swap')}</button></span>`;
+ phoneSwitch(m);
 }
 function openOfficer(id,clubNumber){
  const u=user(),o=id?(db.officerRecords||[]).find(x=>x.id===id):null;if(id&&!o)return;
@@ -254,8 +286,23 @@ function openOfficer(id,clubNumber){
  form.querySelector('.hds-err').hidden=true;
  suggestOff();linkedNote();
  officer={o,role,clubs,memberId:o?.memberId||''};
- open({form,eyebrow:[club?.name||o?.clubName,o?.past?'Past Exco':'Exco'].filter(Boolean).join(' · '),title:o?(o.name||'Officer'):'Add an officer',
-  sub:o?(o.role||''):'For a seat the last officer list does not show yet.',saveLabel:o?'Save':'Add officer',delLabel:'Delete officer',focus:o?'':'#officerNameEdit',
+ /* past roles: the same person's other Exco records (read only) */
+ form.querySelector('.hds-past')?.remove();
+ if(o){
+  const me=normalized(o.memberId||''),nm=normalized(o.name||'');
+  const past=(db.officerRecords||[]).filter(x=>x.id!==o.id&&(me?normalized(x.memberId||'')===me:normalized(x.name||'')===nm))
+   .sort((a,b)=>String(b.term||'').localeCompare(String(a.term||'')));
+  if(past.length){const sec=document.createElement('section');sec.className='hds-past';
+   sec.innerHTML=`<h3 data-ic="cal">Past roles <small>read only</small></h3><ul class="hds-plist">${past.map(x=>`<li><span>${H([termYears(x.term)||'—',clubLook(clubByNo(x.clubNumber)).name].join(' · '))}</span><small>${H(typeof excoPositionLabel==='function'?excoPositionLabel(x.role):x.role||'')}</small></li>`).join('')}</ul>`;
+   form.appendChild(sec);}
+ }
+ const look=club?clubLook(club):null,isPast=o&&officerIsPast(o);
+ open({form,eyebrow:[look?.name||o?.clubName,(termYears(o?.term)?termYears(o.term)+' ':'')+(isPast?'Past Exco':'Exco')].filter(Boolean).join(' · '),title:o?(o.name||'Officer'):'Add an officer',
+  sub:o?'':'For a seat the last officer list does not show yet.',saveLabel:o?'Save':'Add officer',delLabel:'Delete officer',focus:o?'':'#officerNameEdit',
+  lead:o?inits(o.name):'',pills:o?pill(typeof excoPositionLabel==='function'?excoPositionLabel(o.role):(o.role||'Officer'),'role')+tliPill(o.tli1,1)+tliPill(o.tli2,2):'',
+  extra:o&&!isPast?{label:'Move to past Exco',icon:'archive',tip:'Keeps the record under Past Exco',run:()=>{
+   if(changed()&&!confirm('Move to past Exco without saving your other changes?'))return;
+   o.past=true;try{updateOfficerCounts();}catch(_){}saveData();close(true);done();say('Moved to past Exco');}}:null,
   del:o?()=>{deleteOfficerRecord(o.id);if(!(db.officerRecords||[]).some(x=>x.id===o.id)){close(true);done();say('Officer removed');}}:null});
 }
 function officerError(id,text){
@@ -315,7 +362,22 @@ $('officerNameEdit').addEventListener('keydown',e=>{
 $('officerNameEdit').addEventListener('blur',()=>setTimeout(()=>{if(!$('hdsSuggest').contains(document.activeElement))suggestOff();},150));
 $('hdsSuggest').addEventListener('pointerdown',e=>e.preventDefault()); /* keep the caret in the name box */
 $('hdsSuggest').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!=null)pick(found[+b.dataset.i]);else suggestOff();});
-$('officerForm').querySelector('.hds-linked').addEventListener('click',e=>{if(!e.target.closest('[data-unlink]'))return;$('officerMemberIdEdit').value='';linkedNote();fire($('officerMemberIdEdit'));});
+$('officerForm').querySelector('.hds-linked').addEventListener('click',e=>{
+ const om=e.target.closest('[data-open-member]');
+ if(om){if(close())window.hdDirOpenMember?.(om.dataset.openMember);return;}
+ if(!e.target.closest('[data-unlink]'))return;$('officerMemberIdEdit').value='';linkedNote();fire($('officerMemberIdEdit'));$('officerNameEdit').focus();});
+/* "use the member's phone": a switch when the linked member has a phone; on = the contact is that phone */
+function phoneSwitch(m){
+ const input=$('officerContactEdit'),f=input.closest('.hds-f');let sw=f.querySelector('.hds-usephone');
+ const ph=phoneOf(m);
+ if(!ph){if(sw)sw.remove();input.hidden=false;return;}
+ if(!sw){sw=document.createElement('button');sw.type='button';sw.className='hds-usephone';sw.setAttribute('role','switch');f.prepend(sw);
+  sw.addEventListener('click',()=>{const on=sw.getAttribute('aria-checked')!=='true';const p=sw.dataset.phone;input.value=on?p:(input.value===p?'':input.value);sw.setAttribute('aria-checked',String(on));input.hidden=on;fire(input);});}
+ const on=!input.value.trim()||input.value.trim()===ph;
+ if(on&&!input.value.trim())input.value=ph;
+ sw.dataset.phone=ph;sw.setAttribute('aria-checked',String(on));input.hidden=on;
+ sw.innerHTML=`<span>Use the member's phone <small>· ${H(ph)}</small></span><i aria-hidden="true"></i>`;
+}
 
 /* ---------- member: add ---------- */
 let linked=null; /* the existing person the new membership was linked to */
@@ -390,22 +452,35 @@ function openMember(key){
  const field=(name,label,value,extra='',cls='')=>`<div class="hds-f ${cls}"><label for="hdm-${name}">${label}</label><input id="hdm-${name}" name="${name}" value="${H(value)}"${extra}></div>`;
  const hidden=(name,value)=>`<input type="hidden" name="${name}" value="${H(value)}">`;
  const tip=text=>`<button type="button" class="hds-i ds-ico" aria-label="${H(text)}">i</button>`;
+ /* every membership of this person, this club's first; edits save to this club's record */
+ const mine=personKey(m),all=memberList().filter(x=>personKey(x)===mine);
+ const rows=[m,...all.filter(x=>x!==m).sort((x,y)=>(x.active===false)-(y.active===false)||String(y.renewThrough||'').localeCompare(String(x.renewThrough||'')))];
+ const clubRow=x=>{const c=clubByNo(x.clubNumber),look=clubLook(c||{name:x.clubName}),st=renew(x),area=c?.area||x.area||'';
+  return `<div class="hds-club${x===m?' this':''}"${look.colour?` style="--edge:${look.colour}"`:''}><span class="hds-ab">${H(area||'—')}</span><span class="hds-mc-t"><b>${H(look.name)}</b><small>${[x.clubJoinDate?'Joined '+H(nice(String(x.clubJoinDate).slice(0,10))):'',x.memberId?'ID '+H(x.memberId):'',x===m&&rows.length>1?'this record':''].filter(Boolean).join(' · ')}</small></span>${pill(st==='bad'?(x.active===false?'Lapsed':'Overdue'):monthYear(x.renewThrough)||'Paid',st,st==='good'?'Paid through '+(monthYear(x.renewThrough)||''):st==='soon'?'Renewal due now':'Not renewed')}</div>`;};
+ const allPaths=memberPathways(m).slice().sort((x,y)=>(y.primary?1:0)-(x.primary?1:0)||(x.status==='completed')-(y.status==='completed'));
+ const pathRow=x=>{const logo=typeof pathwayBadgeURI==='function'?pathwayBadgeURI(x.pathway):'',since=monthYear(x.startedAt),done=monthYear(x.completedAt);
+  return `<div class="hds-path${x.status==='completed'?' done':''}">${logo?`<img src="${logo}" alt="" class="hds-plogo">`:`<span class="hds-plogo none">${svg('path')}</span>`}<span class="hds-mc-t"><b>${H(x.pathway)}</b><small>${[x.status==='completed'?'Completed'+(done?' '+H(done):''):'In progress'+(since?' since '+H(since):''),x.primary?'main path, used by the Agenda':''].filter(Boolean).join(' · ')}</small></span>${x.primary?`<span class="hds-main" title="Main path · used by the Agenda">${svg('star')}</span>`:''}</div>`;};
+ const wa=phoneOf(m).replace(/[^\d]/g,'').replace(/^0/,'62');
  form.innerHTML=`<p class="hds-err" role="alert" hidden></p>
- <section><h3 data-ic="people">Name</h3><div class="hds-g2">
-  ${field('name','Registered name',m.name,' required')}${field('chineseName','Chinese name / 中文名',memberChineseName(m),' placeholder="Hanzi"')}
-  <div class="hds-f full"><label for="hdm-aliases">Nicknames</label>${tip('Used to recognise them in agendas and WhatsApp messages')}<input id="hdm-aliases" name="aliases" data-chips value="${H(memberNicknames(m).join(', '))}"></div>
-  <div class="hds-f"><label for="hdm-designation">Credential</label><select id="hdm-designation" name="designation" data-seg><option value="">TM</option><option value="DTM"${designation==='DTM'?' selected':''}>DTM</option></select></div>
- </div></section>
- <section><h3 data-ic="club">Membership <small>from the Toastmasters roster</small></h3>
-  <div class="hds-tiles">${[['Club',club?`${club.area?club.area+' · ':''}${club.name}`:(m.clubName||'—')],['Status',m.active===false?'Past / lapsed':'Active'],['Member ID',m.memberId||'—'],['Paid through',nice(m.renewThrough)||'—'],['Joined the club',nice(m.clubJoinDate)||'—']].map(([l,v])=>`<div${l==='Club'?' class="wide"':''}><small>${l}</small><b>${H(v)}</b></div>`).join('')}</div>
+ <section><h3 data-ic="club">${rows.length>1?'Clubs':'Club'} <small>${svg('lock')} from the Toastmasters roster</small></h3>
+  <div class="hds-clubs">${rows.map(clubRow).join('')}</div>
+  <p class="hds-hint">Club, member ID, dates and paid-through change only with a new roster import.${m.lastSeen?' Last seen '+H(nice(String(m.lastSeen).slice(0,10)))+'.':''}</p>
   ${hidden('clubId',club?.id||'')}${hidden('status',m.active===false?'inactive':'active')}${hidden('memberId',m.memberId||'')}${hidden('renewThrough',m.renewThrough||'')}${hidden('clubJoinDate',String(m.clubJoinDate||'').slice(0,10))}
  </section>
- <section><h3 data-ic="phone">Contact</h3><div class="hds-g2">
-  ${field('phone','Phone',m.phone||'',' type="tel"')}${field('email','Email',m.email||'',' type="email"')}${field('address','Address',m.address||'','','full')}
+ <section><h3 data-ic="people">Name</h3>
+  ${field('name','Registered name',m.name,' required')}
+  <div class="hds-g2">${field('chineseName','Chinese name / 中文名',memberChineseName(m),' placeholder="e.g. 王小明"')}
+  <div class="hds-f"><label for="hdm-designation">Credential</label><select id="hdm-designation" name="designation" data-seg><option value="">TM</option><option value="DTM"${designation==='DTM'?' selected':''}>DTM</option></select></div></div>
+  <div class="hds-f full"><label for="hdm-aliases">Nicknames</label>${tip('Names people use in WhatsApp rosters and agendas; they are matched to this member')}<input id="hdm-aliases" name="aliases" data-chips value="${H(memberNicknames(m).join(', '))}"></div>
+ </section>
+ <section><h3 data-ic="path">Pathways <span class="hds-h-acts"><button type="button" class="ds-btn ds-s ds-quiet ds-ico" data-profile="paths" aria-label="Add or change pathways" title="Add or change pathways">+</button></span></h3>
+  <div class="hds-pathlist">${allPaths.length?allPaths.map(pathRow).join(''):'<p class="hds-empty">No Pathway recorded yet</p>'}</div>
+ </section>
+ <section><h3 data-ic="phone">Contact <small>only leaders see this</small></h3><div class="hds-g2">
+  <div class="hds-f"><label for="hdm-phone">Phone</label>${wa.length>7?`<a class="hds-wa ds-ico" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="Open in WhatsApp" title="Open in WhatsApp">${svg('wa')}</a>`:''}<input id="hdm-phone" name="phone" type="tel" value="${H(m.phone||'')}"></div>
+  ${field('email','Email',m.email||'',' type="email"')}${field('address','Address',m.address||'',' placeholder="Optional"','full')}
   <div class="hds-f full"><label for="hdm-notes">Notes</label><textarea id="hdm-notes" name="notes" rows="3">${H(m.notes||'')}</textarea></div>
- </div></section>
- <section><h3 data-ic="path">Pathways</h3><div class="hds-paths">${paths.length?paths.map(x=>`<span${x.primary?' class="on"':''}>${H(x.pathway)}</span>`).join(''):'<p class="hds-empty">None yet</p>'}</div>
-  <div class="hds-row"><button type="button" class="ds-btn ds-m ds-quiet" data-profile="paths">Manage pathways</button><button type="button" class="ds-btn ds-m ds-quiet" data-profile="open">Open full profile</button></div></section>`;
+ </div></section>`;
  form.addEventListener('submit',e=>{
   e.preventDefault();
   const err=form.querySelector('.hds-err'),problem=!form.elements.name.value.trim()?'Add the member\'s name.':!club?'This member\'s club is not in the club list, so the record cannot be saved here.':'';
@@ -416,8 +491,9 @@ function openMember(key){
   const b=e.target.closest('[data-profile]');if(!b||!close())return;
   window.memberInlineOpenProfileV529?window.memberInlineOpenProfileV529(encodeURIComponent(m.key),b.dataset.profile==='paths'):showMemberDetail(m.key);
  });
- open({form,eyebrow:[club?.name||m.clubName,m.memberId?'#'+m.memberId:''].filter(Boolean).join(' · ')||'Member',title:m.name||'Member',
-  sub:[m.active===false?'Past member':'Active',m.renewThrough?'paid through '+nice(m.renewThrough):''].filter(Boolean).join(' · '),saveLabel:'Save',delLabel:'Delete member',
+ open({form,eyebrow:m.memberId?'Member '+m.memberId:(club?.name||m.clubName||'Member'),title:m.name||'Member',
+  lead:inits(m.name),pills:(()=>{const st=renew(m);return pill(st==='bad'?(m.active===false?'Lapsed':'Not renewed'):(st==='soon'?'Due now · ':'Paid through ')+(monthYear(m.renewThrough)||''),st);})()+pill(designation==='DTM'?'DTM':'TM','plain')+(rows.length>1?pill(rows.length+' clubs','plain'):''),
+  sub:'',saveLabel:'Save',delLabel:'Delete member',
   del:()=>{deleteMemberRecord(m.key);if(!memberList().some(x=>x.key===m.key)){close(true);try{renderMemberDirectory();}catch(_){}done();say('Member deleted');}}});
 }
 

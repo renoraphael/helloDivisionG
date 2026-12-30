@@ -371,8 +371,9 @@ Old screens (markup from about v500 and earlier, kept alive by later patch layer
 8. IG Calendar Generator
 9. TLI Training Center
 10. Settings
-11. Community: events, calendar and meetings
-12. Area Director home (owner, 30 Dec 2026: moved last, no AD uses it yet)
+11. Community: events, calendar and the Division G / District 87 maps
+12. Meetings: agenda generator, timer and ballot in the Tools sidebar, with the meeting overview (moved out of Community, 30 Dec 2026)
+13. Area Director home (owner, 30 Dec 2026: moved last, no AD uses it yet)
 
 Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+), the club profile sheet (v723), the slides and Table Topics tool, and the Presentation page (v749).
 
