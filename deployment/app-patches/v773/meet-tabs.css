@@ -1,0 +1,157 @@
+/* v773: Tools → Meetings top bar and tool tabs. Colours come from the theme tokens. */
+.mx-crumb{display:none}
+body.mx-on .mx-crumb{display:contents}
+#mxTop{display:none}
+body.mx-on #hdgTop{flex-wrap:wrap}
+body.mx-on #mxTop{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-width:0;font-family:var(--ds-font-body)}
+#mxTop .mx-tabs{margin:0 auto;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html body #mxTop .mx-tabs>button:not(#_):not(#_):not(#_){padding-inline:13px!important}
+#mxTop .mx-pick{max-width:260px;min-width:0;height:var(--ds-btn-m);padding:0 12px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-pill);background:var(--ds-panel);color:var(--ds-text);font:600 14px/1 var(--ds-font-body)}
+
+/* the old meeting bar and panel headings make way for the top bar */
+html body.mt767 #v725MeetingBar:not(#_){display:none!important}
+html body.mt767 #community :is(#communityPanelAgenda,#communityPanelTtm,#communityPanelSlides,#communityPanelMeetingTools)>.community-panel-head:not(#_):not(#__){display:none!important}
+html body #communityPanelAgenda:not(#_):not(#__)>:is(.agenda-workflow-guide,.agenda-workspace-current,.agenda-workspace-output-card,.agenda-workspace-head){display:none!important}
+html body #communityPanelTtm:not(#_):not(#__)>.mx-tt~.v409-tool-card #agendaTableTopicsTool{display:none!important}
+html body #communityPanelSlides:not(#_):not(#__)>.mx-sl~*{display:none!important}
+html body #communityPanelMeetingTools:not(#_):not(#__)>:is(.v580-refresh,.ballot-demo-launch){display:none!important}
+
+.mx-card,#communityPanelMeetingTools.mx-mt .meeting-tool-panel{background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);padding:16px;min-width:0}
+.mx-card h3,.mx-mt .mx-cardhead h3{margin:0;font:700 15px/1.3 var(--ds-font-display);color:var(--ds-text)}
+.mx-card h4,.mx-cat h4{margin:14px 0 6px;font:700 14px/1.3 var(--ds-font-body);color:var(--ds-text)}
+.mx-note{margin:6px 0 0;font:400 13px/1.45 var(--ds-font-body);color:var(--ds-text-2)}
+.mx-cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:10px}
+.mx-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mx-field{display:block;margin-top:12px}
+.mx-field>span:first-child,.mx-label,.mx-indeck legend{display:block;margin:0 0 5px;font:600 13px/1.3 var(--ds-font-body);color:var(--ds-text-2)}
+.mx-label{margin-top:16px}
+.mx-switch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font:500 14px/1.3 var(--ds-font-body);color:var(--ds-text);cursor:pointer}
+.mx-switch input{appearance:none;flex:none;width:36px;height:20px;margin:0;border-radius:999px;background:var(--ds-btn-menu);box-shadow:inset 0 0 0 1px var(--ds-border);position:relative;cursor:pointer}
+.mx-switch input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ds-text-2);transition:left .15s}
+.mx-switch input:checked{background:var(--ds-primary)}
+.mx-switch input:checked::after{left:19px;background:#fff}
+.mx-switch input:indeterminate::after{left:11px;background:#fff}
+.mx-switch input:disabled{opacity:.4;cursor:default}
+
+/* Agenda */
+.mx-ag{display:grid;grid-template-columns:250px minmax(0,1fr) 230px;gap:14px;align-items:start;margin-bottom:14px}
+.mx-auto{margin:10px 0 8px}
+.mx-auto[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ds-accent)}
+.mx-thumbs{max-height:330px;overflow:auto}
+html body #communityPanelAgenda .mx-thumbs:not(#_) .v371-library{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #communityPanelAgenda .mx-thumbs:not(#_) :is(.v371-library>summary,.v371-library-references){display:none!important}
+html body #communityPanelAgenda .mx-thumbs:not(#_) .v371-library-body{padding:0!important}
+html body #communityPanelAgenda .mx-thumbs:not(#_) .v371-library-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-height:none!important}
+html body #communityPanelAgenda .mx-thumbs:not(#_) .v371-template-card{min-width:0!important;width:100%!important;padding:4px!important}
+html body #communityPanelAgenda .mx-thumbs:not(#_) .v371-template-body small{display:none!important}
+html body #communityPanelAgenda .mx-thumbs:not(#_) .v371-template-body strong{font-size:13px!important;line-height:1.25!important}
+html body #communityPanelAgenda .mx-design:not(#_) select{width:100%}
+html body .mx-design .mx-flow:not(#_):not(#_):not(#_){display:flex!important;flex-direction:column;align-items:stretch;gap:2px;width:100%!important;height:auto!important;padding:3px!important;border-radius:14px!important}
+html body .mx-design .mx-flow>button:not(#_):not(#_):not(#_){flex:none!important;width:100%!important;border-radius:11px!important}
+.mx-preview{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.mx-page{min-width:0;overflow:auto}
+html body #communityPanelAgenda .mx-page:not(#_) #agendaGeneratedView{margin:0!important;padding:0!important;overflow:visible!important}
+.mx-empty{display:none;text-align:center;color:var(--ds-text-2);padding:40px 0}
+.mx-ag.is-empty .mx-empty{display:block}
+.mx-under{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.mx-export .mx-acts{margin-top:10px}
+.mx-checks ul{margin:0;padding:0;list-style:none}
+.mx-checks li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ds-hairline);font:500 13px/1.4 var(--ds-font-body);color:var(--ds-text)}
+.mx-checks h4{color:var(--ds-warn)}
+.mx-checks h4.is-ok{color:var(--ds-good)}
+.mx-save{display:flex;justify-content:flex-end;padding:10px 16px 14px}
+
+/* Table Topics */
+.mx-tt{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start;margin-bottom:14px}
+.mx-side{display:grid;gap:14px;min-width:0}
+html body #communityPanelTtm .mx-grid:not(#_) #agendaTableTopicsGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+html body #communityPanelTtm .mx-grid:not(#_) .agenda-topic-tile.is-picked{outline:2px solid var(--ds-accent)!important;outline-offset:1px}
+.mx-shot{aspect-ratio:3/2;margin-top:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px dashed var(--ds-border);border-radius:12px;background:var(--ds-panel-2);color:var(--ds-text-2);font:400 13px var(--ds-font-body)}
+.mx-shot img{width:100%;height:100%;object-fit:cover}
+.mx-shot b{font:800 56px var(--ds-font-display);color:var(--ds-text)}
+.mx-prompt{box-sizing:border-box;width:100%;resize:vertical}
+.mx-sel .mx-acts{margin-top:10px}
+.mx-slide{margin-left:auto;font:600 13px var(--ds-font-body);color:var(--ds-text-2)}
+.mx-spoken ul{margin:8px 0 0;padding:0;list-style:none}
+.mx-spoken li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--ds-hairline);font:500 14px var(--ds-font-body);color:var(--ds-text)}
+#communityPanelTtm .mx-tt~.v409-tool-card{padding:0;border:0;background:none;box-shadow:none}
+
+/* Slides */
+.mx-sl{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:14px;align-items:start}
+.mx-strip{max-height:640px;overflow:auto;padding:10px}
+html body #communityPanelSlides .mx-strip:not(#_) #agendaSlideOutline{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:0!important}
+html body #communityPanelSlides .mx-strip:not(#_) .agenda-slide-card{min-height:96px!important;height:auto!important;cursor:pointer}
+html body #communityPanelSlides .mx-strip:not(#_) .slide-mini{padding-top:36px!important}
+html body #communityPanelSlides .mx-strip:not(#_) .agenda-slide-card[aria-current="true"]{outline:2px solid var(--ds-accent);outline-offset:-2px}
+html body #communityPanelSlides .mx-strip:not(#_) #v481HiddenNote{margin:0 0 8px;padding:8px 10px;font-size:13px}
+.mx-stage{min-width:0}
+.mx-screen{aspect-ratio:16/9;display:flex;overflow:hidden;border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);background:var(--ds-panel)}
+html body #communityPanelSlides .mx-screen:not(#_) .agenda-slide-card{flex:1;margin:0!important;border:0!important;border-radius:0!important;min-height:0!important;height:100%!important;display:flex!important;flex-direction:column;justify-content:center;opacity:1!important}
+html body #communityPanelSlides .mx-screen:not(#_) .slide-mini{opacity:1!important;filter:none!important;padding:24px 32px!important}
+html body #communityPanelSlides .mx-screen:not(#_) .slide-mini strong{font-size:clamp(18px,2.6vw,34px)!important;line-height:1.2!important}
+html body #communityPanelSlides .mx-screen:not(#_) .slide-mini small{font-size:clamp(13px,1.2vw,17px)!important}
+.mx-stage>.mx-acts{justify-content:center;margin-top:10px}
+.mx-of{min-width:64px;text-align:center;font:600 14px var(--ds-font-body);color:var(--ds-text)}
+.mx-stage>.mx-note{text-align:center}
+.mx-deck{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.mx-deck .mx-acts{margin-top:8px}
+.mx-beta{padding:2px 9px;border-radius:999px;border:1px solid var(--ds-warn);color:var(--ds-warn);font:700 11px var(--ds-font-body)}
+html body #communityPanelSlides .mx-template:not(#_) select{width:100%}
+.mx-indeck{margin:12px 0 0;padding:0;border:0}
+.mx-more{margin-top:12px;font-size:13px}
+
+/* Timer & Ballot */
+html body #communityPanelMeetingTools.mx-mt:not(#_) .meeting-tools-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+/* timer and ballot sit side by side, whichever of the two the old meeting bar last asked for */
+html body #communityPanelMeetingTools.mx-mt:not(#_):not(#__):not(#___) .meeting-tool-panel:not(#_):not(#__):not(#___){display:block!important;grid-column:auto!important;width:auto!important;margin:0!important;padding:16px!important}
+html body #communityPanelMeetingTools.mx-mt:not(#_) .meeting-tool-panel>*{max-width:100%;box-sizing:border-box}
+html body #communityPanelMeetingTools.mx-mt:not(#_) :is(.meeting-tool-head,.smart-timer-picker-head,.ballot-private-banner){display:none!important}
+html body #communityPanelMeetingTools.mx-mt:not(#_) .smart-timer-picker{display:flex!important;flex-wrap:wrap;gap:8px;max-height:none!important}
+html body #communityPanelMeetingTools.mx-mt:not(#_) :is(.smart-timer-person,.mx-add){flex:1 1 140px;max-width:220px}
+.mx-add{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 12px;border:1px dashed var(--ds-border);border-radius:12px;background:none;color:var(--ds-text-2);font:600 14px var(--ds-font-body);cursor:pointer}
+.mx-add small{font:400 13px var(--ds-font-body)}
+html body #communityPanelMeetingTools.mx-mt:not(#_) .timer-thresholds{margin-top:8px!important}
+.mx-bar{height:6px;width:100%;margin-top:10px;border-radius:999px;background:rgba(0,0,0,.3);overflow:hidden}
+.mx-bar i{display:block;height:100%;width:0;background:#fff}
+html body #meetingTimerScreen.mx-full:not(#_){position:fixed!important;inset:0!important;z-index:9000!important;width:auto!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column;justify-content:center;cursor:pointer}
+#meetingTimerScreen.mx-full #meetingTimerClock{font-size:28vw!important;line-height:1!important}
+#meetingTimerScreen.mx-full :is(#smartTimerSelectionSummary,#meetingTimerStage){font-size:4vw!important}
+html body #communityPanelMeetingTools.mx-mt:not(#_) #meetingTimerManualForm{display:none!important}
+html body #communityPanelMeetingTools.mx-mt:not(#_) #meetingTimerManualForm.mx-show{display:block!important}
+html body #communityPanelMeetingTools.mx-mt:not(#_) #meetingBallotBuilder{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+#mxTally>.ds-btn{margin-top:8px}
+.mx-cand{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ds-hairline);font:500 14px var(--ds-font-body);color:var(--ds-text)}
+.mx-cand>span:first-child{min-width:0}
+.mx-cand>span:first-child b{display:block;font-weight:600;overflow-wrap:anywhere}
+.mx-cand small{display:block;font-size:13px;color:var(--ds-bad)}
+.mx-cand.is-out>span:first-child b{text-decoration:line-through;color:var(--ds-text-2)}
+.mx-cat h4 span{font-weight:400;color:var(--ds-text-2)}
+.mx-vc{display:flex;align-items:center;gap:8px;flex:none}
+.mx-vc>b{min-width:22px;text-align:center}
+.mx-paper{margin-top:14px}
+.mx-paper summary{cursor:pointer;font:600 14px var(--ds-font-body);color:var(--ds-text-2)}
+.mx-lock{display:flex;gap:8px;align-items:center;margin:14px 0 0;font:400 13px/1.4 var(--ds-font-body);color:var(--ds-text-2)}
+.mx-lock svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+@media(max-width:1100px){
+ .mx-ag,.mx-sl{grid-template-columns:230px minmax(0,1fr)}
+ .mx-ag .mx-export,.mx-sl .mx-deck{grid-column:1/-1}
+}
+@media(max-width:820px){
+ body.mx-on #mxTop{order:5;flex:1 1 100%}
+ #mxTop .mx-tabs{margin:0;flex:1 1 100%}
+ #mxTop .mx-pick{flex:1 1 100%;max-width:none}
+ .mx-ag,.mx-tt,.mx-sl{grid-template-columns:minmax(0,1fr)}
+ .mx-ag .mx-preview{order:-1}
+ .mx-ag .mx-export{order:-2}
+ .mx-sl .mx-stage{order:-1}
+ .mx-strip{max-height:320px}
+ html body #communityPanelMeetingTools.mx-mt:not(#_) .meeting-tools-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media print{#mxTop{display:none!important}}
+/* 13px floor for the old engine labels and notes inside the tabs; previews, thumbnails and pills keep their own sizes */
+html body.mx-on #community :is(label,small,summary,em,label>span,button,button>small,button>span:not([class*="pill"],[class*="chip"]),
+ .small,.flow-stage-v450,.agenda-flow-note-v448,.agenda-flow-choice-title-v448,.agenda-planning-hint-v402,.agenda-speaker-profile-note,
+ .agenda-word-lookup-note,.agenda-mini-label,.agenda-mini-summary-time,.agenda-mini-summary-name,.agenda-secondary-info-title-v308,
+ .agenda-generate-status strong,.ballot-publish-status,.meeting-ballot-share-note,.meeting-ballot-share-url,.meeting-ballot-share-label>span,
+ .session-note,.session-state,.v745-sub,.v745-gh,.hdg-h>span):not(.agenda-a4-page *,.slide-mini *,.v371-template-card *,.mx-screen *,.v518-num,.v518-num *,.mx-beta):not(#_):not(#_):not(#_):not(#_){font-size:13px!important}

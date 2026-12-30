@@ -2,6 +2,16 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v773 built, NOT released (31 Dec 2026): Meetings tabs and Community top bar
+
+- make_v773.py (Sonnet) on top of v772, brief project/briefs/sonnet-v773-meetings-tabs-community-top.md. Waiting for Opus review and the owner's yes. Nothing in docs/, Supabase or releases changed.
+- Meetings: tabs Overview, Agenda, Table Topics, Slides, Timer & Ballot and a meeting picker in the top bar. Each tab re-houses the existing controls; the engines are called as before. New: agenda PNG (the PDF page capture saved as PNG), ballot − / + counts that write into the same `ballots` list, "Spoken so far" from the timer log.
+- Community: one top bar (Calendar, Map, Find a club, Recognition, Leaders; Area; WIB / WITA) and a new summary line. The Area choice is not saved. Members and the Area Director home keep Community as before.
+- Old panel markup is hidden, not deleted (the engines read it). Some pills, badges and slide captions are still under 13px.
+- Left out: "Move a block" drag, "Suggest prompts from the theme" (no built-in prompt list), presenter view (the presenter cannot open a second window), Word of the Day box and Club logo switches (no engine setting).
+- Checked with made-up data on the offline build: 1280x900 and 375x812, each tab's controls, the Community tabs and Area filter, leader/member/AD classes, no sideways scroll. The name check reports one built-in name inside an agenda design thumbnail, as before this change.
+- Not checked: the website build past its sign-in screen (tabs switched behind it, no errors); real Print dialog and real clipboard (both stubbed); importing a Table Topics PDF / PPTX or roster; a real member or Area Director sign-in (role classes only); the four themes; the WhatsApp parser tests (parser untouched).
+
 ## v772 live (31 Dec 2026), leaders only, owner approved ("Release v772"): Meetings agenda button
 
 - make_v772.py (Sonnet, reviewed by Opus) on top of v771: on the Tools → Meetings sheet the agenda card's button says "Open agenda" and lands on the agenda preview when the meeting has one, or says "Make agenda" and brings the Generate button into view when it does not (before, it opened the builder at step 1). The builder, parser and PDF code are unchanged. "Generated" is only remembered while the app is open, as before.
@@ -9,7 +19,7 @@ Updated 31 December 2026 (Asia/Makassar).
 - Checked with made-up data: Sonnet, both button cases at 1280 and 375; Opus, tabs hidden on Tools → Meetings and shown on Community, leak 0. Known: on phones the builder's own Generate button runs past its card (as in v770); fixed with the agenda builder redesign.
 - Files: v772-community.html 6fd3ed6a8afdcad27837c25f5bcd62635c52a33bfbb1694192576501f0c1177b (+ .gz b65f4dab31a7e5c98195795b12295d4a366d6c50c45d025c693f49007965837a). Extras unchanged. Offline HelloDivisionG_v772.html d9e0c45fba5f930bf9755b6c84f11189ab27947042d25fa0ccb2854187d60d4e in Downloads.
 - Policies: deployment/storage-policy-v772.sql (2). hdg_releases: v772 current for community; member channel unchanged (v746).
-- Numbering: My Area v773, old pop-ups v774, then the agenda builder redesign (owner: "it can as long as it is actually part of redesign"; mockup first). Next: database stages 3 to 6 (owner, 31 Dec 2026).
+- Numbering (superseded: v773 is now the Meetings tabs): My Area v773, old pop-ups v774, then the agenda builder redesign (owner: "it can as long as it is actually part of redesign"; mockup first). Next: database stages 3 to 6 (owner, 31 Dec 2026).
 
 ## v771 live (31 Dec 2026), leaders only, owner approved ("Release v771"): database plan stage 2
 
