@@ -1,0 +1,98 @@
+/* One frame for the 18 input sheets. The body alone scrolls. */
+html body dialog#hdSheet[data-sheet]{
+ --pad769:24px;--line769:1px solid var(--ds-hairline);box-sizing:border-box;
+ inset:12px 12px auto auto;width:480px;height:auto;max-height:calc(100dvh - 24px);
+ margin:0;padding:0;background:var(--ds-panel);color:var(--ds-text);border:1px solid var(--ds-border);border-radius:20px;
+ font:400 14px/1.4 var(--ds-font-body);overflow:hidden}
+#hdSheet[data-sheet] .hds-panel{height:calc(100dvh - 26px);max-height:calc(100dvh - 26px)}
+#hdSheet[data-sheet]:is([data-sheet=division],[data-sheet=photo],[data-sheet=assign],[data-sheet=remind],[data-sheet=dismiss],[data-sheet=action],[data-sheet=update],[data-sheet=results]) .hds-panel{height:auto}
+#hdSheet[data-sheet] .hds-head{padding:20px var(--pad769) 16px;border-bottom:var(--line769)}
+#hdSheet[data-sheet] :is(.hds-head,.hds-foot,.tabs769){flex:none}
+html body #hdSheet[data-sheet] .hds-eye:not(#_){color:var(--ds-accent)!important;font:700 12px/1.4 var(--ds-font-display)!important;letter-spacing:.08em;text-transform:uppercase}
+html body #hdSheet[data-sheet] #hdSheetTitle{font:700 22px/1.25 var(--ds-font-display)!important;margin-top:3px!important}
+html body #hdSheet[data-sheet] .hds-sub{font:400 15px/1.4 var(--ds-font-body)!important;color:var(--ds-text-2);overflow-wrap:anywhere;margin-top:3px}
+#hdSheet[data-sheet] .hds-body{min-height:0;flex:1 1 auto;padding:4px var(--pad769) 24px;overflow:auto;scrollbar-gutter:auto}
+#hdSheet[data-sheet] .hds-foot{padding:14px var(--pad769) calc(14px + env(safe-area-inset-bottom));border-top:var(--line769);flex-wrap:wrap;gap:8px}
+#hdSheet[data-sheet] .hds-n{font-size:13px}
+html body #hdSheet[data-sheet] :is(.hds-foot,.hds-head) .ds-btn.ds-ico:not(#_):not(#_):not(#_){
+ border-radius:11px!important;--b-bg:transparent;--b-line:var(--ds-border);--b-fg:var(--ds-text-2);--b-icon:currentColor}
+html body #hdSheet[data-sheet] .hds-foot [data-hds=del].ds-ico:not(#_):not(#_):not(#_){--b-fg:var(--ds-bad);--b-icon:var(--ds-bad)}
+html body #hdSheet[data-sheet] .hds-foot [data-hds=save]:not(#_):not(#_):not(#_){--b-bg:var(--ds-primary)}
+html body #hdSheet[data-sheet] form.hds-form:not(#_){gap:0!important}
+#hdSheet[data-sheet] :is(section,.v663-sec){padding:20px 0 0!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+#hdSheet[data-sheet] :is(section,.v663-sec)~:is(section,.v663-sec){border-top:var(--line769)!important;margin-top:20px!important}
+html body #hdSheet[data-sheet] :is(.hds-form,#programmeFields) h3:not(#_):not(#_){
+ font:700 16px/1.35 var(--ds-font-display)!important;letter-spacing:0!important;text-transform:none!important;gap:8px!important;color:var(--ds-text)!important}
+#hdSheet[data-sheet] h3 svg{color:var(--ds-text-2)!important;width:19px;height:19px}
+html body #hdSheet[data-sheet] :is(.hds-form,#programmeFields) :is(label,.v663-f>span:first-child,h3 small,.hds-f>span):not(#_):not(#_){
+ font:400 14px/1.35 var(--ds-font-body)!important;color:var(--ds-text-2)!important;letter-spacing:0!important;text-transform:none!important}
+#hdSheet[data-sheet] :is(.hds-g2,.hds-g3,.hds-tiles,.v663-grid){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important;align-items:end}
+#hdSheet[data-sheet] :is(.hds-g2,.hds-g3,.v663-grid)>.full,#hdSheet[data-sheet] .hds-f:has(.hds-seg){grid-column:1/-1!important}
+#hdSheet[data-sheet] :is(.hds-f,.v663-f){min-width:0;overflow-wrap:anywhere}
+html body #hdSheet[data-sheet] :is(.hds-form,#programmeFields) :is(input:not([type=hidden],[type=checkbox],[type=radio],[data-nosnap]),select,textarea):not(.hds-native):not(#_):not(#_):not(#_){
+ box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;height:44px!important;min-height:44px!important;
+ padding:8px 12px!important;border:1px solid var(--ds-border)!important;border-radius:11px!important;background-color:var(--ds-panel-2)!important;
+ color:var(--ds-text)!important;font:400 14px/1.35 var(--ds-font-body)!important}
+html body #hdSheet[data-sheet] .hds-form textarea:not(#_):not(#_):not(#_):not(#_){height:auto!important;min-height:90px!important}
+#hdSheet[data-sheet] :is(.hds-form,#programmeFields) :is(.hds-seg,.v663-seg),#hdSheet .tabs769,#hdSheet[data-sheet] #programmeFields .v663-tabs{
+ display:flex;flex-wrap:wrap;gap:3px;border:1px solid var(--ds-border)!important;background:var(--ds-panel-2)!important;padding:3px!important;border-radius:13px!important}
+#hdSheet .tabs769{margin:14px var(--pad769) 0}
+#hdSheet[data-sheet] #programmeFields .v663-tabs{margin:12px 0 0!important;position:static!important}
+html body #hdSheet[data-sheet] :is(.tabs769,.hds-seg,#programmeFields .v663-tabs,#programmeFields .v663-seg)>button:not(#_):not(#_):not(#_){
+ display:flex!important;justify-content:center;align-items:center;flex:1 1 auto;white-space:normal!important;min-width:0!important;
+ font:600 14px/1.2 var(--ds-font-body)!important;height:auto!important;min-height:36px!important;border:0!important;border-radius:10px!important;
+ background:transparent!important;color:var(--ds-text-2)!important;cursor:pointer;padding:5px 8px!important;box-shadow:none!important}
+html body #hdSheet[data-sheet] :is(.tabs769,.hds-seg,#programmeFields .v663-tabs,#programmeFields .v663-seg)>button:is([aria-checked=true],[aria-selected=true],[aria-pressed=true]):not(#_):not(#_):not(#_){
+ background:var(--ds-primary)!important;color:var(--ds-text)!important}
+#hdSheet[data-sheet] #clubForm .hds-seg.areas769,#hdSheet[data-sheet] #prospectForm .hds-seg.areas769{border:0!important;background:none!important;gap:6px;padding:0!important}
+#hdSheet [data-area=G1]{--edge:var(--ds-area-1)}
+#hdSheet [data-area=G2]{--edge:var(--ds-area-2)}
+#hdSheet [data-area=G3]{--edge:var(--ds-area-3)}
+#hdSheet [data-area=G4]{--edge:var(--ds-area-4)}
+html body #hdSheet[data-sheet] :is(.areas769>button,#programmeFields .v715-area):not(#_):not(#_):not(#_):not(#_){
+ border:1px solid var(--ds-border)!important;color:var(--edge,var(--ds-text))!important;background:transparent!important;border-radius:18px!important;min-height:36px!important}
+html body #hdSheet[data-sheet] :is(.areas769>button,#programmeFields .v715-area):is([aria-checked=true],[aria-pressed=true]):not(#_):not(#_):not(#_):not(#_){
+ border:2px solid var(--edge,var(--ds-accent))!important;background:transparent!important}
+#hdSheet[data-sheet] .marked769{position:relative}
+#hdSheet[data-sheet] .marked769:after{content:'';width:9px;height:9px;border-radius:50%;background:var(--mark);position:absolute;bottom:18px;left:13px;pointer-events:none}
+html body #hdSheet[data-sheet] .hds-form .marked769 select:not(.hds-native):not(#_):not(#_):not(#_):not(#_){
+ appearance:none!important;padding-left:32px!important;padding-right:28px!important;
+ background-image:linear-gradient(45deg,transparent 50%,var(--ds-text-2) 50%),linear-gradient(135deg,var(--ds-text-2) 50%,transparent 50%)!important;
+ background-position:calc(100% - 16px) center,calc(100% - 11px) center!important;background-size:5px 5px!important;background-repeat:no-repeat!important}
+#hdSheet[data-sheet] :is(.hds-sw button,.v663-check){min-height:44px!important;font-size:14px!important}
+#hdSheet[data-sheet] .hds-form :is(small,.hds-help,.v663-hint,.v715-hint,.hds-chips input,.hds-tiles span){font-size:13px!important;overflow-wrap:anywhere}
+#hdSheet[data-sheet] .upload769{display:flex;align-items:center;gap:10px;border:1px dashed var(--ds-border);padding:14px;border-radius:12px}
+#hdSheet[data-sheet] #hdgPhotoPrev{flex:none;width:64px;height:64px;overflow:hidden}
+#hdSheet[data-sheet] #hdgPhotoMsg.bad{color:var(--ds-bad)}
+#hdSheet[data-sheet] [hidden]{display:none!important}
+@media(max-width:600px){
+ html body dialog#hdSheet[data-sheet]{--pad769:16px;inset:auto 0 0;width:100%;max-width:100%;max-height:88dvh;border-radius:22px 22px 0 0;animation:none}
+ #hdSheet[data-sheet] .hds-panel{height:calc(88dvh - 2px);max-height:calc(88dvh - 2px)}
+ #hdSheet[data-sheet] .hds-panel:before{content:'';width:40px;height:5px;background:var(--ds-border);border-radius:4px;margin:8px auto 0;flex:none}
+ #hdSheet[data-sheet] .hds-head{padding:12px var(--pad769) 14px}
+ #hdSheet[data-sheet] .hds-foot .hds-grow{display:none}
+ #hdSheet[data-sheet] .hds-n:not(:empty){flex-basis:100%;order:-1}
+ #hdSheet[data-sheet] .hds-foot .ds-btn:not(.ds-ico){flex:1 1 auto!important}
+ html body #hdSheet[data-sheet] :is(.hds-head,.hds-foot,.tabs769,.hds-seg,#programmeFields .v663-tabs,#programmeFields .v663-seg,.areas769,.v715-chips)>button:not(#_):not(#_):not(#_):not(#_){min-height:44px!important;--b-h:44px}
+ #hdSheet[data-sheet] .hds-body{padding-bottom:18px}
+}
+html body #hdSheet[data-sheet] #v663Editor #programmeFields .v663-seg[hidden]{display:none!important}
+#hdSheet[data-sheet] #clubForm .hds-f:has(#clubName,#clubArea,#clubNumber){grid-column:1/-1}
+#hdSheet[data-sheet] .hds-form .hds-chips{min-height:44px}
+
+@media(max-width:600px){
+}
+
+html body #hdSheet[data-sheet] .hds-form :is(.hds-hint,.hds-empty,.hds-f small,.help763,.hds-chips input,.hds-tiles small):not(#_):not(#_){font-size:13px!important}
+#hdSheet[data-sheet] #hdgPhotoPrev img{width:100%;height:100%;object-fit:cover}
+#hdSheet[data-sheet] #hdgPhotoPrev{border-radius:50%!important}
+#hdSheet[data-sheet] .hds-form .hds-chips{border-radius:11px!important;background:var(--ds-panel-2)!important}
+#hdSheet[data-sheet] :is(.hds-seg,.v663-seg) button:focus-visible{outline:2px solid var(--ds-accent)}
+#hdSheet[data-sheet] #programmeFields .v663-body .v663-sec~.v663-sec{border-top:var(--line769)!important;padding-top:18px!important}
+#hdSheet[data-sheet] .hds-body .hds-form .hds-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#hdSheet[data-sheet] #v663Editor #programmeFields :is(.v663-sec,.v663-grid) :is(.v715-link,.v715-preset,.v715-timehint,.v715-note,.v715-hint){font-size:13px!important}
+#hdSheet[data-sheet] #programmeFields:has([data-name=tmode] [data-v=Online][aria-checked=true]) :is(.v715-wrap:has(#v663TCity),.v663-f:has(#island761)){display:none!important}
+#hdSheet[data-sheet] .hds-foot [data-hds=extra]{font-size:13px!important}
+@media(max-width:600px){
+ #hdSheet[data-sheet] .hds-foot [data-hds=extra]:not([hidden]){order:-2;flex-basis:100%!important}
+}
