@@ -2,6 +2,15 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v757 live (30 Dec 2026), leaders only, owner approved ("release v757"): Tasks & projects is one screen
+- App: Sonnet's v755 (446e23b, cherry-picked as 1993477) rebuilt on v756 by deployment/app-patches/make_v757.py (renamed from make_v755.py; parts still in v755/, element ids v755-tasks). Then speed_build.py as for v756.
+- Opus review against tasks-projects-mockup.html (debcf7c): list and detail panels fill the window and the list scrolls inside with its note pinned; search and the first chips share one line; group headings in capitals; late due date red in the panel; Dismiss uses the hide icon; where-it-came-from lines carry icons; project status chips on one line; meeting facts one row of four.
+- Files: v757-community.html 252b9aeb42129f88b6cdf8642cc35ce0b69a5e74e0f71e7193e03d1bf5086fc0 (+ .gz 6c4955b6ea153549b1ca812ec546682a32d66b7e3011244a57d5d2877b34a41a). Extras unchanged (extras-729e36e11faa91b2, covered by the v756 policy). Offline HelloDivisionG_v757.html in Downloads.
+- Policies: deployment/storage-policy-v757.sql (2). hdg_releases: v757 current for community; member channel unchanged (v746).
+- Still offline only: "Remind me later" and notes on dashboard tasks (PRIVATE_TASK_NOTES=!WEB). The website needs a new private kind `tasknote` (migration 033 + personal-workspace kinds) first; that is a production change for the owner to approve.
+- Known, older than v757: in the offline file the reset and ballot dialogs show for about a second while the file opens (their hide rules sit far below the markup). The website's opening screen covers it.
+- Tested: made-up data offline at 1280 and phone width (all three tabs, task panel, sheets); the website file against the fake backend (opens, private projects sync). Not tested: a real signed-in leader, Safari, a real phone.
+
 ## v756 live (30 Dec 2026), leaders only, owner approved ("Release v756"): sign-in speed plan stages 1 and 2, built-in sync code fixed
 - Website (docs/): new dark split sign-in page (owner-approved mockup), opening screen with real steps that stays until the app is ready (ends the blurred "ghost"), release and access checks in parallel with the download starting early, opt-in "Keep me signed in" (kept copy updated on every refresh, cleared on sign-out), an anonymous timing note after each sign-in, and the extras loader.
 - Fixed: since the 27 Nov Singapore move the session-key swap in useCurrentBackend hit a copy of its own text inside a string and broke the app's built-in sync code, so the website code ran the app without private Projects sync or the private-workspace wipe on sign-out. The swap is now anchored to a declaration on its own line. Server guard 031 had kept private data out of shared saves meanwhile.
@@ -11,7 +20,7 @@ Updated 30 December 2026 (Asia/Makassar).
 - Every future community release: build, then run speed_build.py on the community file; upload the extras file with its own leader-only policy only when its sha changes.
 - v755 (Sonnet's Tasks & projects, commit 446e23b) is not released: rebuild it on the pre-speed v756 community file (sha e13532280e4d) and release it as v757.
 - Tested locally against a fake backend only before release; Safari and a phone not yet tested.
-## v755 built by Sonnet, to be released as v757 after Opus review (30 Dec 2026): Tasks & projects is one screen
+## v755 built by Sonnet, released as v757 after Opus review (30 Dec 2026): Tasks & projects is one screen
 
 - Sonnet coder, branch claude/v755-tasks from origin/main e017456: make_v755.py + v755/ (tasks.js, tasks.css), applied to the released v754 offline and community builds. Opus checks it against the Tasks & projects mockup before any release.
 - One screen, three tabs (Tasks, Projects, Meetings) with #tasks, #projects and #meetings. Tasks: summary line, search, four chips, grouping by due date, club or type, a filter menu, and a panel for the chosen task. Phone: one list; a task, project or meeting opens full screen.
