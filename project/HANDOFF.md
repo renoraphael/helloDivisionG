@@ -2,6 +2,16 @@
 
 Updated 30 December 2026 (Asia/Makassar).
 
+## v756 live (30 Dec 2026), leaders only, owner approved ("Release v756"): sign-in speed plan stages 1 and 2, built-in sync code fixed
+- Website (docs/): new dark split sign-in page (owner-approved mockup), opening screen with real steps that stays until the app is ready (ends the blurred "ghost"), release and access checks in parallel with the download starting early, opt-in "Keep me signed in" (kept copy updated on every refresh, cleared on sign-out), an anonymous timing note after each sign-in, and the extras loader.
+- Fixed: since the 27 Nov Singapore move the session-key swap in useCurrentBackend hit a copy of its own text inside a string and broke the app's built-in sync code, so the website code ran the app without private Projects sync or the private-workspace wipe on sign-out. The swap is now anchored to a declaration on its own line. Server guard 031 had kept private data out of shared saves meanwhile.
+- App: v756 is v754 renamed (make_v756.py), then deployment/app-patches/speed_build.py moves export/PDF libraries, picture packs and the D87 map into extras-<sha16>.json and adds the opening cover. Leader download 6.72 -> 4.91 MB compressed; the 1.79 MB extras file is cached by the browser and reused while its sha is unchanged.
+- Files: v756-community.html d77b6c48e107320b69a09153e16e6573ddc1ec8746d63aed57a611957e0e14b7 (+ .gz 6e99b26683f229e0e728f074b13c0a20a1d143c9fbf7e1812ae26303b36edb35); extras-729e36e11faa91b2.json (+ .gz 22945f97aa505aab09c458708064f51c5064baa4535b0e2b7a20e558f23ca6c4); offline HelloDivisionG_v756.html b9fefa92d95edc42a3b9a62f5edc262bf7fbd10d7431a1ef64eb82dc5aff0393. Members stay on v746-member.html.
+- Database: 032_signin_timing applied (table hdg_sync_private.signin_timings, hdg_report_timing, maintainer-only hdg_signin_timing_summary). Policies: deployment/storage-policy-v756.sql (3, leader only).
+- Every future community release: build, then run speed_build.py on the community file; upload the extras file with its own leader-only policy only when its sha changes.
+- v755 (Sonnet's Tasks & projects, commit 446e23b) is not released: rebuild it on the pre-speed v756 community file (sha e13532280e4d) and release it as v757.
+- Tested locally against a fake backend only before release; Safari and a phone not yet tested.
+
 ## v754 live (30 Dec 2026), leaders only, owner approved ("release v754"): Settings rebuilt
 
 - Release: Sonnet's v754 (db6b570) released as built, at the owner's word; Opus smoke-tested it with made-up data at 1280 and phone width (no console errors, no sideways overflow on Overview, Directory and Settings) but did not polish it against the mockup. Files: v754-community.html 665ea0ed2149bc7e158dd0b132cb5990c70b190bb382b3ecfedb33d36e3c226e (+ .gz ce82ffe44c84db2a5e4e8ab5cbf3f8c670611d89882f3de63c166ffdfaca4b50); offline HelloDivisionG_v754.html 63d74e38f6ebe9302aa1890e0d3747850a5168fd79d604bffa8588fcf9b224e1. Members stay on v746-member.html.
