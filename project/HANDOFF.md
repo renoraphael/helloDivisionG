@@ -11,6 +11,18 @@ Updated 30 December 2026 (Asia/Makassar).
 - Every future community release: build, then run speed_build.py on the community file; upload the extras file with its own leader-only policy only when its sha changes.
 - v755 (Sonnet's Tasks & projects, commit 446e23b) is not released: rebuild it on the pre-speed v756 community file (sha e13532280e4d) and release it as v757.
 - Tested locally against a fake backend only before release; Safari and a phone not yet tested.
+## v755 built by Sonnet, to be released as v757 after Opus review (30 Dec 2026): Tasks & projects is one screen
+
+- Sonnet coder, branch claude/v755-tasks from origin/main e017456: make_v755.py + v755/ (tasks.js, tasks.css), applied to the released v754 offline and community builds. Opus checks it against the Tasks & projects mockup before any release.
+- One screen, three tabs (Tasks, Projects, Meetings) with #tasks, #projects and #meetings. Tasks: summary line, search, four chips, grouping by due date, club or type, a filter menu, and a panel for the chosen task. Phone: one list; a task, project or meeting opens full screen.
+- Task rules are the same functions as before: the offline lists and the bell match v754 for every role on the same made-up data, and a made-up member import gives identical records.
+- Private action items (from meetings and projects) are listed on Tasks; ticking either place ticks both.
+- Removed: the old Tasks hero, tiles, Add Task form, filter selects and view buttons, the old Projects workspace (Overview tab included) and their styles.
+- Changes of behaviour to check: "Tasks & projects" is now in the Area Director sidebar and in the phone's More menu; Projects and Meetings are not offered in the Area Director view (as before, when the link was hidden; the old website page could still be reached by its address); a task the owner has snoozed leaves the bell until its date; Assign is offered for hand-added tasks only; New task stays offline only (the website never had hand-added tasks).
+- Offline only, website waits for a database change: "Remind me later" and notes on dashboard tasks. Needed: a fifth private kind, `tasknote`, with `task_id` (text), `snooze_until` (date as text) and `note` (text, 16384 bytes at most): the kind CHECK and check_fields in a new migration after 030, and the same kind in personal-workspace.js (`kinds`, `seedFields`). Then set PRIVATE_TASK_NOTES in v755/tasks.js to true for the website and move those notes to the private workspace. No SQL was changed.
+- Checked with made-up data: every project and meeting button; a private round trip offline; the website file against a fake server held in the page (save, offline retry, rejected edit, backup import, sign-out clears the screen, a second account sees nothing of the first); the four themes; 1280, 1024 and 375; WhatsApp parser 25/25.
+- Not tested: signed-in community app, real Supabase, a real phone or Safari.
+- Changelog line for the release: "v755: Tasks & projects is one screen with three tabs, and meeting action items show on your task list."
 
 ## v754 live (30 Dec 2026), leaders only, owner approved ("release v754"): Settings rebuilt
 
