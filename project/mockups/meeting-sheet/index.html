@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting details sheet (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+:root{--canvas:#002A63;--panel:#063B78;--panel-2:#073F80;--field:#05305F;--pressed:#0A4688;--border:rgba(255,255,255,.14);--hair:rgba(255,255,255,.12);--line:rgba(255,255,255,.24);
+--text:#fff;--text-2:#BDD0EA;--good:#4FCC97;--warn:#FBB315;--bad:#EB6263;--accent:#76AFFF;--primary:#2A5FB0;--hl:#F2DF74;
+--a1:#7CC0EA;--a2:#E58A99;--a3:#9FD3B8;--a4:#F2C48D;--disp:Montserrat,system-ui,sans-serif;--shadow:0 18px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#001F4B;color:var(--text);font:400 16px/1.45 'Source Sans 3',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+p,h1,h2,h3{margin:0}
+/* page chrome (not part of the design) */
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--hair);background:#001A40;position:sticky;top:0;z-index:20}
+.bar h1{font:800 20px var(--disp)}.bar .s{color:var(--text-2);font-size:14px}.bar .sp{flex:1}
+.tg{display:inline-flex;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:2px}
+.tg button{border:0;background:none;border-radius:10px;padding:7px 14px;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer}
+.tg button.on{background:var(--primary);color:#fff}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.list{border-right:1px solid var(--hair);padding:14px 10px}
+.list h4{margin:14px 10px 4px;font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.list button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;border:0;background:none;border-radius:10px;padding:7px 10px;font-size:15px;cursor:pointer}
+.list button:hover{background:var(--panel)}.list button.on{background:var(--pressed)}
+.stagewrap{padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cap{color:var(--text-2);font-size:15px;max-width:1180px}.cap b{color:#fff}
+/* fake calendar behind the sheet */
+.stage{position:relative;width:min(1180px,100%);height:820px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--canvas);flex:none}
+.stage.ph{width:390px;height:820px}
+.app{position:absolute;inset:0;display:grid;grid-template-columns:200px 1fr;filter:saturate(.8)}
+.stage.ph .app{grid-template-columns:1fr}
+.app .sb{background:#00245A;border-right:1px solid var(--hair);padding:16px 12px}
+.stage.ph .app .sb{display:none}
+.app .sb i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:14px 6px}
+.app .mn{padding:24px}
+.app .mn .t{height:28px;width:40%;background:rgba(255,255,255,.10);border-radius:8px;margin-bottom:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal b{height:104px;border-radius:12px;background:var(--panel);border:1px solid var(--border);position:relative}
+.cal b.ev::after{content:"";position:absolute;left:8px;right:8px;top:30px;height:34px;border-radius:8px;background:rgba(118,175,255,.28)}
+.cal b.sel{outline:2px solid var(--accent)}
+.stage.ph .cal{grid-template-columns:1fr}.stage.ph .cal b{height:62px}
+.dim{position:absolute;inset:0;background:rgba(0,10,30,.55)}
+.cmp{position:absolute;left:24px;top:24px;width:560px;border-radius:18px;overflow:hidden;border:1px dashed var(--line);background:#001A40}
+.cmp img{display:block;width:100%}
+.cmp span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.65);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.cmp.none{height:200px;display:grid;place-items:center;color:var(--text-2);font-size:15px;padding:30px;text-align:center}
+/* ===================== THE SHEET ===================== */
+.sh{position:absolute;top:12px;right:12px;bottom:auto;max-height:calc(100% - 24px);width:480px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.stage.ph .sh{left:0;right:0;bottom:0;top:auto;width:auto;max-height:90%;border-radius:22px 22px 0 0;border-bottom:0}
+.grab{display:none;width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+.stage.ph .grab{display:block}
+.hd{display:flex;gap:12px;align-items:flex-start;padding:20px 24px 16px;border-bottom:1px solid var(--hair)}
+.stage.ph .hd{padding:12px 16px 14px}
+.hd .tx{flex:1}
+.eb{font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ttl{font:700 22px/1.25 var(--disp);margin-top:4px}
+.su{color:var(--text-2);font-size:15px;margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tdot{width:10px;height:10px;border-radius:50%;flex:none}
+.ab{height:24px;padding:0 8px;border-radius:8px;border:1.5px solid var(--ac);color:#fff;font:700 13px var(--disp);display:inline-flex;align-items:center}
+.ib{width:36px;height:36px;flex:none;border-radius:12px;border:1px solid var(--border);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-2);font-size:19px}
+.ib:hover{background:var(--pressed);color:#fff}
+.ib.bad{color:var(--bad)}
+.stage.ph .ib{width:44px;height:44px}
+.bd{flex:1;overflow:auto;padding:4px 24px 22px}
+.stage.ph .bd{padding:4px 16px 18px}
+.sec{padding-top:18px}
+.sec+.sec{border-top:1px solid var(--hair);margin-top:18px}
+.sech{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sech>i{font-size:20px;color:var(--text-2)}
+.sech h3{font:700 16px var(--disp)}
+.sech small{margin-left:auto;color:var(--text-2);font-size:14px}
+.pill{height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);color:var(--text-2);text-transform:none;letter-spacing:0;font-family:'Source Sans 3',system-ui,sans-serif}
+.pill.good{border-color:rgba(79,204,151,.55);color:var(--good)}
+.pill.blue{border-color:rgba(118,175,255,.55);color:var(--accent)}
+.pill.warn{border-color:rgba(251,179,21,.55);color:var(--warn)}
+.pill .dt{width:7px;height:7px;border-radius:50%;background:currentColor}
+/* when block */
+.when{display:flex;gap:14px;align-items:center}
+.dtile{width:64px;flex:none;border:1px solid var(--border);border-radius:14px;text-align:center;overflow:hidden}
+.dtile span{display:block;font:700 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);padding:5px 0 0}
+.dtile b{display:block;font:800 26px/1.1 var(--disp);padding:0 0 6px}
+.when .tx{flex:1}
+.when .big{font:700 20px var(--disp)}
+.when .big small{font:600 15px 'Source Sans 3',sans-serif;color:var(--text-2);margin-left:4px}
+.when .sm{font-size:15px;color:var(--text-2)}
+.next{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.next span{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border);display:inline-flex;align-items:center;font-size:14px;color:var(--text-2)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:16px}
+.kv dt{color:var(--text-2);font-size:14px;font-weight:600;padding-top:2px}
+.kv dd{margin:0}
+.kv dd small{display:block;color:var(--text-2);font-size:14px}
+.chipo{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.chipo i{font-size:16px;color:var(--text-2)}
+.link{color:var(--accent);font-weight:600;display:inline-flex;gap:6px;align-items:center;word-break:break-all}
+.people{display:flex;flex-direction:column}
+.per{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--hair)}
+.per:first-child{border-top:1px solid var(--hair)}
+.av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font:700 13px var(--disp);flex:none}
+.per .t{flex:1}.per .t b{display:block;font-weight:600}.per .t span{font-size:14px;color:var(--text-2)}
+.bar8{display:flex;gap:4px;margin:2px 0 10px}
+.bar8 i{flex:1;height:8px;border-radius:4px;background:var(--good)}
+.bar8 i.o{background:transparent;border:1.5px dashed var(--line)}
+.rchips{display:flex;gap:8px;flex-wrap:wrap}
+.rchip{height:34px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--line);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#fff;background:transparent}
+.rchip i{color:var(--text-2);font-size:16px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--text-2);font-size:15px}
+.note{display:flex;gap:8px;font-size:14px;color:var(--text-2);margin-top:10px}.note i{font-size:17px;margin-top:1px}
+.ft{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--hair);background:var(--panel)}
+.stage.ph .ft{padding:12px 16px 20px}
+.ft .sp{flex:1}
+.btn{height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:transparent;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.del{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn i{font-size:17px}
+.stage.ph .ft .btn{flex:1;justify-content:center}
+.stage.ph .ft .sp{display:none}
+.confirm{padding:14px 24px 16px;border-top:1px solid rgba(235,98,99,.5);background:rgba(235,98,99,.10)}
+.stage.ph .confirm{padding:14px 16px 20px}
+.confirm b{display:block;font-size:16px}
+.confirm p{font-size:14px;color:var(--text-2);margin:2px 0 12px}
+.confirm .r{display:flex;gap:10px;justify-content:flex-end}
+.stage.ph .confirm .r .btn{flex:1;justify-content:center}
+/* side notes */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px 24px;max-width:1180px;width:100%}
+.card h2{font:700 18px var(--disp);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+th{color:var(--text-2);font-weight:600;font-size:14px}
+td:nth-child(2){color:var(--text-2)}
+.prop li{margin:6px 0;color:var(--text-2)}.prop li b{color:#fff}
+</style></head><body>
+<div class="bar"><div><h1>Meeting details sheet</h1><div class="s">Mockup · opens when you click anything in the Community calendar · made-up data · no new fields</div></div>
+<span class="sp"></span>
+<div class="tg" id="dev"><button data-d="desk" class="on">Desktop</button><button data-d="ph">Phone</button></div>
+<div class="tg" id="cmpT"><button data-c="new" class="on">New only</button><button data-c="cmp">Today vs new</button></div></div>
+<div class="wrap"><nav class="list" id="list"></nav><main class="stagewrap" id="main"></main></div>
+<script>
+const A={G1:'var(--a1)',G2:'var(--a2)',G3:'var(--a3)',G4:'var(--a4)'};
+const ab=g=>`<span class="ab" style="--ac:${A[g]}">${g}</span>`;
+const ROLES_FULL={filled:[['TM','Toastmaster','Casey Moreau'],['GE','General Evaluator','Rowan Kovac'],['S1','Speaker 1','Ari Tanaka'],['S2','Speaker 2','Mira Halim'],['TT','Table Topics','Dewa Putra'],['AH','Ah-Counter','Lena Ortiz']],open:['Timer','Grammarian']};
+const V=[
+{id:'club',g:'Calendar',name:'Club meeting',cap:'<b>Club meeting.</b> Same facts as today, laid out with the sheet rules: blue eyebrow, club name, one grey line with the outlined Area badge. Outline icons replace the emoji. The date tile and both time zones answer "when" at a glance. Directions is the one blue action.',
+ eb:'Calendar · Club meeting',pill:['blue','In 14 days'],ttl:'Makassar Toastmasters Club',su:[ab('G1'),'Club 7642 · Makassar'],
+ when:{d:['Wed','13'],big:'7:00 PM',z:'WITA',sm:'6:00 PM WIB · Wednesday, 13 January 2027',rep:'Every Wednesday',next:['20 Jan','27 Jan','3 Feb']},
+ place:{fmt:['users','Hybrid'],venue:'Catur Cafe Meeting Room',addr:'Panakkukang, Makassar',link:'Online link in the club WhatsApp group'},
+ roles:'full',people:[['CM','Casey Moreau','President'],['RK','Rowan Kovac','VP Education']],
+ foot:{left:'ics',sec:['id','Club profile'],pri:['map-pin','Directions']}},
+{id:'online',g:'Calendar',name:'Online club',cap:'<b>Online-only club.</b> No venue, city or map, as the rule says. The meeting link takes the place of Where, and the blue action becomes Join online.',
+ eb:'Calendar · Club meeting',pill:['good','Live now'],ttl:'Bhinneka Online Toastmasters',su:[ab('G4'),'Club 7710 · Online'],
+ when:{d:['Sat','16'],big:'10:00 AM',z:'WIB',sm:'11:00 AM WITA · Saturday, 16 January 2027',rep:'1st and 3rd Saturday',next:['6 Feb','20 Feb']},
+ place:{fmt:['world','Online'],online:'zoom.us/j/000 000 0000'},
+ roles:'none',people:[['JL','Jae Lim','President'],['NS','Nadia Sari','VP Education']],
+ foot:{left:'ics',sec:['id','Club profile'],pri:['video','Join online']}},
+{id:'special',g:'Calendar',name:'Special meeting',cap:'<b>Special meeting</b> (a club meeting outside the usual schedule). The yellow dot before the eyebrow marks the type, as in the calendar. The left footer icon is the red bin, shown only to people who may delete it today: leaders, and Area Directors for clubs in their own Area. Members never see it. Add to calendar (.ics) sits beside the date on every sheet.',
+ eb:'Calendar · Special meeting',typeDot:'var(--warn)',pill:['blue','Tomorrow'],ttl:'Open House',su:[ab('G1'),'Empire Toastmasters Club · Surabaya'],
+ when:{d:['Thu','14'],big:'6:30 PM',z:'WIB',sm:'7:30 PM WITA · Thursday, 14 January 2027',rep:'One-off',ics:1},
+ place:{fmt:['building','In person'],venue:'Harmoni Co-working, Hall B',addr:'Gubeng, Surabaya'},
+ roles:'none',people:[['AW','Ana Wijaya','President']],
+ foot:{left:'bin',sec:['id','Club profile'],pri:['map-pin','Directions']}},
+{id:'confirm',g:'Calendar',name:'Special meeting · delete',cap:'<b>After clicking the bin.</b> The footer turns into a red confirm bar inside the sheet, instead of the browser\'s grey pop-up. It names what goes and says it can\'t be undone. Cancel is the safe default; Delete is red. When it is deleted, the sheet closes and a short "Deleted" note appears.',
+ eb:'Calendar · Special meeting',typeDot:'var(--warn)',pill:['blue','Tomorrow'],ttl:'Open House',su:[ab('G1'),'Empire Toastmasters Club · Surabaya'],
+ when:{d:['Thu','14'],big:'6:30 PM',z:'WIB',sm:'7:30 PM WITA · Thursday, 14 January 2027',rep:'One-off',ics:1},
+ place:{fmt:['building','In person'],venue:'Harmoni Co-working, Hall B',addr:'Gubeng, Surabaya'},
+ roles:'none',people:[['AW','Ana Wijaya','President']],
+ foot:{confirm:1}},
+{id:'event',g:'Calendar',name:'Community event',cap:'<b>Community event</b> (Bali-wide or Division events). No club, no Area badge, no roles, and no bin: these can\'t be deleted from the calendar today. The organiser takes the place of In charge.',
+ eb:'Calendar · Community event',typeDot:'var(--warn)',pill:['blue','In 9 days'],ttl:'Toastmasters in Bali Year-start Mixer',su:['Toastmasters in Bali · Open to everyone'],
+ when:{d:['Fri','8'],big:'6:00 PM',z:'WITA',sm:'5:00 PM WIB · Friday, 8 January 2027',rep:'One-off',ics:1},
+ place:{fmt:['building','In person'],venue:'Rooftop Hall, Sanur Beach Hotel',addr:'Sanur, Denpasar'},
+ roles:'no',org:'Toastmasters in Bali',
+ foot:{left:'ics',sec:null,pri:['map-pin','Directions']}},
+{id:'tli',g:'Calendar',name:'TLI session',cap:'<b>TLI session.</b> Blue eyebrow dot, as TLI is blue in the calendar. It shows the session\'s Areas as outlined badges and the Ready? markers from TLI training. Open in TLI is the blue action.',
+ eb:'Calendar · TLI training',typeDot:'var(--accent)',pill:['blue','In 23 days'],ttl:'TLI Round 2 · Bali',su:[ab('G2'),ab('G3'),'Officer training · Round 2'],
+ when:{d:['Sat','23'],big:'1:00 PM',z:'WITA',sm:'12:00 PM WIB · Saturday, 23 January 2027',rep:'One-off',ics:1},
+ place:{fmt:['building','In person'],venue:'Kubu Ubud Hall',addr:'Ubud, Gianyar'},
+ roles:'no',ready:[['Venue',1],['Trainers',1],['Registration',0],['Promotion',0]],people:[['MS','Made Sudana','Lead trainer']],
+ foot:{left:'ics',sec:null,pri:['school','Open in TLI']}}
+];
+let cur='club',dev='desk',cmp='new';
+function roles(v){
+ if(v.roles==='no')return'';
+ if(v.roles==='none')return`<div class="sec"><div class="sech"><i class="ti ti-users-group"></i><h3>Roles</h3><small>0 / 8</small></div>
+ <div class="empty">Roles not posted yet. They show here after a leader pastes the WhatsApp roster.</div></div>`;
+ const r=ROLES_FULL;
+ return`<div class="sec"><div class="sech"><i class="ti ti-users-group"></i><h3>Roles</h3><small>6 / 8 filled · roster of 10 Jan</small></div>
+ <div class="bar8">${'<i></i>'.repeat(6)}${'<i class="o"></i>'.repeat(2)}</div>
+ <div class="rchips">${r.open.map(o=>`<button class="rchip" title="Copy a sign-up message for ${o}"><i class="ti ti-copy"></i>${o}</button>`).join('')}</div>
+ <div class="note"><i class="ti ti-info-circle"></i>Tap an open role to copy a ready message for the club's WhatsApp group.</div></div>`;
+}
+function sheet(v){
+ const w=v.when,p=v.place;
+ const where=p.online?`<dl class="kv"><dt>Format</dt><dd><span class="chipo"><i class="ti ti-${p.fmt[0]}"></i>${p.fmt[1]}</span></dd><dt>Join</dt><dd><a class="link"><i class="ti ti-link"></i>${p.online}</a><small>Opens 10 minutes before</small></dd></dl>`
+ :`<dl class="kv"><dt>Format</dt><dd><span class="chipo"><i class="ti ti-${p.fmt[0]}"></i>${p.fmt[1]}</span></dd><dt>Venue</dt><dd>${p.venue}<small>${p.addr}</small></dd>${p.link?`<dt>Online</dt><dd><small style="margin:0">${p.link}</small></dd>`:''}</dl>`;
+ const people=v.org?`<div class="sec"><div class="sech"><i class="ti ti-flag"></i><h3>Organiser</h3></div><div class="people"><div class="per"><span class="av">TB</span><div class="t"><b>${v.org}</b><span>Community events team</span></div><button class="ib" title="WhatsApp"><i class="ti ti-brand-whatsapp"></i></button></div></div></div>`
+ :`<div class="sec"><div class="sech"><i class="ti ti-user"></i><h3>${v.id==='tli'?'Lead':'In charge'}</h3></div><div class="people">${v.people.map(x=>`<div class="per"><span class="av">${x[0]}</span><div class="t"><b>${x[1]}</b><span>${x[2]}</span></div><button class="ib" title="WhatsApp ${x[1]}"><i class="ti ti-brand-whatsapp"></i></button></div>`).join('')}</div></div>`;
+ const ready=v.ready?`<div class="sec"><div class="sech"><i class="ti ti-checklist"></i><h3>Ready?</h3><small>${v.ready.filter(r=>r[1]).length} / 4</small></div><div class="rchips">${v.ready.map(r=>`<span class="pill ${r[1]?'good':'warn'}"><i class="ti ti-${r[1]?'check':'clock'}"></i>${r[0]}</span>`).join('')}</div></div>`:'';
+ const f=v.foot;
+ const foot=f.confirm?`<div class="confirm"><b>Delete "Open House" on Thu 14 Jan?</b><p>It leaves the calendar for everyone. This can't be undone.</p><div class="r"><button class="btn">Cancel</button><button class="btn del"><i class="ti ti-trash"></i>Delete</button></div></div>`
+ :`<div class="ft">${f.left==='bin'?'<button class="ib bad" title="Delete special meeting"><i class="ti ti-trash"></i></button>':''}<span class="sp"></span>${f.sec?`<button class="btn"><i class="ti ti-${f.sec[0]}"></i>${f.sec[1]}</button>`:''}<button class="btn pri"><i class="ti ti-${f.pri[0]}"></i>${f.pri[1]}</button></div>`;
+ return`<div class="sh"><div class="grab"></div>
+ <div class="hd"><div class="tx"><div class="eb">${v.typeDot?`<span class="tdot" style="background:${v.typeDot}" title="Calendar colour for this type"></span>`:''}${v.eb}</div>
+ <div class="ttl">${v.ttl}</div><div class="su">${v.su.join(' ')}</div></div>
+ <span class="pill ${v.pill[0]}">${v.pill[0]==='good'?'<span class="dt"></span>':''}${v.pill[1]}</span>
+ <button class="ib" title="Close"><i class="ti ti-x"></i></button></div>
+ <div class="bd">
+ <div class="sec"><div class="when"><div class="dtile"><span>${w.d[0]}</span><b>${w.d[1]}</b></div><div class="tx"><div class="big">${w.big}<small>${w.z}</small></div><div class="sm">${w.sm}</div></div><button class="ib" title="Add to my calendar (.ics)"><i class="ti ti-calendar-plus"></i></button></div>
+ <div class="next"><span><i class="ti ti-repeat" style="margin-right:5px"></i>${w.rep}</span>${(w.next||[]).map(n=>`<span>${n}</span>`).join('')}</div></div>
+ <div class="sec"><div class="sech"><i class="ti ti-${p.online?'world':'map-pin'}"></i><h3>${p.online?'Online':'Where'}</h3></div>${where}</div>
+ ${ready}${roles(v)}${people}
+ </div>${foot}</div>`;
+}
+function render(){
+ const v=V.find(x=>x.id===cur);
+ document.getElementById('list').innerHTML=`<h4>Calendar items</h4>`+V.map(x=>`<button class="${x.id===cur?'on':''}" data-id="${x.id}">${x.name}</button>`).join('')+`<h4>About</h4><button class="${cur==='notes'?'on':''}" data-id="notes">What changes</button>`;
+ const m=document.getElementById('main');
+ if(cur==='notes'){m.innerHTML=notes();bind();return;}
+ const before=cmp==='cmp'?(v.id==='club'?`<div class="cmp"><img src="today.jpg" alt=""><span>Today</span></div>`:`<div class="cmp none">Today's pop-up has the same layout for every type: emoji rows, a yellow Open in Maps button and Club profile.</div>`):'';
+ m.innerHTML=`<p class="cap">${v.cap}</p><div class="stage ${dev==='ph'?'ph':''}"><div class="app"><div class="sb">${'<i></i>'.repeat(9)}</div><div class="mn"><div class="t"></div><div class="cal">${Array.from({length:dev==='ph'?8:35},(_,i)=>`<b class="${i%3===1?'ev':''} ${i===9?'sel':''}"></b>`).join('')}</div></div></div><div class="dim"></div>${dev==='desk'?before:''}${sheet(v)}</div>`;
+ bind();
+}
+function notes(){return`<div class="card"><h2>What changes from today</h2><table><tr><th>Part</th><th>Today</th><th>New</th></tr>
+<tr><td>Where it opens</td><td>Centred pop-up</td><td>Right-side sheet on desktop, so the calendar stays in view; bottom sheet on a phone. Same frame as the approved input sheets</td></tr>
+<tr><td>Header</td><td>Green tag + name</td><td>Blue eyebrow "Calendar · type" with a type dot (yellow special, blue TLI, red contest), name, one grey line with the outlined Area badge, a status pill (Live now / Tomorrow / In N days), outlined close</td></tr>
+<tr><td>Icons</td><td>Emoji (calendar, clock, pin, microphone…)</td><td>Grey outline icons, same set as the rest of the app</td></tr>
+<tr><td>When and time</td><td>Two rows</td><td>One block: date tile, Add to calendar (.ics) icon, start time with zone, the other zone and full date underneath, repeat pattern and the next dates</td></tr>
+<tr><td>Where and format</td><td>Two rows</td><td>One Where section; format as an outlined chip; online clubs show the link and no venue</td></tr>
+<tr><td>Area</td><td>Its own row</td><td>Outlined badge in the header line</td></tr>
+<tr><td>Buttons</td><td>Yellow Open in Maps, Club profile</td><td>Pinned footer: left the red bin only for special meetings (empty otherwise); right Club profile + one blue action (Directions, Join online, Open in TLI)</td></tr>
+<tr><td>Delete</td><td>Red text button on the list row, then the browser's pop-up</td><td>Red bin in the sheet (only for those allowed today), then a red confirm bar inside the sheet</td></tr>
+</table></div>
+<div class="card"><h2>Proposals (say no to any)</h2><ol class="prop">
+<li><b>Both time zones.</b> "7:00 PM WITA · 6:00 PM WIB", since Division G spans two zones. Worked out from data the app has.</li>
+<li><b>Next dates.</b> The next 2–3 dates from the club's schedule as small chips.</li>
+<li><b>Roles from the roster.</b> The same 6 / 8 bar and open-role chips as the v766 next-meeting card; tap to copy a WhatsApp sign-up message. Shows "Roles not posted yet" when no roster was pasted. Nothing is saved.</li>
+<li><b>WhatsApp icon</b> beside the people in charge, only when the app already has their phone.</li>
+<li><b>Ready? markers</b> on TLI sessions, from TLI training.</li>
+</ol></div>`;}
+function bind(){
+ document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>{cur=b.dataset.id;render();});
+}
+document.querySelectorAll('#dev button').forEach(b=>b.onclick=()=>{dev=b.dataset.d;document.querySelectorAll('#dev button').forEach(x=>x.classList.toggle('on',x===b));render();});
+document.querySelectorAll('#cmpT button').forEach(b=>b.onclick=()=>{cmp=b.dataset.c;document.querySelectorAll('#cmpT button').forEach(x=>x.classList.toggle('on',x===b));render();});
+render();
+</script></body></html>
