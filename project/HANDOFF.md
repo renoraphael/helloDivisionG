@@ -2,6 +2,13 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+
+## G2 Area Director added (31 Dec 2026), production, owner named the person
+
+- The 038 copy had skipped the G2 Area Director: the shared record gives only a first name, and the person is saved in hdg_people with "-" as surname (she has no surname, owner confirmed). The owner named her and her club (STC); exactly one active STC member matched.
+- Added one hdg_roles row: area_director, G2, 2026–27 (1 Jul 2026 to 30 Jun 2027), source legacy, source_at 2026-12-31 00:00 UTC, the same marker as 038, so 038_leader_roles_copy_rollback.sql also removes it. All four Areas now have a 2026–27 Area Director. No app account is linked to her yet.
+- For stage 7 and later imports: single-name members are stored as "Name -", so name matching should ignore a lone "-" surname.
+- Still to do in stage 7 (owner's choice): add the Area Secretary and Immediate Past Division Director roles (no extra access) and copy those two entries.
 ## Database stage 6 live (31 Dec 2026), leaders only, owner approved ("Yes, put it live"): the leader app in pieces
 - Owner, 31 Dec 2026: v777 Presentations goes to Codex, v778 final sweep to Sonnet, and Opus does stage 6 meanwhile. Briefs: project/briefs/codex-v777-presentations.md and sonnet-v778-final-sweep.md (PR 149).
 - The app file does not change. At release, `deployment/app-patches/piece_build.py <store-dir> [<previous manifest>]` runs after speed_build.py. It writes `vNNN-community.manifest.json` and `chunks/c-<sha16>.txt.gz`, cut at content-based points so unchanged parts keep their names, and lists the pieces to upload in `chunks-new.txt`. Joining the pieces gives the app file byte for byte; the script checks this, and so does the browser, against the list's sha256.
