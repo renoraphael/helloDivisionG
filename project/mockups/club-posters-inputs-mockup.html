@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club posters · input panel mockup</title>
+<style>
+:root{
+  --bg:#101a2c; --panel:#162338; --panel2:#1b2a42; --field:#1e2e48; --line:#2a3c5a; --line2:#34496b;
+  --txt:#e8eef8; --muted:#9fb0c8; --faint:#6f819e; --blue:#3d8bbd; --blue2:#5aa6d6; --yellow:#f2c94c;
+  --green:#4cc38a; --red:#e5484d; --maroon:#7b1e34;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{display:flex;align-items:center;gap:10px;padding:16px 28px;border-bottom:1px solid var(--line)}
+.crumb{font-size:20px;color:var(--muted)} .crumb b{color:var(--txt)}
+.top .sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--txt);display:grid;place-items:center;cursor:pointer}
+.ib.pri{background:var(--blue);border-color:var(--blue)}
+.ib svg,.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{display:grid;grid-template-columns:520px 1fr;gap:22px;padding:22px 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.left{padding:20px 22px 0;display:flex;flex-direction:column}
+label.l{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.f{width:100%;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--txt);padding:0 14px;font:inherit}
+.f::placeholder{color:var(--faint)}
+select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 19px,calc(100% - 15px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g{margin-bottom:14px}
+.top3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.top3 .full{grid-column:1/-1}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px}
+/* linked meeting strip */
+.link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(61,139,189,.12);border:1px solid rgba(61,139,189,.35);font-size:14px;margin:2px 0 14px}
+.link .ic{color:var(--blue2)} .link .sp{flex:1}
+.link a{color:var(--blue2);text-decoration:none;font-weight:600}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+.pill.y{border-color:rgba(242,201,76,.5);color:var(--yellow)}
+/* design strip */
+.designs{display:flex;gap:10px;overflow:hidden;margin-bottom:6px}
+.th{flex:0 0 92px;height:115px;border-radius:10px;border:1px solid var(--line2);position:relative;overflow:hidden;cursor:pointer}
+.th.on{outline:2px solid var(--blue2);outline-offset:2px}
+.th span{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:rgba(0,0,0,.55)}
+.more{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);padding:6px 0 12px;border-bottom:1px solid var(--line)}
+/* tabs */
+.tabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin:16px 0 4px;position:sticky;top:0;z-index:2}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;position:relative}
+.tab .ic{color:inherit}
+.tab.on{background:var(--panel2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.tab .need{position:absolute;top:6px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.pane{display:none;padding:10px 0 6px}
+.pane.on{display:block}
+.sec{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin:14px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0;padding-top:4px;margin-top:4px}
+.sec .ic{color:var(--muted)}
+.sec .aside{margin-left:auto;font-size:12px;font-weight:400;color:var(--faint)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden;height:44px}
+.seg button{flex:1;border:0;background:var(--field);color:var(--muted);font:inherit;font-size:14px;cursor:pointer;border-right:1px solid var(--line2)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--blue);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--blue2);color:var(--txt);background:rgba(61,139,189,.15)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}
+.sw i{width:40px;height:24px;border-radius:99px;background:var(--blue);position:relative;flex:none}
+.sw i::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw i.off{background:var(--line2)} .sw i.off::after{right:auto;left:3px}
+.hint{font-size:12px;color:var(--faint);margin-top:5px}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px}
+.drop .thumb{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#2b3f60,#1b2a42);display:grid;place-items:center;color:var(--faint)}
+.person{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--panel2)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#2f4568;font-size:13px;font-weight:600;flex:none}
+.person .who{flex:1;font-size:14px} .person .who small{display:block;color:var(--faint);font-size:12px}
+.sw-cols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sws{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);cursor:pointer}
+.sws b{width:34px;height:34px;border-radius:50%;border:2px solid transparent}
+.sws.on b{border-color:#fff;box-shadow:0 0 0 2px var(--blue2)}
+.foot{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:14px 0 18px;margin-top:8px;border-top:1px solid var(--line);background:var(--panel)}
+.foot .sp{flex:1}
+.btn{height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--txt);font:inherit;font-size:14px;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);font-weight:600}
+/* preview */
+.right{padding:20px 24px;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ph h3{margin:0;font-size:18px;flex:1}
+.stage{flex:1;background:#13203a;border-radius:16px;display:grid;place-items:center;padding:24px}
+.poster{width:420px;aspect-ratio:4/5;border-radius:6px;background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.08) 0 30%,transparent 31%),linear-gradient(160deg,#8a2238,#4a0f1f);position:relative;padding:26px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.poster .club{display:flex;gap:10px;align-items:center;font-weight:800;font-size:13px;letter-spacing:.02em}
+.poster .club i{width:38px;height:38px;border-radius:50%;background:#dfe7f1;flex:none}
+.poster .club small{display:block;font-weight:400;font-size:10px;opacity:.8}
+.poster .mid{margin-top:auto;margin-bottom:auto}
+.poster .k{font-size:14px;opacity:.85}
+.poster .t{font-size:26px;font-weight:800;margin:4px 0 10px}
+.poster .d{font-weight:700;font-size:14px}
+.poster .bar{margin:0 -26px -26px;padding:14px 26px;background:rgba(0,0,0,.45);display:flex;justify-content:space-between;font-size:11px}
+/* notes */
+.notes{margin:0 28px 30px;padding:18px 22px}
+.notes h4{margin:0 0 8px;font-size:15px}
+.notes ol,.notes ul{margin:6px 0 0 18px;padding:0;color:var(--muted);font-size:14px}
+.notes li{margin-bottom:6px} .notes li b{color:var(--txt)}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(242,201,76,.15);color:var(--yellow);margin-left:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M9 6v13M15 12h5M17.5 12v7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.5c2.6.2 4.4 2 5 5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1 .2-2.2 1.3-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5L4 9l4 4"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></symbol>
+</svg>
+
+<div class="top">
+  <div class="crumb">Division G / <b>Club posters</b></div><div class="sp"></div>
+  <button class="ib" title="Search"><svg><use href="#i-search"/></svg></button>
+  <button class="ib" title="Open meeting in Agenda"><svg><use href="#i-cal"/></svg></button>
+  <button class="ib" title="Save poster draft"><svg><use href="#i-save"/></svg></button>
+  <button class="ib pri" title="Download PNG"><svg><use href="#i-down"/></svg></button>
+  <button class="ib" title="Notifications"><svg><use href="#i-bell"/></svg></button>
+</div>
+
+<div class="wrap">
+  <div class="card left">
+    <!-- unchanged top: club, meeting, purpose -->
+    <div class="top3 g">
+      <div class="full"><label class="l">Club</label><select class="f"><option>● Harbour</option></select></div>
+      <div><label class="l">Meeting</label><select class="f"><option>11 Nov 2026 · WoD: Stamina</option></select></div>
+      <div><label class="l">Poster purpose</label><select class="f"><option>Regular Meeting</option></select></div>
+    </div>
+
+    <!-- proposal 1: plain-words link to the saved meeting (replaces the MERGED pill) -->
+    <div class="link">
+      <span class="ic"><svg><use href="#i-link"/></svg></span>
+      <span>Filled from the <b>11 Nov</b> meeting</span><span class="pill y">2 edits</span>
+      <span class="sp"></span><a href="#" title="See what differs from the saved meeting">Review</a>
+    </div>
+
+    <label class="l">Design</label>
+    <div class="designs">
+      <div class="th" style="background:linear-gradient(90deg,#f4f1ec 55%,#9b2335 55%)"><span>Split editorial</span></div>
+      <div class="th" style="background:linear-gradient(160deg,#a02a3e,#6d1527)"><span>Bold colour field</span></div>
+      <div class="th on" style="background:linear-gradient(160deg,#8a2238,#2a0b14)"><span>Full-bleed photo</span></div>
+      <div class="th" style="background:linear-gradient(90deg,#a02a3e 45%,#f4f1ec 45%)"><span>Date first</span></div>
+      <div class="th" style="background:linear-gradient(160deg,#2b3f60,#13203a)"><span>+ 10 more</span></div>
+    </div>
+    <div class="more"><span>Show only this club's templates</span><svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.8"><use href="#i-chev"/></svg></div>
+
+    <!-- the new part: five tabs instead of nine fold-out sections -->
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-p="words"><span class="ic"><svg><use href="#i-text"/></svg></span>Words</button>
+      <button class="tab" data-p="when"><span class="ic"><svg><use href="#i-cal"/></svg></span>When &amp; where<span class="need" title="End time not set"></span></button>
+      <button class="tab" data-p="people"><span class="ic"><svg><use href="#i-people"/></svg></span>People</button>
+      <button class="tab" data-p="contact"><span class="ic"><svg><use href="#i-link"/></svg></span>Sign-up</button>
+      <button class="tab" data-p="look"><span class="ic"><svg><use href="#i-palette"/></svg></span>Look</button>
+    </div>
+
+    <!-- WORDS -->
+    <div class="pane on" id="p-words">
+      <div class="sec"><span class="ic"><svg><use href="#i-text"/></svg></span>Headline</div>
+      <div class="g"><label class="l">Title</label><input class="f" placeholder="e.g. One Day as a President"></div>
+      <div class="g"><label class="l">Subtitle</label><input class="f" placeholder="e.g. If you were President for one day, what would you change?"></div>
+      <div class="g"><label class="l">Word of the Day</label><input class="f" value="Stamina"><div class="hint">From the meeting's roster</div></div>
+      <div class="sec"><span class="ic"><svg><use href="#i-photo"/></svg></span>Theme picture</div>
+      <div class="drop"><div class="thumb"><svg width="24" height="24" style="stroke:currentColor;fill:none;stroke-width:1.6"><use href="#i-photo"/></svg></div>
+        <div>Drop a picture here or <a href="#" style="color:var(--blue2)">choose one</a><div class="hint">JPG or PNG. Cropped to fit each design.</div></div></div>
+    </div>
+
+    <!-- WHEN & WHERE -->
+    <div class="pane" id="p-when">
+      <div class="sec"><span class="ic"><svg><use href="#i-cal"/></svg></span>When<span class="aside">From the meeting</span></div>
+      <div class="row3 g">
+        <div><label class="l">Date</label><input class="f" value="Wed 11 Nov 2026"></div>
+        <div><label class="l">Start</label><input class="f" value="19:00"></div>
+        <div><label class="l">End</label><input class="f" placeholder="--:--" style="border-color:rgba(242,201,76,.6)"></div>
+      </div>
+      <div class="chips g"><span class="hint" style="margin:6px 4px 0 0">Length</span><button class="chip">1½ h</button><button class="chip on">2 h</button><button class="chip">2½ h</button></div>
+      <div class="sec"><span class="ic"><svg><use href="#i-pin"/></svg></span>Where</div>
+      <div class="g"><label class="l">Format</label><div class="seg"><button>In-person</button><button>Online</button><button class="on">Hybrid</button></div></div>
+      <div class="g"><label class="l">Venue or platform</label><input class="f" value="Harbour Café Meeting Room"></div>
+      <div class="g"><label class="l">Address or area</label><input class="f" value="Jl. Contoh No. 12, Harbour"></div>
+      <div class="sec"><span class="ic"><svg><use href="#i-money"/></svg></span>Fee<span class="aside">Online meetings show "Free" unless hybrid</span></div>
+      <div class="g"><div class="seg" style="width:180px"><button class="on">Rp</button><button>RM</button><button>$</button></div></div>
+      <div class="row g">
+        <div><label class="l">Members</label><input class="f" placeholder="e.g. Free or 50.000"></div>
+        <div><label class="l">Guests</label><input class="f" placeholder="e.g. 75.000"></div>
+      </div>
+      <div class="g"><label class="l">Fee note <span style="color:var(--faint)">(optional)</span></label><input class="f" placeholder="e.g. incl. dinner"></div>
+      <div class="sw">Remember this fee for the club's next posters<i></i></div>
+    </div>
+
+    <!-- PEOPLE -->
+    <div class="pane" id="p-people">
+      <div class="sec"><span class="ic"><svg><use href="#i-star"/></svg></span>Featured person<span class="aside">From the Agenda</span></div>
+      <div class="row g">
+        <div><label class="l">Role</label><select class="f"><option>Toastmaster of the Meeting</option></select></div>
+        <div><label class="l">Name</label><input class="f" value="Alex Rivera"></div>
+      </div>
+      <div class="drop" style="padding:12px"><div class="thumb" style="width:48px;height:48px;border-radius:50%">AR</div><div>Add their photo <span class="hint">(optional)</span></div></div>
+      <div class="sec"><span class="ic"><svg><use href="#i-mic"/></svg></span>Prepared speakers<span class="aside">3 from the roster</span></div>
+      <div class="person"><span class="av">JL</span><div class="who">Jordan Lee<small>Speech 1 · Presentation Mastery L2</small></div><div class="sw" style="padding:0"><i></i></div></div>
+      <div class="person"><span class="av">SP</span><div class="who">Sam Park<small>Speech 2 · Dynamic Leadership L3</small></div><div class="sw" style="padding:0"><i></i></div></div>
+      <div class="person"><span class="av">TN</span><div class="who">Taylor Ng<small>Speech 3 · Ice Breaker</small></div><div class="sw" style="padding:0"><i class="off"></i></div></div>
+      <div class="hint">Switch off a speaker to leave them off this poster only.</div>
+    </div>
+
+    <!-- SIGN-UP -->
+    <div class="pane" id="p-contact">
+      <div class="sec"><span class="ic"><svg><use href="#i-link"/></svg></span>Registration</div>
+      <div class="g"><label class="l">Registration link <span class="pill" style="margin-left:4px">Manual</span></label><input class="f" placeholder="Paste your event registration link"></div>
+      <div class="g"><label class="l">Call to action</label><input class="f" value="Guests welcome · Register now"></div>
+      <div class="sec"><span class="ic"><svg><use href="#i-wa"/></svg></span>Contact</div>
+      <div class="row g">
+        <div><label class="l">Name</label><input class="f" placeholder="Who guests ask"></div>
+        <div><label class="l">Phone or email</label><input class="f" value="+62 800-0000-0000"></div>
+      </div>
+      <div class="g"><label class="l">Instagram or social</label><input class="f" placeholder="@club"></div>
+    </div>
+
+    <!-- LOOK -->
+    <div class="pane" id="p-look">
+      <div class="sec"><span class="ic"><svg><use href="#i-palette"/></svg></span>Colours</div>
+      <div class="sw-cols g">
+        <div class="sws on"><b style="background:linear-gradient(135deg,#9b2335,#2b0a12)"></b>Club</div>
+        <div class="sws"><b style="background:#004165"></b>Loyal Blue</div>
+        <div class="sws"><b style="background:#772432"></b>True Maroon</div>
+        <div class="sws"><b style="background:#e07a2f"></b>Orange</div>
+        <div class="sws"><b style="background:#1b2a4a"></b>Navy</div>
+        <div class="sws"><b style="background:#a9b2bd"></b>Silver</div>
+        <div class="sws"><b style="background:#111"></b>Black</div>
+      </div>
+      <div class="sec"><span class="ic"><svg><use href="#i-star"/></svg></span>Logos</div>
+      <div class="g"><label class="l">Toastmasters logo</label><div class="seg"><button class="on">Auto</button><button>Colour</button><button>White</button></div></div>
+      <div class="g"><label class="l">Logo style</label><select class="f"><option>Wordmark + Since 1924</option></select></div>
+      <div class="drop g" style="padding:12px"><div class="thumb" style="width:48px;height:48px">+</div><div>Club logo<div class="hint">PNG with a clear background works best</div></div></div>
+      <div class="g"><label class="l">Club tagline</label><input class="f" placeholder="e.g. Where leaders are made"></div>
+    </div>
+
+    <!-- footer: same two icons as today, pinned -->
+    <div class="foot">
+      <button class="ib" title="Start over"><svg><use href="#i-undo"/></svg></button>
+      <button class="ib" title="Delete this draft" style="color:var(--red);border-color:rgba(229,72,77,.5)"><svg><use href="#i-bin"/></svg></button>
+      <span class="sp"></span>
+      <span class="hint" style="margin:0">Draft saved 2 min ago</span>
+    </div>
+  </div>
+
+  <div class="card right">
+    <div class="ph"><h3>Live preview</h3><span style="color:var(--muted)">1080 × 1350 px</span><span class="pill" style="padding:6px 12px;font-weight:600;color:var(--txt)">4:5</span></div>
+    <div class="stage">
+      <div class="poster">
+        <div class="club"><i></i><div>HARBOUR TOASTMASTERS CLUB<small>Club #1234567 · Division G · District 87</small></div></div>
+        <div class="mid"><div class="k">Meeting Theme:</div><div class="t">Word of the Day "Stamina"</div><div class="d">Wednesday, 11 November 2026 · 7:00 PM</div></div>
+        <div class="bar"><div><b>Hybrid meeting</b><br>Harbour Café Meeting Room</div><div><b>Guests welcome · Register now</b></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card notes">
+  <h4>What changes (no fields added, none removed)</h4>
+  <ul>
+    <li><b>Nine fold-out sections become five tabs</b>: Words · When &amp; where · People · Sign-up · Look. One tab open at a time, so the panel no longer runs off the bottom.</li>
+    <li><b>Every tab uses the approved sheet style</b> (v769): grey outline icon + 16 px section title with a hairline, 14 px labels, 44 px fields, at most 2 columns, 2–4 choices as a segmented bar, yes/no as switches.</li>
+    <li><b>Featured person shows once</b> (today it is both a button and a fold-out), under People with Prepared speakers.</li>
+    <li><b>"Colours and logos" moves into Look</b>, with the colour choices as swatches instead of a row of word buttons.</li>
+    <li><b>Start over and Delete stay as icons</b>, pinned at the bottom of the panel so they are always reachable.</li>
+    <li>Club, Meeting, Poster purpose, the Design pictures and the Live preview stay as they are (your choice of 31 Dec).</li>
+  </ul>
+  <h4 style="margin-top:14px">Proposals</h4>
+  <ol>
+    <li><b>Plain-words meeting link</b> instead of the "MERGED" pill: "Filled from the 11 Nov meeting · 2 edits · Review".<span class="tag">proposal</span></li>
+    <li><b>Yellow dot on a tab</b> when that tab has something the chosen design shows but is empty (here: End time).<span class="tag">proposal</span></li>
+    <li><b>Per-speaker switch</b> to leave one prepared speaker off this poster only, without changing the meeting.<span class="tag">proposal</span></li>
+  </ol>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+});
+const h=location.hash.slice(1); if(h){const t=document.querySelector('.tab[data-p="'+h+'"]'); if(t) t.click();}
+</script>
+</body>
+</html>
