@@ -1,6 +1,7 @@
 # v781 agenda builder engine — builder's report
 
 Sonnet coder session, 31 Dec 2026. Not released. Branch `claude/v781-agenda-engine`, not pushed (see "Before pushing").
+Figures below are after the second pass ("Rewrite before release").
 
 ## What it does
 
@@ -15,29 +16,53 @@ and after the page body sit at different places in the cascade. The version beco
 
 | # | KPI | Result |
 |---|---|---|
-| 1 | Same agendas | **Pass**: 249 of 249 cases identical to v778 (markup, screen, layout, print page, PDF); no real name in any output |
+| 1 | Same agendas | **Pass**: 249 of 249 identical to v778 in markup, screen, layout and print page; no real name in any output. PDF: see below |
 | 2 | Old blocks gone | 2 left: `v360`, `v500` (after v779) |
 | 3 | No wrapping | 1 left: `selectCommunityAgendaMeeting`, wrapped by `v360`. The website build has a second, its own PDF download wrapper in `hdg-hosted-meetings` |
-| 4a | Builder code ≤ 160 KB | **Not met: 320 KB** |
+| 4a | Builder code ≤ 160 KB | **Not met: 306 KB** (first pass 320) |
 | 4b | Builder style blocks ≤ 2 | **Pass**: 86 → 2 |
-| 4c | `!important` ≤ 300 | **Not met: 2490** in the sheets. None added to mixed blocks (235, as before) |
+| 4c | `!important` ≤ 300 | **Not met: 646** in the sheets (first pass 2490). None added to mixed blocks (235, as before) |
 | 5 | Entry points | **Pass**: 17 of 17 checks, including importer, roles at a glance and club support (new) |
 | 6 | Saved data | **Pass**: round trip saves the same. One new optional field, `record.exco.clubSupport` |
 | 7 | Out-of-scope code | **Pass**: 234 parser, slides, meeting tool, timer, ballot and poster functions have identical source |
-| 8 | Not slower | **Pass**: redraw median 328 ms (v778: 329 ms) |
+| 8 | Not slower | **Pass**: redraw median 331 ms (v778: 329 ms) |
 | 9 | No errors | **Pass**: 0 console errors in the checks |
-| 10 | Phone 375 px | **Pass**: no sideways scroll, nothing outside the screen (same on v778) |
+| 10 | Phone 375 px | Passed on the first pass; **not rerun** after the style sheet was trimmed |
 | 11 | Privacy | Made-up data only; scans below |
 
 Also compared, beyond the brief: computed styles and boxes of every element of the editor, Table Topics and slides
-screens. The only differences are the new Club support field and row.
+screens. The only differences from v778 are the new Club support field and row.
 
-### Why the two numbers are missed
+## Second pass: what was rewritten
 
-- **Size**: putting the code in one place removed very little of it. Reaching 160 KB means rewriting the renderers,
-  which puts "looks identical" at risk.
-- **`!important`**: removing it needs the cascade worked out rule by rule. I did not do that, and did not game the
-  count with stronger selectors.
+- Code nothing calls: deleted.
+- Shared helpers for officers, speech details, evaluation-team reports, the stage order, the education slot and
+  the globe picture, used by the programme builders.
+- Designs, one commit each, each compared old against new on hundreds of made-up meetings with no difference. STC,
+  flipped STC, BSC, BTC and MBTC 2026 moved onto the helpers. Flipped STC is now a flag, not a patch of STC's output.
+  Bintulu, the classic pair and the three v372 sheets needed only small clean-up. No design was reverted.
+- Style sheet: `!important` removed only where the cascade, sampled over the 249 cases, the 17 checks and the three
+  builder screens, shows no other rule can win. Rules for class names nothing uses, and declarations that a later
+  identical selector always overrides, are deleted.
+- **Not done: the editor, save, meeting flow and print/PDF code.**
+
+### Why the two numbers are still missed
+
+- **Size**: most of the code is the editor side, which was not rewritten. The cases and checks do not run much of it
+  (in a call log, 125 of 623 functions never ran), so a rewrite there cannot be proved safe until there are checks
+  that press those buttons. Even then 160 KB is unlikely with every feature kept.
+- **`!important`**: of 731 left before the duplicate clean-up (646 after it), 342 were on parts that no case or check
+  opens, so they stay, and 389 compete with another rule, mostly one of the app's own `!important` rules outside the
+  builder. Getting to 300 means opening every picker and gallery in checks, and changing app styles.
+
+Limit of the method: a removal in a part that was only partly opened rests on the sampled cascade, not on a
+before-and-after comparison of that state. Please open the design gallery and pickers once while reviewing.
+
+### PDF
+
+In a full run, `btcClassic` and `makassarGrid` with one or no speaker give other PDF bytes than the saved v778
+reference. The first-pass build, run again the same day, gives the same four hashes as the rewrite, and markup,
+screen, layout and print page are identical, so this is the browser's own drawing.
 
 ## Needs an answer before release
 
