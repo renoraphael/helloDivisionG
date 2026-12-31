@@ -12,6 +12,15 @@ Updated 31 December 2026 (Asia/Makassar).
 - Checked with made-up data on the offline build: 1280x900 and 375x812, each tab's controls, the Community tabs and Area filter, leader/member/AD classes, no sideways scroll. The name check reports one built-in name inside an agenda design thumbnail, as before this change.
 - Not checked: the website build past its sign-in screen (tabs switched behind it, no errors); real Print dialog and real clipboard (both stubbed); importing a Table Topics PDF / PPTX or roster; a real member or Area Director sign-in (role classes only); the four themes; the WhatsApp parser tests (parser untouched).
 
+## v773 live (31 Dec 2026), leaders only, owner approved ("Release v773"): Meetings tool tabs and Community top bar
+
+- make_v773.py (Sonnet, from brief 1acad2d) on top of v772: Tools → Meetings has its own top bar (breadcrumb, Overview / Agenda / Table Topics / Slides / Timer & Ballot tabs, meeting picker) and the four never-built screens follow the approved Meetings mockup; the Community top bar follows the Community mockup. Engines are called, not changed.
+- Opus polish (b991b16): Agenda design thumbnails 3 per row, Meeting order as one horizontal control, compact Table Topics board (5 per row desktop, 3 on phone; tile prompt as a small caption, edited in the side panel, which saves through the engine).
+- Checked with made-up data at 1280 and 375: all five tabs and the Community top bar against the mockups, no sideways scroll, side prompt saves to the tile, leak 0. Known: no Word of the Day or Club logo switches (no engine setting yet); a few confirm()/alert() fallbacks remain (v775 old pop-ups).
+- Files: v773-community.html 0f8fa625e324cc2bb758eed73bc385824ec1bb304c622bdeb87c65ff73231482 (+ .gz 64ba62d03a3a6e95e16c754b7af1252eeec3855699a1c1075b75004c7cbf5275). Extras unchanged (extras-729e36e11faa91b2). Offline HelloDivisionG_v773.html 8f6bca38b45fe2a31df62b12a8c5c1a48ec60d7a78dffd7f27269e223f654c85 in Downloads.
+- Policies: deployment/storage-policy-v773.sql (2). hdg_releases: v773 current for community; member channel unchanged (v746).
+- Next: database follow-ups from the owner's 31 Dec answers (PR 144), then v774 My Area.
+
 ## v772 live (31 Dec 2026), leaders only, owner approved ("Release v772"): Meetings agenda button
 
 - make_v772.py (Sonnet, reviewed by Opus) on top of v771: on the Tools → Meetings sheet the agenda card's button says "Open agenda" and lands on the agenda preview when the meeting has one, or says "Make agenda" and brings the Generate button into view when it does not (before, it opened the builder at step 1). The builder, parser and PDF code are unchanged. "Generated" is only remembered while the app is open, as before.
