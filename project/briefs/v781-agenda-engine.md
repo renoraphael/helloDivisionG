@@ -45,7 +45,7 @@ Builder: the Sonnet coder session (owner, 31 Dec 2026: "Sonnet builds it"). Opus
 - the agenda record editor: roles, speakers, pathways and projects, evaluators, education rows, acting roles, word of the day and its lookup, table topics pictures, meeting flow and order
 - the A4 render for all 10 designs
 - the template library and the per-club design choice
-- print, PDF and Word export
+- print and PDF export (the app has no Word export)
 
 **Out of scope (keep exactly as they are; they are rebuilt later as their own engines):**
 - `agendaMeetingFromWhatsApp` and the other WhatsApp parser functions, including the parser wraps in `v356` and `v500`
@@ -59,17 +59,20 @@ The new agenda module must still call these and accept what they give back, unch
 
 | # | KPI | Target | How it is measured |
 |---|---|---|---|
-| 1 | Same agendas | **100%** of at least **200 recorded cases** match: 10 designs × at least 20 made-up meetings (full, empty, long names, many speakers, online club, acting roles, missing evaluator, Word of the Day missing) | `agenda_golden.js` records v780 first: normalised A4 markup + A4 pixels + Word export text. Then the same on v781. |
+| 1 | Same agendas | **100%** of at least **200 recorded cases** match: 10 designs × at least 20 made-up meetings (full, empty, long names, many speakers, online club, acting roles, missing evaluator, Word of the Day missing) | `agenda_golden.js` records v778 first: A4 markup, screen HTML, computed layout, print page and PDF bytes (timestamps and ids inside the PDF normalised). Then the same on v781. The app has no Word export. |
 | 2 | Old blocks gone | **0** agenda blocks left from the removal list (made on v780 by the builder, approved by Opus before coding) | `make_v781.py` asserts each removal; a grep in `agenda_engine_lint.py` |
 | 3 | No wrapping | **0** agenda functions defined or wrapped more than once | `agenda_engine_lint.py` |
-| 4 | Smaller | agenda code about 360 KB + blocks → **≤ 150 KB**; agenda CSS 33 blocks → **≤ 2**; `!important` 1158 → **≤ 20** | lint |
-| 5 | All entry points work | every agenda button and route works: new / open / save an agenda, design choice, Word of the Day lookup, table topics pictures, meeting flow, print, PDF, Word, open in meeting tools, open in posters | `agenda_checks.js` |
+| 4 | Smaller | builder code **320 KB → ≤ 160 KB**; the 84 builder-only style blocks → **1** `agenda-engine.css` (2 at most); `!important` in it **≤ 300**, none added to mixed blocks. Looks come first: a number that needs a pixel change is not forced, the best figure is reported | lint |
+| 5 | All entry points work | every agenda button and route works: new / open / save an agenda, design choice, Word of the Day lookup, table topics pictures, meeting flow, print, PDF, open in meeting tools, open in posters | `agenda_checks.js` |
 | 6 | Saved data unchanged | **0** saved field names or shapes changed; agendas saved by v780 open in v781 the same, and save back the same | round trip in `agenda_checks.js` |
 | 7 | Parser, slides, timer, ballot, posters untouched | the out-of-scope functions keep **identical source text** | source hash compare v780 vs v781 |
 | 8 | Not slower | redraw after a field change: v781 median **no slower** than v780 (20 changes each) | `performance.now()` |
 | 9 | No errors | **0** console errors across all checks | checks log |
 | 10 | Phone | editor and preview usable at 375 px, no sideways scroll | check at 375 × 812 |
 | 11 | Privacy | made-up data only in tests, golden files and screenshots; `__leak().visible` = 0; no real names in commits | as for every build |
+
+Targets in rows 1, 4 and 5 were set by the Opus session on 31 Dec 2026 after the removal list was measured
+([removal list](v781-removal-list.md)).
 
 ## Rules for the builder
 
