@@ -3,6 +3,10 @@
 Updated 31 December 2026 (Asia/Makassar).
 
 
+## v777 Presentations ready for Claude review (31 Dec 2026)
+
+Branch `codex/v777-presentations` implements the approved PR #151 mockup and all three proposals. See [the test report](briefs/v777-report.md) before integrating with v778. Both v776 inputs passed the slide and export comparisons. Verify the combined build, native fullscreen and a real projector before release. No deployment.
+
 ## G2 Area Director added (31 Dec 2026), production, owner named the person
 
 - The 038 copy had skipped the G2 Area Director: the shared record gives only a first name, and the person is saved in hdg_people with "-" as surname (she has no surname, owner confirmed). The owner named her and her club (STC); exactly one active STC member matched.
