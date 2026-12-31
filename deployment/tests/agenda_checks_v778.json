@@ -1,0 +1,89 @@
+{
+ "label": "v778",
+ "checks": {
+  "newMeeting": {
+   "ok": true
+  },
+  "openSaved": {
+   "ok": true
+  },
+  "roundTrip": {
+   "ok": true,
+   "changed": {}
+  },
+  "designChoice": {
+   "ok": true
+  },
+  "templateLibrary": {
+   "ok": true
+  },
+  "structure": {
+   "ok": true
+  },
+  "wordOfDay": {
+   "ok": true,
+   "requests": 1
+  },
+  "topicPictures": {
+   "ok": true
+  },
+  "meetingFlow": {
+   "ok": true
+  },
+  "print": {
+   "ok": true,
+   "bytes": 2438091
+  },
+  "pdf": {
+   "ok": true,
+   "bytes": 422425
+  },
+  "meetingTools": {
+   "ok": true
+  },
+  "posters": {
+   "ok": true
+  },
+  "redraw": {
+   "ok": true,
+   "medianMs": 332
+  }
+ },
+ "hashes": {
+  "newMeeting": "abd85aaa0be77b8c",
+  "roundTrip": {
+   "full": "1ca3e78c510d32ca",
+   "empty": "f4e5be5a21a1eaa9",
+   "longNames": "02f44f725a56a1de",
+   "fiveSpeakers": "6626fc10055be995",
+   "oneSpeaker": "8703eef707d2389f",
+   "twoSpeakers": "3b2ef8a12f083753",
+   "threeSpeakers": "0168bbc2a554c023",
+   "education3": "5d1d5ce109060d16",
+   "education2": "7e9a804d961cfcc4",
+   "installation": "a62408703ab3a65d",
+   "marathon": "aa7c2ac99eaf3609",
+   "manySpeakers": "3189a37a62249942",
+   "noSpeakers": "d36aa833a3e267e9",
+   "acting": "40b81255c811775a",
+   "noEvaluators": "9f0e22dbda20ae8a",
+   "noWord": "dfe92b5253e3cdc5",
+   "longWord": "92fdf4bc0564e326",
+   "manyTopics": "7e463cf792ef8953",
+   "flowB": "5db4266da96769e1",
+   "flowC": "a1b7e9f5e7710ec1",
+   "chineseNames": "0d911d51f786c975",
+   "tmPrefix": "c88e8a2477979ee3",
+   "noProjects": "3e4821f5ca49e293",
+   "customProject": "c5c1c3704bb573fd"
+  },
+  "designChoice": "788c14cd26ce7063",
+  "templateLibrary": "a536e070c3fc6e4e",
+  "structure": "9926eddc95236428",
+  "wordOfDay": "323744b1202983de",
+  "topicPictures": "2c624232cdd22177",
+  "meetingFlow": "f8e5cc687194c307",
+  "meetingTools": "c050f72b979bc3fb"
+ },
+ "consoleErrors": []
+}
