@@ -2316,7 +2316,15 @@ function agendaPartEvaluators(){
     }
     return '';
   }
-/*@@lift:evaluator@@*/
+  /* a short evaluator name is read like any other, on the meeting's own club */
+  function v306EvaluatorDisplay(raw,record,speaker){
+    raw=String(raw||'').trim();
+    if(!raw)return '';
+    const meetingNo=v306MeetingClubNumber(record);
+    const working=meetingNo?{...(record||{}),clubNumber:meetingNo}:(record||{});
+    const memberKey=String(speaker?.evaluatorMemberKey||'').trim();
+    try{return agendaMeetingPersonName(raw,working,{memberKey})||raw;}catch(_){return raw;}
+  }
   function decorateEvaluatorInputs(html,record){
     const box=document.createElement('div');box.innerHTML=html;
     [...box.querySelectorAll('.agenda-speaker-edit-row')].forEach((row,i)=>{

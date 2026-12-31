@@ -247,9 +247,10 @@ def main():
     if not example or original.count('const example=`') != 1:
         sys.exit('example roster: not found once in the input')
     module = once(module, '/*@@lift:exampleRoster@@*/', example.group(0), 'example roster place')
-    ev = page.body('function v306MeetingClubNumber(')
-    i, j = span(ev, re.search(r'  function v306\w+Record\(\)\{', ev).group(0), '  function decorateEvaluatorInputs(', 'evaluator rule')
-    module = once(module, '/*@@lift:evaluator@@*/\n', ev[i:j], 'evaluator place')
+    # the v306 evaluator nickname rule is dropped: remember its helper's name, read from the input, to check it is gone
+    old_rule = re.search(r'function (v306\w+Record)\(\)', page.body('function v306MeetingClubNumber('))
+    if not old_rule:
+        sys.exit('evaluator rule: not found in the input')
     # "Clear" on the website must not delete imported records: the reset part always comes from the input
     rs = page.body('v319-agenda-badge-reset-fix')
     a, b = span(rs, '  function resetAgendaWorkspaceFromImport(', None, 'reset part')
@@ -320,6 +321,10 @@ def main():
             if len(names) != 1:
                 sys.exit('release name: %d matches' % len(names))
             page.html = page.html.replace(names[0], names[0][0] + 'v781-community' + suffix + names[0][-1])
+
+    shown = page.html[page.html.index('function v306EvaluatorDisplay('):]
+    if old_rule.group(1) in page.html or 'normalized(' in shown[:shown.index('\n  }')]:
+        sys.exit('evaluator rule: still in the output')
 
     out_path.write_text(page.html, encoding='utf-8')
     print('v781 written: %.1f MB (input %.1f MB), module %.0f KB' % (len(page.html) / 1e6, len(original) / 1e6, len(module) / 1024))

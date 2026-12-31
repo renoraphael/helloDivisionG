@@ -84,8 +84,10 @@ cloud). Please try it on the test project: open a meeting, change meeting mode, 
 
 - Testing found two faults in my first module, both fixed: two editor fields had moved (a load-order difference), and
   a meeting's Club support was dropped on every redraw.
-- The evaluator special case for one person's nickname and the seeded contacts are copied from the input at build
-  time, so they are not in the repository. The special case is still a hard-coded name in the app; worth removing.
+- The v306 evaluator nickname rule is removed (the owner's call): a short evaluator name is now read like any other,
+  with its member key and the meeting's club number. None of the 249 cases changes, because their made-up names are
+  not the one the rule matched, so nothing was re-recorded. The build stops if the old rule is still in the output.
+  The seeded contacts are still copied from the input at build time, so they are not in the repository.
 - On v780: the patch applies to v780 built from v778 and lints the same. The golden cases were not run on it.
 
 ## Before pushing
