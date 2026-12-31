@@ -3,6 +3,28 @@
 Updated 31 December 2026 (Asia/Makassar).
 
 
+## v778 live (31 Dec 2026), leaders only, owner approved ("v777 done, just wait v778 from sonnet and release all together", then "release it"): v777 + v778
+- One leader file built in order on top of v776: make_v777.py (Codex, Presentations: deck list, preview, slide strip, player, presenter view, data age warning, skip a slide for this showing; slide content unchanged) → make_v778.py (Sonnet, final sweep: 1565 unused style rules and 66 unused functions removed; browser pop-ups replaced by in-app dialogs and toasts outside the protected engines). Both apply cleanly on the stacked input.
+- Opus review on the stacked offline build with made-up data (leak 0): Presentations shows 3 decks, the Situation report has 12 slides with its strip, Present, PowerPoint, Canva and presenter view buttons, and the data age line; an in-app question shows Cancel / OK and answers. No sideways scroll, no errors.
+- Files: v778-community.html 863c3b879caf60a0bfd9d744f54132a121bf9e6e6c8cbe0f52568b158053f91f (+ .gz d6a2fad1ffcd589c57113d6f2400cb9fffd05b58e7333f2055d8a8a387ad2cfc). Manifest v778-community.manifest.json 9e230885a35089aa614c68a49b3e9c3ee6e1deb13aa469cd165c0ca09da9f000: 56 pieces, 47 new. Extras unchanged (extras-729e36e11faa91b2). Offline HelloDivisionG_v778.html c589b3b8e26491fb4247890f844bfb60d11b4466caf64da0b9a6048bd48fa7be.
+- Policies: deployment/storage-policy-v778.sql (3). hdg_releases: v778 current for community; member channel unchanged (v746).
+- Left for later, from Sonnet's v778 notes: 40 of 43 in-app notices and the website-only questions weren't triggered in tests; on the website, deleting a manual task may call a missing function (older, not tried); cancelling a full data-pack restore still says "merged and saved" (older). From Codex's v777 notes: native full screen, a real iPhone, a second display, and opening the exports in PowerPoint and Canva.
+## v778: final sweep (31 Dec 2026), on branch `claude/v778-final-sweep`, not reviewed or released
+
+- Build: `deployment/app-patches/make_v778.py <v776-or-v777> <out>`. It removes the style rules and functions listed in `v778/dead-names.txt` and `v778/dead-functions.txt`, checking each name again against the input, so anything a later release uses is kept and printed. `v778/sweep.css` restyles the storage notice and the club profile's tiny labels.
+- On v776: 1,630 style rules, 22 emptied style blocks and 66 functions removed. Each file is about 360 KB smaller (140 KB gzipped).
+- Not removed: old hidden markup, functions that a later line replaces, functions about saving, storage or migration, and anything of the saved parts, Presentations, Club Exco, Speeches or the ballot.
+- Browser pop-ups replaced with in-app ones (`v778/popups.py`, helper `v778/popups.js` and `popups.css`): a question or one-field dialog (bottom sheet on phone), and a toast for plain notices. Website: 35 confirm, 43 alert, 4 prompt changed (offline: 31, 43, 4).
+- Left as browser pop-ups: 38 alert, 4 confirm, 2 prompt on the website (38, 4, 1 offline), all in Presentations, the in-app ballot and the saved parts (agenda builder, timer, poster generator).
+- Tested with made-up data, offline build: 43 cases of questions, Cancel and action, leave the data the same as v776; only difference is that a second sentence now sits under the title. Manual task delete checked after that. Escape means Cancel; the dialog checked at 375.
+- NOT TESTED (too difficult or slow to trigger, revisit): 40 of the 43 notices (only the two restore toasts and "assigned by the Division Director" were seen); sign out, officer access, give a club seat away, undo a member import, remove a speech (website only); "Discard blocked edit"; two questions in the old TLI/contest editor code; the website build in the browser; toasts on phone.
+- Found, older than v778, not fixed: the website input has no `deleteManualTask`, but Tasks' `del-task` button calls it (by reading the code, not tried). Choosing Cancel on a data-pack full restore still says "merged and saved" (same on v776).
+- Still in the old look, for Opus: the in-app ballot's yellow button; Club Exco and Speeches.
+
+## v777 Presentations ready for Claude review (31 Dec 2026)
+
+Branch `codex/v777-presentations` implements the approved PR #151 mockup and all three proposals. See [the test report](briefs/v777-report.md) before integrating with v778. Both v776 inputs passed the slide and export comparisons. Verify the combined build, native fullscreen and a real projector before release. No deployment.
+
 
 ## Database stage 7, database side (31 Dec 2026), test project only, branch `claude/db-stage7-server`
 

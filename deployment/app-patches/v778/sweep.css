@@ -1,0 +1,10 @@
+/* v778 sweep: the two small leftovers of the old look. */
+
+/* the storage notice was still a white box; its border keeps the tone colour set by the app */
+#dataSafetyNotice{background:var(--ds-panel)!important;color:var(--ds-text)!important;border-radius:var(--ds-radius-inner)!important;box-shadow:var(--ds-shadow-pop)!important;font:600 14px/1.45 "Source Sans 3","Segoe UI",system-ui,sans-serif!important}
+#dataSafetyNotice button{color:var(--ds-text-2)!important}
+
+/* club profile: labels and pills were 7.5 to 10.5px */
+#clubProfileSheet .hdg-s0{font-size:11px!important;line-height:1.4!important}
+#clubProfileSheet strong.hdg-s0{font-size:14px!important}
+#clubProfileSheet .clubx-pill.hdg-s0,#clubProfileSheet .clubx-source.hdg-s0{font-size:12px!important}

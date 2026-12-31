@@ -458,3 +458,9 @@ This applies to every assistant (Claude, Codex or another). Reviews of v750–v7
 My Area has one home for all Area Directors. Use the current Area for the badge, club edges and the existing health calculation. The Division Director can select an Area. Each goal block represents one club. A filled green block means done, blue means close or awaiting confirmation, and an outline means still needed. Use text for overdue counts and do not rely on colour alone. Only offer a President message when a phone number is available.
 
 Club posters is a visual picker at every gallery size. A single design has a horizontal thumbnail and title. Multiple designs wrap in a grid with the selected design outlined. Use the live artwork for each thumbnail. Keep the full gallery and branding controls as disclosures. The primary action downloads the PNG. On mobile, keep search in the header clear of editing controls.
+
+## Presentations (v777)
+
+Use the Meetings Slides layout in the [approved mockup](mockups/presentations-mockup.html). Place the deck list beside a large live preview, with a thumbnail strip and actions below the preview. Keep the right column for data age and temporary slide switches. Omit the chooser for a single Area deck. On phones, drill into a deck and keep Present within easy reach.
+
+Use labelled icon controls in a pill on the player. Keep the audience window free of controls, next-slide previews and clocks. Preserve the slide artwork, typography and colours across previews, projection and export. Dim skipped thumbnails only in the controls. The yellow data warning never disables Present.
