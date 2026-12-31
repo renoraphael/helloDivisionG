@@ -9,15 +9,19 @@ const kinds = {
   projects: ['project', 'name status priority due goal progressMode progress created'],
   meetings: ['meeting', 'title date start end tz location attendees agenda notes decisions status repeat created'],
   actions: ['action', 'text owner due done doneAt created'],
-  updates: ['update', 'date text']
+  updates: ['update', 'date text'],
+  taskNotes: ['tasknote', 'task_id snooze_until note created']
 };
+// Offline task notes use these names; the workspace columns use the values.
+const offlineNames = {task_id: 'taskId', snooze_until: 'snoozeUntil'};
 const links = {projectId: ['project_id', 'projects'], meetingId: ['meeting_id', 'meetings'], nextId: ['next_id', 'meetings']};
 const linkColumns = new Set(Object.values(links).map(([column]) => column));
 const seedFields = {
   projects: 'name status priority due goal progressMode progress',
   meetings: 'title date start end tz location attendees agenda notes decisions status repeat',
   actions: 'text owner due done doneAt',
-  updates: 'text'
+  updates: 'text',
+  taskNotes: 'task_id snooze_until note'
 };
 // Fingerprints of the original starter fields. Leave out generated IDs and timestamps.
 const starter = new Set([
@@ -328,7 +332,8 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
     if (!object(workspace) || workspace.version !== 1) throw new Error('This backup has no supported Projects workspace');
     const all = new Map();
     for (const [collection, [kind, fields]] of Object.entries(kinds)) {
-      const rows = workspace[collection];
+      // Backups made before v774 have no task notes.
+      const rows = workspace[collection] ?? (kind === 'tasknote' ? [] : null);
       if (!Array.isArray(rows) || all.size + rows.length > 2000) throw new Error('Invalid workspace collection size');
       for (const row of rows) {
         if (!object(row) || typeof row.id !== 'string' || !row.id || row.id.length > 128 || all.has(row.id)) {
@@ -336,18 +341,20 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
         }
         const patch = {};
         for (const key of fields.split(' ')) {
-          const value = row[key];
-          if (value == null) continue;
+          const value = row[kind === 'tasknote' ? offlineNames[key] ?? key : key];
+          if (value == null || (key === 'snooze_until' && !/^\d{4}-\d{2}-\d{2}$/.test(value))) continue;
           if (key === 'progress' ? !Number.isFinite(value) || value < 0 || value > 100
             : key === 'done' ? typeof value !== 'boolean'
             : typeof value !== 'string' || value.includes('\0') ||
               (['name', 'title'].includes(key) && Array.from(value).length > 256) ||
-              bytes(value) > (['goal', 'attendees', 'agenda', 'notes', 'decisions', 'text'].includes(key) ? 16384 : 1024)) {
+              bytes(value) > (['goal', 'attendees', 'agenda', 'notes', 'decisions', 'text', 'note'].includes(key) ? 16384 : 1024)) {
             throw new Error('Invalid offline workspace field');
           }
           patch[key] = value;
         }
         if (!Object.keys(patch).length || bytes(JSON.stringify(patch)) > 65536) throw new Error('Invalid offline item size');
+        // A note with no text and no reminder is nothing to bring over.
+        if (kind === 'tasknote' && !patch.note && !patch.snooze_until) continue;
         const originalLinks = {};
         for (const key of Object.keys(links)) {
           const value = row[key];
@@ -375,7 +382,7 @@ function createWorkspace({journal, storage, events, crypto, debounce = 700, with
     const ids = new Map(await Promise.all(included.map(async ([id]) => [id, uuidFromHash(await hash(crypto, [digest, id]))])));
     const counts = {projects: 0, meetings: 0, actions: 0, updates: 0};
     const changes = included.map(([id, item]) => {
-      counts[item.collection]++;
+      counts[item.collection] = (counts[item.collection] || 0) + 1;
       for (const [key, originalId] of Object.entries(item.originalLinks)) {
         const [field, target] = links[key];
         const linked = all.get(originalId);

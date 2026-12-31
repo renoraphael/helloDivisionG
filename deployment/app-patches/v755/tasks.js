@@ -10,7 +10,7 @@ const workspace=window.hdgPersonalWorkspace||null,model=window.hdgProjectsModel|
 const WEB=!!(workspace&&model);
 /* "Remind me later" and notes on dashboard tasks need somewhere private to be kept. The offline file keeps them in
    its own workspace. The website's private database does not accept them yet, so they stay off there. */
-const PRIVATE_TASK_NOTES=!WEB;
+const PRIVATE_TASK_NOTES=true; /* v774: the website stores them as the private kind tasknote (033) */
 
 /* ---------- dates ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -83,7 +83,7 @@ let ui=fresh();
 const justDone=new Set();
 
 /* ---------- the private workspace ---------- */
-const blank=()=>({projects:[],meetings:[],actions:[],updates:[]});
+const blank=()=>({projects:[],meetings:[],actions:[],updates:[],taskNotes:[]});
 let cloud=WEB?model.editorState([]):null,before=WEB?model.editorState([]):null,cloudState=null,preview=null,reading=false,generation=0;
 let message='',savedTimer=null,saveTimer=null,pending=false;
 function W(){
@@ -203,10 +203,12 @@ function kindOf(t){
  if(t.type==='manual')return 'man';
  return {'Club risk':'mem',Membership:'mem',Renewal:'mem','AD Visit':'vis',CSP:'csp',TLI:'tli',Contest:'con'}[t.category]||'man';
 }
-const noteOf=id=>PRIVATE_TASK_NOTES?W().taskNotes.find(n=>n.taskId===id&&n.userId===activeDashboardUser().id)||null:null;
+/* offline, notes are per app user; online every item already belongs to the signed-in person */
+const notesOn=()=>PRIVATE_TASK_NOTES&&(!WEB||canPrivate());
+const noteOf=id=>notesOn()?W().taskNotes.find(n=>n.taskId===id&&(WEB||n.userId===activeDashboardUser().id))||null:null;
 function noteFor(id){
  let n=noteOf(id);
- if(!n){n={id:newId('n'),taskId:id,userId:activeDashboardUser().id,note:'',snoozeUntil:''};W().taskNotes.push(n);}
+ if(!n){n={id:newId('n'),taskId:id,...(WEB?{}:{userId:activeDashboardUser().id}),note:'',snoozeUntil:''};W().taskNotes.push(n);}
  return n;
 }
 const snoozedUntil=id=>{const n=noteOf(id);return n&&n.snoozeUntil>today()?n.snoozeUntil:'';};
@@ -391,7 +393,7 @@ function panelHTML(t){
  const buttons=[primary];
  if(t.type==='manual'||t.type==='action')buttons.push(`<button type="button" class="ds-btn ds-quiet" data-act="tick" ${id}>${svg(t.completed?'undo':'check')}<span>${t.completed?'Reopen':'Done'}</span></button>`);
  if(t.type==='manual'&&activeDashboardUser().role==='division-director')buttons.push(ico('assign','Assign to someone',`data-act="assign" ${id}`));
- if(PRIVATE_TASK_NOTES&&isOpen(t))buttons.push(ico('clock',t.snooze?'Change the reminder':'Remind me later',`data-act="remind" ${id}`));
+ if(notesOn()&&isOpen(t))buttons.push(ico('clock',t.snooze?'Change the reminder':'Remind me later',`data-act="remind" ${id}`));
  if(t.type==='auto')buttons.push(t.dismissed?ico('undo','Restore',`data-act="restore" ${id}`):ico('eyeoff','Dismiss (asks for a reason)',`data-act="dismiss" ${id}`));
  if(t.type==='manual'&&canDeleteManualTask(db.database.tasks.find(x=>x.id===t.id)))buttons.push(ico('trash','Delete task',`data-act="del-task" ${id}`,'ds-danger'));
  const log=[];
@@ -408,7 +410,7 @@ function panelHTML(t){
   ${why}
   <dl class="tk-kv">${kv.filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='Due'&&late?`<em class="is-bad">${E(v)}</em>`:E(v)}</dd>`).join('')}</dl>
   <div class="tk-btns">${buttons.join('')}</div>
-  ${PRIVATE_TASK_NOTES&&t.type==='auto'?`<label class="tk-note"><span>Notes</span><textarea data-note="${E(t.id)}" rows="3" placeholder="Add a note…">${E(note?.note||'')}</textarea></label>`:''}
+  ${notesOn()&&t.type==='auto'?`<label class="tk-note"><span>Notes</span><textarea data-note="${E(t.id)}" rows="3" placeholder="Add a note…">${E(note?.note||'')}</textarea></label>`:''}
   <ul class="tk-log">${log.map(([i,l])=>`<li>${svg(i)}<span>${E(l)}</span></li>`).join('')}</ul>`;
 }
 function tasksHTML(){
@@ -438,7 +440,7 @@ const closeBar=()=>`<div class="tk-close">${ico('back','Back to the list','data-
 const savedHTML=()=>WEB?'':`<span id="pwSaved" class="tk-saved" aria-live="polite">${E(status())}</span>`;
 function syncHTML(){
  if(!WEB)return '';
- const counts=preview?.counts,labels={projects:'projects',meetings:'meetings',actions:'action items',updates:'progress updates'};
+ const counts=preview?.counts,labels={projects:'projects',meetings:'meetings',actions:'action items',updates:'progress updates',taskNotes:'task notes'};
  const total=counts&&Object.values(counts).reduce((s,n)=>s+n,0),s=cloudState||{};
  return `<div class="tk-cloud no-print">
   <p class="tk-sync">${ico('sync','Sync now','data-act="sync"')}<span id="pwSaved" aria-live="polite">${E(status())}</span>

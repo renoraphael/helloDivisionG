@@ -2,6 +2,15 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v774: the app side of database stages 3–6 (31 Dec 2026), on branch `claude/v774-db-app-side`, not reviewed or released
+
+- Build: `deployment/app-patches/make_v774.py <v773> <out>`. New module `v774/db.js` (website only); the offline file changes only its version and the shared task-screen code.
+- Reads and saves: club name and city (`hdg_clubs`, `hdg_update_club`), club fields (`hdg_save_club_leader_fields`), visit reports (`hdg_save_leader_record`), task notes and reminders (private kind `tasknote`), changes-only download (`hdg_changes_since`, cached per account, cleared on sign-out). The shared record is still written as before.
+- **Which copy wins:** a table row an app has saved (`updated_by` set). A row still as copied on 31 Dec is ignored, because the copy equalled the shared record and v773 writes only there. So no re-copy is needed at release, but **stage 7 must first refresh the tables from the shared record** (the copy functions only insert).
+- A deleted visit report is kept as a row marked `removed` (there is no delete function). A refused save (no rights) leaves the person's edit in the shared record. `hdg_update_club` refuses a maintainer account with no club, area or division role.
+- Not done: nothing calls `hdg_save_agenda_template` (the app has no design editing screen); meetings still load as before; the app has no time zone or currency field on a club; club-owned designs still show to every leader in the picker, as before.
+- Proposed next, not built: cache the app file in pieces. Between v772 and v773 only 7 of 632 `<script>`/`<style>` blocks changed (about 0.2 of 16 MB). Publish a manifest plus chunks named by their hash (large blocks alone, small neighbours grouped), download only missing chunks and join them in the launcher. It needs a storage access rule for the chunk files and a publish-script change.
+
 ## Database stages 3–6 live in production (31 Dec 2026), owner approved ("Yes, apply them")
 
 - Applied in order: 033, 034, 035, 036, 037, 039 (038 earlier the same day). Nothing newer was in production first; v773 stays the current release and members stay on v746.

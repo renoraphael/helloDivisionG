@@ -96,7 +96,8 @@ const hasConcern=r=>{if(notesOf(r))return true;const at=v730Has(r.clubConcernsSc
 const needsFollowUp=r=>hasConcern(r)&&!r.followedUpAt;
 
 /* ---------- which reports ---------- */
-const visitReports=()=>roleScopedReports().filter(r=>r.type==='clubVisit');
+/* v774: on the website an Area Director sees their own Area only; unset (offline) or null means all */
+const visitReports=()=>roleScopedReports().filter(r=>r.type==='clubVisit'&&(!window.hdgVisitAreas||window.hdgVisitAreas.includes(r.area)));
 const legacyReports=()=>roleScopedReports().filter(r=>r.type!=='clubVisit'&&inArea(r.area));
 const roundReports=()=>visitReports().filter(r=>n(r.round)===ui.round&&inArea(r.area||clubOf(r)?.area));
 const CHIPS=[['all','All',()=>true],['done','Completed',isDone],['draft','Drafts',r=>r.status==='Draft'],['follow','Needs follow-up',needsFollowUp]];
