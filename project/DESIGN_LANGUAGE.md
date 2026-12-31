@@ -452,3 +452,9 @@ This applies to every assistant (Claude, Codex or another). Reviews of v750–v7
 - Run the WhatsApp parser tests (0 failed), and run `git grep 'iVBORw0K''Ggo'` (the start of base64 PNG data, split in two so this line doesn't match itself). It must find nothing: no pictures in the repo.
 - Report what you could not test, plainly.
 
+
+### v775 · My Area and Club posters
+
+My Area has one home for all Area Directors. Use the current Area for the badge, club edges and the existing health calculation. The Division Director can select an Area. Each goal block represents one club. A filled green block means done, blue means close or awaiting confirmation, and an outline means still needed. Use text for overdue counts and do not rely on colour alone. Only offer a President message when a phone number is available.
+
+Club posters is a visual picker at every gallery size. A single design has a horizontal thumbnail and title. Multiple designs wrap in a grid with the selected design outlined. Use the live artwork for each thumbnail. Keep the full gallery and branding controls as disclosures. The primary action downloads the PNG. On mobile, keep search in the header clear of editing controls.

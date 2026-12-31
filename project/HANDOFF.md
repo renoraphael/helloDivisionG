@@ -2,6 +2,28 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v776 live (31 Dec 2026), leaders only, owner approved ("if all good, then release all 3 versions"): v774 + v775 + v776
+
+- One leader file built in order on top of v773: make_v774.py (Sonnet, database stages 3–6 app side) → make_v775.py (Codex, My Area and Club posters) → make_v776.py (Opus, Guided import, Erase all data, Original TI email viewer). All three patches applied cleanly in order, offline and website.
+- Opus review: v774 code read against its brief (no blocker); v775 checked with made-up data on the stacked build: Division Director with the Area picker on the website build; G3 Area Director on the offline build (own Area only, no picker, Overview/Settings/Data hidden, Area Directors detail scoped to G3); phone 375 one column, no sideways scroll; leak 0. v776 checked at 1280 and 375 (all six import steps, a made-up Membership List import, Erase dialog, email viewer with download).
+- Not checked: real signed-in Area Director / maintainer accounts on the website; the v774 shared-record save with real records; the member app; a physical iPhone.
+- Files: v776-community.html afa0551cc8a326d7d04aaf52a6271128762f771c049fc4c92a074c3ef8d48584 (+ .gz 6bcdaecf1eae191c43009e1fd9f3f8380cf6f8910a43c63522ec0fdbcf13d1be). Extras unchanged (extras-729e36e11faa91b2). Offline HelloDivisionG_v776.html fbc58f50dcc70bdde9b5c5d9b5c9d67f6cdeeac004ade760ddfaea95feb4436b in Downloads.
+- Policies: deployment/storage-policy-v776.sql (2). hdg_releases: v776 current for community (leader can read both files, member none); member channel unchanged (v746).
+- Next: stage 7 must first refresh the tables from the shared record (v774 only trusts rows an app saved). Then v777 Presentations, v778 final sweep.
+
+## v774: the app side of database stages 3–6 (31 Dec 2026), on branch `claude/v774-db-app-side` (released inside v776)
+
+- Build: `deployment/app-patches/make_v774.py <v773> <out>`. New module `v774/db.js` (website only); the offline file changes only its version and the shared task-screen code.
+- Reads and saves: club name and city (`hdg_clubs`, `hdg_update_club`), club fields (`hdg_save_club_leader_fields`), visit reports (`hdg_save_leader_record`), task notes and reminders (private kind `tasknote`), changes-only download (`hdg_changes_since`, cached per account, cleared on sign-out). The shared record is still written as before.
+- **Which copy wins:** a table row an app has saved (`updated_by` set). A row still as copied on 31 Dec is ignored, because the copy equalled the shared record and v773 writes only there. So no re-copy is needed at release, but **stage 7 must first refresh the tables from the shared record** (the copy functions only insert).
+- A deleted visit report is kept as a row marked `removed` (there is no delete function). A refused save (no rights) leaves the person's edit in the shared record. `hdg_update_club` refuses a maintainer account with no club, area or division role.
+- Not done: nothing calls `hdg_save_agenda_template` (the app has no design editing screen); meetings still load as before; the app has no time zone or currency field on a club; club-owned designs still show to every leader in the picker, as before.
+- Proposed next, not built: cache the app file in pieces. Between v772 and v773 only 7 of 632 `<script>`/`<style>` blocks changed (about 0.2 of 16 MB). Publish a manifest plus chunks named by their hash (large blocks alone, small neighbours grouped), download only missing chunks and join them in the launcher. It needs a storage access rule for the chunk files and a publish-script change.
+
+## v775 · My Area and Club posters (Codex; released inside v776)
+
+The owner requested both changes in v775. Review branch `codex/v775-my-area` based on `5997cba`. The patch builds against both private v773 inputs. Reapply after v774 and verify the connected role and data flows before release. No database or production changes. See [the v775 report](briefs/v775-report.md) for checks and local screenshot paths.
+
 ## Database stages 3–6 live in production (31 Dec 2026), owner approved ("Yes, apply them")
 
 - Applied in order: 033, 034, 035, 036, 037, 039 (038 earlier the same day). Nothing newer was in production first; v773 stays the current release and members stay on v746.

@@ -2,14 +2,21 @@
 (function (root) {
 'use strict';
 
-const collections = {project: 'projects', meeting: 'meetings', action: 'actions', update: 'updates'};
+const collections = {project: 'projects', meeting: 'meetings', action: 'actions', update: 'updates', tasknote: 'taskNotes'};
+// Task notes keep the app's own field names on screen.
+const noteNames = {task_id: 'taskId', snooze_until: 'snoozeUntil'};
 const links = {projectId: 'project_id', meetingId: 'meeting_id', nextId: 'next_id'};
 
 function editorState(items) {
-  const result = {projects: [], meetings: [], actions: [], updates: []};
+  const result = {projects: [], meetings: [], actions: [], updates: [], taskNotes: []};
   for (const item of items) {
     if (!Object.hasOwn(collections, item.kind)) continue;
     const row = {...item.data, id: item.id, version: item.version};
+    if (item.kind === 'tasknote') {
+      for (const [column, field] of Object.entries(noteNames)) {
+        if (column in row) { row[field] = row[column] ?? ''; delete row[column]; }
+      }
+    }
     for (const [field, column] of Object.entries(links)) {
       if (item[column]) row[field] = item[column];
     }
@@ -33,9 +40,14 @@ function changesBetween(before, after) {
         if (field === 'id' || field === 'version') continue;
         // SQL already unlinks surviving items when their project is deleted.
         if (field === 'projectId' && !value && deletedProjects.has(old?.projectId)) continue;
-        const column = links[field] || field;
-        const next = links[field] ? value || null : value;
-        const previous = links[field] ? old?.[field] || null : old?.[field] ?? null;
+        let column = links[field] || field;
+        let next = links[field] ? value || null : value;
+        let previous = links[field] ? old?.[field] || null : old?.[field] ?? null;
+        if (kind === 'tasknote') {
+          column = Object.keys(noteNames).find(key => noteNames[key] === field) || field;
+          // "No reminder" is stored as null; an empty string is not a date.
+          if (field === 'snoozeUntil') { next = value || null; previous = old?.[field] || null; }
+        }
         if (next === previous || (!old && next === null)) continue;
         patch[column] = next;
         if (old) base[column] = previous;
