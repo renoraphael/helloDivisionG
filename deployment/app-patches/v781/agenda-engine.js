@@ -12,6 +12,9 @@ function agendaStatusWaiting(warnings){
     ? `Review the ${warnings.length} validation item${warnings.length===1?'':'s'} above, then generate when you are satisfied.`
     : 'Record looks ready. Click Generate agenda to create both outputs.';
 }
+/* declared when the module loads: the website's online-save script wraps the download before agendaEngineStart runs */
+let agendaDownloadPdf;
+function downloadCommunityAgendaPDFV413(){return agendaDownloadPdf.apply(this,arguments);}
 /* true while a save is about to open the record anyway: drawing it for every screen refresh on the way would be thrown away */
 let agendaDrawHeld=false;
 function renderCommunityAgendaRecord(){
@@ -3341,7 +3344,7 @@ function agendaPartPdf(){
     return `Agenda_${clean(record?.clubName)||'Toastmasters'}_${clean(record?.meetingDate)||'meeting'}.pdf`;
   }
   window.hdgAgendaCaptureV773=async page=>{try{return await svgCaptureV413(page);}catch(_){return await canvasCaptureV413(page);}};
-  window.downloadCommunityAgendaPDFV413=async function(){
+  agendaDownloadPdf=async function(){
     const btn=document.getElementById('agendaDownloadPdfBtnV413');
     const status=document.getElementById('agendaGenerateStatus');
     const original=btn?.innerHTML;
