@@ -2,6 +2,13 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v778: final sweep (31 Dec 2026), on branch `claude/v778-final-sweep`, not reviewed or released
+
+- Build: `deployment/app-patches/make_v778.py <v776-or-v777> <out>`. It removes the style rules and functions listed in `v778/dead-names.txt` and `v778/dead-functions.txt`, checking each name again against the input, so anything a later release uses is kept and printed. `v778/sweep.css` restyles the storage notice and the club profile's tiny labels.
+- On v776: 1,630 style rules, 22 emptied style blocks and 66 functions removed. Each file is about 360 KB smaller (140 KB gzipped).
+- Not removed: old hidden markup, functions that a later line replaces, functions about saving, storage or migration, and anything of the saved parts, Presentations, Club Exco, Speeches or the ballot.
+- Still in the old look, for Opus: the browser's own `confirm()` (35 calls), `alert()` (81) and `prompt()` (5); the in-app ballot's yellow button; Club Exco and Speeches.
+
 ## v776 live (31 Dec 2026), leaders only, owner approved ("if all good, then release all 3 versions"): v774 + v775 + v776
 
 - One leader file built in order on top of v773: make_v774.py (Sonnet, database stages 3–6 app side) → make_v775.py (Codex, My Area and Club posters) → make_v776.py (Opus, Guided import, Erase all data, Original TI email viewer). All three patches applied cleanly in order, offline and website.
