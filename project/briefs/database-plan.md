@@ -39,7 +39,7 @@ Each stage is its own release, tried on the test project first, with access test
    - Saved meetings, timer logs and ballots go to one record per meeting (`hdg_meetings` already exists).
    - The in-app ballot screens are rebuilt at this stage.
    - Also here: migration 033 (website "Remind me later" and dashboard task notes), the "Unsynced edits" pill for every role, role sign-up for members, club contest Held / Not yet / Not holding, and TLI registrations.
-6. **Sign-in speed stage 3.** With data in tables, the app downloads only what changed since its last visit. The app file is also cached in pieces, so a new release downloads only the changed parts.
+6. **Sign-in speed stage 3.** With data in tables, the app downloads only what changed since its last visit. The app file is also cached in pieces, so a new release downloads only the changed parts. Built 31 Dec 2026 on branch claude/db-stage6-chunks (see HANDOFF); not live yet.
 7. **The switch.** Once the tables match the shared record and you approve, the leader app stops writing to the shared record. The record stays untouched as a read-only backup, and switching back is one step (rule 31).
 
 ## Who does what (proposal)

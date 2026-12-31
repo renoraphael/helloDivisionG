@@ -76,7 +76,54 @@ function storedSession(){let value=null;try{value=JSON.parse(sessionStorage.getI
    this browser only when the server answers "not modified" (HTTP 304), so access is still checked on every sign-in.
    If the gzip copy is missing or the browser cannot unzip, it falls back to the plain file. The kept copy is deleted on sign-out. */
 const APP_CACHE='hdg-app-v1';
+/* Sign-in speed stage 3 (database plan stage 6): the leader app is also published in pieces named by their content
+   (chunks/c-<sha16>.txt.gz, made by deployment/app-patches/piece_build.py) with a list per release (<file>.manifest.json).
+   The list is fetched on every sign-in, so storage still checks access each time; pieces already kept in this browser are
+   reused, so a new release downloads only the pieces that changed. The joined file must match the list's sha256 before it
+   is used. If the list is missing or anything goes wrong, the whole file is loaded as before. Sign-out deletes the pieces. */
+const PIECES_PREFIX='https://hdg.invalid/pieces/';
+async function fetchAppPieces(name,onProgress){
+ if(!/^v\d+-community\.html$/.test(name)||typeof DecompressionStream!=='function'||typeof caches==='undefined'||!(global.crypto&&crypto.subtle))return null;
+ const base=CONFIG.url+'/storage/v1/object/authenticated/hdg-private-app/';
+ const headers={apikey:CONFIG.key,Authorization:'Bearer '+session.access_token};
+ const listed=await fetch(base+name.replace(/\.html$/,'.manifest.json'),{headers,cache:'no-store'});
+ if(!listed.ok)return null;
+ const m=await listed.json();
+ if(!m||m.file!==name||!/^[0-9a-f]{64}$/.test(m.sha256)||!Array.isArray(m.chunks)||!m.chunks.length||m.chunks.length>1000)return null;
+ for(const c of m.chunks)if(!c||!/^c-[0-9a-f]{16}$/.test(c.n)||!/^[0-9a-f]{64}$/.test(c.sha)||c.sha.slice(0,16)!==c.n.slice(2))return null;
+ const cache=await caches.open(APP_CACHE);
+ const texts=new Array(m.chunks.length),missing=[];
+ await Promise.all(m.chunks.map(async(c,i)=>{try{const hit=await cache.match(PIECES_PREFIX+c.n);if(hit){texts[i]=await hit.text();return;}}catch(_){}missing.push(i);}));
+ const total=missing.reduce((sum,i)=>sum+(Number(m.chunks[i].z)||0),0);let got=0,next=0;
+ if(onProgress)onProgress(0,total);
+ const done={};
+ async function worker(){
+  while(next<missing.length){
+   const i=missing[next++],c=m.chunks[i];
+   if(done[c.n]!=null){texts[i]=await done[c.n];continue;}
+   let finish;done[c.n]=new Promise(r=>finish=r);
+   const response=await fetch(base+'chunks/'+c.n+'.txt.gz',{headers,cache:'no-store'});
+   if(!response.ok)throw new Error('App piece '+c.n+' could not be loaded (status '+response.status+')');
+   const zipped=new Uint8Array(await response.arrayBuffer());
+   got+=zipped.length;if(onProgress)onProgress(got,total);
+   const text=await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+   if(await sha256Hex(text)!==c.sha)throw new Error('App piece '+c.n+' did not match its checksum');
+   texts[i]=text;finish(text);
+   try{await cache.put(PIECES_PREFIX+c.n,new Response(text,{headers:{'content-type':'text/plain;charset=utf-8'}}));}catch(_){}
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(6,missing.length)},worker));
+ const html=texts.join('');
+ if(await sha256Hex(html)!==m.sha256){
+  try{for(const k of await cache.keys())if(k.url.startsWith(PIECES_PREFIX))await cache.delete(k);}catch(_){}
+  return null;
+ }
+ // Keep only this release's pieces, and drop the whole-file copy, which is no longer needed.
+ try{const keep=new Set(m.chunks.map(c=>PIECES_PREFIX+c.n));for(const k of await cache.keys())if((k.url.startsWith(PIECES_PREFIX)&&!keep.has(k.url))||k.url.startsWith('https://hdg.invalid/app/'))await cache.delete(k);}catch(_){}
+ return html;
+}
 async function fetchAppHtml(name,onProgress){
+ try{const joined=await fetchAppPieces(name,onProgress);if(joined!=null)return joined;}catch(error){console.warn('App pieces could not be used; loading the whole file.',error);}
  const base=CONFIG.url+'/storage/v1/object/authenticated/hdg-private-app/';
  const tries=typeof DecompressionStream==='function'?[name+'.gz',name]:[name];
  let cache=null;try{cache=await caches.open(APP_CACHE);}catch(_){}
