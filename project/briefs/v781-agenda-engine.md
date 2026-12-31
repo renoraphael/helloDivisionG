@@ -2,7 +2,7 @@
 
 Written by Opus, 31 Dec 2026. Owner: "And also agenda builder engine revamp". Engine order (see `engine-review.md`): posters (v779, Codex) → small fixes (v780, Opus) → **agenda builder (v781)** → WhatsApp parser → timer + ballot.
 
-Builder: to be confirmed by the owner (Opus suggests the Sonnet coder session, because Codex is busy with posters). Opus reviews and releases.
+Builder: the Sonnet coder session (owner, 31 Dec 2026: "Sonnet builds it"). Opus reviews and releases.
 
 ## What the agenda builder is today (measured on v778)
 
@@ -73,7 +73,17 @@ The new agenda module must still call these and accept what they give back, unch
 
 ## Rules for the builder
 
-- Start only after v779 and v780 are live. Opus will tell the owner. Base: the v780 builds. Re-measure all the numbers above on v780: v779 changes `v360` and `v500`.
+- You can start now, on the v778 builds (`~/Downloads/HelloDivisionG_v778.html`, website input from Opus). Neither v779 (posters) nor v780 (small fixes) may change any agenda function, so the golden cases recorded on v778 must match v780 too.
+- Branch `claude/v781-agenda-engine` from `origin/main`. Order of work:
+  1. golden recorder and checks;
+  2. the removal list (send it to Opus for approval before coding);
+  3. the new module.
+- Leave `v360-shared-agenda-poster-context-script` and `v500-meeting-series-js` until last. Codex's v779 changes both.
+- Once Opus says v779 and v780 are live:
+  - point `make_v781.py` at the v780 builds;
+  - re-measure the numbers above;
+  - run the golden cases on v780 (they must equal v778);
+  - then finish those two blocks.
 - Files:
   - `deployment/app-patches/v781/agenda-engine.js` and `agenda-engine.css`
   - `deployment/app-patches/make_v781.py`, with `swap()` / `remove()` that assert exactly one match
