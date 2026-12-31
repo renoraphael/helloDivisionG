@@ -3,6 +3,10 @@
 Updated 31 December 2026 (Asia/Makassar).
 
 
+## v777 Presentations ready for Claude review (31 Dec 2026)
+
+Branch `codex/v777-presentations` implements the approved PR #151 mockup and all three proposals. See [the test report](briefs/v777-report.md) before integrating with v778. Both v776 inputs passed the slide and export comparisons. Verify the combined build, native fullscreen and a real projector before release. No deployment.
+
 
 ## Database stage 7, database side (31 Dec 2026), test project only, branch `claude/db-stage7-server`
 
