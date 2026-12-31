@@ -4,8 +4,8 @@ Updated 31 December 2026 (Asia/Makassar).
 
 
 
-## v780 (31 Dec 2026), built by Opus on top of v778, not released yet
-- Owner: "do v780 now". `deployment/app-patches/make_v780.py`.
+## v780 (31 Dec 2026), small fixes by Opus, not released yet
+- Owner: "do v780 now", then "codex still work on poster, just wait". So v779 (Codex posters) goes first; v780 is then built on top of v779 (tested on v778). `deployment/app-patches/make_v780.py`.
 - Website-only questions (sign out, officer access, give a club seat away, undo a member import, remove a speech): every script in both v778 builds that waits for an in-app question was parsed in the browser (217 website, 210 offline): 0 errors, so each question waits for the answer. No change needed.
 - Manual tasks on the website: the website build has never had `saveManualTask`, `toggleManualTask`, `canDeleteManualTask` or `deleteManualTask` (also missing in v776). That is on purpose: personal tasks must not go into the shared record every leader receives, and on the website tasks come from the private workspace. v780 guards the four calls so a manual task can't cause an error. Tested with a made-up manual task: the screen shows it with no error and no delete button. The offline build is unchanged.
 - A cancelled full data-pack restore now says "Restore cancelled. Nothing was changed." It never changed data (tested: same clubs before and after, returns false).

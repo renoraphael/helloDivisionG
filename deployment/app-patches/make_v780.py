@@ -7,7 +7,7 @@
    record; on the website tasks come from the private workspace). Each call is now guarded, so
    it can't fail if a manual task ever shows up. The offline build has these functions and is unchanged.
 
-Usage: make_v780.py <v778.html> <out.html>
+Usage: make_v780.py <v779.html> <out.html>  (v778 accepted for testing)
 """
 import re
 import sys
@@ -24,11 +24,11 @@ def swap(old, new, count=1):
 
 
 title, = re.findall(r'<title>Hello Division G! (v\d+)</title>', html)
-assert title == 'v778', title
-swap('<title>Hello Division G! v778</title>', '<title>Hello Division G! v780</title>')
+assert title in ('v778', 'v779'), title  # goes on top of Codex's v779 posters once it is in; v778 only for testing
+swap(f'<title>Hello Division G! {title}</title>', '<title>Hello Division G! v780</title>')
 if '__HDG_APP_RELEASE__=' in html:
     for suffix in ('.html', ''):
-        name, = re.findall(r"""['"]v778-community""" + re.escape(suffix) + """['"]""", html)
+        name, = re.findall(r"""['"]""" + title + r"""-community""" + re.escape(suffix) + """['"]""", html)
         swap(name, name[0] + 'v780-community' + suffix + name[-1])
 
 # 1. Cancelled full restore.
