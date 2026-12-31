@@ -1006,6 +1006,31 @@ function agendaSupportListV407(record){
       return !!name&&!agendaIsPlaceholder(name)&&!/^(?:unassigned|not assigned|none|n\/?a|nil)$/i.test(name.trim());
     });
 }
+/* ---------- shared pieces of the A4 renderers ---------- */
+const AGENDA_OFFICE_KEYS=['president','vpEducation','vpMembership','vpPr','secretary','treasurer','saa','immediatePastPresident'];
+/* the filled offices as [label,name]; labels are '|' separated, in the order of the keys above */
+function agendaOffices(record,labels,format){
+  return labels.split('|').map((label,i)=>[label,format(record?.exco?.[AGENDA_OFFICE_KEYS[i]])]).filter(([,name])=>name);
+}
+function agendaGlobeImg(src,alt,flag='officialGlobeSvgFallback'){
+  return `<img src="${src}" onerror="if(!this.dataset.${flag}){this.dataset.${flag}='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="${alt}">`;
+}
+/* one prepared speech as the programmes print it */
+function agendaSpeech(sp,i){
+  return {title:agendaPrintValue(sp.title)||`Prepared Speech ${i+1}`,time:agendaPrintValue(sp.time),pathway:agendaPrintValue(pathwayDisplayName(sp.pathway)),
+    code:agendaPrintValue(sp.projectNum),project:agendaPrintValue(sp.projectName),minutes:agendaUpperTimeMinutes(sp.time,7)+2};
+}
+/* the timed reports of the GE team that this meeting has: [role,minutes,person] */
+function agendaGeReports(record,roles){
+  return [['tableTopicsEvaluator',agendaTteMinutesV407(record)],['grammarian',agendaGeRoleReportMinutes(record,'grammarian')],['ahCounter',agendaGeRoleReportMinutes(record,'ahCounter')]]
+    .filter(([,mins])=>mins).map(([role,mins])=>[role,mins,roles[role]]);
+}
+/* calls run[stage](previous,next) in the meeting's order; a marathon has no break and no table topics */
+function agendaEachStage(record,run,marathon){
+  const stages=agendaMeetingFlowStages(record);
+  stages.forEach((stage,i)=>{if(!(marathon&&(stage==='break'||stage==='topics')))run[stage]?.(stages[i-1]||'',stages[i+1]);});
+}
+function agendaEducationMinutes(record){return Math.max(10,agendaUpperTimeMinutes(record.education.time,15));}
 function agendaSupportSidebarV407(record,options={}){
   // Leave missing roles out, and hide the entire support card if none are assigned.
   const entries=agendaSupportListV407(record);
@@ -1127,10 +1152,6 @@ function agendaVenueLinesHTMLV417(record, fallback=''){
 function agendaPrintZoneFreeV417(value){
   return String(value||'').replace(/\s*(?:\s*[·|,]\s*)?\b(?:WIB|WITA|WIT)\b\s*/gi,' ').replace(/\s{2,}/g,' ').trim();
 }
-function agendaBtcSidebarPair(label,value){
-  if(!value||agendaIsPlaceholder(value))return '';
-  return `<div class="btc-side-pair"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
-}
 function agendaFormalMemberName(value,clubNumber=''){
   const raw=agendaPrintValue(value);
   if(!raw)return '';
@@ -1138,31 +1159,22 @@ function agendaFormalMemberName(value,clubNumber=''){
   return hit?.canonicalName||raw;
 }
 function agendaBtcSidebar(record){
-  const ex=record.exco||{},r=record.roles||{};
   const venueLines=agendaVenueLinesV417(record).slice(0,3);
   const area=record.area?`Area ${record.area}`:'Area —';
-  const w=record.wordOfDay||{};
-  const officers=[
-    ['Club President',agendaFormalMemberName(ex.president,record.clubNumber)],
-    ['VP Education',agendaFormalMemberName(ex.vpEducation,record.clubNumber)],
-    ['VP Membership',agendaFormalMemberName(ex.vpMembership,record.clubNumber)],
-    ['VP Public Relations',agendaFormalMemberName(ex.vpPr,record.clubNumber)],
-    ['Secretary',agendaFormalMemberName(ex.secretary,record.clubNumber)],
-    ['Treasurer',agendaFormalMemberName(ex.treasurer,record.clubNumber)],
-    ['Sergeant of Arms',agendaFormalMemberName(ex.saa,record.clubNumber)],
-    ['Immediate Past President',agendaFormalMemberName(ex.immediatePastPresident,record.clubNumber)]
-  ];
+  const w=record.wordOfDay||{},word=agendaPrintValue(w.word),pron=agendaPrintValue(w.pronunciation),definition=agendaPrintValue(w.definition);
+  const officers=agendaOffices(record,'Club President|VP Education|VP Membership|VP Public Relations|Secretary|Treasurer|Sergeant of Arms|Immediate Past President',v=>agendaFormalMemberName(v,record.clubNumber))
+    .map(([l,v])=>agendaIsPlaceholder(v)?'':`<div class="btc-side-pair"><span>${esc(l)}</span><strong>${esc(v)}</strong></div>`).join('');
   return `<aside class="btc-agenda-sidebar">
-    <div class="btc-logo-wrap"><img src="${agendaToastmastersLogoUrl()}" onerror="if(!this.dataset.officialGlobeSvgFallback){this.dataset.officialGlobeSvgFallback='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Toastmasters International"></div>
-    <div class="btc-side-id"><strong>Club #${esc(agendaClubNumberDisplay(record.clubNumber))}</strong><span>District 87 · Division G · ${esc(area)}</span></div>
-    <div class="btc-wod ${agendaPrintValue(w.word)?'':'is-empty'}"><span>Word of the Day</span><strong>${esc(agendaPrintValue(w.word))}</strong>${agendaPrintValue(w.pronunciation)?`<em>${esc(agendaPrintValue(w.pronunciation))}</em>`:''}${agendaPrintValue(w.definition)?`<p>${esc(agendaPrintValue(w.definition))}</p>`:''}</div>
-    <div class="btc-side-head btc-exco-heading-v417">EXECUTIVE COMMITTEE<small>${esc(agendaTermLabel(record))}</small></div>
-    <div class="btc-side-list">${officers.map(([l,v])=>agendaBtcSidebarPair(l,v)).join('')}</div>
-    <div class="btc-side-head">Meeting Venue</div>
-    <div class="btc-venue">${venueLines.map((v,i)=>i===0?`<strong>${esc(v)}</strong>`:`<span>${esc(v)}</span>`).join('')}</div>
-    <div class="btc-side-head btc-next-head agenda-next-meeting-v417">NEXT MEETING<small>${esc(record.nextMeetingDate?agendaPrettyDateLong(record.nextMeetingDate):'To be announced')}</small></div>
-    ${agendaSupportSidebarV407(record)}
-  </aside>`;
+<div class="btc-logo-wrap">${agendaGlobeImg(agendaToastmastersLogoUrl(),'Toastmasters International')}</div>
+<div class="btc-side-id"><strong>Club #${esc(agendaClubNumberDisplay(record.clubNumber))}</strong><span>District 87 · Division G · ${esc(area)}</span></div>
+<div class="btc-wod ${word?'':'is-empty'}"><span>Word of the Day</span><strong>${esc(word)}</strong>${pron?`<em>${esc(pron)}</em>`:''}${definition?`<p>${esc(definition)}</p>`:''}</div>
+<div class="btc-side-head btc-exco-heading-v417">EXECUTIVE COMMITTEE<small>${esc(agendaTermLabel(record))}</small></div>
+<div class="btc-side-list">${officers}</div>
+<div class="btc-side-head">Meeting Venue</div>
+<div class="btc-venue">${venueLines.map((v,i)=>i===0?`<strong>${esc(v)}</strong>`:`<span>${esc(v)}</span>`).join('')}</div>
+<div class="btc-side-head btc-next-head agenda-next-meeting-v417">NEXT MEETING<small>${esc(record.nextMeetingDate?agendaPrettyDateLong(record.nextMeetingDate):'To be announced')}</small></div>
+${agendaSupportSidebarV407(record)}
+</aside>`;
 }
 function agendaBtcSection(time,title,rightLabel='Toastmasters In-Charge',kind='blue'){
   return `<div class="btc-program-row btc-section ${kind==='red'?'is-red':''}"><div class="btc-time">${esc(time||'')}</div><div class="btc-program">${esc(title)}</div><div class="btc-person">${esc(rightLabel||'')}</div></div>`;
@@ -1194,64 +1206,64 @@ function agendaBtcEducationTable(record){
 }
 function agendaBtcProgram(record){
   const r=agendaMeetingRenderRoles(record),cfg=agendaTemplateConfig(record),speakers=agendaTemplateSpeakers(record,cfg.speakerSlots);
-  const person=v=>agendaPresentationPerson(v,record),pv=v=>agendaPrintValue(v);
+  const person=v=>agendaPresentationPerson(v,record);
   let cursor=agendaStartMinutes(record),html='';
-  const section=(title,right='Toastmasters in Charge',kind='blue')=>agendaBtcSection(agendaTimeLabel(cursor),title,right,kind);
-  const row=(mins,title,who='',style='')=>{html+=agendaBtcRow(`${mins}'`,title,who,{className:style});cursor+=mins;};
-  html+=section('Program');
+  const section=(title,right='Toastmasters in Charge',kind)=>{html+=agendaBtcSection(agendaTimeLabel(cursor),title,right,kind);};
+  const line=(length,program,who,className)=>{html+=agendaBtcRow(length,program,who,{className});};
+  const row=(mins,title,who,className)=>{line(`${mins}'`,title,who,className);cursor+=mins;};
+  const sub=text=>`<span class="btc-subline">${text}</span>`;
+  const cue=(text,who)=>line('',`<span class="btc-cue-v552">${text}</span>`,who);
+  const note=text=>`<span class="btc-cue-v552 btc-cue-block-v552">${text}</span>`;
+  const timer=label=>line("1'",`<div class="btc-timer-line"><span>Timer’s Report – ${label}</span></div>`,person(r.timer)||'Timer TBA','btc-timer-row');
+  section('Program');
   row(1,`<strong>Meeting called to order by ${record.roles?.actingSaa?'Acting SAA':'Sergeant at Arms (SAA)'}</strong>`,person(r.saa));
   row(4,`<strong>Opening remarks by ${record.roles?.actingPresident?'Acting President':'President (PREZ)'}</strong>`,person(r.president));
-  html+=section('Opening Session');
+  section('Opening Session');
   row(5,'<strong>Toastmaster of the Meeting (TOM) · Welcome and theme</strong>',person(r.tom));
   row(1,'<strong>General Evaluator (GE) · Introduction of the evaluation team</strong>',person(r.ge));
-  [['Grammarian',r.grammarian],['Ah Counter',r.ahCounter],['Timer',r.timer],['Ballot Counter',r.ballotCounter]].forEach(([label,v])=>{if(person(v))row(1,`<span class="btc-subline">${esc(label)}</span>`,person(v));else cursor+=1;});
-  if(cfg.education&&record.education){html+=section('Education Session','Speaker');html+=agendaBtcEducationRows(record);cursor+=Math.max(10,agendaUpperTimeMinutes(record.education.time,15));}
-  if(cfg.installation){html+=section('Club Officer Installation');row(15,'<strong>Club Officer Installation / Special Ceremony</strong>',person(r.president||r.tom));}
-  const prepared=()=>{
-    html+=section(cfg.marathon?'Speech Marathon':'Prepared Speech Session','Speaker');
-    html+=agendaBtcRow('','<span class="btc-cue-v552">TOM introduces the prepared speakers</span>');
-    if(speakers.length)speakers.forEach((sp,i)=>{html+=agendaBtcSpeechRows(sp,i+1,speakers.length,record);});
-    else html+=agendaBtcRow('','<span class="btc-subline">Speaker lineup pending</span>');
-    html+=agendaBtcRow("1'","<div class=\"btc-timer-line\"><span>Timer’s Report – Prepared Speeches</span></div>",person(r.timer)||'Timer TBA',{className:'btc-timer-row'});cursor+=agendaPreparedMinutes(record,speakers)+1;
-  };
-  const evaluations=(insideGe=false)=>{
-    if(!insideGe)html+=section('Speech Evaluation','Evaluator');
-    html+=agendaBtcRow('', '<span class="btc-cue-v552">TOM invites the speech evaluators · 2–3 minutes each</span>');
-    if(speakers.length)speakers.forEach((sp,i)=>{
-      const speaker=person(sp.name)||`Speaker ${i+1}`,evaluator=person(sp.evaluator);
-      html+=agendaBtcRow(i===0?`${agendaSpeechEvaluationMinutes(record,speakers)}'`:'',`<span class="btc-subline"><b>Speech evaluation ${i+1}</b> · ${esc(speaker)}</span>`,evaluator);
-    });
-    else html+=agendaBtcRow('','<span class="btc-subline">Evaluation lineup follows confirmed speakers</span>');
-    html+=agendaBtcRow("1'","<div class=\"btc-timer-line\"><span>Timer’s Report – Speech Evaluations</span></div>",person(r.timer)||'Timer TBA',{className:'btc-timer-row'});cursor+=agendaSpeechEvaluationMinutes(record,speakers)+1;
-  };
-  const breakSession=()=>{const mins=agendaBreakMinutes(record);html+=section('Intermission & Group Photo','SAA','red');row(mins,'<div><strong>Break & group photo</strong><span class="btc-cue-v552 btc-cue-block-v552">SAA reconvenes the meeting and welcomes back the TOM</span></div>',person(r.saa),'btc-after-break');};
-  const topics=()=>{if(cfg.marathon)return;const n=agendaPlannedTopicsCount(record),mins=agendaTableTopicsMinutes(record);html+=section('Table Topics Session','Toastmasters In-Charge');html+=agendaBtcRow('', '<span class="btc-cue-v552">TOM introduces the Table Topics Master (TTM)</span>');html+=agendaBtcRow(`${mins}'`,`<div><strong>Table Topics · Introduction and impromptu speeches</strong><span class="btc-cue-v552 btc-cue-block-v552">${n} planned speaker${n===1?'':'s'} · 1–2 minutes each</span></div>`,person(r.ttm));html+=agendaBtcRow("1'","<div class=\"btc-timer-line\"><span>Timer’s Report – Table Topics</span></div>",person(r.timer)||'Timer TBA',{className:'btc-timer-row'});cursor+=mins+1;};
-  const geReports=()=>{
-    if(agendaHasTteV407(record)){
-      html+=agendaBtcRow(agendaTteMinutesV407(record)+"'",'<strong>Table Topics Evaluator’s Report</strong>',person(r.tableTopicsEvaluator),{className:'btc-ge-timed-row-v419'});
-      cursor+=agendaTteMinutesV407(record);
+  [['Grammarian',r.grammarian],['Ah Counter',r.ahCounter],['Timer',r.timer],['Ballot Counter',r.ballotCounter]].forEach(([label,v])=>{if(person(v))row(1,sub(esc(label)),person(v));else cursor+=1;});
+  if(cfg.education&&record.education){section('Education Session','Speaker');html+=agendaBtcEducationRows(record);cursor+=agendaEducationMinutes(record);}
+  if(cfg.installation){section('Club Officer Installation');row(15,'<strong>Club Officer Installation / Special Ceremony</strong>',person(r.president||r.tom));}
+  agendaEachStage(record,{
+    prepared(){
+      section(cfg.marathon?'Speech Marathon':'Prepared Speech Session','Speaker');
+      cue('TOM introduces the prepared speakers');
+      if(speakers.length)speakers.forEach((sp,i)=>{html+=agendaBtcSpeechRows(sp,i+1,speakers.length,record);});
+      else line('',sub('Speaker lineup pending'));
+      timer('Prepared Speeches');cursor+=agendaPreparedMinutes(record,speakers)+1;
+    },
+    speechEval(){
+      section('Speech Evaluation','Evaluator');
+      cue('TOM invites the speech evaluators · 2–3 minutes each');
+      speakers.forEach((sp,i)=>line(i===0?`${agendaSpeechEvaluationMinutes(record,speakers)}'`:'',sub(`<b>Speech evaluation ${i+1}</b> · ${esc(person(sp.name)||`Speaker ${i+1}`)}`),person(sp.evaluator)));
+      if(!speakers.length)line('',sub('Evaluation lineup follows confirmed speakers'));
+      timer('Speech Evaluations');cursor+=agendaSpeechEvaluationMinutes(record,speakers)+1;
+    },
+    break(){
+      section('Intermission & Group Photo','SAA','red');
+      row(agendaBreakMinutes(record),`<div><strong>Break & group photo</strong>${note('SAA reconvenes the meeting and welcomes back the TOM')}</div>`,person(r.saa),'btc-after-break');
+    },
+    topics(){
+      const n=agendaPlannedTopicsCount(record),mins=agendaTableTopicsMinutes(record);
+      section('Table Topics Session','Toastmasters In-Charge');
+      cue('TOM introduces the Table Topics Master (TTM)');
+      line(`${mins}'`,`<div><strong>Table Topics · Introduction and impromptu speeches</strong>${note(`${n} planned speaker${n===1?'':'s'} · 1–2 minutes each`)}</div>`,person(r.ttm));
+      timer('Table Topics');cursor+=mins+1;
+    },
+    ge(){
+      section('General Evaluation','GE Team');
+      const titles={tableTopicsEvaluator:'Table Topics Evaluator’s Report',grammarian:'Grammarian’s Report',ahCounter:'Ah Counter’s Report'};
+      agendaGeReports(record,r).forEach(([role,mins,who])=>row(mins,`<strong>${titles[role]}</strong>`,person(who),'btc-ge-timed-row-v419'));
+      cursor+=AGENDA_GE_TEAM_BUFFER_MINUTES; // GE team handover; counted, not printed
+      row(AGENDA_GE_REPORT_MINUTES,'<strong>General Evaluator’s Report</strong>',person(r.ge),'btc-ge-timed-row-v419');
     }
-    if(agendaGeRoleReportMinutes(record,'grammarian')){
-      html+=agendaBtcRow(AGENDA_GRAMMARIAN_REPORT_MINUTES+"'",'<strong>Grammarian’s Report</strong>',person(r.grammarian),{className:'btc-ge-timed-row-v419'});
-      cursor+=AGENDA_GRAMMARIAN_REPORT_MINUTES;
-    }
-    if(agendaGeRoleReportMinutes(record,'ahCounter')){
-      html+=agendaBtcRow(AGENDA_AH_COUNTER_REPORT_MINUTES+"'",'<strong>Ah Counter’s Report</strong>',person(r.ahCounter),{className:'btc-ge-timed-row-v419'});
-      cursor+=AGENDA_AH_COUNTER_REPORT_MINUTES;
-    }
-    cursor+=AGENDA_GE_TEAM_BUFFER_MINUTES; // GE team handover; counted, not printed
-    html+=agendaBtcRow(AGENDA_GE_REPORT_MINUTES+"'","<strong>General Evaluator’s Report</strong>",person(r.ge),{className:'btc-ge-timed-row-v419'});
-    cursor+=AGENDA_GE_REPORT_MINUTES;
-  };
-  const ge=()=>{html+=section('General Evaluation','GE Team');geReports();};
-  agendaMeetingFlowStages(record).forEach(stage=>{if(stage==='prepared')prepared();else if(stage==='speechEval')evaluations();else if(stage==='break'&&!cfg.marathon)breakSession();else if(stage==='topics')topics();else if(stage==='ge')ge();});
-  html+=section('Final Session');
+  },cfg.marathon);
+  section('Final Session');
   row(5,'<strong>Ballot Counter announces the favourites · Hall of Fame</strong>',person(r.ballotCounter));
-  html+=agendaBtcRow('', '<span class="btc-cue-v552">TOM invites the President to close the meeting</span>',person(r.tom));
-  row(5,'<div><strong>Guest comments & announcements</strong><span class="btc-cue-v552 btc-cue-block-v552">President’s closing remarks</span></div>',person(r.president));
-  html+=agendaBtcRow(agendaTimeLabel(cursor),'<strong>Meeting Adjourned</strong>',person(r.president),{className:'btc-adjourned-row'});
-  html+=`<div class="btc-core btc-core-single-v457"><span>Toastmasters Core Values : RISE (Respect, Integrity, Service, Excellence)</span></div>`;
-  return html;
+  cue('TOM invites the President to close the meeting',person(r.tom));
+  row(5,`<div><strong>Guest comments & announcements</strong>${note('President’s closing remarks')}</div>`,person(r.president));
+  line(agendaTimeLabel(cursor),'<strong>Meeting Adjourned</strong>',person(r.president),'btc-adjourned-row');
+  return html+'<div class="btc-core btc-core-single-v457"><span>Toastmasters Core Values : RISE (Respect, Integrity, Service, Excellence)</span></div>';
 }
 function agendaThemeCopyV462(raw,fallback='Regular Meeting'){
   const parts=agendaThemePartsV424(agendaPrintValue(raw));
@@ -1278,17 +1290,9 @@ function agendaFormalCredentialName(value,clubNumber=''){
   return `${hit.canonicalName}${memberIsDTM(hit.member)?', DTM':''}`;
 }
 function agendaBscExco(record){
-  const ex=record.exco||{};
-  return [
-    ['club president',agendaFormalCredentialName(ex.president,record.clubNumber)],
-    ['vp education',agendaFormalCredentialName(ex.vpEducation,record.clubNumber)],
-    ['vp membership',agendaFormalCredentialName(ex.vpMembership,record.clubNumber)],
-    ['vp public relations',agendaFormalCredentialName(ex.vpPr,record.clubNumber)],
-    ['secretary',agendaFormalCredentialName(ex.secretary,record.clubNumber)],
-    ['treasurer',agendaFormalCredentialName(ex.treasurer,record.clubNumber)],
-    ['sergeant of arms',agendaFormalCredentialName(ex.saa,record.clubNumber)],
-    ['club support',agendaClubSupportName(record)]
-  ].filter(([,v])=>v);
+  const list=agendaOffices(record,'club president|vp education|vp membership|vp public relations|secretary|treasurer|sergeant of arms',v=>agendaFormalCredentialName(v,record.clubNumber));
+  const support=agendaClubSupportName(record);
+  return support?list.concat([['club support',support]]):list;
 }
 function agendaBscSpeakerList(record){
   const speakers=(record.speakers||[]).filter(s=>agendaPrintValue(s.name));
@@ -1324,29 +1328,27 @@ function agendaBscProgram(record){
   const r=agendaMeetingRenderRoles(record),speakers=(record.speakers||[]).filter(s=>agendaPrintValue(s.name));
   let cursor=agendaStartMinutes(record),html='';
   const person=v=>agendaMeetingPersonName(v,record)||agendaPrintValue(v)||'';
-  const add=(mins,title,label='',extra='')=>{html+=agendaBscRow(agendaTimeLabel(cursor),`${mins} mins`,title,label,extra);cursor+=mins;};
+  const add=(mins,title,label,extra)=>{html+=agendaBscRow(agendaTimeLabel(cursor),`${mins} mins`,title,label,extra);cursor+=mins;};
+  const by=(title,v,word='by')=>`<strong>${title}</strong>${person(v)?`<small>${word} ${esc(person(v))}</small>`:''}`;
+  const report=()=>{cursor+=agendaTimerReportMinutes(record);};
   html+=agendaBscRow(agendaTimeLabel(cursor-30),'','Registration opens & networking');
-  add(2,`<strong>Call to action by Sergeant of Arms</strong>${person(r.saa)?`<small>by ${esc(person(r.saa))}</small>`:''}`,'SAA');
-  add(3,`<strong>Greetings from Leadership Team</strong>${person(r.president)?`<small>by ${esc(person(r.president))}</small>`:''}`,'Intro');
-  add(5,`<strong>Toastmasters Introduction & Break the Ice</strong>${person(r.tom)?`<small>by ${esc(person(r.tom))}</small>`:''}`,'TOM');
+  add(2,by('Call to action by Sergeant of Arms',r.saa),'SAA');
+  add(3,by('Greetings from Leadership Team',r.president),'Intro');
+  add(5,by('Toastmasters Introduction & Break the Ice',r.tom),'TOM');
   add(5,`<strong>General Evaluation Team</strong><div class="bsc-role-lines">${[['GE',r.ge],['Timer',r.timer],['Grammarian',r.grammarian],['Ah Counter',r.ahCounter]].filter(([,v])=>person(v)).map(([l,v])=>`<span>${esc(l)} – ${esc(person(v))}</span>`).join('')}</div>`,'General Evaluation','is-tall');
-  const prepared=()=>{add(agendaPreparedMinutes(record,speakers),agendaBscSpeakerList(record),'Prepared Speakers','is-speeches');cursor+=agendaTimerReportMinutes(record);};
-  const speechEval=()=>{add(agendaSpeechEvaluationMinutes(record,speakers),agendaBscEvaluationList(record),'Evaluation','is-tall');cursor+=agendaTimerReportMinutes(record);};
-  const breaks=()=>add(agendaBreakMinutes(record),`<strong>BREAK · ${agendaBreakMinutes(record)} mins</strong><small>Intermission</small>`,'Break','is-break-v405');
-  const topics=()=>{add(agendaTableTopicsMinutes(record),`<strong>Table Topics Session</strong>${person(r.ttm)?`<small>with ${esc(person(r.ttm))}</small>`:''}`,'Table Topics™');cursor+=agendaTimerReportMinutes(record);};
-  // BSC-only exception: PDF displays the entire evaluation team as ONE
-  // 15-minute session, not the individual timed report rows used by BTC/STC/etc.
-  // Supporting reports, handover and the GE are all included in this allocation.
-  const ge=()=>{
-    add(15,'<strong>General Evaluator Team Report</strong><small>by GE, Grammarian &amp; Ah Counter</small>','GE','is-bsc-combined-ge-v442');
-  };
   if(record.education&&record.education.title)add(Math.max(10,agendaUpperTimeMinutes(record.education.time,15)),`<strong>${esc(record.education.title)}</strong>`,'Education');
-  agendaMeetingFlowStages(record).forEach(stage=>{if(stage==='prepared')prepared();else if(stage==='speechEval')speechEval();else if(stage==='break')breaks();else if(stage==='topics')topics();else if(stage==='ge')ge();});
+  // BSC-only exceptions: the break and table topics stay in a marathon, and the whole evaluation team is one
+  // 15-minute session (supporting reports and handover included), not the timed rows the other designs print.
+  agendaEachStage(record,{
+    prepared(){add(agendaPreparedMinutes(record,speakers),agendaBscSpeakerList(record),'Prepared Speakers','is-speeches');report();},
+    speechEval(){add(agendaSpeechEvaluationMinutes(record,speakers),agendaBscEvaluationList(record),'Evaluation','is-tall');report();},
+    break(){const mins=agendaBreakMinutes(record);add(mins,`<strong>BREAK · ${mins} mins</strong><small>Intermission</small>`,'Break','is-break-v405');},
+    topics(){add(agendaTableTopicsMinutes(record),by('Table Topics Session',r.ttm,'with'),'Table Topics™');report();},
+    ge(){add(15,'<strong>General Evaluator Team Report</strong><small>by GE, Grammarian &amp; Ah Counter</small>','GE','is-bsc-combined-ge-v442');}
+  });
   add(5,`<strong>Hall of Fame</strong><small>Favorite speaker, evaluator and Table Topics speaker${person(r.ballotCounter)?` · ${esc(person(r.ballotCounter))}`:''}</small>`,'Hall of Fame');
-  // No officer name is ever used as the decorative right-hand session label.
-  // The PDF uses a plain adjournment row with no watermark.
-  html+=agendaBscRow(`by ${agendaTimeLabel(cursor)}`,'','<strong>Meeting Adjourned</strong>','','is-bsc-adjourned-v442');
-  return html;
+  // the adjournment row carries no officer name and no right-hand label
+  return html+agendaBscRow(`by ${agendaTimeLabel(cursor)}`,'','<strong>Meeting Adjourned</strong>','','is-bsc-adjourned-v442');
 }
 function agendaThemePartsV424(raw){
   // The first colon separates a theme title from an optional subtitle; any other
@@ -1441,54 +1443,56 @@ function agendaStcBody(record){
   const r=agendaMeetingRenderRoles(record),cfg=agendaTemplateConfig(record),speakers=agendaTemplateSpeakers(record,cfg.speakerSlots);
   const pname=v=>agendaStcPerson(v,record);
   let cursor=agendaStartMinutes(record),html='',sectionNum=0;
-  const add=(activity,person='',duration=0,kind='')=>{html+=agendaStcRow(agendaStcAt(cursor),activity,person,{kind});cursor+=duration;};
-  const sub=(label,person='')=>{if(label||person)html+=agendaStcRow('',`<span class="stc-detail">${esc(label)}</span>`,person,{kind:'sub'});};
-  const hdr=label=>{html+=agendaStcSection(++sectionNum,label);};
+  const row=(t,activity,person,kind)=>{html+=agendaStcRow(t,activity,person,{kind});};
+  const add=(activity,person,duration,kind)=>{row(agendaStcAt(cursor),activity,person,kind);cursor+=duration;};
   const bold=s=>`<strong>${esc(s)}</strong>`;
+  const sub=(label,person)=>{if(label||person)row('',`<span class="stc-detail">${esc(label)}</span>`,person,'sub');};
+  const hdr=label=>{html+=agendaStcSection(++sectionNum,label);};
+  const report=label=>{if(pname(r.timer)){sub(label,pname(r.timer));cursor+=agendaTimerReportMinutes(record);}};
+  const president=record.roles?.actingPresident?'Acting President':'Club President';
   const registration=pname(r.registration)||pname(r.saa);
-  if(registration)html+=agendaStcRow(agendaStcAt(cursor-12),bold('Welcome & Registration'),registration);
+  if(registration)row(agendaStcAt(cursor-12),bold('Welcome & Registration'),registration);
   add(bold('Toastmaster of the Meeting'),pname(r.tom)||pname(r.saa),5,'focus');sub('Opening Remarks · Introduces Theme & Guests');
-  if(pname(r.president))add(bold(`${record.roles?.actingPresident?'Acting President':'Club President'} · Opening Remarks`),pname(r.president),4);
+  if(pname(r.president))add(bold(`${president} · Opening Remarks`),pname(r.president),4);
   if(cfg.installation)add(bold('Club Executive Committee Installation'),pname(r.president),10,'focus');
   if(pname(r.ge)||pname(r.timer)||pname(r.grammarian)||pname(r.ahCounter)){
     add(bold('Introducing Role Takers'),pname(r.tom)||pname(r.ge),4);
     [['General Evaluator',r.ge],['Timer',r.timer],['Ah-Counter',r.ahCounter],['Grammarian',r.grammarian],['Ballot Counter',r.ballotCounter]].forEach(([label,v])=>{if(pname(v))sub(label,pname(v));});
   }
-  if(cfg.education&&record.education){hdr('Education Session');add(bold(record.education.title||'Education Session'),pname(record.education.speaker),Math.max(10,agendaUpperTimeMinutes(record.education.time,15)),'focus');}
-  const prepared=()=>{hdr(cfg.marathon?'Speech Marathon':'Prepared Speech Session');
-    if(!speakers.length){add(bold('Prepared Speech Session'),'',15);return;}
-    speakers.forEach((sp,i)=>{
-      const title=agendaPrintValue(sp.title)||`Prepared Speech ${i+1}`;
-      const project=[agendaPrintValue(pathwayDisplayName(sp.pathway)),agendaPrintValue(sp.projectNum),agendaPrintValue(sp.projectName)].filter(Boolean).join(' · ');
-      const details=`${i+1}. ${title}`;
-      add(`<strong>${esc(details)}</strong>${project?`<div class="stc-speech-meta"><span>${esc(project)}</span></div>`:''}`,pname(sp.name),agendaUpperTimeMinutes(sp.time,7)+2,'speech');
-    });if(pname(r.timer)){sub('Timer’s report for prepared speakers',pname(r.timer));cursor+=agendaTimerReportMinutes(record);}
-  };
-  const evals=()=>{hdr('Speech Evaluation');if(speakers.length)speakers.forEach((sp,i)=>add(bold(`Speech Evaluator ${i+1} · ${pname(sp.name)||'Prepared Speech'}`),pname(sp.evaluator),AGENDA_EVALUATION_SLOT_MINUTES,'focus'));cursor=Math.ceil(cursor);if(pname(r.timer)){sub('Timer’s report for evaluators',pname(r.timer));cursor+=agendaTimerReportMinutes(record);}};
-  const br=()=>add(bold(`BREAK · ${agendaBreakMinutes(record)} mins`),pname(r.saa),agendaBreakMinutes(record),'break');
-  const topics=()=>{if(cfg.marathon)return;hdr('Table Topics Session');const n=agendaPlannedTopicsCount(record);add(`<strong>Table Topics Session</strong>`,pname(r.ttm),agendaTableTopicsMinutes(record),'focus');if(pname(r.timer)){sub('Timer’s report for Table Topics',pname(r.timer));cursor+=agendaTimerReportMinutes(record);}};
-  const ge=()=>{
-    if(agendaHasTteV407(record))add(bold('Table Topics Evaluator’s Report'),pname(r.tableTopicsEvaluator),5,'focus');
-    if(agendaGeRoleReportMinutes(record,'grammarian'))add(`${bold('Grammarian Report')}<small class="agenda-ge-duration-v423">4 mins</small>`,pname(r.grammarian),AGENDA_GRAMMARIAN_REPORT_MINUTES,'ge-report-v419');
-    if(agendaGeRoleReportMinutes(record,'ahCounter'))add(`${bold('Ah-Counter Report')}<small class="agenda-ge-duration-v423">2 mins</small>`,pname(r.ahCounter),AGENDA_AH_COUNTER_REPORT_MINUTES,'ge-report-v419');
-    if(pname(r.timer)){sub('Timer’s report · GE Team',pname(r.timer));cursor+=agendaTimerReportMinutes(record);}
-    cursor+=AGENDA_GE_TEAM_BUFFER_MINUTES; // counted GE team transition
-    add(bold('General Evaluator’s Report'),pname(r.ge),AGENDA_GE_REPORT_MINUTES,'focus');
-  };
-  agendaMeetingFlowStages(record).forEach(stage=>{if(stage==='prepared')prepared();else if(stage==='speechEval')evals();else if(stage==='break'&&!cfg.marathon)br();else if(stage==='topics')topics();else if(stage==='ge'){hdr('GE Team Reports');ge();}});
+  if(cfg.education&&record.education){hdr('Education Session');add(bold(record.education.title||'Education Session'),pname(record.education.speaker),agendaEducationMinutes(record),'focus');}
+  agendaEachStage(record,{
+    prepared(){
+      hdr(cfg.marathon?'Speech Marathon':'Prepared Speech Session');
+      if(!speakers.length){add(bold('Prepared Speech Session'),'',15);return;}
+      speakers.forEach((sp,i)=>{
+        const s=agendaSpeech(sp,i),project=[s.pathway,s.code,s.project].filter(Boolean).join(' · ');
+        add(`${bold(`${i+1}. ${s.title}`)}${project?`<div class="stc-speech-meta"><span>${esc(project)}</span></div>`:''}`,pname(sp.name),s.minutes,'speech');
+      });
+      report('Timer’s report for prepared speakers');
+    },
+    speechEval(){
+      hdr('Speech Evaluation');
+      speakers.forEach((sp,i)=>add(bold(`Speech Evaluator ${i+1} · ${pname(sp.name)||'Prepared Speech'}`),pname(sp.evaluator),AGENDA_EVALUATION_SLOT_MINUTES,'focus'));
+      cursor=Math.ceil(cursor);report('Timer’s report for evaluators');
+    },
+    break(){const mins=agendaBreakMinutes(record);add(bold(`BREAK · ${mins} mins`),pname(r.saa),mins,'break');},
+    topics(){hdr('Table Topics Session');add(bold('Table Topics Session'),pname(r.ttm),agendaTableTopicsMinutes(record),'focus');report('Timer’s report for Table Topics');},
+    ge(){
+      hdr('GE Team Reports');
+      const titles={tableTopicsEvaluator:bold('Table Topics Evaluator’s Report'),grammarian:`${bold('Grammarian Report')}<small class="agenda-ge-duration-v423">4 mins</small>`,ahCounter:`${bold('Ah-Counter Report')}<small class="agenda-ge-duration-v423">2 mins</small>`};
+      agendaGeReports(record,r).forEach(([role,mins,who])=>add(titles[role],pname(who),mins,role==='tableTopicsEvaluator'?'focus':'ge-report-v419'));
+      report('Timer’s report · GE Team');
+      cursor+=AGENDA_GE_TEAM_BUFFER_MINUTES; // counted GE team transition
+      add(bold('General Evaluator’s Report'),pname(r.ge),AGENDA_GE_REPORT_MINUTES,'focus');
+    }
+  },cfg.marathon);
   if(pname(r.ballotCounter))add(bold('Awards Session'),pname(r.ballotCounter),5,'break');
-  add(bold(`${record.roles?.actingPresident?'Acting President':'Club President'} · Closing`),pname(r.president),4,'focus');sub('Announcements · Guest Comments · Closing remarks');
-  html+=agendaStcRow(agendaStcAt(cursor),'<strong>Meeting Adjourned</strong>',pname(r.president)||pname(r.tom),{kind:'adjourn'});
+  add(bold(`${president} · Closing`),pname(r.president),4,'focus');sub('Announcements · Guest Comments · Closing remarks');
+  row(agendaStcAt(cursor),bold('Meeting Adjourned'),pname(r.president)||pname(r.tom),'adjourn');
   return html;
 }
 function agendaV370Officers(record){
-  const ex=record?.exco||{};
-  const fields=[
-    ['President',ex.president],['VP Education',ex.vpEducation],['VP Membership',ex.vpMembership],
-    ['VP Public Relations',ex.vpPr],['Secretary',ex.secretary],['Treasurer',ex.treasurer],
-    ['Sergeant at Arms',ex.saa],['Immediate Past President',ex.immediatePastPresident]
-  ];
-  return fields.map(([role,value])=>[role,agendaPrintValue(value)?agendaFormalCredentialName(value,record.clubNumber):'']).filter(([,name])=>name);
+  return agendaOffices(record,'President|VP Education|VP Membership|VP Public Relations|Secretary|Treasurer|Sergeant at Arms|Immediate Past President',v=>agendaPrintValue(v)?agendaFormalCredentialName(v,record.clubNumber):'');
 }
 function agendaV370Club(record){
   return (db.clubs||[]).find(c=>normalized(c.number)===normalized(record.clubNumber))||null;
@@ -1520,11 +1524,13 @@ function agendaV370Section(title,right='Person in charge',startClock=''){
 }
 function agendaV370Programme(record,flavor='btcClassic'){
   const r=agendaMeetingRenderRoles(record),cfg=agendaTemplateConfig(record),speakers=agendaTemplateSpeakers(record,cfg.speakerSlots);
-  const name=v=>agendaStcPerson(v,record);let cur=agendaStartMinutes(record),out='';
-  const at=()=>agendaStcAt(cur);
-  const add=(title,person='',mins=0,kind='',duration='')=>{out+=agendaV370Row(at(),duration||(mins?String(mins):''),`<strong>${esc(title)}</strong>`,person,kind);cur+=mins;};
-  const sub=(title,person='',duration='')=>{out+=agendaV370Row('',duration,esc(title),person,'sub');};
-  const section=(title,right)=>out+=agendaV370Section(title,right,['mbtc2026','mbtc2025'].includes(flavor)?at():'');
+  const name=v=>agendaStcPerson(v,record),mbtc=flavor==='mbtc2025';
+  let cur=agendaStartMinutes(record),out='';
+  const row=(t,duration,title,person,kind)=>{out+=agendaV370Row(t,duration,title,person,kind);};
+  const add=(title,person,mins,kind,duration)=>{row(agendaStcAt(cur),duration||(mins?String(mins):''),`<strong>${esc(title)}</strong>`,person,kind);cur+=mins;};
+  const sub=(title,person)=>row('','',esc(title),person,'sub');
+  const section=(title,right)=>{out+=agendaV370Section(title,right,mbtc?agendaStcAt(cur):'');};
+  const report=label=>{if(name(r.timer)){sub(label,name(r.timer));cur+=agendaTimerReportMinutes(record);}};
   section('MEETING OPENING');add('Call Meeting to Order',name(r.saa),2);
   if(name(r.president))add(`${record.roles?.actingPresident?'Acting President':'Club President'} · Opening Remarks`,name(r.president),4);
   add('Toastmaster of the Meeting · Opening Remarks',name(r.tom),5);
@@ -1532,43 +1538,42 @@ function agendaV370Programme(record,flavor='btcClassic'){
   add('General Evaluator · Introduce Evaluation Team',name(r.ge),5);
   [['Timer',r.timer],['Ah-Counter',r.ahCounter],['Grammarian',r.grammarian],['Ballot Counter',r.ballotCounter]].forEach(([role,v])=>{if(name(v))sub(role,name(v));});
   if(cfg.installation)add('Club Executive Committee Installation',name(r.president),10);
-  if(cfg.education&&record.education){section('EDUCATIONAL SESSION','Speaker');add(record.education.title||'Educational Session',name(record.education.speaker),Math.max(10,agendaUpperTimeMinutes(record.education.time,15)),'focus');}
-  const prepared=()=>{section(cfg.marathon?'SPEECH MARATHON':'PREPARED SPEECH','Speaker');
-    if(!speakers.length){add('Prepared Speech Session','',15);return;}
-    speakers.forEach((sp,i)=>{
-      const speaker=name(sp.name),title=agendaPrintValue(sp.title)||`Prepared Speech ${i+1}`;
-      const details=[agendaPrintValue(pathwayDisplayName(sp.pathway)),agendaPrintValue(sp.projectNum),agendaPrintValue(sp.projectName)].filter(Boolean).join(' · ');
-      const duration=agendaUpperTimeMinutes(sp.time,7)+2;
-      out+=agendaV370Row(at(),`${agendaTimeRangeDisplayV415(agendaPrintValue(sp.time)||'5–7')}`, `<strong>${i+1}. ${esc(title)}</strong>${details?`<small>${esc(details)}</small>`:''}`,speaker,'speech');
-      cur+=duration;
-    });if(name(r.timer)){sub('Timer’s Report · Prepared Speeches',name(r.timer));cur+=agendaTimerReportMinutes(record);}
-  };
-  const evals=(insideGe=false)=>{
-    if(!insideGe)section('SPEECH EVALUATION','Evaluator');
-    speakers.forEach((sp,i)=>{out+=agendaV370Row(at(),'2–3',`<strong>Speech Evaluator ${i+1}</strong><small>Evaluating ${esc(name(sp.name)||'Prepared Speech')}</small>`,name(sp.evaluator),'evaluation');cur+=AGENDA_EVALUATION_SLOT_MINUTES;});cur=Math.ceil(cur);
-    if(name(r.timer)){sub('Timer’s Report · Speech Evaluations',name(r.timer));cur+=agendaTimerReportMinutes(record);}
-  };
-  const br=()=>add(`BREAK · ${agendaBreakMinutes(record)} mins`,name(r.saa),agendaBreakMinutes(record),'break');
-  const topics=()=>{if(cfg.marathon)return;section('TABLE TOPICS','Table Topics Master');const n=agendaPlannedTopicsCount(record);add(`Table Topics Session · ${n} planned speakers`,name(r.ttm),agendaTableTopicsMinutes(record),'focus',`${agendaTableTopicsMinutes(record)}`);if(name(r.timer)){sub('Timer’s Report · Table Topics',name(r.timer));cur+=agendaTimerReportMinutes(record);}};
-  const geReports=()=>{
-    if(agendaHasTteV407(record)){
-      out+=agendaV370Row(at(),'','Table Topics Evaluator’s Report',name(r.tableTopicsEvaluator),'sub ge-report-v419');cur+=5;
+  if(cfg.education&&record.education){section('EDUCATIONAL SESSION','Speaker');add(record.education.title||'Educational Session',name(record.education.speaker),agendaEducationMinutes(record),'focus');}
+  agendaEachStage(record,{
+    prepared(){
+      section(cfg.marathon?'SPEECH MARATHON':'PREPARED SPEECH','Speaker');
+      if(!speakers.length){add('Prepared Speech Session','',15);return;}
+      speakers.forEach((sp,i)=>{
+        const s=agendaSpeech(sp,i),details=[s.pathway,s.code,s.project].filter(Boolean).join(' · ');
+        row(agendaStcAt(cur),agendaTimeRangeDisplayV415(s.time||'5–7'),`<strong>${i+1}. ${esc(s.title)}</strong>${details?`<small>${esc(details)}</small>`:''}`,name(sp.name),'speech');
+        cur+=s.minutes;
+      });
+      report('Timer’s Report · Prepared Speeches');
+    },
+    speechEval(){
+      section('SPEECH EVALUATION','Evaluator');
+      speakers.forEach((sp,i)=>{row(agendaStcAt(cur),'2–3',`<strong>Speech Evaluator ${i+1}</strong><small>Evaluating ${esc(name(sp.name)||'Prepared Speech')}</small>`,name(sp.evaluator),'evaluation');cur+=AGENDA_EVALUATION_SLOT_MINUTES;});
+      cur=Math.ceil(cur);report('Timer’s Report · Speech Evaluations');
+    },
+    break(){const mins=agendaBreakMinutes(record);add(`BREAK · ${mins} mins`,name(r.saa),mins,'break');},
+    topics(){
+      const mins=agendaTableTopicsMinutes(record);
+      section('TABLE TOPICS','Table Topics Master');
+      add(`Table Topics Session · ${agendaPlannedTopicsCount(record)} planned speakers`,name(r.ttm),mins,'focus',`${mins}`);
+      report('Timer’s Report · Table Topics');
+    },
+    ge(){
+      section(mbtc?'GENERAL EVALUATION SESSION':'GE TEAM REPORTS','GE Team');
+      const titles={tableTopicsEvaluator:['Table Topics Evaluator’s Report',''],grammarian:['Grammarian Report','4'],ahCounter:['Ah-Counter Report','2']};
+      agendaGeReports(record,r).forEach(([role,mins,who])=>{row(agendaStcAt(cur),titles[role][1],titles[role][0],name(who),'sub ge-report-v419');cur+=mins;});
+      report('Timer’s Report · GE Team');
+      cur+=AGENDA_GE_TEAM_BUFFER_MINUTES; // counted GE team transition
+      add('General Evaluator’s Report',name(r.ge),AGENDA_GE_REPORT_MINUTES);
     }
-    if(agendaGeRoleReportMinutes(record,'grammarian')){
-      out+=agendaV370Row(at(),'4','Grammarian Report',name(r.grammarian),'sub ge-report-v419');
-      cur+=AGENDA_GRAMMARIAN_REPORT_MINUTES;
-    }
-    if(agendaGeRoleReportMinutes(record,'ahCounter')){
-      out+=agendaV370Row(at(),'2','Ah-Counter Report',name(r.ahCounter),'sub ge-report-v419');
-      cur+=AGENDA_AH_COUNTER_REPORT_MINUTES;
-    }
-    if(name(r.timer)){sub('Timer’s Report · GE Team',name(r.timer));cur+=agendaTimerReportMinutes(record);}
-    cur+=AGENDA_GE_TEAM_BUFFER_MINUTES; // counted GE team transition
-    add('General Evaluator’s Report',name(r.ge),AGENDA_GE_REPORT_MINUTES);
-  };
-  agendaMeetingFlowStages(record).forEach(stage=>{if(stage==='prepared')prepared();else if(stage==='speechEval')evals();else if(stage==='break'&&!cfg.marathon)br();else if(stage==='topics')topics();else if(stage==='ge'){section(['mbtc2025','mbtc2026'].includes(flavor)?'GENERAL EVALUATION SESSION':'GE TEAM REPORTS','GE Team');geReports();}});
+  },cfg.marathon);
   section('FINAL SESSION');add('Hall of Fame · Awards and Voting',name(r.ballotCounter),5);add('Announcements · Guest Comments · Closing Remarks',name(r.president),5);
-  out+=agendaV370Row(at(),'','<strong>Meeting Adjourned</strong>',name(r.president),'adjourn');return out;
+  row(agendaStcAt(cur),'','<strong>Meeting Adjourned</strong>',name(r.president),'adjourn');
+  return out;
 }
 function agendaV370Word(record){
   const w=record.wordOfDay||{},word=agendaPrintValue(w.word),pron=agendaPrintValue(w.pronunciation),def=agendaPrintValue(w.definition);
