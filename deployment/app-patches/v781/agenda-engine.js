@@ -1572,22 +1572,18 @@ function agendaV370Word(record){
   return `<div class="v370-word"><strong>WORD OF THE DAY</strong><span>${word?`<b>${esc(word)}</b>`:''}${pron?` <em>${esc(pron)}</em>`:''}${def?`<small>${esc(def)}</small>`:''}</span></div>`;
 }
 function agendaBintuluA4HTML(record){
-  const meta=agendaV370Meta(record),roles=agendaMeetingRenderRoles(record);
-  const officers=agendaV370OfficerHTML(record,'bintulu');
+  const meta=agendaV370Meta(record);
   const next=agendaPrintValue(record.nextMeetingDate)?agendaPrettyDateLong(record.nextMeetingDate):'';
-  const r=roles;
-  const name=v=>agendaStcPerson(v,record);
-  let timeline=agendaStcBody(record);
   // The original Bintulu document emphasizes an unboxed, quietly ruled programme.
   return `<article class="agenda-a4-page bintulu-agenda-page" data-a4-template="bintulu">
     <div class="bintulu-sheet">
-      <header class="bintulu-header"><div class="bintulu-brand"><img src="${meta.logo}" onerror="if(!this.dataset.officialGlobeSvgFallback){this.dataset.officialGlobeSvgFallback='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Official Toastmasters globe logo"></div>
+      <header class="bintulu-header"><div class="bintulu-brand">${agendaGlobeImg(meta.logo,'Official Toastmasters globe logo')}</div>
         <div class="bintulu-title"><strong>${esc(record.clubName||'Toastmasters Club')}</strong><span>Club #${esc(agendaClubNumberDisplay(record.clubNumber))} · ${esc(meta.area?`Area ${meta.area} · `:'')}${esc(agendaDivisionV646(meta)?`Division ${agendaDivisionV646(meta)} · `:'')}District 87</span></div>
       </header>
       <div class="bintulu-intro"><strong class="bintulu-theme-copy-v462"><span class="bintulu-theme-label-v462">MEETING THEME</span>${agendaThemeCopyV462(record.theme)}</strong><span>${esc(meta.date)} · ${esc(agendaStcDisplayTime(record.startTime))}</span></div>
       ${agendaPrintValue(record.wordOfDay?.word)?`<div class="bintulu-word">${agendaV370Word(record)}</div>`:''}
       <div class="bintulu-columns"><aside class="bintulu-sidebar">
-        <div class="bintulu-officers">${officers}</div>
+        <div class="bintulu-officers">${agendaV370OfficerHTML(record,'bintulu')}</div>
         ${meta.schedule?`<p class="bintulu-info"><b>Our regular meetings</b>${esc(agendaPrintZoneFreeV417(meta.schedule))}</p>`:''}
         ${meta.location?`<p class="bintulu-info"><b>Venue / Platform</b>${agendaVenueLinesHTMLV417(record,meta.location)}</p>`:''}
         ${meta.social?`<p class="bintulu-info"><b>Connect with us</b>${esc(meta.social)}</p>`:''}
@@ -1595,9 +1591,8 @@ function agendaBintuluA4HTML(record){
         ${agendaSupportSidebarV407(record)}
       </aside>
       <main class="bintulu-main">
-        
         <div class="bintulu-table-head"><b>TIME</b><b>PROGRAMME</b><b>PERSON IN CHARGE</b></div>
-        <div class="bintulu-lines">${timeline}</div>
+        <div class="bintulu-lines">${agendaStcBody(record)}</div>
       </main></div>
       <footer class="bintulu-footer">${esc(meta.social||'Toastmasters International · District 87')}</footer>
     </div>
