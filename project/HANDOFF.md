@@ -4,6 +4,17 @@ Updated 31 December 2026 (Asia/Makassar).
 
 
 
+
+## v780 live (31 Dec 2026, owner: "Release both")
+- Leaders get v780: v779 club poster engine rebuild by Codex (`make_v779.py`, 307 of 307 golden posters identical, redraw 59 → 37 ms, 35 old blocks removed; engine 208 KB, owner: "i'm fine with slightly larger engine size", "performance is what matters") plus v780 small fixes by Opus (`make_v780.py`). Members stay on v746.
+- Files: v780-community.html sha256 fcbc7aa33262a01532429bf3d0e7406b503d5da9cc65940333c4e09af99fa732, .gz 00f66c9f87369f914ca3fc526ed5fee812db343eef8d3f73f2d99f4ea352f8ad, manifest fb6d95d41093f8e2548f807cbb40dffc50a4389b606a81b84ced09b684a8bb40 (54 pieces, 17 new). Extras unchanged (729e36e11faa91b2). Offline HelloDivisionG_v780.html 37105f6329671a03eb11bbf3a9e8785b51bf5d705a48beee5e1a6623418180cc.
+- `deployment/storage-policy-v780.sql` applied. Access check: leader app 2, manifest 1, pieces 124; member 0 (v746 member files 2); signed out 0.
+- Opus review: no personal data in Codex's files; v780 applies cleanly on v779; every script in both builds parses; Club posters screen draws with made-up data, no errors, no sideways scroll. Not tried: a real sign-in, Safari, a phone.
+- Next: Sonnet folds `v360` and `v500` into the v781 agenda engine on top of v780.
+## v779 Club poster engine · review hold
+
+See [the v779 KPI report](briefs/v779-report.md) on `codex/v779-poster-engine`. The script exceeds the 120 KB cap. Please review the size decision and the retained IG lifecycle before merging. The offline and website v779 builds both accepted the v780 patch locally. No release, shared records or production services changed.
+
 ## v780 (31 Dec 2026), small fixes by Opus, not released yet
 - Owner: "do v780 now", then "codex still work on poster, just wait". So v779 (Codex posters) goes first; v780 is then built on top of v779 (tested on v778). `deployment/app-patches/make_v780.py`.
 - Website-only questions (sign out, officer access, give a club seat away, undo a member import, remove a speech): every script in both v778 builds that waits for an in-app question was parsed in the browser (217 website, 210 offline): 0 errors, so each question waits for the answer. No change needed.
