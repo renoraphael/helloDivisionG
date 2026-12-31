@@ -167,7 +167,10 @@ async function one(key,record,design,options){
   const out={};
   out.markup=await normalise(agendaA4HTML(record));
   out.screen=await normalise(view.innerHTML);
+  /* the preview is zoomed to fit its card by a later task; measure the page at full size so the result does not race it */
+  const zoom=view.style.zoom;view.style.zoom='1';
   out.layout=layout(page);
+  view.style.zoom=zoom;
   const print=agendaStandalonePrintHtmlV375(page);
   const body=print.slice(print.indexOf('<body'),print.lastIndexOf('</body>')).replace(/<(script|style)\b[\s\S]*?<\/\1>/g,'');
   out.print=await normalise(body);
@@ -193,6 +196,8 @@ const api={progress:0,total:0,designs:DESIGNS,variants:Object.keys(VARIANTS),
     const options={label,pdf:true,full:true,settle:60,only:null,...opts};
     /* the preview is scaled to the window, so layout and fitted text depend on the width */
     if(innerWidth!==1280)throw new Error('set the window to 1280×800 first (it is '+innerWidth+' wide)');
+    /* fonts load on first use; without this a case's line widths depend on which cases ran before it */
+    await Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})));
     const keep={Date:window.Date,style:typeof agendaVisualStyleChoice==='string'?agendaVisualStyleChoice:'auto'};
     class FixedDate extends RealDate{
       constructor(...a){if(a.length)super(...a);else super(NOW);}

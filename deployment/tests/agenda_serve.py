@@ -46,6 +46,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.reply(200, RESET, 'text/html; charset=utf-8')
         if path == '/app.html':
             return self.reply(200, APP.read_bytes(), 'text/html; charset=utf-8')
+        if path == '/probe.html' and (OUT / 'probe.js').is_file():
+            # the app with a logger from the out folder run before anything else, to compare load order between builds
+            return self.reply(200, APP.read_bytes().replace(b'<head>', b'<head><script>' + (OUT / 'probe.js').read_bytes() + b'</script>', 1),
+                              'text/html; charset=utf-8')
         if path in SCRIPTS and (HERE / path[1:]).is_file():
             return self.reply(200, (HERE / path[1:]).read_bytes(), 'text/javascript; charset=utf-8')
         self.reply(404)

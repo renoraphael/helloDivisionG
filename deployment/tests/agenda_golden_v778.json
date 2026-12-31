@@ -13,1736 +13,1736 @@
   "stc/empty": {
    "markup": "ecc264f8e3d2bf83",
    "screen": "ffcb55058b60f68a",
-   "layout": "e79c162e6eabc5cc",
+   "layout": "25e9ac42e324af10",
    "print": "4fb8216377ea7185",
    "pdf": "50ecb876b3a0de46"
   },
   "stc/longNames": {
    "markup": "d739d9bc73e7e604",
    "screen": "e18c3fbe9129b673",
-   "layout": "8dd5e1db53612ed8",
+   "layout": "25ebff817706a91a",
    "print": "da772109aa324754",
    "pdf": "ab49e6b0b4683241"
   },
   "stc/fiveSpeakers": {
    "markup": "ed41503efcac32ca",
    "screen": "fc00bb3fc2ba56bc",
-   "layout": "a34abb7c5e55161c",
+   "layout": "38cf1ca475fbb58d",
    "print": "db50d6adfe3d9201",
    "pdf": "534c371fa3f67c2e"
   },
   "stc/oneSpeaker": {
    "markup": "96b9df62f2b90479",
    "screen": "75479155852559af",
-   "layout": "071ac5abab1efde3",
+   "layout": "4a57c259bd727b1c",
    "print": "762c1fa02f4e6486",
    "pdf": "1295460c049bf16d"
   },
   "stc/twoSpeakers": {
    "markup": "6df0ad68906642e9",
    "screen": "f1cfd045760d250f",
-   "layout": "1a2edf53b4ab7d23",
+   "layout": "c91d7af1c55d9a71",
    "print": "74060479809ed045",
    "pdf": "f7a8532e233f84ee"
   },
   "stc/threeSpeakers": {
    "markup": "af060d38b00a120d",
    "screen": "4bb4bf9f0e7b1c1e",
-   "layout": "13f05e22412187f9",
+   "layout": "ee990339beea0a90",
    "print": "2bcb0b7ab3a5800e",
    "pdf": "10dc7d45c53ce0ed"
   },
   "stc/education3": {
    "markup": "a9d217a8c4cab903",
    "screen": "f35cd5db4a1a87ef",
-   "layout": "5cd2a3c1535952dc",
+   "layout": "e2d553fa07996011",
    "print": "698232afb776558c",
    "pdf": "4ad5b403eb0e2262"
   },
   "stc/education2": {
    "markup": "bde75bf179298a16",
    "screen": "eab564cd4e54f037",
-   "layout": "0510422e1148b4f7",
+   "layout": "9cd6ad7171fd5ba7",
    "print": "6e09e4b8a309221d",
    "pdf": "4b57d2fe1185049d"
   },
   "stc/installation": {
    "markup": "ac7d59b5081d06a3",
    "screen": "b9545ebe1ecb3dbd",
-   "layout": "8ce1ae24d02145ea",
+   "layout": "cdc172abd6ab8576",
    "print": "2d15b0ce8262e8d2",
    "pdf": "9cdf1bfbc26ed8ca"
   },
   "stc/marathon": {
    "markup": "86d755190d842232",
    "screen": "85045b9497481fcd",
-   "layout": "bc8632b099547e37",
+   "layout": "0c4e7f30f29ff352",
    "print": "0b8e58c552f4d8db",
    "pdf": "eed2c2ce777e0e3b"
   },
   "stc/manySpeakers": {
    "markup": "ed41503efcac32ca",
    "screen": "69b33d36d2172cb9",
-   "layout": "016a295da809b827",
+   "layout": "17485efaccc49765",
    "print": "9c3c604bfd420658",
    "pdf": "e4e16e68f868867b"
   },
   "stc/noSpeakers": {
    "markup": "b9d9810163fe364f",
    "screen": "1ab688698063fa89",
-   "layout": "76073bb8c852eeda",
+   "layout": "2d69f109572b5f71",
    "print": "f14d8ff6135748e6",
    "pdf": "ce78a37c87246db7"
   },
   "stc/acting": {
    "markup": "6667b6d05fb804ff",
    "screen": "9003ecbfb841b852",
-   "layout": "86c0f17b0ecd1f57",
+   "layout": "5a95d9e65792fb8e",
    "print": "1f2dacd2de2979db",
    "pdf": "31747ea49005385e"
   },
   "stc/noEvaluators": {
    "markup": "b9f5038a5d96b9bd",
    "screen": "940365f291db5144",
-   "layout": "4b31284fbe3ec976",
+   "layout": "dbdd68ee739be287",
    "print": "5b55aa00803474cb",
    "pdf": "eadfccb6c1f0dd81"
   },
   "stc/noWord": {
    "markup": "b43cbc1f6bcc89ce",
    "screen": "4dfe8e3ff2d3520f",
-   "layout": "92f041ff7648c9a5",
+   "layout": "b8e991c5a206f9c2",
    "print": "ac2947cc47b9ef38",
    "pdf": "9286d85320c79b2f"
   },
   "stc/longWord": {
    "markup": "18c680cbda9f41fd",
    "screen": "0a64d087bb51bf84",
-   "layout": "877d6c0a8f45e771",
+   "layout": "574d90ed4dbb59bb",
    "print": "73bb40534547c25d",
    "pdf": "45aa64f91d51b742"
   },
   "stc/manyTopics": {
    "markup": "eaac0659d244896b",
    "screen": "b8572b92dc48ce88",
-   "layout": "da71b037a63348b5",
+   "layout": "5c2b8d128eb42006",
    "print": "d5a2632f60249af9",
    "pdf": "6e9f29738614384c"
   },
   "stc/flowB": {
    "markup": "ddbd6b2827bc24fd",
    "screen": "489c3845eb6b4679",
-   "layout": "1f7452c4b8e9bc8d",
+   "layout": "931e84953e302037",
    "print": "55e52c79dcd7f868",
    "pdf": "18ce222da449e6da"
   },
   "stc/flowC": {
    "markup": "7c4ca532dec80da5",
    "screen": "b3810eb9f4467552",
-   "layout": "522a17a1bf138ec8",
+   "layout": "86038baefb16e30c",
    "print": "29a338398d40d7b3",
    "pdf": "b29e9f313ff674cb"
   },
   "stc/chineseNames": {
    "markup": "158ea8ba00692670",
    "screen": "f573f07f4cb205ab",
-   "layout": "23a77f00ee54539a",
+   "layout": "1e6a2964ff6ea421",
    "print": "9d597b2f47110319",
    "pdf": "16d014fa9c75139c"
   },
   "stc/tmPrefix": {
    "markup": "8fc229b9594527a4",
    "screen": "d1ffb0f61755d48c",
-   "layout": "da71b037a63348b5",
+   "layout": "5c2b8d128eb42006",
    "print": "fae5c4a5f695c0ad",
    "pdf": "370a6f53c0ed7b18"
   },
   "stc/noProjects": {
    "markup": "b34091a3c0fc9ef8",
    "screen": "52638fc3b70d0d71",
-   "layout": "fc2da629d1bd4446",
+   "layout": "cd4389f47134b3b1",
    "print": "d61af538faa2fd25",
    "pdf": "b120c600b0e50269"
   },
   "stc/customProject": {
    "markup": "42f704adc094b28d",
    "screen": "577a6220922856c0",
-   "layout": "016a295da809b827",
+   "layout": "17485efaccc49765",
    "print": "24f8f21ec8255635",
    "pdf": "70cdbcee9c002763"
   },
   "stcFlipped/full": {
    "markup": "a686bfeaa7710bc0",
    "screen": "b46e3e0349f369a1",
-   "layout": "8d374272fc31821a",
+   "layout": "780dab0b13e78040",
    "print": "b49cd33006349a28",
    "pdf": "280f9293d3b60490"
   },
   "stcFlipped/empty": {
    "markup": "8113826dc8c7410b",
    "screen": "3fe2a3e1ac79a760",
-   "layout": "5d30385048e21ba4",
+   "layout": "815a5b99ba1bd51f",
    "print": "b73fb54669d85679",
    "pdf": "85470b2fafe6fd3d"
   },
   "stcFlipped/longNames": {
    "markup": "d4d94f6dd3686e92",
    "screen": "e7f1422d1a7e1901",
-   "layout": "14b89880de98110d",
+   "layout": "2a580503cf58b1ce",
    "print": "bcb3a16d8dcb3306",
    "pdf": "166017659be04754"
   },
   "stcFlipped/fiveSpeakers": {
    "markup": "74e97420eaea2cba",
    "screen": "1ecce583fecfa6ae",
-   "layout": "79eca2315c0e002f",
+   "layout": "5ce28b8b638ada95",
    "print": "eb9c220c22a1fe2e",
    "pdf": "f627a794362d848a"
   },
   "stcFlipped/oneSpeaker": {
    "markup": "4023abd1d0320016",
    "screen": "1ca3fa44816455de",
-   "layout": "b5c4a52eb4b27b58",
+   "layout": "7c76e56fd3709ca1",
    "print": "f561d2700c1fbb23",
    "pdf": "5ada803442bd12b6"
   },
   "stcFlipped/twoSpeakers": {
    "markup": "7d47444928495ddd",
    "screen": "2bc3278036f6d99b",
-   "layout": "8bf5c5eebbd1e81b",
+   "layout": "e36f7ad2064f2151",
    "print": "4906f57107f99d96",
    "pdf": "63210d9be6dc9973"
   },
   "stcFlipped/threeSpeakers": {
    "markup": "c52d96ebbdee65b4",
    "screen": "c6e64ac30a5f142a",
-   "layout": "36fa3fd0e139168e",
+   "layout": "3a25e9da531f8dd9",
    "print": "0a0e9001c4bd09fc",
    "pdf": "a63c85e7ced636f0"
   },
   "stcFlipped/education3": {
    "markup": "6bbd6b3b0f57018d",
    "screen": "ae6444c23cebea5d",
-   "layout": "067dedc3e69dfa8e",
+   "layout": "6242335734dc658d",
    "print": "62f147857ef25f4d",
    "pdf": "7a8fdd5a53370083"
   },
   "stcFlipped/education2": {
    "markup": "6eb09d879d8e7c51",
    "screen": "b5b7424c5e16f8ee",
-   "layout": "1567e391a1ffe480",
+   "layout": "5d8134771d128613",
    "print": "5e82cf1381caaee5",
    "pdf": "40d0c8f924bc7a63"
   },
   "stcFlipped/installation": {
    "markup": "f365faf088a6973c",
    "screen": "51c77adc7a6deb44",
-   "layout": "f72fdd21c3813615",
+   "layout": "3740fefb7f99d4b5",
    "print": "b3b49f86af568bd2",
    "pdf": "b89ca73d867ad596"
   },
   "stcFlipped/marathon": {
    "markup": "a49e951c0403a5a5",
    "screen": "9d73393b0cc7415a",
-   "layout": "353aea38bffc8a59",
+   "layout": "a2c1df58963bdf25",
    "print": "d93642c44820ac9b",
    "pdf": "9c24a0618d9fe9a6"
   },
   "stcFlipped/manySpeakers": {
    "markup": "74e97420eaea2cba",
    "screen": "6e3a4358d3ecea7b",
-   "layout": "6e5c8bee11bec2a6",
+   "layout": "db708be513754e53",
    "print": "8bdaf3d8fd3ad661",
    "pdf": "624d973bd57a0042"
   },
   "stcFlipped/noSpeakers": {
    "markup": "810d2e261e80a1d4",
    "screen": "1c2faa7e0d695191",
-   "layout": "3eed376b19e1ec53",
+   "layout": "ae62d08daa896814",
    "print": "f8cb4815f660636b",
    "pdf": "b9a53e483f9675c4"
   },
   "stcFlipped/acting": {
    "markup": "64ec69cf43a57055",
    "screen": "04bf7bf701c80df1",
-   "layout": "052c29b26b4553d0",
+   "layout": "fbee78265577c387",
    "print": "a64a1a4aac26e758",
    "pdf": "7c40bbfea7bf0463"
   },
   "stcFlipped/noEvaluators": {
    "markup": "19e1b0c86500943b",
    "screen": "fb76be82ce176d64",
-   "layout": "ee9ac872eba21c43",
+   "layout": "719b5baa3b67ab88",
    "print": "bb1d4e715e2d811d",
    "pdf": "94536bb6019fd374"
   },
   "stcFlipped/noWord": {
    "markup": "cafc7efd335c90b9",
    "screen": "60015d81eb8562c4",
-   "layout": "896e01aaee707e76",
+   "layout": "6148973d82c7c881",
    "print": "009711450e792c7f",
    "pdf": "8be3cef816696dfa"
   },
   "stcFlipped/longWord": {
    "markup": "980e88292449f1c1",
    "screen": "135104f8debd0590",
-   "layout": "5ecfd864fd3a5352",
+   "layout": "a17ef9e38d22dd01",
    "print": "c28d7e6e84420875",
    "pdf": "6b2bba9a8687c321"
   },
   "stcFlipped/manyTopics": {
    "markup": "a4500b1f5dbe19e6",
    "screen": "debf3f9a43a38758",
-   "layout": "edb7c90d83023187",
+   "layout": "bd19d9090bf239c2",
    "print": "bada7a104413eb11",
    "pdf": "da22bffbef64325e"
   },
   "stcFlipped/flowB": {
    "markup": "d096c85f3761a019",
    "screen": "0cecb432e7656a42",
-   "layout": "7db1600ddf2fc7bc",
+   "layout": "bf7f80e5f7180af2",
    "print": "62d8e75bf84fd5fe",
    "pdf": "74ef236f5118813b"
   },
   "stcFlipped/flowC": {
    "markup": "71460c9b738348e6",
    "screen": "7be6943de9e90f23",
-   "layout": "de03cad1222eb3f0",
+   "layout": "dd65b3e565230318",
    "print": "5225119e12d792d2",
    "pdf": "98d9c69f49e50845"
   },
   "stcFlipped/chineseNames": {
    "markup": "0e21bf520c0f1aa4",
    "screen": "fe6933b0bfb87cad",
-   "layout": "60da5076b616f297",
+   "layout": "f36d44bc4b0c4c82",
    "print": "bca27dd492a6c63d",
    "pdf": "e7be7b795b96b8eb"
   },
   "stcFlipped/tmPrefix": {
    "markup": "dcd2021e2ca66b4f",
    "screen": "78ef77f7ae2f0333",
-   "layout": "edb7c90d83023187",
+   "layout": "bd19d9090bf239c2",
    "print": "539d9f4a0b5377ec",
    "pdf": "442b0112e5a8cd1c"
   },
   "stcFlipped/noProjects": {
    "markup": "87d066ba8df1148b",
    "screen": "7867c56ace2a733c",
-   "layout": "8d374272fc31821a",
+   "layout": "780dab0b13e78040",
    "print": "8fe20f2c07819624",
    "pdf": "dc8b25b6c25f101b"
   },
   "stcFlipped/customProject": {
    "markup": "20c7a7253fd094e5",
    "screen": "bcfb845b41ae0d2b",
-   "layout": "6e5c8bee11bec2a6",
+   "layout": "db708be513754e53",
    "print": "477df8952e50676b",
    "pdf": "b66e33eaec8651ad"
   },
   "bsc/full": {
    "markup": "ead67bc9e2519f29",
    "screen": "e14a97034f9d88f1",
-   "layout": "7aa61b4f8fa3fc73",
+   "layout": "995ce73cd6082a9a",
    "print": "40b367f1bbce22b2",
    "pdf": "6c917b499a0f4f92"
   },
   "bsc/empty": {
    "markup": "23bc6839f7d12ff0",
    "screen": "94c1f1643f911cd9",
-   "layout": "bc09eda043e8b311",
+   "layout": "3e108afd6f46426b",
    "print": "b02725b30eca29b4",
    "pdf": "347ea63c8715b450"
   },
   "bsc/longNames": {
    "markup": "854962da71fcff3b",
    "screen": "b81c5fb804d8e327",
-   "layout": "f057782a0f299ebb",
+   "layout": "a26fe46aeaaa69a2",
    "print": "f9517eec0a753978",
    "pdf": "482dea0b4c248ae4"
   },
   "bsc/fiveSpeakers": {
    "markup": "6236d73b84784fd4",
    "screen": "0fb7ac792db6e90c",
-   "layout": "b4ca9c7725e3c586",
+   "layout": "33567d92d7fa3a7c",
    "print": "b655a23e3a8f144f",
    "pdf": "bd321b21e6c806f2"
   },
   "bsc/oneSpeaker": {
    "markup": "d0d7ae8e6cd8d827",
    "screen": "7b3fd68d9942c217",
-   "layout": "2e11ffe198f94205",
+   "layout": "8454716d163dade3",
    "print": "67ddf49c12e28087",
    "pdf": "87730117a0136732"
   },
   "bsc/twoSpeakers": {
    "markup": "167afd74c277c37a",
    "screen": "0337b85a8b7cfac1",
-   "layout": "21c733d6b81042fe",
+   "layout": "d4551d9edeebb455",
    "print": "12c08c0c645dcfbf",
    "pdf": "e403442f337c7858"
   },
   "bsc/threeSpeakers": {
    "markup": "fcdc4974cf43438b",
    "screen": "52205ffeca14ab0f",
-   "layout": "a6a48052abe03eab",
+   "layout": "57ea777e0584d4a7",
    "print": "e35deb748bdcd592",
    "pdf": "e2540d89917c8a20"
   },
   "bsc/education3": {
    "markup": "05565abd500f3607",
    "screen": "b8930fe8302753d7",
-   "layout": "656e5467c431a913",
+   "layout": "eb19503748b5ea96",
    "print": "2896161f3a2615a3",
    "pdf": "a89b858b5a7cd289"
   },
   "bsc/education2": {
    "markup": "0970e777b0d36898",
    "screen": "5b22f5570d48a336",
-   "layout": "a4c66593dd03c73c",
+   "layout": "8f7f8c58d054f324",
    "print": "9517e8604a9f1f26",
    "pdf": "4655b712ae326a64"
   },
   "bsc/installation": {
    "markup": "167afd74c277c37a",
    "screen": "0337b85a8b7cfac1",
-   "layout": "21c733d6b81042fe",
+   "layout": "d4551d9edeebb455",
    "print": "12c08c0c645dcfbf",
    "pdf": "e403442f337c7858"
   },
   "bsc/marathon": {
    "markup": "4e32de65a428c834",
    "screen": "b3a3c89a56a6ce6a",
-   "layout": "79a396b6308861a3",
+   "layout": "d1ad8821aa3f1e50",
    "print": "76163b52b35f2294",
    "pdf": "4118851646fab2a1"
   },
   "bsc/manySpeakers": {
    "markup": "257d3e9240fe70eb",
    "screen": "871470b60b4c4e93",
-   "layout": "d61b998216ef14d4",
+   "layout": "eed555d1e792062c",
    "print": "fda1b348557309d5",
    "pdf": "15cf8b34f4035c97"
   },
   "bsc/noSpeakers": {
    "markup": "8527064aaa591d26",
    "screen": "39e04a88f537b912",
-   "layout": "3695fb1687986d1f",
+   "layout": "0e0abfd1f2da1728",
    "print": "b4f2755f8a616cdb",
    "pdf": "fe02795b71141f22"
   },
   "bsc/acting": {
    "markup": "124b3f5d2524c324",
    "screen": "30fcf785a7e84449",
-   "layout": "f97923869bd30e2c",
+   "layout": "24ab16e0935ba17d",
    "print": "4af5c85a7780c1e2",
    "pdf": "ba2c6d7c40cc36a9"
   },
   "bsc/noEvaluators": {
    "markup": "2e88d8158306d727",
    "screen": "0244f369ea6ff781",
-   "layout": "2574a06d47d8fb3e",
+   "layout": "6e353b02c4059986",
    "print": "73a6af9d4ebbeee0",
    "pdf": "9a5e187ac529066c"
   },
   "bsc/noWord": {
    "markup": "af2912d2833d7088",
    "screen": "c165a0dd132c5e95",
-   "layout": "703407ead02e71b2",
+   "layout": "2ab6f0a4fcfe5458",
    "print": "175ebb83626dafc0",
    "pdf": "7679e37f276872ce"
   },
   "bsc/longWord": {
    "markup": "4af0f8673c7c9133",
    "screen": "c2378173e91d5550",
-   "layout": "aea3cb89a6e39d56",
+   "layout": "e246bba1323ea710",
    "print": "6ae9ce4afa47527a",
    "pdf": "ca9c2ddffd52e88d"
   },
   "bsc/manyTopics": {
    "markup": "df9cffb8dceff42f",
    "screen": "90502641f594a47e",
-   "layout": "7604265620cd4566",
+   "layout": "8881e7748e2e984b",
    "print": "7918f00f53bf053c",
    "pdf": "5b983aaf0ecb7950"
   },
   "bsc/flowB": {
    "markup": "0c313260f28c8a20",
    "screen": "2fe107f9f8d9bb28",
-   "layout": "76005f99ba50736c",
+   "layout": "065045e57ceaa607",
    "print": "e7e33df7e2667898",
    "pdf": "d513b06a963f44ad"
   },
   "bsc/flowC": {
    "markup": "ece93d751adf0035",
    "screen": "7939949df4a77ffa",
-   "layout": "2e93100d18c08888",
+   "layout": "128803501d0bb463",
    "print": "e4115b79ea432d2b",
    "pdf": "ce5f14f59c602caf"
   },
   "bsc/chineseNames": {
    "markup": "f24b0c895092f5de",
    "screen": "ee62658f67ca8587",
-   "layout": "d4dc73b1071a2eda",
+   "layout": "74da81ab8041be07",
    "print": "866581aa2eabfb86",
    "pdf": "a7493da74c7793a5"
   },
   "bsc/tmPrefix": {
    "markup": "3ec9442042b6cf9f",
    "screen": "599c8ce572d71582",
-   "layout": "d1dae8f4176781f9",
+   "layout": "846eb9076699e8ca",
    "print": "a6b3fb3f717dc23b",
    "pdf": "5d8ec2a575429a94"
   },
   "bsc/noProjects": {
    "markup": "02490cc643c9fd5a",
    "screen": "a5b04d8e1fad5a66",
-   "layout": "107463de1942f3d7",
+   "layout": "2356206c57223662",
    "print": "f6450f0e85fdee70",
    "pdf": "c85c484455f64000"
   },
   "bsc/customProject": {
    "markup": "70b042427f1e997c",
    "screen": "680898629c76c6bd",
-   "layout": "2821c8d4150155a2",
+   "layout": "d660f35d30d853cb",
    "print": "72f6f17f6d4e2fad",
    "pdf": "c4c5451749adff73"
   },
   "btc/full": {
    "markup": "ea284af345872888",
    "screen": "94ec988f8c77ef66",
-   "layout": "6a9178572b1598bf",
+   "layout": "4330e10c390fb003",
    "print": "a8d23b5525ee1b6c",
    "pdf": "5b697b74ba316356"
   },
   "btc/empty": {
    "markup": "4b339e9a3720e78a",
    "screen": "2fb7d7abda653c16",
-   "layout": "4d484ddf3c10ed48",
+   "layout": "5d4d6dd0e5a1faa4",
    "print": "1ec7b146890d2c63",
    "pdf": "09615b2540b94edb"
   },
   "btc/longNames": {
    "markup": "2a61c14bc05e43e1",
    "screen": "4706743b6452b94c",
-   "layout": "46bfc2da931e3347",
+   "layout": "485924895d6b01ce",
    "print": "c8240a5740750efa",
    "pdf": "df90ffcd8159438d"
   },
   "btc/fiveSpeakers": {
    "markup": "9058244a2b4ed2b4",
    "screen": "e46f3e7ec351c98b",
-   "layout": "5bd9d300a1632f9b",
+   "layout": "141d7c14acb0c982",
    "print": "c3554a2ad455a5a7",
    "pdf": "807783a68a21cbef"
   },
   "btc/oneSpeaker": {
    "markup": "a91615ec5b319db2",
    "screen": "2aea8bcc54b5d8df",
-   "layout": "cd886df6f85080cc",
+   "layout": "18923cd4e0300a50",
    "print": "6b01b7df931937c7",
    "pdf": "8594384b103a5c12"
   },
   "btc/twoSpeakers": {
    "markup": "2967867956bed4aa",
    "screen": "a1efdebfd1d660e0",
-   "layout": "da53ad03b9d2d354",
+   "layout": "742b921dc27ce58d",
    "print": "cb89c77068e3e17d",
    "pdf": "42001405831b80d2"
   },
   "btc/threeSpeakers": {
    "markup": "88612f1e52a66bd1",
    "screen": "2bf186df8b453d81",
-   "layout": "ac48bc28ca36e900",
+   "layout": "bd71e19ccacd8951",
    "print": "efadfcd2c31ed755",
    "pdf": "59af440f087b38e7"
   },
   "btc/education3": {
    "markup": "bf5b1a24263c3023",
    "screen": "d4db8067bbaa74f7",
-   "layout": "fb57c85c5f5bbb52",
+   "layout": "c702b5e323fb9bd0",
    "print": "de6721fe1bcc13cf",
    "pdf": "d917c0d578445a32"
   },
   "btc/education2": {
    "markup": "8f60de05e9ff4367",
    "screen": "f40405cd5c46c60c",
-   "layout": "9b8658929d765c08",
+   "layout": "351a8265b6c5db8a",
    "print": "b681d542b3c882e7",
    "pdf": "44c56465227cfbe3"
   },
   "btc/installation": {
    "markup": "b29ee2e3958be995",
    "screen": "5b9f8e9c1adb0c09",
-   "layout": "529adfa806de9c84",
+   "layout": "18a84372c457aef5",
    "print": "39a726c5ccb5146e",
    "pdf": "3876cf76417918c4"
   },
   "btc/marathon": {
    "markup": "c3f3e283c0dffe93",
    "screen": "a7eb4691d601b446",
-   "layout": "7a1090ffe909ac01",
+   "layout": "a0221b0203bb3aeb",
    "print": "4b8566381535e357",
    "pdf": "258afa200be95347"
   },
   "btc/manySpeakers": {
    "markup": "9058244a2b4ed2b4",
    "screen": "36b606c34b144e02",
-   "layout": "6a9178572b1598bf",
+   "layout": "4330e10c390fb003",
    "print": "fcc3a90e37bb6ca9",
    "pdf": "9b58eae3aa59f2b0"
   },
   "btc/noSpeakers": {
    "markup": "a96dac643b15b0c3",
    "screen": "2bb54e7f2ed8d85f",
-   "layout": "224c5861b47b6db3",
+   "layout": "5cf79874dfe31585",
    "print": "4b487607597a7f44",
    "pdf": "ff01996630ad0c45"
   },
   "btc/acting": {
    "markup": "03472d847c4bbc82",
    "screen": "29bbc48b26d605d6",
-   "layout": "041fbba5990674a4",
+   "layout": "0cc84c4ceb064f2a",
    "print": "72c5fe6d18d1dbfd",
    "pdf": "ed3ea997c3d4c5db"
   },
   "btc/noEvaluators": {
    "markup": "c2b1ca1bd1f02bdd",
    "screen": "794bbbb2246349be",
-   "layout": "f8eb46be1babc65d",
+   "layout": "aae3f8d2d85e9097",
    "print": "c3e2cad226229e9d",
    "pdf": "dc31a5d84be0a668"
   },
   "btc/noWord": {
    "markup": "121fb20df92c298b",
    "screen": "6c1bb164893647c9",
-   "layout": "5eee12c22c334016",
+   "layout": "b0cdaf8ca4098d77",
    "print": "b964829a406a98e8",
    "pdf": "a965df92557fa955"
   },
   "btc/longWord": {
    "markup": "3af340e5560e08a3",
    "screen": "30868d3ec93525c8",
-   "layout": "4682bbea164bc6d4",
+   "layout": "f0286129af523b6f",
    "print": "78dda8ffe80ff0fb",
    "pdf": "6b562bcfe6b4ef95"
   },
   "btc/manyTopics": {
    "markup": "622640a6c3322be8",
    "screen": "07ed51227b3d0849",
-   "layout": "6a9178572b1598bf",
+   "layout": "4330e10c390fb003",
    "print": "7f496fff7bea8448",
    "pdf": "3dab7467e93f5f05"
   },
   "btc/flowB": {
    "markup": "7f3671161d1e9cf0",
    "screen": "759fc4667efe6fcd",
-   "layout": "0a98355d8531b72f",
+   "layout": "3c007565efce738c",
    "print": "81cd4cc20b98751f",
    "pdf": "3c830bade291e6bc"
   },
   "btc/flowC": {
    "markup": "5bcfd576db9814ca",
    "screen": "d22171fe55f8fc8f",
-   "layout": "290c516dcbc5bba7",
+   "layout": "b1c680db51fef7f5",
    "print": "2042f3dfd06abb16",
    "pdf": "c7fdcc283173736a"
   },
   "btc/chineseNames": {
    "markup": "b9215d5a2ab4c302",
    "screen": "c97c19871702f18e",
-   "layout": "8665ca091d1b965b",
+   "layout": "3d672509851514d8",
    "print": "25d0b98d1f8b3450",
    "pdf": "d2308dacae520366"
   },
   "btc/tmPrefix": {
    "markup": "a61d543a4e670bf4",
    "screen": "f52a249ee98b0f57",
-   "layout": "f69242b07b50393d",
+   "layout": "3fac45bdb355b87c",
    "print": "e6851cd41eec05f0",
    "pdf": "3a9dc2b1a1d052f7"
   },
   "btc/noProjects": {
    "markup": "231e2cb908dfb87f",
    "screen": "1980ff372ebf81ef",
-   "layout": "a970bb1b789fb332",
+   "layout": "8c1b8e9ecddcba1e",
    "print": "f319d2e9c525f25c",
    "pdf": "dff23bb727baae4c"
   },
   "btc/customProject": {
    "markup": "910d6694d1015d75",
    "screen": "fa8cdbda1895a66a",
-   "layout": "a4b957a64e1434ab",
+   "layout": "dcd7b5cd2de9c6cb",
    "print": "e443c9fc78705b90",
    "pdf": "244dee484d709db9"
   },
   "baliTnc/full": {
    "markup": "6ef45e121e8bad12",
    "screen": "6ef45e121e8bad12",
-   "layout": "b8f79f53de1e21a7",
+   "layout": "2403abd7f6d5fde0",
    "print": "9799bcc0d5097094",
    "pdf": "1addeb031faf1e31"
   },
   "baliTnc/empty": {
    "markup": "fdd864012937007e",
    "screen": "fdd864012937007e",
-   "layout": "584537e38e227099",
+   "layout": "37d28537db5966cf",
    "print": "3627a378a3e6ae0e",
    "pdf": "f94760bc9bbb6154"
   },
   "baliTnc/longNames": {
    "markup": "398fc902501865bb",
    "screen": "398fc902501865bb",
-   "layout": "a93b23dd899c6ded",
+   "layout": "28d0e8418630fb4e",
    "print": "b20d049910a3033b",
    "pdf": "e48c53e50fb955b9"
   },
   "baliTnc/fiveSpeakers": {
    "markup": "e7f8c039bc39f2dd",
    "screen": "e7f8c039bc39f2dd",
-   "layout": "7e3563669ed715ff",
+   "layout": "b8ffc2c0c539e9a0",
    "print": "8f699bb22f4607b3",
    "pdf": "d1df69a4af8d7f0a"
   },
   "baliTnc/oneSpeaker": {
    "markup": "0ef76cd5c8102729",
    "screen": "0ef76cd5c8102729",
-   "layout": "b745608d80c89521",
+   "layout": "0a84af0df12e5a28",
    "print": "daee23e799e385f4",
    "pdf": "de1968018c076eb3"
   },
   "baliTnc/twoSpeakers": {
    "markup": "53bc736dd6b45f88",
    "screen": "53bc736dd6b45f88",
-   "layout": "9fa6a55808a4f2b2",
+   "layout": "8178717c14e1d003",
    "print": "5df49c20f3f86e32",
    "pdf": "a6af2bba58c30ccd"
   },
   "baliTnc/threeSpeakers": {
    "markup": "30e7ec5ab154593e",
    "screen": "30e7ec5ab154593e",
-   "layout": "e2a41a432d4250ad",
+   "layout": "ea46cd1533aeae11",
    "print": "09edb374800559c6",
    "pdf": "4487508fa05fc6ac"
   },
   "baliTnc/education3": {
    "markup": "862ab697a91aecef",
    "screen": "862ab697a91aecef",
-   "layout": "e830c31fc0383ad8",
+   "layout": "038243eb97098aa2",
    "print": "2921afc2f81be97a",
    "pdf": "c31f1164130f4d0e"
   },
   "baliTnc/education2": {
    "markup": "b021482aca5ce516",
    "screen": "b021482aca5ce516",
-   "layout": "acf70c1645043bc6",
+   "layout": "c74e940188d7d579",
    "print": "1edb5162ba682745",
    "pdf": "c813de783fa290f3"
   },
   "baliTnc/installation": {
    "markup": "84a77e9bab1fd345",
    "screen": "84a77e9bab1fd345",
-   "layout": "ad76c1f1634c6c27",
+   "layout": "1fbbe41a48845904",
    "print": "b8b5d04ac2df78d1",
    "pdf": "317f8476bf24f78a"
   },
   "baliTnc/marathon": {
    "markup": "b5279259f5100782",
    "screen": "b5279259f5100782",
-   "layout": "615e912cf231106e",
+   "layout": "71c86c0317b6d569",
    "print": "4e70270746f5a275",
    "pdf": "57ed7558607c22d8"
   },
   "baliTnc/manySpeakers": {
    "markup": "e7f8c039bc39f2dd",
    "screen": "0cf872a64942ef53",
-   "layout": "d9b1147a6efa0936",
+   "layout": "81d5d2788ae0fb38",
    "print": "9164ab2878033983",
    "pdf": "88bb8c7e30466b6e"
   },
   "baliTnc/noSpeakers": {
    "markup": "ef3ea554bb58215a",
    "screen": "ef3ea554bb58215a",
-   "layout": "d6e374f0002bdd84",
+   "layout": "9b8cd7230d84da8f",
    "print": "099ed0c54998d116",
    "pdf": "9d05967d80a9b724"
   },
   "baliTnc/acting": {
    "markup": "da5ca102c9805f0a",
    "screen": "da5ca102c9805f0a",
-   "layout": "a3ae17656558cc89",
+   "layout": "7ea42c7b44e76d48",
    "print": "8765c7c3cd45a681",
    "pdf": "8ba284f5f0115e61"
   },
   "baliTnc/noEvaluators": {
    "markup": "1f9bae106b3d788b",
    "screen": "1f9bae106b3d788b",
-   "layout": "bfccd111957872eb",
+   "layout": "eec8650ad08813a1",
    "print": "af4733f9038f5ba3",
    "pdf": "67c9a16bf0331531"
   },
   "baliTnc/noWord": {
    "markup": "76d09b8dc3d5ea16",
    "screen": "76d09b8dc3d5ea16",
-   "layout": "9f81236a83114261",
+   "layout": "8ae9770a2e929938",
    "print": "936453896f2bb427",
    "pdf": "b2882dca92b09f49"
   },
   "baliTnc/longWord": {
    "markup": "d1e5e5fdb7431f22",
    "screen": "d1e5e5fdb7431f22",
-   "layout": "7c54372688885491",
+   "layout": "2206e6167e04344e",
    "print": "1188f99caa080208",
    "pdf": "917e67886ef16585"
   },
   "baliTnc/manyTopics": {
    "markup": "45b48952f7a2ffee",
    "screen": "45b48952f7a2ffee",
-   "layout": "29074ce4b7864849",
+   "layout": "efd0932372d24423",
    "print": "9ae22e70d4c49d46",
    "pdf": "b77f553b84befd89"
   },
   "baliTnc/flowB": {
    "markup": "dae370801fd2d4df",
    "screen": "dae370801fd2d4df",
-   "layout": "f9a6fc6ad045962b",
+   "layout": "0f6512736716b1d3",
    "print": "f4f213a290bdffd9",
    "pdf": "c8ed97a9ed2357e9"
   },
   "baliTnc/flowC": {
    "markup": "e5506577593733f9",
    "screen": "e5506577593733f9",
-   "layout": "407dec082b168501",
+   "layout": "2123ef64778ece8c",
    "print": "654e1d284b07e89e",
    "pdf": "8a3923fcc12bbe74"
   },
   "baliTnc/chineseNames": {
    "markup": "b997d5aa68ca315a",
    "screen": "b997d5aa68ca315a",
-   "layout": "b8f79f53de1e21a7",
+   "layout": "2403abd7f6d5fde0",
    "print": "7d6349f78d0ec08b",
    "pdf": "a28510874148d383"
   },
   "baliTnc/tmPrefix": {
    "markup": "3c96791e176d2abf",
    "screen": "3c96791e176d2abf",
-   "layout": "ac05eba263c95b1f",
+   "layout": "ce9affc9400a5a97",
    "print": "9d669ecb8a76eea1",
    "pdf": "600c3b903640f3d9"
   },
   "baliTnc/noProjects": {
    "markup": "a093fc3a160bd42a",
    "screen": "a093fc3a160bd42a",
-   "layout": "2ce077b3a5c19a4e",
+   "layout": "cc7f3f09b0aacf48",
    "print": "e82305576036149f",
    "pdf": "1bce09014972df17"
   },
   "baliTnc/customProject": {
    "markup": "b38a08253f733475",
    "screen": "b38a08253f733475",
-   "layout": "d9b1147a6efa0936",
+   "layout": "81d5d2788ae0fb38",
    "print": "b401ae75f29f31e4",
    "pdf": "b594c7bffd76bfaa"
   },
   "bintulu/full": {
    "markup": "73fa073aa94fdfab",
    "screen": "73fa073aa94fdfab",
-   "layout": "a01bd62a8a473c13",
+   "layout": "02496accdf890570",
    "print": "f076c6608402c3ed",
    "pdf": "45dc23cfbeeae116"
   },
   "bintulu/empty": {
    "markup": "23d9e42e9a39aafe",
    "screen": "23d9e42e9a39aafe",
-   "layout": "abbe0c07ae47f137",
+   "layout": "48e07dada215e4c7",
    "print": "6c2c0d92eff19861",
    "pdf": "494dfa8e040fcf5b"
   },
   "bintulu/longNames": {
    "markup": "309cd190addccade",
    "screen": "309cd190addccade",
-   "layout": "6669a61ba3719bb4",
+   "layout": "fdc16f0558916143",
    "print": "04821cb3cccce3c2",
    "pdf": "ec003ae066a32ef7"
   },
   "bintulu/fiveSpeakers": {
    "markup": "c11439c159ac7dbf",
    "screen": "c11439c159ac7dbf",
-   "layout": "8a9021256b66f242",
+   "layout": "99901838f06418cb",
    "print": "6e1d769f8b66e848",
    "pdf": "909c0996ac996be4"
   },
   "bintulu/oneSpeaker": {
    "markup": "7628d0a648579635",
    "screen": "7628d0a648579635",
-   "layout": "0815b9c169ec502b",
+   "layout": "7f3318d18ab1237c",
    "print": "4be7c847d010b4e3",
    "pdf": "02024f73c191c042"
   },
   "bintulu/twoSpeakers": {
    "markup": "07a6d62f95f299c6",
    "screen": "07a6d62f95f299c6",
-   "layout": "25d716ba001472e0",
+   "layout": "25033cebb77fe1b2",
    "print": "56f56da9212febe2",
    "pdf": "2741fb52e38f2bb8"
   },
   "bintulu/threeSpeakers": {
    "markup": "cf5f005406be391d",
    "screen": "cf5f005406be391d",
-   "layout": "75b3062160b39886",
+   "layout": "99b29d35494128c1",
    "print": "bbffbed0b4def8b2",
    "pdf": "5f43957392003595"
   },
   "bintulu/education3": {
    "markup": "d689bbc56846f04c",
    "screen": "d689bbc56846f04c",
-   "layout": "9f40516fcae2fc38",
+   "layout": "ec7cfee97bb522f0",
    "print": "0d75e286dbd5e7d4",
    "pdf": "d7d5bd19d4bd7443"
   },
   "bintulu/education2": {
    "markup": "41f9bbe0133749b2",
    "screen": "41f9bbe0133749b2",
-   "layout": "73db48e256cfacc9",
+   "layout": "41b675e30e417333",
    "print": "d1b0081c686e5a4e",
    "pdf": "1b012e09b3799e45"
   },
   "bintulu/installation": {
    "markup": "3285f2bd83521153",
    "screen": "3285f2bd83521153",
-   "layout": "2d2b0ad60564559d",
+   "layout": "8e7af99ca9778448",
    "print": "3cd9a9afb6a600b9",
    "pdf": "70fae5b25ad13f0b"
   },
   "bintulu/marathon": {
    "markup": "e453768b97fe155e",
    "screen": "e453768b97fe155e",
-   "layout": "e25c0d016db2556f",
+   "layout": "8913416d8b65e2c2",
    "print": "ca0b8c4f16bdf14e",
    "pdf": "e9f5bed90875c29e"
   },
   "bintulu/manySpeakers": {
    "markup": "c11439c159ac7dbf",
    "screen": "5c65a9761b8913c3",
-   "layout": "9853df1edabd0bd9",
+   "layout": "917ee32a2de4d85d",
    "print": "284b28f5bd81186c",
    "pdf": "9c8144ae65b87634"
   },
   "bintulu/noSpeakers": {
    "markup": "2d1c259a9c720876",
    "screen": "2d1c259a9c720876",
-   "layout": "b014e9bf2405672a",
+   "layout": "648fd3a2378bb5eb",
    "print": "ac6cb56271cdec36",
    "pdf": "ce8f2864629f30be"
   },
   "bintulu/acting": {
    "markup": "b81802de30a4129d",
    "screen": "b81802de30a4129d",
-   "layout": "ec5f8aac77fc60af",
+   "layout": "e9604a246ca4a587",
    "print": "2113b32b77ab5dd6",
    "pdf": "b7edd5d75d2591d5"
   },
   "bintulu/noEvaluators": {
    "markup": "01c150174502d993",
    "screen": "01c150174502d993",
-   "layout": "cd309dc6e8880ce3",
+   "layout": "0544cbfe118ec9aa",
    "print": "376e2c39ad205372",
    "pdf": "c0a932c2a7d3d438"
   },
   "bintulu/noWord": {
    "markup": "65975186f0a628ec",
    "screen": "65975186f0a628ec",
-   "layout": "6e4ce979fb07a9af",
+   "layout": "c3ebfd82384538a3",
    "print": "e74381ff94ed8a28",
    "pdf": "ae7d4b4aa8a24025"
   },
   "bintulu/longWord": {
    "markup": "9cf9b5a5e5609bed",
    "screen": "9cf9b5a5e5609bed",
-   "layout": "7b2f59abb5348269",
+   "layout": "a5b92693cf2232e0",
    "print": "4f2bd5ca157ccd63",
    "pdf": "675c5a73ed4f1fa8"
   },
   "bintulu/manyTopics": {
    "markup": "06f6da8fce080560",
    "screen": "06f6da8fce080560",
-   "layout": "a01bd62a8a473c13",
+   "layout": "02496accdf890570",
    "print": "e0e7a5a5e5e4af30",
    "pdf": "b7bfcbab76dd0eb7"
   },
   "bintulu/flowB": {
    "markup": "5f8f4643c39c3830",
    "screen": "5f8f4643c39c3830",
-   "layout": "382cca6626dc8455",
+   "layout": "27966ec45d9a91a1",
    "print": "af594ecf3efc6f3c",
    "pdf": "4823a0ef3ef18968"
   },
   "bintulu/flowC": {
    "markup": "a8f14bcbcd7ddcf0",
    "screen": "a8f14bcbcd7ddcf0",
-   "layout": "2d57cf1a89df4de5",
+   "layout": "6d37374f9dcf502b",
    "print": "61175e2d66cac838",
    "pdf": "3ff4ed74dd9c1ea7"
   },
   "bintulu/chineseNames": {
    "markup": "d3bfb91194487eac",
    "screen": "d3bfb91194487eac",
-   "layout": "9b3cbc906bd1c4ce",
+   "layout": "a757808f83c139df",
    "print": "794d5b2a988dd699",
    "pdf": "4da148c39db1f9df"
   },
   "bintulu/tmPrefix": {
    "markup": "043166a1b49933e3",
    "screen": "043166a1b49933e3",
-   "layout": "734733bfecbc4bff",
+   "layout": "e41b88a680788dd9",
    "print": "f1233ae42a0ac06f",
    "pdf": "d65cdabb426e6260"
   },
   "bintulu/noProjects": {
    "markup": "2bbb2d4ce5881b29",
    "screen": "2bbb2d4ce5881b29",
-   "layout": "6799471916bcd29b",
+   "layout": "e124410bad8935bc",
    "print": "c2529a9662a37036",
    "pdf": "3a41a1988cc5a0c1"
   },
   "bintulu/customProject": {
    "markup": "3cc065a93a83ee3f",
    "screen": "3cc065a93a83ee3f",
-   "layout": "9853df1edabd0bd9",
+   "layout": "917ee32a2de4d85d",
    "print": "f30452a97224e8ac",
    "pdf": "9b8dbb5462c5e6a0"
   },
   "btcClassic/full": {
    "markup": "fe5a3a03844517cc",
    "screen": "fe5a3a03844517cc",
-   "layout": "8f9ee0d33f4a689f",
+   "layout": "d2010bc2229d72c7",
    "print": "182d2ace90ef8856",
    "pdf": "57ca84b989aa0ec8"
   },
   "btcClassic/empty": {
    "markup": "e10459edaec0ca55",
    "screen": "e10459edaec0ca55",
-   "layout": "c92c7ad8eee2c134",
+   "layout": "2c0abc16d60b7b00",
    "print": "36f98a885ef4acd8",
    "pdf": "293320d8237569b0"
   },
   "btcClassic/longNames": {
    "markup": "673bb299fbb64ef6",
    "screen": "673bb299fbb64ef6",
-   "layout": "775042dadd91a634",
+   "layout": "888ea14614ba3efa",
    "print": "d327e281ff9cabe2",
    "pdf": "2bba6ca1a041c344"
   },
   "btcClassic/fiveSpeakers": {
    "markup": "04068a8c2a99f184",
    "screen": "04068a8c2a99f184",
-   "layout": "4b3163ee2ce82c83",
+   "layout": "4f450817fe9303f4",
    "print": "65ce1dc8d621b3f0",
    "pdf": "8b1c9546e1554e22"
   },
   "btcClassic/oneSpeaker": {
    "markup": "3e76ffa8ed8470bb",
    "screen": "3e76ffa8ed8470bb",
-   "layout": "392a5e72f93561ed",
+   "layout": "754ba881760daeab",
    "print": "e8004599ac978b75",
    "pdf": "e9c2e34c58976815"
   },
   "btcClassic/twoSpeakers": {
    "markup": "ef4cd5fefd37db6e",
    "screen": "ef4cd5fefd37db6e",
-   "layout": "339e270a8e6ed2ff",
+   "layout": "730f3fb9cdbf4dce",
    "print": "2a3ff2c0059b634b",
    "pdf": "b3a6a810abec0d57"
   },
   "btcClassic/threeSpeakers": {
    "markup": "c5270b5bd9672790",
    "screen": "c5270b5bd9672790",
-   "layout": "0674e23331833209",
+   "layout": "03771ad3ed28a6bf",
    "print": "6cebc408413a81d2",
    "pdf": "17ec15d0e1d0c105"
   },
   "btcClassic/education3": {
    "markup": "33c02c00670bbe1d",
    "screen": "33c02c00670bbe1d",
-   "layout": "20eb376ced581d0c",
+   "layout": "b3b046308e09e28f",
    "print": "8909f7ae197015c8",
    "pdf": "ea810873f7937dc4"
   },
   "btcClassic/education2": {
    "markup": "1f15a390247b4b9b",
    "screen": "1f15a390247b4b9b",
-   "layout": "0be5f0ee7f4754b4",
+   "layout": "52c1367d511246c2",
    "print": "17d29c36fc0e792e",
    "pdf": "a0838827bd929da5"
   },
   "btcClassic/installation": {
    "markup": "f19a4884ccacc7bc",
    "screen": "f19a4884ccacc7bc",
-   "layout": "98d131deb2be263b",
+   "layout": "94508e4e4a1c17b8",
    "print": "d6ca9680f0f9074f",
    "pdf": "24ab50b83f5ba51f"
   },
   "btcClassic/marathon": {
    "markup": "2207b692ab515cd2",
    "screen": "2207b692ab515cd2",
-   "layout": "b777fc9dc8f5e0c3",
+   "layout": "34e1c8a450f188b0",
    "print": "7605a2e01401c9a1",
    "pdf": "92fc6fef3acdcff8"
   },
   "btcClassic/manySpeakers": {
    "markup": "04068a8c2a99f184",
    "screen": "e0f9199095ef96fb",
-   "layout": "8f9ee0d33f4a689f",
+   "layout": "d2010bc2229d72c7",
    "print": "56e751273f699bf3",
    "pdf": "458e100fb5967021"
   },
   "btcClassic/noSpeakers": {
    "markup": "56dba9c0128b9d04",
    "screen": "56dba9c0128b9d04",
-   "layout": "919501899096caba",
+   "layout": "90605413bbcff3a9",
    "print": "10cc4c868e66434a",
    "pdf": "88cdb7d7fd758be3"
   },
   "btcClassic/acting": {
    "markup": "ef72a84174be4484",
    "screen": "ef72a84174be4484",
-   "layout": "8f1e27bccc067cb7",
+   "layout": "1ff430d87a5da1a4",
    "print": "003f68a36dcb2927",
    "pdf": "4acc317dd1f74f41"
   },
   "btcClassic/noEvaluators": {
    "markup": "189136c06b85edc9",
    "screen": "189136c06b85edc9",
-   "layout": "ec2f0f9862dc0d54",
+   "layout": "0ab023779cdf05f6",
    "print": "c5af664da829b33c",
    "pdf": "bb0a0c5bee906032"
   },
   "btcClassic/noWord": {
    "markup": "a042de6ada97ac01",
    "screen": "a042de6ada97ac01",
-   "layout": "5c34e2c487dca4c6",
+   "layout": "1e6c12186dbb8f68",
    "print": "11bb22d123c00f39",
    "pdf": "8894f8f79cf06e2a"
   },
   "btcClassic/longWord": {
    "markup": "bcfabb1c2952e8c1",
    "screen": "bcfabb1c2952e8c1",
-   "layout": "b9233cfb86cbf153",
+   "layout": "00681f3673a984f2",
    "print": "be38941d9f297fbd",
    "pdf": "146e9c66c96891ab"
   },
   "btcClassic/manyTopics": {
    "markup": "10e9420052e22007",
    "screen": "10e9420052e22007",
-   "layout": "0465c68a2037b9f6",
+   "layout": "9804b7d469322ff7",
    "print": "1f2d6397c5630237",
    "pdf": "18c7636e75731a21"
   },
   "btcClassic/flowB": {
    "markup": "f2e52bfa0a955f1f",
    "screen": "f2e52bfa0a955f1f",
-   "layout": "573d200ce5a9ed32",
+   "layout": "c635559e1cc52499",
    "print": "d2622a2e79d93391",
    "pdf": "af1e54b05d783755"
   },
   "btcClassic/flowC": {
    "markup": "5ec50a626043967e",
    "screen": "5ec50a626043967e",
-   "layout": "6571d942a9203212",
+   "layout": "f1ecd6e19a925bfc",
    "print": "e4a9547e44fa54bf",
    "pdf": "ccbca11e344eca8d"
   },
   "btcClassic/chineseNames": {
    "markup": "8002989706d16128",
    "screen": "8002989706d16128",
-   "layout": "8f9ee0d33f4a689f",
+   "layout": "d2010bc2229d72c7",
    "print": "273ce53d3ca54fc2",
    "pdf": "d3c4606a024ad866"
   },
   "btcClassic/tmPrefix": {
    "markup": "2c5d6f0aa4bae54e",
    "screen": "2c5d6f0aa4bae54e",
-   "layout": "8f9ee0d33f4a689f",
+   "layout": "d2010bc2229d72c7",
    "print": "201c1ed6e99ed02c",
    "pdf": "f202244d0e0bce14"
   },
   "btcClassic/noProjects": {
    "markup": "ed14567087955cff",
    "screen": "ed14567087955cff",
-   "layout": "3765708c13394111",
+   "layout": "58a9b0a40baeba87",
    "print": "43d33ffc1e788274",
    "pdf": "96247b94a092e4b7"
   },
   "btcClassic/customProject": {
    "markup": "925add15c3011a69",
    "screen": "925add15c3011a69",
-   "layout": "68583e4e29e9ad12",
+   "layout": "cd3434ab34968e97",
    "print": "27131c35bf292dea",
    "pdf": "e039d2fe01e2323a"
   },
   "mbtc2026/full": {
    "markup": "52543dbf65534dea",
    "screen": "8d69588db1fb1f0f",
-   "layout": "143b46811020915f",
+   "layout": "30d59955c9ec4181",
    "print": "83fc1d41aa430acc",
    "pdf": "9717931408f6ef6c"
   },
   "mbtc2026/empty": {
    "markup": "4d391bd325354a5d",
    "screen": "4d391bd325354a5d",
-   "layout": "69116e179e93d1c7",
+   "layout": "2c6a93db666eecb1",
    "print": "647622a9b110a1bd",
    "pdf": "34ca21e9fd2760de"
   },
   "mbtc2026/longNames": {
    "markup": "73a748221a7dc8a1",
    "screen": "42ed253de0c0e179",
-   "layout": "e750d702f0b3ea07",
+   "layout": "f0636cf989d32737",
    "print": "9e7c8da8d6ef42b9",
    "pdf": "093835ce2948f4a8"
   },
   "mbtc2026/fiveSpeakers": {
    "markup": "3fbeac43ff5e25c2",
    "screen": "3fbeac43ff5e25c2",
-   "layout": "cc89b5dfc8cf4079",
+   "layout": "5836191762dc98c5",
    "print": "49174fee84d84913",
    "pdf": "9dfac408303a0d67"
   },
   "mbtc2026/oneSpeaker": {
    "markup": "af5999e5476e3ba3",
    "screen": "03f6f827afae6fe3",
-   "layout": "563b208a07ffa692",
+   "layout": "5d8aedc2834e2172",
    "print": "9497668ee0900427",
    "pdf": "14042e469e41b414"
   },
   "mbtc2026/twoSpeakers": {
    "markup": "5ff54077d5d02282",
    "screen": "5ff54077d5d02282",
-   "layout": "682600077e8c0e7d",
+   "layout": "c48af6d5f47b23be",
    "print": "71ad43bc438a5e41",
    "pdf": "96c24e31f5ad0f03"
   },
   "mbtc2026/threeSpeakers": {
    "markup": "092c081e7afea650",
    "screen": "d224008293f33008",
-   "layout": "81d7f62189ddd7f8",
+   "layout": "f4e0edf7c342a3e0",
    "print": "b1c74473e99fee3c",
    "pdf": "f7baa028dc03521c"
   },
   "mbtc2026/education3": {
    "markup": "568961726f5091c0",
    "screen": "568961726f5091c0",
-   "layout": "eb2afe149c187f11",
+   "layout": "302e2cd13ae98e87",
    "print": "0344748b176472b5",
    "pdf": "0f2691ed69a3aa36"
   },
   "mbtc2026/education2": {
    "markup": "4829a227e830a722",
    "screen": "9c787ec6e09b7f93",
-   "layout": "8d61ab793e845632",
+   "layout": "7c42e4b81c4879b0",
    "print": "470b6ef8900ebf7e",
    "pdf": "fb43fb6c84e29aab"
   },
   "mbtc2026/installation": {
    "markup": "6a636f3c02ff96fb",
    "screen": "6a636f3c02ff96fb",
-   "layout": "b4c8202d4db83922",
+   "layout": "c590de2a604a8ebd",
    "print": "0784f7cd7fa93d58",
    "pdf": "b892996881bcd05c"
   },
   "mbtc2026/marathon": {
    "markup": "46095236496ebed2",
    "screen": "4809c4f03cbbde67",
-   "layout": "78076804d381689d",
+   "layout": "cc7eca297dd75eb3",
    "print": "c11eb3b69866bf8f",
    "pdf": "d7bbc88dc0049ba8"
   },
   "mbtc2026/manySpeakers": {
    "markup": "3fbeac43ff5e25c2",
    "screen": "10f4b5a1c51542a7",
-   "layout": "326f7b3a1ed9cde3",
+   "layout": "ae054779647ba8e9",
    "print": "fd0df797f9cc6188",
    "pdf": "21b00da865f94827"
   },
   "mbtc2026/noSpeakers": {
    "markup": "4c9e564b0a404995",
    "screen": "ce341b80444f1e8d",
-   "layout": "52f0c9a9d7d2227b",
+   "layout": "4c094aec55dde0c6",
    "print": "81199fc48e085888",
    "pdf": "960fb9362ba1062c"
   },
   "mbtc2026/acting": {
    "markup": "661b9a25539e7f4d",
    "screen": "661b9a25539e7f4d",
-   "layout": "9081690914c76a2a",
+   "layout": "6205ce46dd6a2d52",
    "print": "57aa6cf4048c207d",
    "pdf": "35faa5fc34f7b9fc"
   },
   "mbtc2026/noEvaluators": {
    "markup": "615690c8b7f4acd7",
    "screen": "bd6992b5aca7dd7e",
-   "layout": "d58687e77d90bea4",
+   "layout": "6a8711dd7fae0f7a",
    "print": "b657d39de4373a0a",
    "pdf": "96c952f82d0a69d1"
   },
   "mbtc2026/noWord": {
    "markup": "96eddaefc7067fb7",
    "screen": "96eddaefc7067fb7",
-   "layout": "e38a23775fb0455f",
+   "layout": "2d2099ae1f108bbe",
    "print": "f3f82a385c5fd713",
    "pdf": "69cd30addde943e1"
   },
   "mbtc2026/longWord": {
    "markup": "72a435769a4f7bc3",
    "screen": "4df4e3a065fa1ffe",
-   "layout": "de07dce72e0f7d9d",
+   "layout": "c1a1b23c2b20728e",
    "print": "a862d476f1188c65",
    "pdf": "21cb522128114bea"
   },
   "mbtc2026/manyTopics": {
    "markup": "d1457589a88a756c",
    "screen": "d1457589a88a756c",
-   "layout": "326f7b3a1ed9cde3",
+   "layout": "ae054779647ba8e9",
    "print": "d50768e1c9606ca3",
    "pdf": "4859159424eefc27"
   },
   "mbtc2026/flowB": {
    "markup": "09594bb28285d748",
    "screen": "2262f73ca832a38a",
-   "layout": "61c6773db430cbe8",
+   "layout": "4427a4f749e8b147",
    "print": "0148fcf8d123218c",
    "pdf": "5ca14c2dab161be6"
   },
   "mbtc2026/flowC": {
    "markup": "5860d37fd63c4672",
    "screen": "5860d37fd63c4672",
-   "layout": "900e35c889be3633",
+   "layout": "a8ea8293ec323bab",
    "print": "c86984a36a3fbb9b",
    "pdf": "b82368fb97dbc5c3"
   },
   "mbtc2026/chineseNames": {
    "markup": "a3db5d7629140864",
    "screen": "ab27f969f805ed3e",
-   "layout": "143b46811020915f",
+   "layout": "30d59955c9ec4181",
    "print": "7bddc24154f7c21b",
    "pdf": "8e0a35e1fb6af116"
   },
   "mbtc2026/tmPrefix": {
    "markup": "b8a732db3028be3c",
    "screen": "b8a732db3028be3c",
-   "layout": "326f7b3a1ed9cde3",
+   "layout": "ae054779647ba8e9",
    "print": "74140fadd2b1cdd8",
    "pdf": "c55566989779105d"
   },
   "mbtc2026/noProjects": {
    "markup": "6464c777b878a65c",
    "screen": "b86a8812f427cacf",
-   "layout": "96f80c4f4b96e519",
+   "layout": "b8aacbce2509ac53",
    "print": "19b9756fb10c135e",
    "pdf": "5139ebc0a2f309d7"
   },
   "mbtc2026/customProject": {
    "markup": "b024161f801363b8",
    "screen": "b024161f801363b8",
-   "layout": "58120e5d445f4e06",
+   "layout": "77f2583d17e89bab",
    "print": "95388f1aabf0b8f7",
    "pdf": "e45aab8b9de322a8"
   },
   "mbtc2025/full": {
    "markup": "f6c6f038c56ef9f7",
    "screen": "f6c6f038c56ef9f7",
-   "layout": "46f804c83b849237",
+   "layout": "a6476f21a450e765",
    "print": "49dfbcc5fc937a81",
    "pdf": "92dc0c61b8962efb"
   },
   "mbtc2025/empty": {
    "markup": "7e9fa2a516d817c7",
    "screen": "7e9fa2a516d817c7",
-   "layout": "9018683e847a10f5",
+   "layout": "1a37405a0e48caf6",
    "print": "5aa9ce7f46587d83",
    "pdf": "8a5b32ad30da04e7"
   },
   "mbtc2025/longNames": {
    "markup": "8af5651466b760c3",
    "screen": "8af5651466b760c3",
-   "layout": "5c2530f530b157cb",
+   "layout": "e888f3f700b7c463",
    "print": "0284c55bb53aae71",
    "pdf": "25fca450ee4c24c4"
   },
   "mbtc2025/fiveSpeakers": {
    "markup": "a6357853b3c25c9d",
    "screen": "a6357853b3c25c9d",
-   "layout": "ae949f7907c2bcee",
+   "layout": "c1c3d4e9ff747521",
    "print": "8599b7e8cbdc572b",
    "pdf": "32fe6b7f5ede1dc6"
   },
   "mbtc2025/oneSpeaker": {
    "markup": "5d6fc03794198fc2",
    "screen": "5d6fc03794198fc2",
-   "layout": "e5fdb1336cd3797b",
+   "layout": "56ef078817864435",
    "print": "474f24cea76e844e",
    "pdf": "93f83326492219f8"
   },
   "mbtc2025/twoSpeakers": {
    "markup": "a4e8ab46632c5d34",
    "screen": "a4e8ab46632c5d34",
-   "layout": "1ca41cfc65a8ebdf",
+   "layout": "37028073645a4f47",
    "print": "5fccc567f4311d6b",
    "pdf": "16d35fe1510b54f6"
   },
   "mbtc2025/threeSpeakers": {
    "markup": "16526c94010beebf",
    "screen": "16526c94010beebf",
-   "layout": "be595fec800b4299",
+   "layout": "551641c57b8f7b30",
    "print": "e66ef0dee209a1bf",
    "pdf": "861307816dc0a709"
   },
   "mbtc2025/education3": {
    "markup": "c50b667ec3324a28",
    "screen": "c50b667ec3324a28",
-   "layout": "b2adabe93b2c369e",
+   "layout": "20a3850ef6fd733e",
    "print": "38b0979290d398c1",
    "pdf": "99616c34cf48ca78"
   },
   "mbtc2025/education2": {
    "markup": "43d60cd683d335d5",
    "screen": "43d60cd683d335d5",
-   "layout": "54f0d2c0a795b1d0",
+   "layout": "82445bd77fa3baf2",
    "print": "4909b4fefdaf9812",
    "pdf": "4ef21e276bb04db9"
   },
   "mbtc2025/installation": {
    "markup": "30da0852f6d4f551",
    "screen": "30da0852f6d4f551",
-   "layout": "55a60fa5d5067c54",
+   "layout": "bbf598d6cb01a46a",
    "print": "d621b0beed5cb36e",
    "pdf": "a14913700fdccbaf"
   },
   "mbtc2025/marathon": {
    "markup": "ef2f1501064c2ebe",
    "screen": "ef2f1501064c2ebe",
-   "layout": "ae2e714132a336f4",
+   "layout": "3c3a7dc8c6cf1581",
    "print": "9b998ba6dc48b76c",
    "pdf": "eae6434cbe26ccd2"
   },
   "mbtc2025/manySpeakers": {
    "markup": "a6357853b3c25c9d",
    "screen": "a76bc94d5ff9dbc9",
-   "layout": "8a4c4579517d5409",
+   "layout": "333a02b5dfb85993",
    "print": "36db8649c7dcc552",
    "pdf": "704f20c34e40ad63"
   },
   "mbtc2025/noSpeakers": {
    "markup": "a01c7f2a32ae06b5",
    "screen": "a01c7f2a32ae06b5",
-   "layout": "b16202bf8f24e525",
+   "layout": "9a8794ab63936ea0",
    "print": "f778d9af142bf097",
    "pdf": "a09b1da43668cadd"
   },
   "mbtc2025/acting": {
    "markup": "c1297f264217c0cc",
    "screen": "c1297f264217c0cc",
-   "layout": "b7bbc27e15285d21",
+   "layout": "89cb47823a75517e",
    "print": "d8894c0a115fec52",
    "pdf": "996bcdd6becf59e6"
   },
   "mbtc2025/noEvaluators": {
    "markup": "03ee3de9f2918902",
    "screen": "03ee3de9f2918902",
-   "layout": "cc4fd91f7dc0086b",
+   "layout": "3f7fa3cd8cc7027e",
    "print": "d6c1b6c266e3c349",
    "pdf": "0776b872466e4c18"
   },
   "mbtc2025/noWord": {
    "markup": "07852dfc86e73f46",
    "screen": "07852dfc86e73f46",
-   "layout": "95a0112eff1c60f5",
+   "layout": "086d89588e8b123b",
    "print": "5793c5df13e465a6",
    "pdf": "74cf76163646dea3"
   },
   "mbtc2025/longWord": {
    "markup": "626737e575385b08",
    "screen": "626737e575385b08",
-   "layout": "fdf1029843205474",
+   "layout": "4d75e6b4f5ad6e23",
    "print": "d2ce6f5ae03e3133",
    "pdf": "6c08123dda3e8f8e"
   },
   "mbtc2025/manyTopics": {
    "markup": "c3dea4b5c658a483",
    "screen": "c3dea4b5c658a483",
-   "layout": "756445bc7c152e25",
+   "layout": "5fb784a74f43b039",
    "print": "bfe4dfe9f35e66b4",
    "pdf": "15e5e068ff62319b"
   },
   "mbtc2025/flowB": {
    "markup": "331b5c93411ded36",
    "screen": "331b5c93411ded36",
-   "layout": "90c26b5d1da6e015",
+   "layout": "a789c60756adf6dc",
    "print": "95343e7fbd4d760a",
    "pdf": "65e7a84e70ed25d4"
   },
   "mbtc2025/flowC": {
    "markup": "cfb61b82e2118e28",
    "screen": "cfb61b82e2118e28",
-   "layout": "bbf2b8196e5a648b",
+   "layout": "19c24e75cc917621",
    "print": "d82f5e0b0d749a5f",
    "pdf": "4690b2754c8c8fb2"
   },
   "mbtc2025/chineseNames": {
    "markup": "ee671f6075b78b8f",
    "screen": "ee671f6075b78b8f",
-   "layout": "46f804c83b849237",
+   "layout": "a6476f21a450e765",
    "print": "e22a98b65ab38193",
    "pdf": "9b42ec2ab49bb10f"
   },
   "mbtc2025/tmPrefix": {
    "markup": "88edfea679231944",
    "screen": "88edfea679231944",
-   "layout": "46f804c83b849237",
+   "layout": "a6476f21a450e765",
    "print": "7335087c033ac8cb",
    "pdf": "971a9bd780a17792"
   },
   "mbtc2025/noProjects": {
    "markup": "a153197967612fbe",
    "screen": "a153197967612fbe",
-   "layout": "9d21bb571c760611",
+   "layout": "a510279e1ff919e3",
    "print": "530d556d36cbd7ea",
    "pdf": "f2e02f493a6290f1"
   },
   "mbtc2025/customProject": {
    "markup": "4af4e69842fe9866",
    "screen": "4af4e69842fe9866",
-   "layout": "8a4c4579517d5409",
+   "layout": "333a02b5dfb85993",
    "print": "05d821eb8bbdec41",
    "pdf": "3314bad92a69d28e"
   },
   "makassarGrid/full": {
    "markup": "05b1cd8c883116ca",
    "screen": "05b1cd8c883116ca",
-   "layout": "b4b201f4c87b31a6",
+   "layout": "27e8f7a076931c39",
    "print": "25ba746907e50e75",
    "pdf": "6aff3febf46b2fe6"
   },
   "makassarGrid/empty": {
    "markup": "bdb8b8a65db900c2",
    "screen": "bdb8b8a65db900c2",
-   "layout": "4c3a977c8c0083fd",
+   "layout": "58b9f4e1a3a51eb0",
    "print": "d37d26c1f88bc3f5",
    "pdf": "4b21fac578bdf02e"
   },
   "makassarGrid/longNames": {
    "markup": "fd3bb4dd942924cb",
    "screen": "fd3bb4dd942924cb",
-   "layout": "461c376a31443536",
+   "layout": "41ea5eeba6ad8050",
    "print": "34fd3996b7b599a0",
    "pdf": "9a12f50a413abc02"
   },
   "makassarGrid/fiveSpeakers": {
    "markup": "a3774837d404ed34",
    "screen": "a3774837d404ed34",
-   "layout": "7f21c8d1a7badeae",
+   "layout": "5f849c38d599bc63",
    "print": "06f7b11cf2e79ed2",
    "pdf": "cf6ccdf628455a2c"
   },
   "makassarGrid/oneSpeaker": {
    "markup": "9fb12c234a765da0",
    "screen": "9fb12c234a765da0",
-   "layout": "1b3e6458c6602b81",
+   "layout": "1472f8edad5e4b45",
    "print": "c0fa288e6b057ad3",
    "pdf": "db105bf9f732f40a"
   },
   "makassarGrid/twoSpeakers": {
    "markup": "7d0dc23e0f7671f9",
    "screen": "7d0dc23e0f7671f9",
-   "layout": "1675fda220b57f96",
+   "layout": "4bf853d91e9595f9",
    "print": "12aed2c0dfc4aeb9",
    "pdf": "eb233f4f8c07d0f6"
   },
   "makassarGrid/threeSpeakers": {
    "markup": "27c19716c1760d21",
    "screen": "27c19716c1760d21",
-   "layout": "c7bbbd926f0b79c3",
+   "layout": "6e18c47b0ed55623",
    "print": "fd9084e8d4b4ecd5",
    "pdf": "bd7719ace818f28c"
   },
   "makassarGrid/education3": {
    "markup": "594faf158b89d549",
    "screen": "594faf158b89d549",
-   "layout": "37da94b9c19c376e",
+   "layout": "cd0b979371365525",
    "print": "af06974e4972b744",
    "pdf": "f9b00fe767efa910"
   },
   "makassarGrid/education2": {
    "markup": "2705a381fbc2266b",
    "screen": "2705a381fbc2266b",
-   "layout": "04a975883d742197",
+   "layout": "bd3f46a9bad3223a",
    "print": "dbe781165dc25c91",
    "pdf": "b9b27b926d7141c9"
   },
   "makassarGrid/installation": {
    "markup": "31700a16ea370cdd",
    "screen": "31700a16ea370cdd",
-   "layout": "6d1c175346a8371b",
+   "layout": "2630514b516fe88d",
    "print": "9e61d05211c8a9cb",
    "pdf": "216e19ba9762b8de"
   },
   "makassarGrid/marathon": {
    "markup": "366eea07c0483ef4",
    "screen": "366eea07c0483ef4",
-   "layout": "a90a9288be09030e",
+   "layout": "18365ea2e85a0415",
    "print": "612ace38564c2019",
    "pdf": "81c438d3e54037e3"
   },
   "makassarGrid/manySpeakers": {
    "markup": "a3774837d404ed34",
    "screen": "bd1c03173cddb8ae",
-   "layout": "ed51e914f78028a0",
+   "layout": "d3bd9d8171c6d554",
    "print": "9ecd74118b6fb862",
    "pdf": "26a142b3966f1e7b"
   },
   "makassarGrid/noSpeakers": {
    "markup": "a23aa77b1c652405",
    "screen": "a23aa77b1c652405",
-   "layout": "9b5d99565ed77751",
+   "layout": "90a14c5700df2c20",
    "print": "7bb3cb1540c522ef",
    "pdf": "7ffb2d0bceabeed5"
   },
   "makassarGrid/acting": {
    "markup": "0bb6202ac759af56",
    "screen": "0bb6202ac759af56",
-   "layout": "a7d6b39ca14a3667",
+   "layout": "1bbae7bcdaa3832f",
    "print": "65b593e1e50bbd34",
    "pdf": "82ab31670280547b"
   },
   "makassarGrid/noEvaluators": {
    "markup": "e54ae933f658c2f0",
    "screen": "e54ae933f658c2f0",
-   "layout": "b02518cc8326d11e",
+   "layout": "7b9a5db7d26ec76e",
    "print": "531922903a77f6e0",
    "pdf": "78ba6f4ffd746111"
   },
   "makassarGrid/noWord": {
    "markup": "285542792a23acf0",
    "screen": "285542792a23acf0",
-   "layout": "1ab8309333a3464d",
+   "layout": "27c3c6871a74b71c",
    "print": "8b1ac4c90233114f",
    "pdf": "f2f67c7bc2337f76"
   },
   "makassarGrid/longWord": {
    "markup": "75ca26d96fa1a6ee",
    "screen": "75ca26d96fa1a6ee",
-   "layout": "011e7b28f60165cd",
+   "layout": "74efbb0eab935d08",
    "print": "d85d9dce0cfdff29",
    "pdf": "ee11f02b5bdd50ef"
   },
   "makassarGrid/manyTopics": {
    "markup": "bcf71b7902e652bb",
    "screen": "bcf71b7902e652bb",
-   "layout": "ed7e5c8b6d1d8d66",
+   "layout": "b5ae0f0c3515d010",
    "print": "603b5ebdda3a3870",
    "pdf": "176c6660c6b78adc"
   },
   "makassarGrid/flowB": {
    "markup": "5804d979e42386cf",
    "screen": "5804d979e42386cf",
-   "layout": "730cddc38b3532f1",
+   "layout": "1ca8a1d44035a0ee",
    "print": "ad522e2756f44b18",
    "pdf": "01a4bbae38530dd2"
   },
   "makassarGrid/flowC": {
    "markup": "d6d473086a828bbc",
    "screen": "d6d473086a828bbc",
-   "layout": "8395298ad469e926",
+   "layout": "4fa08f6f5af8fc04",
    "print": "eae136a565fbba6b",
    "pdf": "c34bcb5bbf8ca386"
   },
   "makassarGrid/chineseNames": {
    "markup": "9edfddf1ccac63f7",
    "screen": "9edfddf1ccac63f7",
-   "layout": "b4b201f4c87b31a6",
+   "layout": "27e8f7a076931c39",
    "print": "01c1dfbdc37473cb",
    "pdf": "8e8c422e4257fdf3"
   },
   "makassarGrid/tmPrefix": {
    "markup": "4cc61038292abe4f",
    "screen": "4cc61038292abe4f",
-   "layout": "3411dfb04816d784",
+   "layout": "009a399fd582e0d0",
    "print": "165ed576a2f25105",
    "pdf": "c11fb5cb24361bab"
   },
   "makassarGrid/noProjects": {
    "markup": "1bbe2875fe15cd95",
    "screen": "1bbe2875fe15cd95",
-   "layout": "960088bf2ca629c2",
+   "layout": "fc81312a79defc2a",
    "print": "9813066d8722fab4",
    "pdf": "f7bbb7c069afff6c"
   },
   "makassarGrid/customProject": {
    "markup": "f3c0393c824ff6f1",
    "screen": "f3c0393c824ff6f1",
-   "layout": "ed51e914f78028a0",
+   "layout": "d3bd9d8171c6d554",
    "print": "4f0abcee85cf674f",
    "pdf": "eac220d4a1d0347d"
   },
   "auto/full-stc": {
    "markup": "094d8c9def630c21",
    "screen": "5e5ab3f52d75a792",
-   "layout": "fc2da629d1bd4446",
+   "layout": "cd4389f47134b3b1",
    "print": "8b19fde282ca53f0",
    "pdf": "41da359b0468e894"
   },
   "auto/full-stcFlipped": {
    "markup": "a686bfeaa7710bc0",
    "screen": "b46e3e0349f369a1",
-   "layout": "8d374272fc31821a",
+   "layout": "780dab0b13e78040",
    "print": "b49cd33006349a28",
    "pdf": "47c65c5cc919627b"
   },
   "auto/full-bsc": {
    "markup": "ead67bc9e2519f29",
    "screen": "e14a97034f9d88f1",
-   "layout": "7aa61b4f8fa3fc73",
+   "layout": "995ce73cd6082a9a",
    "print": "40b367f1bbce22b2",
    "pdf": "6c917b499a0f4f92"
   },
   "auto/full-btc": {
    "markup": "ea284af345872888",
    "screen": "94ec988f8c77ef66",
-   "layout": "6a9178572b1598bf",
+   "layout": "4330e10c390fb003",
    "print": "a8d23b5525ee1b6c",
    "pdf": "5b697b74ba316356"
   },
   "auto/full-baliTnc": {
    "markup": "6ef45e121e8bad12",
    "screen": "6ef45e121e8bad12",
-   "layout": "b8f79f53de1e21a7",
+   "layout": "2403abd7f6d5fde0",
    "print": "9799bcc0d5097094",
    "pdf": "1addeb031faf1e31"
   },
   "auto/full-mbtc2026": {
    "markup": "52543dbf65534dea",
    "screen": "8d69588db1fb1f0f",
-   "layout": "143b46811020915f",
+   "layout": "30d59955c9ec4181",
    "print": "83fc1d41aa430acc",
    "pdf": "9717931408f6ef6c"
   },
   "auto/full-makassarGrid": {
    "markup": "05b1cd8c883116ca",
    "screen": "05b1cd8c883116ca",
-   "layout": "b4b201f4c87b31a6",
+   "layout": "27e8f7a076931c39",
    "print": "25ba746907e50e75",
    "pdf": "6aff3febf46b2fe6"
   },
   "auto/full-madeClub": {
    "markup": "fe5a3a03844517cc",
    "screen": "fe5a3a03844517cc",
-   "layout": "8f9ee0d33f4a689f",
+   "layout": "d2010bc2229d72c7",
    "print": "182d2ace90ef8856",
    "pdf": "57ca84b989aa0ec8"
   },
   "ubudClassic/full": {
    "markup": "a686bfeaa7710bc0",
    "screen": "b46e3e0349f369a1",
-   "layout": "8d374272fc31821a",
+   "layout": "780dab0b13e78040",
    "print": "b49cd33006349a28",
    "pdf": "47c65c5cc919627b"
   }

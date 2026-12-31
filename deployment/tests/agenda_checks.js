@@ -3,7 +3,9 @@
 
      await agendaChecks.run('v778')   posts checks-v778.json: pass/fail per check, and hashes of
                                       what was saved, so an old and a new build can be compared
-     agendaChecks.narrow()            call with the window at 375×812: anything scrolling sideways? */
+     agendaChecks.narrow()            call with the window at 375×812: anything scrolling sideways?
+     await agendaChecks.screens('v778')  computed styles and boxes of every element of the builder's own screens
+                                      (editor, Table Topics, slides), posted as screens-v778-<width>.json */
 (()=>{
 'use strict';
 const K=()=>agendaGolden.kit;
@@ -123,6 +125,47 @@ const CHECKS={
     return {ok};
   },
   /* 20 field changes, each saved and redrawn; median in ms */
+  /* the import step strip and its "no roster yet" button; no roster is read (the parser is not under test) */
+  async importer(){
+    db.database.meetingAgendaRecords=[];activeMeetingIdV725=null;renderCommunityAgendaPrototype();
+    const club=$('agendaImportClub');
+    const state=()=>({disabled:$('v724New')?.disabled,caption:$('v724NewCap')?.textContent,
+      step:[...document.querySelectorAll('#communityPanelAgenda .v724-strip .agenda-workflow-step')].map(e=>e.classList.contains('is-on'))});
+    club.value='';club.dispatchEvent(new Event('change',{bubbles:true}));await K().wait(950);
+    const none=state();
+    club.value=K().MADE_CLUBS[0].number;agendaClubChanged();club.dispatchEvent(new Event('change',{bubbles:true}));await K().wait(950);
+    const picked=state();
+    return {ok:none.disabled===true&&picked.disabled===false&&none.step.length===3,saved:stable([none,picked])};
+  },
+  async rolesGlance(){
+    open(made('full'));await K().wait(1800);
+    const box=$('v483Glance');if(!box)return {ok:false,error:'no roles panel'};
+    const rows=[...box.querySelectorAll('.v483-role input[data-target]')].filter(i=>i.dataset.target!=='agendaEditClubSupport').map(i=>[i.dataset.target,i.value]);
+    const input=box.querySelector('input[data-target="agendaEditTom"]')||box.querySelector('.v483-role input[data-target]');
+    const target=$(input.dataset.target);
+    input.value='Glance Person';input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));
+    const reached=target.value==='Glance Person';
+    box.querySelector('.v483-save').click();await K().wait(200);
+    const stored=JSON.stringify(current().roles).includes('Glance Person')||JSON.stringify(current()).includes('Glance Person');
+    return {ok:rows.length>5&&reached&&stored,roles:rows.length,saved:stable(rows)};
+  },
+  /* v781: the BSC "club support" line reads the meeting, then the club, and is hidden with neither */
+  async clubSupport(){
+    if(typeof window.agendaClubSupportName!=='function')return {ok:true,skipped:'this build has no club-support field'};
+    const r=made('full');r.template='auto';open(r);
+    const record=current(),club=(db.clubs||[]).find(c=>String(c.number)===String(record.clubNumber));
+    const before=club.clubSupport;
+    const shown=()=>{const d=document.createElement('div');d.innerHTML=agendaBscExco(record);return d.textContent;};
+    club.clubSupport='Zelda Fromclub';const fromClub=shown();
+    $('agendaEditClubSupport').value='Yara Frommeeting';saveAgendaRecordEditor();
+    const saved=current();const fromMeeting=(()=>{const d=document.createElement('div');d.innerHTML=agendaBscExco(saved);return d.textContent;})();
+    const kept=saved.exco?.clubSupport;
+    $('agendaEditClubSupport').value='';saveAgendaRecordEditor();
+    club.clubSupport='';const last=current();const d=document.createElement('div');d.innerHTML=agendaBscExco(last);
+    club.clubSupport=before;
+    return {ok:fromClub.includes('Zelda Fromclub')&&kept==='Yara Frommeeting'&&fromMeeting.includes('Yara Frommeeting')
+      &&!/club support/i.test(d.textContent)&&!('clubSupport' in (last.exco||{}))};
+  },
   async redraw(){
     open(made('full'));generateCommunityAgenda();await K().wait(300);
     const times=[];
@@ -138,7 +181,45 @@ const CHECKS={
   },
 };
 
-const api={
+const PROPS=('display position top left right bottom width height min-width min-height max-width max-height margin padding '+
+  'border-top border-right border-bottom border-left border-radius outline box-shadow color background-color background-image opacity visibility z-index '+
+  'font-family font-size font-weight font-style line-height letter-spacing text-transform text-align text-decoration white-space overflow '+
+  'flex-direction flex-wrap flex-grow flex-shrink flex-basis align-items justify-content grid-template-columns grid-template-rows grid-column gap transform cursor').split(' ');
+function snapshot(root){
+  return [root,...root.querySelectorAll('*')].map(e=>{
+    const r=e.getBoundingClientRect(),hidden=!r.width&&!r.height;
+    const style=pseudo=>{const c=getComputedStyle(e,pseudo);return PROPS.map(p=>c.getPropertyValue(p).replace(/url\("data:[^"]{40,}"\)/g,u=>'url(data:'+u.length+')')).join(';');};
+    const extra=['::before','::after'].filter(p=>getComputedStyle(e,p).content!=='none').map(p=>p+getComputedStyle(e,p).content.slice(0,40)+style(p));
+    return [e.tagName,e.id,String(e.getAttribute('class')||''),hidden?'':Math.round(r.width)+'x'+Math.round(r.height),style(null),...extra].join('|');
+  }).join('\n');
+}
+async function screens(label){
+  const kit=K();
+  await Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})));
+  kit.fixtures();
+  /* a thumbnail or switch caught half-way through an animation is not a difference */
+  const still=document.createElement('style');still.textContent='*,*::before,*::after{transition:none!important;animation:none!important}';document.head.appendChild(still);
+  location.hash='community';window._activateDashboardFromHash?.();await kit.wait(500);
+  open(made('full'));
+  generatedMeetingsV725.add(current().id);renderCommunityAgendaRecord();
+  const out={};
+  for(const panel of ['agenda','ttm','slides']){
+    showCommunityPanel(panel);
+    for(const d of document.querySelectorAll('#communityPanelAgenda details, #communityPanelTtm details, #communityPanelSlides details'))d.open=true;
+    await kit.wait(2500);
+    if(view())view().style.zoom='1';
+    const root=$('communityPanel'+panel[0].toUpperCase()+panel.slice(1));
+    if(document.activeElement)document.activeElement.blur();
+    if(!root.getClientRects().length)throw new Error('the '+panel+' panel is not on screen');
+    const text=snapshot(root);
+    out[panel]={elements:text.split('\n').length,hash:await kit.sha(text)};
+    await kit.post(`${label}-screens/${panel}-${innerWidth}.txt`,text);
+  }
+  await kit.post(`screens-${label}-${innerWidth}.json`,JSON.stringify(out));
+  return out;
+}
+
+const api={screens,
   async run(label){
     const errors=[],realError=console.error;
     console.error=(...a)=>{errors.push(a.map(String).join(' ').slice(0,200));realError.apply(console,a);};

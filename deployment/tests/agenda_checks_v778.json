@@ -44,9 +44,20 @@
   "posters": {
    "ok": true
   },
+  "importer": {
+   "ok": true
+  },
+  "rolesGlance": {
+   "ok": true,
+   "roles": 13
+  },
+  "clubSupport": {
+   "ok": true,
+   "skipped": "this build has no club-support field"
+  },
   "redraw": {
    "ok": true,
-   "medianMs": 332
+   "medianMs": 329.3
   }
  },
  "hashes": {
@@ -83,7 +94,9 @@
   "wordOfDay": "323744b1202983de",
   "topicPictures": "2c624232cdd22177",
   "meetingFlow": "f8e5cc687194c307",
-  "meetingTools": "c050f72b979bc3fb"
+  "meetingTools": "c050f72b979bc3fb",
+  "importer": "d4bc4175ae6aef07",
+  "rolesGlance": "2559e5beaf1ed55e"
  },
  "consoleErrors": []
 }
