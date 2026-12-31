@@ -5,7 +5,17 @@
 const AE={};
 
 /* ================= public functions ================= */
+function agendaStatusWaiting(warnings){
+  const status=$('agendaGenerateStatus');if(!status)return;
+  status.className=`agenda-generate-status ${warnings.length?'warning':''}`;
+  status.textContent=warnings.length
+    ? `Review the ${warnings.length} validation item${warnings.length===1?'':'s'} above, then generate when you are satisfied.`
+    : 'Record looks ready. Click Generate agenda to create both outputs.';
+}
+/* true while a save is about to open the record anyway: drawing it for every screen refresh on the way would be thrown away */
+let agendaDrawHeld=false;
 function renderCommunityAgendaRecord(){
+  if(agendaDrawHeld)return;
   const result=agendaRecordView.apply(this,arguments);
   AE.topicsAfterRecord?.();AE.autoStyleLabel?.();AE.galleryAfterRecord?.();AE.formatRecord?.();AE.seriesAfterRecord?.();AE.shortAfterRecord?.();
   AE.stcContacts?.();AE.partsAfterRecord?.();window.hdgV725?.refreshBar?.();AE.rolesSoon?.();AE.importerSync?.();
@@ -855,9 +865,10 @@ function agendaEditorSave(){
   if(profileStatus)profileStatus.textContent=profileUpdates?`${profileUpdates} member profile${profileUpdates===1?'':'s'} updated`:'Member profiles checked';
   agendaTemplatePrefs()[normalized(record.clubNumber)]=record.template;
   record.warnings=agendaValidateMeeting(record);
-  saveData();
-  renderCommunityAgendaPrototype();
-  selectCommunityAgendaMeeting(record.id);
+  agendaStatusWaiting(record.warnings);
+  agendaDrawHeld=true;
+  try{saveData();renderCommunityAgendaPrototype();}finally{agendaDrawHeld=false;}
+  if(selectCommunityAgendaMeeting(record.id)===false)renderCommunityAgendaRecord();
 }
 function agendaClubOptions(){
   const select=$('agendaImportClub');if(!select)return;
@@ -2062,12 +2073,7 @@ function agendaRecordView(){
   const genStatus=$('agendaGenerateStatus');
   const genButton=$('agendaGenerateButton');
   if(genButton){genButton.disabled=false;genButton.textContent=generated?'Regenerate agenda':'Generate agenda';}
-  if(genStatus && !generated){
-    genStatus.className=`agenda-generate-status ${warnings.length?'warning':''}`;
-    genStatus.textContent=warnings.length
-      ? `Review the ${warnings.length} validation item${warnings.length===1?'':'s'} above, then generate when you are satisfied.`
-      : 'Record looks ready. Click Generate agenda to create both outputs.';
-  }
+  if(!generated)agendaStatusWaiting(warnings);
 
   agenda.innerHTML=generated
     ? agendaA4HTML(record)
