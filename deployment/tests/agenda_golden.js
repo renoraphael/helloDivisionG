@@ -8,8 +8,8 @@
    Every case goes through the app's own routes: the screen render (with everything that wraps it),
    agendaA4HTML, the print page and the PDF download. People are made up, the clock is fixed and the
    saved lists are replaced, so run it only on a test origin (deployment/tests/agenda_serve.py).
-   Before each run: open /agenda_golden.js, clear that origin's storage, then open /app.html:
-     localStorage.clear(); for(const d of await indexedDB.databases()) indexedDB.deleteDatabase(d.name);
+   Before each run: clear that origin's storage
+     (the server's /reset page does both and lands on the app).
    The result file holds hashes only; full outputs go to the server's out folder.
    A difference in `pdf` alone can be the browser's own drawing (seen once in 249: one letter broken,
    markup, layout and print page identical). Record that case again with {only:/…/} before
@@ -26,6 +26,18 @@ const ROLE_KEYS=['saa','president','tom','ttm','ge','grammarian','ahCounter','ti
 const MADE_CLUBS=[
   {id:'zz-agenda-a',number:'99000001',name:'Zed Test Speakers Club',area:'G1',city:'Denpasar',island:'Bali'},
   {id:'zz-agenda-b',number:'99000002',name:'Zed Online Test Club',area:'G2',city:'',island:'',online:true,meetingMode:'Online'}];
+
+/* BSC's "club support" line. Every made-up club carries this value; a build that still has a fixed
+   name written into agendaBscExco gets that one row swapped for it at run time, so the name never
+   reaches an output or a file. */
+const SUPPORT='Harper Support';
+function maskSupport(){
+  const own=window.agendaBscExco;
+  if(!own||own.masked||!own({}).some(r=>r[0]==='club support'))return false;
+  window.agendaBscExco=function(record){return own.apply(this,arguments).map(r=>r[0]==='club support'?[r[0],SUPPORT]:r);};
+  window.agendaBscExco.masked=true;
+  return true;
+}
 
 const speaker=(i,extra)=>Object.assign({name:P[(i+9)%P.length],title:'A made-up talk number '+(i+1),pathway:'Presentation Mastery',level:'',
   projectNum:'1.'+(i%3+1),projectName:['Ice Breaker','Evaluation and Feedback','Researching and Presenting'][i%3],time:['4 - 6 minutes','5 - 7 minutes'][i%2],evaluator:P[(i+13)%P.length]},extra||{});
@@ -113,6 +125,8 @@ function fixtures(){
   }
   const clubs=(db.clubs||[]).filter(c=>!String(c.id).startsWith('zz-agenda'));
   for(const list of new Set([db.clubs,db.database.clubs]))refill(list,clubs.concat(MADE_CLUBS.map(c=>({...c}))));
+  for(const c of db.clubs)c.clubSupport=SUPPORT;
+  maskSupport();
   const matched={};
   for(const d of DESIGNS)matched[d]=clubs.find(c=>agendaClubStyleMatchV374({clubNumber:c.number,clubName:c.name})===d)||null;
   const offices=['President','VP Education','VP Membership','VP Public Relations','Secretary','Treasurer','Sergeant at Arms'];
@@ -133,7 +147,11 @@ async function pdfBytes(){
   HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download'))return;return click.apply(this,arguments);};
   try{await window.downloadCommunityAgendaPDFV413();}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=make;}
   if(!blob)return null;
-  return new Uint8Array(await blob.arrayBuffer());
+  /* no time stamp or id may reach the hash (today's PDF has none) */
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  let text='';for(let i=0;i<bytes.length;i+=32768)text+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+  text=text.replace(/\/(CreationDate|ModDate)\s*\([^)]*\)/g,'/$1 ()').replace(/\/ID\s*\[[^\]]*\]/g,'/ID []');
+  return Uint8Array.from(text,c=>c.charCodeAt(0));
 }
 
 async function one(key,record,design,options){
@@ -170,9 +188,11 @@ async function one(key,record,design,options){
 
 const api={progress:0,total:0,designs:DESIGNS,variants:Object.keys(VARIANTS),
   /* for agenda_checks.js, which uses the same made-up people and meetings */
-  kit:{fixtures,base,VARIANTS,MADE_CLUBS,DESIGNS,pdfBytes,normalise,sha,post,wait,NOW},
+  kit:{fixtures,base,VARIANTS,MADE_CLUBS,DESIGNS,SUPPORT,pdfBytes,normalise,sha,post,wait,NOW},
   async run(label,opts={}){
     const options={label,pdf:true,full:true,settle:60,only:null,...opts};
+    /* the preview is scaled to the window, so layout and fitted text depend on the width */
+    if(innerWidth!==1280)throw new Error('set the window to 1280×800 first (it is '+innerWidth+' wide)');
     const keep={Date:window.Date,style:typeof agendaVisualStyleChoice==='string'?agendaVisualStyleChoice:'auto'};
     class FixedDate extends RealDate{
       constructor(...a){if(a.length)super(...a);else super(NOW);}

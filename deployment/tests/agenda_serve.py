@@ -17,6 +17,13 @@ OUT = pathlib.Path(sys.argv[2]).expanduser().resolve()
 PORT = int(sys.argv[3]) if len(sys.argv) > 3 else 8881
 SCRIPTS = {'/agenda_golden.js', '/agenda_checks.js'}
 assert HERE.parent.parent not in OUT.parents, 'the out folder must be outside the repository'
+# clears this test origin (the recorder must start from the build's own data), then opens the app
+RESET = b'''<!doctype html><title>reset</title><script>
+localStorage.clear(); sessionStorage.clear();
+indexedDB.databases().then(d => Promise.all(d.map(x => new Promise(done => {
+  const q = indexedDB.deleteDatabase(x.name); q.onsuccess = q.onerror = q.onblocked = () => done();
+})))).then(() => location.replace('/app.html'));
+</script>'''
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -35,6 +42,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path
         if not self.local():
             return self.reply(403)
+        if path == '/reset':
+            return self.reply(200, RESET, 'text/html; charset=utf-8')
         if path == '/app.html':
             return self.reply(200, APP.read_bytes(), 'text/html; charset=utf-8')
         if path in SCRIPTS and (HERE / path[1:]).is_file():
