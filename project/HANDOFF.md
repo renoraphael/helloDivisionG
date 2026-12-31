@@ -2,6 +2,30 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## Database stages 3–6 live in production (31 Dec 2026), owner approved ("Yes, apply them")
+
+- Applied in order: 033, 034, 035, 036, 037, 039 (038 earlier the same day). Nothing newer was in production first; v773 stays the current release and members stay on v746.
+- Copies, each compared equal afterwards: 16 visit reports and 10 agenda templates (6 club-owned for the three clubs the owner named, passed at copy time and kept out of the repo; 4 division-wide), 502 club fields, 7 older meetings (22 equal in all; 7 meetings of a G3 club from May–June 2026 are skipped: the club has no 2025–26 alignment, so they stay in the shared record), 23 nicknames filled in (15 already the same, none overwritten).
+- Access check in production (simulated per account, rolled back): accounts with no access see nothing; members see no visit reports or leader records and only the 13 member club fields; leaders see the division templates plus only their own club's designs.
+- The app still reads and writes the shared record. Next: send project/briefs/sonnet-db-stages-4-6-app-side.md to Sonnet, then stage 7 (the switch).
+
+## Database review follow-ups (31 Dec 2026): owner's answers applied; one production change (leader roles)
+
+- Owner answered the review list (project/briefs/db-review-2027-01-01.md, "Owner's decisions"), then "Start them".
+- 034: the district trio (DD, PQD, CGD) also read and write visit reports. 035/037: members read 13 club fields the owner picked; the rest stay with leaders. 023–025 dropped; 023 removed from TEST. New: 038 (leader roles copy), 039 (nicknames copy). All on TEST; access tests 671/671 after a reset.
+- **Production, owner approved ("yes" to copying the leader roles):** 038 applied and run once. Added 3 Area Directors (G1, G3, G4) and 5 titled division council roles for 2026–27, source `legacy`. Not copied: the G2 Area Director (no matching person), the Area Secretary and the Immediate Past Division N Director (no matching role). None of the 8 has an app account linked yet. Undo: 038 rollback.
+- 033–037 and 039 were applied in production later the same day (entry above).
+- Club details source: the shared record's District 87 profiles matched Find a Club better than `hdg_clubs.details.directory` in a 3-club check; the app-side brief says so.
+
+## Database stages 3 to 6, database side (31 Dec 2026): TEST only, nothing in production
+
+- Owner: "now do database improvement stage 3 till 6", then "continue database stage 4 - 6, if there is a problem skip first and i'll review tomorrow".
+- Migrations 034 (visit reports, agenda templates), 035 (leader-only club fields), 033 (task notes), 036 (older saved meetings, insert-only copy) and 037 (changes since the last visit) are written, each with a rollback. All are applied on the TEST project, with every rollback tested. See deployment/schema/README.md.
+- 021/022 (live in production since the leader cutover) were brought to main unchanged.
+- Points left for the owner: project/briefs/db-review-2027-01-01.md. Most important: production has no Division Director, Area Director or council roles in hdg_roles, so leader roles must be set before 034/035 are of use.
+- App side: project/briefs/sonnet-db-stages-4-6-app-side.md. Send after v773.
+- Nothing is applied in production; each migration and copy needs the owner's yes.
+
 ## v773 built, NOT released (31 Dec 2026): Meetings tabs and Community top bar
 
 - make_v773.py (Sonnet) on top of v772, brief project/briefs/sonnet-v773-meetings-tabs-community-top.md. Waiting for Opus review and the owner's yes. Nothing in docs/, Supabase or releases changed.

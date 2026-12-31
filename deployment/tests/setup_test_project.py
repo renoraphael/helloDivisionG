@@ -28,6 +28,7 @@ ACCOUNTS = {   # role in the test -> synthetic email
     'dd_k': 'hdg-dd-k@example.com',            # Division Director K (areas K1 and K2)
     'k_new': 'hdg-k-director-new@example.com', # signs up before Division K is imported (010 temporary access)
     'council_k': 'hdg-council-k@example.com',  # Division K council member (011): read-only across Division K
+    'pqd': 'hdg-pqd@example.com',              # district trio (PQD): reads every visit report (034)
 }
 
 # Fixed IDs for synthetic people, so tests can refer to them.
@@ -40,7 +41,7 @@ PEOPLE = {
     'chair': '00000000-0000-4000-8000-000000000011', 'past_ad': '00000000-0000-4000-8000-000000000012',
     'kappa_no_account': '00000000-0000-4000-8000-000000000013',
     'dd_k': '00000000-0000-4000-8000-000000000014', 'kappa2_no_account': '00000000-0000-4000-8000-000000000015',
-    'council_k': '00000000-0000-4000-8000-000000000016',
+    'council_k': '00000000-0000-4000-8000-000000000016', 'pqd': '00000000-0000-4000-8000-000000000017',
 }
 # (person, club, status)
 MEMBERSHIPS = [('admin', '9000001', 'active'), ('officer', '9000001', 'active'), ('member', '9000001', 'active'),
@@ -52,7 +53,8 @@ MEMBERSHIPS = [('admin', '9000001', 'active'), ('officer', '9000001', 'active'),
 ROLES = [('admin', 'maintainer', 'system', None), ('officer', 'club_president', '9000001', 2026),
     ('dd_g', 'division_director', 'G', 2026), ('ad_g1', 'area_director', 'G1', 2026), ('am', 'am', '87', 2026),
     ('prm', 'prm', '87', 2026), ('cross', 'area_director', 'K1', 2026), ('chair', 'alignment_chair', '87', 2026),
-    ('past_ad', 'area_director', 'G2', 2025), ('dd_k', 'division_director', 'K', 2026), ('council_k', 'division_council', 'K', 2026)]
+    ('past_ad', 'area_director', 'G2', 2025), ('dd_k', 'division_director', 'K', 2026), ('council_k', 'division_council', 'K', 2026),
+    ('pqd', 'pqd', '87', 2026)]
 
 
 def foundation_sql():
