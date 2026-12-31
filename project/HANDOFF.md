@@ -2,6 +2,17 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v778: final sweep (31 Dec 2026), on branch `claude/v778-final-sweep`, not reviewed or released
+
+- Build: `deployment/app-patches/make_v778.py <v776-or-v777> <out>`. It removes the style rules and functions listed in `v778/dead-names.txt` and `v778/dead-functions.txt`, checking each name again against the input, so anything a later release uses is kept and printed. `v778/sweep.css` restyles the storage notice and the club profile's tiny labels.
+- On v776: 1,630 style rules, 22 emptied style blocks and 66 functions removed. Each file is about 360 KB smaller (140 KB gzipped).
+- Not removed: old hidden markup, functions that a later line replaces, functions about saving, storage or migration, and anything of the saved parts, Presentations, Club Exco, Speeches or the ballot.
+- Browser pop-ups replaced with in-app ones (`v778/popups.py`, helper `v778/popups.js` and `popups.css`): a question or one-field dialog (bottom sheet on phone), and a toast for plain notices. Website: 35 confirm, 43 alert, 4 prompt changed (offline: 31, 43, 4).
+- Left as browser pop-ups: 38 alert, 4 confirm, 2 prompt on the website (38, 4, 1 offline), all in Presentations, the in-app ballot and the saved parts (agenda builder, timer, poster generator).
+- Tested with made-up data, offline build: 43 cases of questions, Cancel and action, leave the data the same as v776; only difference is that a second sentence now sits under the title. Manual task delete checked after that. Escape means Cancel; the dialog checked at 375.
+- NOT TESTED (too difficult or slow to trigger, revisit): 40 of the 43 notices (only the two restore toasts and "assigned by the Division Director" were seen); sign out, officer access, give a club seat away, undo a member import, remove a speech (website only); "Discard blocked edit"; two questions in the old TLI/contest editor code; the website build in the browser; toasts on phone.
+- Found, older than v778, not fixed: the website input has no `deleteManualTask`, but Tasks' `del-task` button calls it (by reading the code, not tried). Choosing Cancel on a data-pack full restore still says "merged and saved" (same on v776).
+- Still in the old look, for Opus: the in-app ballot's yellow button; Club Exco and Speeches.
 
 ## v777 Presentations ready for Claude review (31 Dec 2026)
 
