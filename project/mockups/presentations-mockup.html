@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Presentations mockup (v751 shell)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1b2e;font-family:'Source Sans 3',sans-serif;color:#e8edf2;font-size:15px}
+.h{font-family:Montserrat,sans-serif;font-weight:600;margin:0}
+.mut{color:#9aa8b6}p{margin:0}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh}
+.sb{background:#0b1828;border-right:1px solid #1a2d48;padding:16px 12px;display:flex;flex-direction:column}
+.it{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:14px}
+.it i{font-size:18px;color:#9aa8b6}.it.on{background:#17304a}.it.on i{color:#7cc0ea}
+.grp{font-size:13px;color:#9aa8b6;margin:14px 10px 4px}
+.kb{margin-left:auto;font-size:12px;color:#9aa8b6;border:1px solid #22385a;border-radius:5px;padding:0 5px}
+.badge{margin-left:auto;font-size:13px;padding:0 7px;border-radius:999px}
+.main{padding:0 28px;display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;border-bottom:1px solid #1a2d48;margin:0 -28px 16px;padding:0 28px;flex:none}
+.seg{display:inline-flex;background:#0f1f33;border:1px solid #22385a;border-radius:999px;padding:3px}
+.seg span{font-size:14px;padding:5px 14px;border-radius:999px;color:#9aa8b6;font-weight:600}
+.seg .on{background:#22385a;color:#e8edf2}
+.btn{height:34px;border:none;background:#1f3654;color:#e8edf2;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:#3d8bbd;color:#fff}
+.ib{width:34px;height:34px;border-radius:50%;border:none;background:#1f3654;color:#e8edf2;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.ib.s{width:28px;height:28px;font-size:14px}
+.card{background:#14263d;border:1px solid #22385a;border-radius:14px}
+.pill{font-size:13px;padding:1px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;border:1px solid #22385a;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip.on{background:#22385a;color:#e8edf2;border-color:#22385a}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.up{background:#143826;color:#7fd8a6}.dn{background:#3d1c1c;color:#f0928b}.yl{background:#3a3416;color:#f2df74}.nt{background:#1c2f48;color:#c9d4de}
+.body{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.list{display:flex;flex-direction:column;overflow:hidden}
+.lh{padding:12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1e3150}
+.srch{height:38px;border-radius:999px;background:#0f1f33;border:1px solid #22385a;display:flex;align-items:center;gap:8px;padding:0 14px;color:#9aa8b6;font-size:14px}
+.rows{overflow:hidden;flex:1}
+.li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #1e3150}
+.li:first-child{border-top:none}
+.li.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.cd{width:10px;height:10px;border-radius:50%;flex:none}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#22385a;flex:none}
+.marks{display:flex;gap:4px}.marks span{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;line-height:17px}
+.panel{padding:20px 22px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin:18px 0;padding:16px 0;border-top:1px solid #1e3150;border-bottom:1px solid #1e3150}
+.fact{display:flex;gap:8px;align-items:flex-start;font-size:14px}.fact i{font-size:18px;color:#9aa8b6;margin-top:1px}
+.sec{font-size:13px;color:#9aa8b6;margin:0 0 8px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.tile b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:600}
+.bar{height:7px;background:#22385a;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%}
+.sum{display:flex;gap:18px;align-items:center;font-size:14px;margin-bottom:14px;flex:none;flex-wrap:wrap}
+.sum b{font-family:Montserrat,sans-serif;font-weight:600}
+.prop{outline:1.5px dashed #fbb315;outline-offset:3px;border-radius:10px}
+.or{display:grid;grid-template-columns:34px minmax(0,1fr) 104px 104px 64px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #1e3150;font-size:14px}
+.t{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;justify-self:start}
+.ava{display:flex;padding-left:8px}.ava .av{width:30px;height:30px;margin-left:-8px;border:2px solid #14263d;font-size:12px}
+.foot{font-size:13px;color:#9aa8b6;padding:10px 14px;border-top:1px solid #1e3150}
+.view{display:none}.view.on{display:contents}
+/* ---- Tasks & projects additions ---- */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;flex:1;min-height:0;padding-bottom:20px}
+.tw.pj{grid-template-columns:340px minmax(0,1fr)}
+.gh{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font-size:13px;font-weight:700;color:#9aa8b6;letter-spacing:.02em}
+.gh b{font-weight:700;font-size:12px;padding:0 7px;border-radius:999px;background:#1c2f48;color:#c9d4de}
+.gh.late{color:#f0928b}.gh.late b{background:#3d1c1c;color:#f0928b}
+.tr{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto 30px 22px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid #1e3150;font-size:14px}
+.tr.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid #3a5577;display:inline-block}
+.ck.done{background:#2f9e6a;border-color:#2f9e6a;position:relative}
+.ck.done:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ty{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ty.mem{background:#3d1c1c;color:#f0928b}.ty.vis{background:#12304a;color:#7cc0ea}.ty.csp{background:#3a3416;color:#f2df74}
+.ty.tli{background:#123a3a;color:#8fd0d6}.ty.con{background:#3a2a12;color:#f2c48d}.ty.man{background:#22385a;color:#c9d4de}.ty.mtg{background:#2c2148;color:#c7a6e8}
+.tt{min-width:0}.tt p:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt p+p{font-size:13px;color:#9aa8b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.src{color:#9aa8b6;font-size:16px;text-align:center}
+.av.xs{width:28px;height:28px;font-size:11px}
+.why{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 12px;font-size:14px;margin:6px 0 16px}
+.kv span:nth-child(odd){color:#9aa8b6}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{border:1px dashed #2f4a6e;border-radius:12px;padding:10px 14px;color:#9aa8b6;font-size:14px}
+.log{font-size:13px;color:#9aa8b6;display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.pc{padding:12px 14px;border-top:1px solid #1e3150}
+.pc.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.pc .bar{margin:8px 0 6px}
+.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:60px;height:60px;border-radius:50%;background:#14263d;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.box{background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:12px 14px}
+.ai{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:14px}
+.ai:first-of-type{border-top:none}
+.ai.dn p{text-decoration:line-through;color:#6f8196}
+.up1{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:14px;padding:6px 0}
+.up1 span{color:#9aa8b6;font-size:13px}
+.mi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #1e3150}
+.mi.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.dt{width:52px;height:52px;border-radius:12px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dt small{font-size:11px;color:#9aa8b6;font-weight:700;text-transform:uppercase}.dt b{font-family:Montserrat,sans-serif;font-size:18px;font-weight:600}
+.ag{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.lock{font-size:13px;color:#9aa8b6;display:inline-flex;align-items:center;gap:5px}
+#tip{position:fixed;background:#e8edf2;color:#0d1b2e;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9}
+body.clean .prop{outline:none}
+/* ---- Meetings ---- */
+.main{overflow:auto}
+.v{display:none}.v.on{display:block}
+.rf{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#14273f;color:#9aa8b6}
+.pick{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#14273f;border:1px solid #22385a;font-size:13px;font-weight:600;white-space:nowrap}
+.pick i.dot{width:9px;height:9px;border-radius:50%;background:#e58a99;display:inline-block}
+/* meetings */
+.mw{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.mlist{padding:12px 0;align-self:start}
+.mrec{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid #1a2d48}
+.mrec .e{align-self:stretch;border-radius:3px}
+.mrec.sel{background:#14273f}
+.mrec p.t{font-weight:600;font-size:14px}.mrec p.s{font-size:12px;color:#9aa8b6}
+.steps{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:10px}
+.steps span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#14273f;color:#9aa8b6}
+.steps span.d{background:#143826;color:#7fd8a6}.steps span.c{background:#1a3150;color:#fff;border:1px solid #3d8bbd}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.tl{padding:14px;border-radius:14px;background:#0f1f33;border:1px solid #22385a;display:flex;flex-direction:column;gap:8px}
+.tl .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.tl p.t{font-weight:600;font-size:14px}.tl p.s{font-size:12px;color:#9aa8b6}
+.tl .acts{margin-top:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rl{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:13px}
+.rl .r{color:#9aa8b6}
+.rl .open{color:#f2df74;font-style:italic}
+.spk{padding:9px 0;border-top:1px solid #1a2d48;font-size:13px}
+
+.tl{cursor:pointer}.tl:hover{border-color:#3d8bbd}
+.g3{display:grid;grid-template-columns:250px minmax(0,1fr) 260px;gap:14px;padding-bottom:22px;align-items:start}
+.pad{padding:14px 16px}
+.lbl{font-size:12px;color:#9aa8b6;margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+.lbl:first-child{margin-top:0}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.th div{aspect-ratio:1/1.41;border-radius:5px;background:#f4f1ea;border:2px solid transparent;position:relative;overflow:hidden}
+.th div::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:var(--h,#c0394f)}
+.th div::after{content:"";position:absolute;left:12%;right:12%;top:32%;height:50%;background:repeating-linear-gradient(#cfc8ba 0 2px,transparent 2px 7px)}
+.th div.on{border-color:#7cc0ea;box-shadow:0 0 0 2px rgba(124,192,234,.35)}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid #1a2d48}
+.tg{width:34px;height:20px;border-radius:999px;background:#2f9e6a;position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.off{background:#22385a}.tg.off::after{right:auto;left:2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:7px 0;border-top:1px solid #1a2d48}
+.chk i{margin-top:2px}
+.a4wrap{display:flex;justify-content:center;background:#0b1828;border-radius:14px;padding:16px}
+.a4{width:100%;max-width:430px;aspect-ratio:1/1.414;background:#fbf9f4;color:#1d2433;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;font-size:10px}
+.a4 .hd{background:#b8324a;color:#fff;padding:14px 18px 12px}
+.a4 .hd p.c{font-size:9px;letter-spacing:.14em;font-weight:700;opacity:.85}
+.a4 .hd h5{font-family:Montserrat,sans-serif;font-size:20px;margin:3px 0 2px;font-weight:700}
+.a4 .hd p.s{font-size:10px;opacity:.9}
+.a4 .wod{display:flex;gap:10px;margin:10px 18px 4px;padding:7px 10px;border-radius:6px;background:#f1e7d6;font-size:9.5px}
+.a4 table{border-collapse:collapse;margin:6px 18px;font-size:9.5px}
+.a4 td{padding:3.4px 4px;border-bottom:1px solid #e6e0d4;vertical-align:top}
+.a4 td.t{color:#8a7f6c;width:38px;font-variant-numeric:tabular-nums}
+.a4 td.r{color:#6b6253;width:118px}
+.a4 td.n{font-weight:600}
+.a4 tr.sec td{color:#b8324a;font-weight:700;letter-spacing:.08em;font-size:8.5px;padding-top:8px;border-bottom:1px solid #b8324a}
+.a4 .open{color:#c08a1a;font-style:italic;font-weight:400}
+.a4 .ft{margin-top:auto;padding:8px 18px;font-size:8.5px;color:#8a7f6c;display:flex;justify-content:space-between;border-top:1px solid #e6e0d4}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pic{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:600;cursor:pointer}
+.pic .n{position:absolute;top:7px;left:8px;width:22px;height:22px;border-radius:50%;background:rgba(11,24,40,.75);display:grid;place-items:center;font-size:11px}
+.pic .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;opacity:.55}
+.pic span.t{position:relative;background:rgba(11,24,40,.7);padding:2px 7px;border-radius:6px}
+.pic.on{outline:2px solid #7cc0ea;outline-offset:2px}
+.pic.empty{background:transparent;border:1.5px dashed #2c4a70;color:#6f8196;align-items:center;justify-content:center}
+.sl{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;gap:14px;padding-bottom:22px;align-items:start}
+.strip{display:flex;flex-direction:column;gap:8px;max-height:610px;overflow:auto;padding:10px}
+.strip .s{display:grid;grid-template-columns:16px 1fr;gap:6px;align-items:start;font-size:11px;color:#9aa8b6}
+.strip .s div{aspect-ratio:16/9;border-radius:5px;border:2px solid transparent;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff;padding:3px;text-align:center}
+.strip .s.on div{border-color:#7cc0ea}
+.stage{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#7d1f33,#b8324a 55%,#d9576b);display:flex;flex-direction:column;justify-content:center;padding:6% 8%;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative}
+.stage p.k{font-size:12px;letter-spacing:.2em;font-weight:700;opacity:.85}
+.stage h2{font-family:Montserrat,sans-serif;font-size:40px;margin:8px 0;font-weight:700;line-height:1.05}
+.stage p.s{font-size:15px;opacity:.9}
+.stage .lg{position:absolute;right:5%;bottom:7%;font-size:12px;opacity:.8}
+.tw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding-bottom:22px;align-items:start}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pp{display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:#14273f;border:1px solid #22385a;font-size:13px;cursor:pointer}
+.pp small{color:#9aa8b6;font-size:11px}
+.pp.on{border-color:#7fd8a6;background:#143826}
+.clock{border-radius:16px;background:linear-gradient(160deg,#1d7a4c,#2f9e6a);padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.clock .big{font-family:Montserrat,sans-serif;font-size:72px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.clock .st{font-size:12px;letter-spacing:.16em;font-weight:700;opacity:.9}
+.tbar{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.25) 0 71%,#f2df74 71% 86%,#e0566b 86%);margin:10px 0 4px}
+.tbar i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;left:62%}
+.tl2{display:flex;justify-content:space-between;font-size:11px;opacity:.9}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) 60px 70px 22px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #1a2d48;font-size:13px}
+.rec .tm{font-variant-numeric:tabular-nums;font-weight:600}
+.bsteps{display:flex;gap:6px;margin:10px 0 12px}
+.bsteps span{flex:1;text-align:center;padding:6px;border-radius:10px;background:#14273f;font-size:12px;color:#9aa8b6}
+.bsteps span.c{background:#1a3150;color:#fff;border:1px solid #3d8bbd}
+.cat{padding:10px 0;border-top:1px solid #1a2d48}
+.cat p.h{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;font-size:13px}
+.vc{display:inline-flex;align-items:center;gap:8px}
+.vc b{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.lock{display:flex;gap:8px;align-items:center;font-size:12px;color:#9aa8b6;background:#0b1828;border-radius:10px;padding:8px 10px;margin-top:10px}
+#mk{position:fixed;left:16px;bottom:14px;z-index:50;display:flex;align-items:center;gap:4px;background:#0b1828;border:1px solid #22385a;border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#mk b{font-size:11px;letter-spacing:.08em;color:#f2df74;margin-right:6px}
+#mk a{font-size:13px;color:#c9d4de;text-decoration:none;padding:5px 10px;border-radius:999px}
+#mk a.on{background:#1a3150;color:#fff}
+/* ---- Presentations ---- */
+.pw{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;gap:14px;padding-bottom:22px;align-items:start}
+.deck{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;border-top:1px solid #1e3150;cursor:pointer}
+.deck:first-of-type{border-top:none}
+.deck.sel{background:#1a3150;box-shadow:inset 3px 0 0 #3d8bbd}
+.deck .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.deck p.dn1{font-weight:600;font-size:15px}.deck p.ds{font-size:13px;color:#9aa8b6}
+.deck .m{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.ic.blue{background:#12304a;color:#7cc0ea}.ic.green{background:#143826;color:#7fd8a6}.ic.gold{background:#3a3416;color:#f2df74}
+/* slide look: the app's existing deck style (navy, white headline, cards) */
+.sd{aspect-ratio:16/9;border-radius:12px;background:radial-gradient(120% 90% at 0% 0%,#0a4a73 0,#00375a 45%,#00253d 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:4.5% 5.5%;display:flex;flex-direction:column;container-type:inline-size}
+.sd .k{font-size:1.25cqw;letter-spacing:.16em;font-weight:700;color:#bdd0ea;text-transform:uppercase}
+.sd h3{font-family:Montserrat,sans-serif;font-size:2.9cqw;line-height:1.15;margin:.8cqw 0 2cqw;font-weight:700}
+.sd .ac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw;flex:1;margin-bottom:3cqw}
+.sd .a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:1.2cqw;padding:1.3cqw 1.6cqw;font-size:1.25cqw;display:flex;flex-direction:column;gap:.45cqw}
+.sd .a b.c{font-family:Montserrat,sans-serif;font-size:2.2cqw}
+.sd .a b.p{font-family:Montserrat,sans-serif;font-size:3.4cqw}
+.sd .a .bb{height:.7cqw;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}.sd .a .bb i{display:block;height:100%}
+.sd .pips{display:flex;gap:3px}.sd .pips i{width:1.5cqw;height:.7cqw;border-radius:2px}
+.sd .ft{position:absolute;left:5.5%;right:5.5%;bottom:3.5%;display:flex;justify-content:space-between;font-size:1.1cqw;color:#9fb6cf}
+.sd.cover{justify-content:center;align-items:center;text-align:center;background:radial-gradient(110% 80% at 50% 0%,#0a5a86 0,#004165 40%,#00283f 100%)}
+.sd.cover .lg{width:6cqw;height:6cqw;border-radius:1.6cqw;background:#772432;display:grid;place-items:center;font:700 2.8cqw Montserrat,sans-serif;margin-bottom:1.6cqw}
+.sd.cover h3{font-size:3.8cqw;margin:1cqw 0 .8cqw}
+.sd.cover p{font-size:1.5cqw;color:#c6d6e4}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.tb{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#9aa8b6;cursor:pointer}
+.tb div{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#0a4a73,#00253d);border:2px solid transparent;display:grid;place-items:center;font-size:9px;font-weight:700;color:#dbe6f2;padding:4px;text-align:center;line-height:1.2}
+.tb.on div{border-color:#7cc0ea;box-shadow:0 0 0 2px rgba(124,192,234,.3)}
+.tb.off div{opacity:.35}.tb.off span{text-decoration:line-through}
+.sl1{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid #1a2d48}
+.sl1 .n{color:#9aa8b6;font-variant-numeric:tabular-nums}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.dc{display:flex;gap:8px;align-items:flex-start;font-size:13px;background:#0f1f33;border:1px solid #22385a;border-radius:12px;padding:10px 12px;margin-top:12px}
+/* player */
+.player{position:relative;height:calc(100vh - 0px);background:#050b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.player .sd{width:min(1180px,92vw);border-radius:6px}
+.pbar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(11,24,40,.92);border:1px solid #22385a;border-radius:999px;padding:6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.pbar .cnt{font-size:14px;font-weight:600;padding:0 10px;font-variant-numeric:tabular-nums}
+.pbar .sep{width:1px;height:22px;background:#22385a;margin:0 4px}
+.pprog{position:absolute;left:0;right:0;top:0;height:3px;background:#0f1f33}.pprog i{display:block;height:100%;width:44%;background:#3d8bbd}
+.drawer{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);width:min(1000px,90vw);background:rgba(11,24,40,.96);border:1px solid #22385a;border-radius:16px;padding:12px 14px}
+.drawer .thumbs{grid-template-columns:repeat(9,minmax(0,1fr));margin-top:8px}
+.ptop{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9aa8b6}
+.full .shell{display:none}.full #playerView{display:block}
+#playerView{display:none}
+/* phone */
+.phones{display:flex;gap:26px;padding:24px 0 80px;flex-wrap:wrap;align-items:flex-start}
+.ph{width:375px;height:760px;border-radius:34px;border:8px solid #22385a;background:#0d1b2e;overflow:hidden;position:relative;flex:none;display:flex;flex-direction:column}
+.ph .hdr{padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1a2d48}
+.ph .bd{padding:14px 14px 90px;overflow:hidden;flex:1;display:flex;flex-direction:column;gap:12px}
+.ph .tabbar{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0b1828;border-top:1px solid #1a2d48;display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:#9aa8b6;text-align:center;padding-top:10px}
+.ph .tabbar i{display:block;font-size:22px;margin-bottom:2px}.ph .tabbar .on{color:#7cc0ea}
+.ph .big{height:44px;font-size:15px;width:100%;justify-content:center}
+.ph.land{width:760px;height:375px}
+.ph.land .player{height:100%}
+.ph.land .sd{width:88%}
+.ph.land .pbar{bottom:10px;padding:4px 6px}
+.cap{font-size:13px;color:#9aa8b6;margin-top:8px;max-width:375px}
+.phcol{display:flex;flex-direction:column}
+</style></head><body>
+<!-- Made-up people and numbers. Proposed Tools → Presentations screen in the approved v751 shell, for v777.
+     Slides keep today's content and look; only the screen around them and the player change.
+     Dashed yellow outline = new ideas to approve (add ?clean to hide). -->
+<div class="shell"><aside class="sb">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 8px 14px">
+      <div class="h" style="width:32px;height:32px;border-radius:8px;background:#772432;display:flex;align-items:center;justify-content:center;font-size:14px">G</div>
+      <div><p class="h" style="font-size:14px">Hello Division G</p><p class="mut" style="font-size:13px">One Big Family</p></div>
+    </div>
+    <div class="it" style="border:1px solid #22385a"><i class="ti ti-search"></i><span class="mut">Search</span><span class="kb">⌘K</span></div>
+    <div class="it" style="margin-top:10px"><i class="ti ti-home"></i>Overview</div>
+    <p class="grp">Division</p>
+    <div class="it"><i class="ti ti-address-book"></i>Directory</div>
+    <div class="it"><i class="ti ti-checklist"></i>Tasks &amp; projects<span class="badge dn">3</span></div>
+    <div class="it"><i class="ti ti-map-2"></i>Area Directors</div>
+    <p class="grp">Programmes</p>
+    <div class="it"><i class="ti ti-calendar-event"></i>Community</div>
+    <div class="it"><i class="ti ti-school"></i>TLI training</div>
+    <div class="it"><i class="ti ti-trophy"></i>Contests</div>
+    <p class="grp">Tools</p>
+    <div class="it on"><i class="ti ti-presentation"></i>Presentations</div>
+    <div class="it"><i class="ti ti-users-group"></i>Meetings</div>
+    <div class="it"><i class="ti ti-brand-instagram"></i>IG calendar</div>
+    <div class="it"><i class="ti ti-photo"></i>Club posters</div>
+    <p class="grp">Recent</p>
+    <div class="it"><span class="dot" style="background:#e58a99;width:9px;height:9px;margin:0 5px"></span>Sunrise Speakers</div>
+    <div class="it"><span class="dot" style="background:#7cc0ea;width:9px;height:9px;margin:0 5px"></span>Harbour City</div>
+    <div style="flex:1"></div>
+    <div style="border-top:1px solid #1e3150;margin:12px 0 6px"></div>
+    <div class="it"><i class="ti ti-database"></i>Data<span class="badge yl">●</span></div>
+    <div class="it"><div style="width:28px;height:28px;border-radius:50%;background:#12405f;color:#7cc0ea;display:flex;align-items:center;justify-content:center;font-size:13px">AL</div>Ari L.<i class="ti ti-chevron-up" style="margin-left:auto"></i></div>
+  </aside>
+<main class="main"><section class="v" id="v-division">
+<div class="top"><p style="font-size:14px;white-space:nowrap"><span class="mut">Division G / Tools /</span> Presentations</p><span></span></div>
+<div class="sum"><span><b>3</b> decks</span><span class="mut">·</span><span>Situation report <b>9 slides</b></span><span class="mut">·</span><span>Training <b>12 slides</b></span><span class="mut">·</span><span>Data snapshot <b>27 Sept 2026</b></span></div>
+<div class="pw">
+ <div class="card list" style="align-self:start">
+  <div class="lh"><p class="sec" style="margin:0">Decks</p></div>
+  <div class="deck sel"><div class="ic blue"><i class="ti ti-chart-bar"></i></div><div><p class="dn1">Situation report</p><p class="ds">Division G update for the council</p><div class="m"><span class="pill nt">9 slides</span><span class="pill nt">about 12 min</span></div></div></div>
+  <div class="deck"><div class="ic green"><i class="ti ti-users"></i></div><div><p class="dn1">District Officer Training</p><p class="ds">Division G for District 87 officers</p><div class="m"><span class="pill nt">12 slides</span><span class="pill nt">about 16 min</span></div></div></div>
+  <div class="deck"><div class="ic gold"><i class="ti ti-device-mobile"></i></div><div><p class="dn1">App promo</p><p class="ds">One slide about the Hello Division G! app</p><div class="m"><span class="pill nt">1 slide</span></div></div></div>
+ </div>
+ <div class="card pad">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div><p class="h" style="font-size:18px">Situation report</p><p class="mut" style="font-size:13px">Ari L. · Division G Director · 2026–2027</p></div><span class="mut" style="font-size:13px">Slide 3 of 9</span></div>
+  <div class="sd"><p class="k">Area readiness</p><h3>G1 leads renewals at 78% · G4 has the most ground to make up at 52%</h3><div class="ac"><div class="a"><b class="c">G1</b><span style="color:#9fb6cf">Sam L.</span><b class="p" style="color:#2f9e6a">78%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:78%;background:#2f9e6a"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>5/6 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>+3 since July</b></div><div class="a"><b class="c">G2</b><span style="color:#9fb6cf">Jamie P.</span><b class="p" style="color:#f2b94b">64%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:64%;background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>3/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>−2 since July</b></div><div class="a"><b class="c">G3</b><span style="color:#9fb6cf">Robin N.</span><b class="p" style="color:#2f9e6a">71%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:71%;background:#2f9e6a"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>4/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>+1 since July</b></div><div class="a"><b class="c">G4</b><span style="color:#9fb6cf">Casey K.</span><b class="p" style="color:#e0566b">52%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:52%;background:#e0566b"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>2/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>−4 since July</b></div></div><div class="ft"><span>Division G · Data snapshot 27 Sept 2026</span><span>3 / 9</span></div></div>
+  <div class="ctl"><div class="acts"><button class="ib" data-tip="Previous slide"><i class="ti ti-chevron-left"></i></button><span class="mut" style="font-size:13px">3 / 9</span><button class="ib" data-tip="Next slide"><i class="ti ti-chevron-right"></i></button></div><p class="mut" style="font-size:12px">Numbers come from the dashboard; slides look as they do today</p></div>
+  <div class="thumbs"><div class="tb"><div>Cover</div><span>1</span></div><div class="tb"><div>At a glance</div><span>2</span></div><div class="tb on"><div>Area readiness</div><span>3</span></div><div class="tb"><div>Visits and Club Success Plans</div><span>4</span></div><div class="tb"><div>Membership and renewal</div><span>5</span></div><div class="tb"><div>Needs attention</div><span>6</span></div><div class="tb"><div>Recognition progress</div><span>7</span></div><div class="tb off"><div>Potential new clubs</div><span>8</span></div><div class="tb"><div>Thank you</div><span>9</span></div></div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:14px">
+ <div class="card pad">
+  <div class="acts" style="margin-bottom:12px"><button class="btn pri"><i class="ti ti-player-play"></i>Present</button><button class="ib" data-tip="Export PowerPoint"><i class="ti ti-file-export"></i></button><button class="ib" data-tip="Export for Canva"><i class="ti ti-layout-board"></i></button></div>
+  <p class="lbl"><i class="ti ti-database"></i>Data</p>
+  <p style="font-size:13px">Membership snapshot <b>27 Sept 2026</b></p>
+  <div class="dc prop"><i class="ti ti-alert-triangle" style="color:#f2df74"></i><span>The membership list is <b>4 days old</b>. <span class="mut">Import a newer one in Data before presenting.</span></span></div>
+  <p class="lbl" style="margin-top:14px"><i class="ti ti-eye"></i>Who sees it</p>
+  <p class="mut" style="font-size:13px">Division Director and maintainers. Area Directors see only their own Area update.</p>
+ </div>
+ <div class="card pad prop">
+  <p class="lbl"><i class="ti ti-stack-2"></i>In this showing</p>
+  <p class="mut" style="font-size:12px;margin-bottom:4px">Skip a slide for today only. The deck itself doesn't change.</p>
+  <div class="sl1"><span class="n">1</span><span>Cover</span><span class="tg"></span></div><div class="sl1"><span class="n">2</span><span>At a glance</span><span class="tg"></span></div><div class="sl1"><span class="n">3</span><span style="color:#7cc0ea;font-weight:600">Area readiness</span><span class="tg"></span></div><div class="sl1"><span class="n">4</span><span>Visits and Club Success Plans</span><span class="tg"></span></div><div class="sl1"><span class="n">5</span><span>Membership and renewal</span><span class="tg"></span></div><div class="sl1"><span class="n">6</span><span>Needs attention</span><span class="tg"></span></div><div class="sl1"><span class="n">7</span><span>Recognition progress</span><span class="tg"></span></div><div class="sl1"><span class="n">8</span><span>Potential new clubs</span><span class="tg off"></span></div><div class="sl1"><span class="n">9</span><span>Thank you</span><span class="tg"></span></div>
+ </div>
+ <div class="card pad prop">
+  <p class="h" style="font-size:14px;margin-bottom:4px">Presenter view</p>
+  <p class="mut" style="font-size:12px">The laptop shows the next slide and a clock; the projector shows the slide only. Same as Meetings → Slides.</p>
+ </div>
+</div>
+</div></section><section class="v" id="v-area">
+<div class="top"><p style="font-size:14px;white-space:nowrap"><span class="mut">Division G / Tools /</span> Presentations</p><span></span></div>
+<div class="sum"><span><b>Area G3 update</b></span><span class="mut">·</span><span><b>7 slides</b> · about 9 min</span><span class="mut">·</span><span>Data snapshot <b>27 Sept 2026</b></span></div>
+<div class="pw" style="grid-template-columns:minmax(0,1fr) 270px">
+ <div class="card pad">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center"><div class="ic blue" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px"><i class="ti ti-chart-bar"></i></div><div><p class="h" style="font-size:18px">Area G3 update</p><p class="mut" style="font-size:13px">Area G3: clubs, members and what needs attention</p></div></div><span class="mut" style="font-size:13px">Slide 1 of 7</span></div>
+  <div class="sd cover"><div class="lg">G</div><p class="k">Toastmasters · District 87 · Region 9</p><h3>Area G3 Situation Report</h3><p>Robin N. · Area Director · 2026–2027</p><p style="margin-top:1.4cqw;font-size:1.2cqw;color:#9fb6cf">Provided by Hello Division G! · Data snapshot 27 Sept 2026</p></div>
+  <div class="ctl"><div class="acts"><button class="ib" data-tip="Previous slide"><i class="ti ti-chevron-left"></i></button><span class="mut" style="font-size:13px">1 / 7</span><button class="ib" data-tip="Next slide"><i class="ti ti-chevron-right"></i></button></div><p class="mut" style="font-size:12px">One deck for an Area Director, so no deck list</p></div>
+  <div class="thumbs"><div class="tb on"><div>Cover</div><span>1</span></div><div class="tb"><div>At a glance</div><span>2</span></div><div class="tb"><div>Area G3 clubs</div><span>3</span></div><div class="tb"><div>Membership and renewal</div><span>4</span></div><div class="tb"><div>Readiness and actions</div><span>5</span></div><div class="tb"><div>Recognition and next steps</div><span>6</span></div><div class="tb"><div>Thank you</div><span>7</span></div></div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:14px">
+ <div class="card pad">
+  <div class="acts" style="margin-bottom:12px"><button class="btn pri"><i class="ti ti-player-play"></i>Present</button><button class="ib" data-tip="Export PowerPoint"><i class="ti ti-file-export"></i></button><button class="ib" data-tip="Export for Canva"><i class="ti ti-layout-board"></i></button></div>
+  <p class="lbl"><i class="ti ti-database"></i>Data</p>
+  <p style="font-size:13px">Membership snapshot <b>27 Sept 2026</b></p>
+  <div class="dc prop"><i class="ti ti-alert-triangle" style="color:#f2df74"></i><span>The membership list is <b>4 days old</b>. <span class="mut">Import a newer one in Data before presenting.</span></span></div>
+  <p class="lbl" style="margin-top:14px"><i class="ti ti-eye"></i>Who sees it</p>
+  <p class="mut" style="font-size:13px">You, as Area Director of G3. The Division Director sees all Areas.</p>
+ </div>
+ <div class="card pad prop">
+  <p class="lbl"><i class="ti ti-stack-2"></i>In this showing</p>
+  <p class="mut" style="font-size:12px;margin-bottom:4px">Skip a slide for today only. The deck itself doesn't change.</p>
+  <div class="sl1"><span class="n">1</span><span style="color:#7cc0ea;font-weight:600">Cover</span><span class="tg"></span></div><div class="sl1"><span class="n">2</span><span>At a glance</span><span class="tg"></span></div><div class="sl1"><span class="n">3</span><span>Area G3 clubs</span><span class="tg"></span></div><div class="sl1"><span class="n">4</span><span>Membership and renewal</span><span class="tg"></span></div><div class="sl1"><span class="n">5</span><span>Readiness and actions</span><span class="tg"></span></div><div class="sl1"><span class="n">6</span><span>Recognition and next steps</span><span class="tg"></span></div><div class="sl1"><span class="n">7</span><span>Thank you</span><span class="tg"></span></div>
+ </div>
+ <div class="card pad prop">
+  <p class="h" style="font-size:14px;margin-bottom:4px">Presenter view</p>
+  <p class="mut" style="font-size:12px">The laptop shows the next slide and a clock; the projector shows the slide only. Same as Meetings → Slides.</p>
+ </div>
+</div>
+</div></section><section class="v" id="v-phone"><div class="top"><p style="font-size:14px"><span class="mut">Phone, 375 wide</span></p><span></span></div><div class="phones">
+<div class="phcol"><div class="ph"><div class="hdr"><p class="h" style="font-size:16px">Presentations</p><button class="ib s"><i class="ti ti-dots"></i></button></div><div class="bd">
+ <p class="mut" style="font-size:13px">3 decks · data snapshot 27 Sept 2026</p>
+ <div class="card list"><div class="deck sel"><div class="ic blue"><i class="ti ti-chart-bar"></i></div><div><p class="dn1">Situation report</p><p class="ds">Division G update for the council</p><div class="m"><span class="pill nt">9 slides</span></div></div></div><div class="deck"><div class="ic green"><i class="ti ti-users"></i></div><div><p class="dn1">District Officer Training</p><p class="ds">Division G for District 87 officers</p><div class="m"><span class="pill nt">12 slides</span></div></div></div><div class="deck"><div class="ic gold"><i class="ti ti-device-mobile"></i></div><div><p class="dn1">App promo</p><p class="ds">One slide about the app</p><div class="m"><span class="pill nt">1 slide</span></div></div></div></div>
+</div><div class="tabbar"><span><i class="ti ti-home"></i>Overview</span><span><i class="ti ti-address-book"></i>Directory</span><span><i class="ti ti-checklist"></i>Tasks</span><span class="on"><i class="ti ti-menu-2"></i>More</span></div></div><p class="cap">1. The deck list. Tap a deck to open it.</p></div>
+<div class="phcol"><div class="ph"><div class="hdr"><div style="display:flex;gap:8px;align-items:center"><button class="ib s"><i class="ti ti-chevron-left"></i></button><p class="h" style="font-size:16px">Situation report</p></div><span class="mut" style="font-size:12px">9 slides</span></div><div class="bd">
+ <div style="transform:scale(.9);transform-origin:top left;width:111%"><div class="sd cover"><div class="lg">G</div><p class="k">Toastmasters · District 87 · Region 9</p><h3>Division G Situation Report</h3><p>Ari L. · Division G Director · 2026–2027</p><p style="margin-top:1.4cqw;font-size:1.2cqw;color:#9fb6cf">Provided by Hello Division G! · Data snapshot 27 Sept 2026</p></div></div>
+ <button class="btn pri big"><i class="ti ti-player-play"></i>Present</button>
+ <div class="acts" style="justify-content:center"><button class="btn"><i class="ti ti-file-export"></i>PowerPoint</button><button class="btn"><i class="ti ti-layout-board"></i>Canva</button></div>
+ <div class="thumbs" style="grid-template-columns:repeat(3,1fr)"><div class="tb on"><div>Cover</div><span>1</span></div><div class="tb"><div>At a glance</div><span>2</span></div><div class="tb"><div>Area readiness</div><span>3</span></div><div class="tb"><div>Visits and Club Success Plans</div><span>4</span></div><div class="tb"><div>Membership and renewal</div><span>5</span></div><div class="tb"><div>Needs attention</div><span>6</span></div><div class="tb"><div>Recognition progress</div><span>7</span></div><div class="tb"><div>Potential new clubs</div><span>8</span></div><div class="tb"><div>Thank you</div><span>9</span></div></div>
+</div><div class="tabbar"><span><i class="ti ti-home"></i>Overview</span><span><i class="ti ti-address-book"></i>Directory</span><span><i class="ti ti-checklist"></i>Tasks</span><span class="on"><i class="ti ti-menu-2"></i>More</span></div></div><p class="cap">2. One deck: cover, Present, exports, all slides. No tab bar overlap; buttons 44 px.</p></div>
+<div class="phcol"><div class="ph land"><div class="player"><div class="pprog"><i style="width:33%"></i></div><div class="sd"><p class="k">Area readiness</p><h3>G1 leads renewals at 78% · G4 has the most ground to make up at 52%</h3><div class="ac"><div class="a"><b class="c">G1</b><span style="color:#9fb6cf">Sam L.</span><b class="p" style="color:#2f9e6a">78%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:78%;background:#2f9e6a"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>5/6 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>+3 since July</b></div><div class="a"><b class="c">G2</b><span style="color:#9fb6cf">Jamie P.</span><b class="p" style="color:#f2b94b">64%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:64%;background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>3/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>−2 since July</b></div><div class="a"><b class="c">G3</b><span style="color:#9fb6cf">Robin N.</span><b class="p" style="color:#2f9e6a">71%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:71%;background:#2f9e6a"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>4/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>+1 since July</b></div><div class="a"><b class="c">G4</b><span style="color:#9fb6cf">Casey K.</span><b class="p" style="color:#e0566b">52%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:52%;background:#e0566b"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>2/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>−4 since July</b></div></div><div class="ft"><span>Division G · Data snapshot 27 Sept 2026</span><span>3 / 9</span></div></div><div class="pbar"><button class="ib" data-tip="Previous (←)"><i class="ti ti-chevron-left"></i></button><span class="cnt">3 / 9</span><button class="ib" data-tip="Next (→ or space)"><i class="ti ti-chevron-right"></i></button><span class="sep"></span><button class="ib" style="background:#22385a" data-tip="All slides (G)"><i class="ti ti-layout-grid"></i></button><button class="ib" data-tip="Full screen (F)"><i class="ti ti-arrows-maximize"></i></button><button class="ib" data-tip="Close (Esc)"><i class="ti ti-x"></i></button></div></div></div><p class="cap">3. Presenting on a phone: turned sideways, swipe left or right, tap for the controls. They hide after 3 seconds.</p></div>
+</div></section></main></div>
+<div id="playerView"><div class="player"><div class="pprog"><i style="width:33%"></i></div>
+<div class="ptop"><span>Situation report · Area readiness</span><span>Esc closes · ← → move · G shows all slides</span></div>
+<div class="sd"><p class="k">Area readiness</p><h3>G1 leads renewals at 78% · G4 has the most ground to make up at 52%</h3><div class="ac"><div class="a"><b class="c">G1</b><span style="color:#9fb6cf">Sam L.</span><b class="p" style="color:#2f9e6a">78%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:78%;background:#2f9e6a"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>5/6 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>+3 since July</b></div><div class="a"><b class="c">G2</b><span style="color:#9fb6cf">Jamie P.</span><b class="p" style="color:#f2b94b">64%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:64%;background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>3/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>−2 since July</b></div><div class="a"><b class="c">G3</b><span style="color:#9fb6cf">Robin N.</span><b class="p" style="color:#2f9e6a">71%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:71%;background:#2f9e6a"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>4/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>+1 since July</b></div><div class="a"><b class="c">G4</b><span style="color:#9fb6cf">Casey K.</span><b class="p" style="color:#e0566b">52%</b><span style="color:#9fb6cf">Renewed until Mar 2027</span><div class="bb"><i style="width:52%;background:#e0566b"></i></div><span style="margin-top:6px;color:#9fb6cf">Good standing</span><b>2/4 clubs</b><div class="pips"><i style="background:#4fcc97"></i><i style="background:#4fcc97"></i><i style="background:#f2b94b"></i><i style="background:#f2b94b"></i></div><span style="margin-top:6px;color:#9fb6cf">Members</span><b>−4 since July</b></div></div><div class="ft"><span>Division G · Data snapshot 27 Sept 2026</span><span>3 / 9</span></div></div>
+<div class="drawer"><p class="mut" style="font-size:12px">All slides · click to jump</p><div class="thumbs"><div class="tb"><div>Cover</div><span>1</span></div><div class="tb"><div>At a glance</div><span>2</span></div><div class="tb on"><div>Area readiness</div><span>3</span></div><div class="tb"><div>Visits and Club Success Plans</div><span>4</span></div><div class="tb"><div>Membership and renewal</div><span>5</span></div><div class="tb"><div>Needs attention</div><span>6</span></div><div class="tb"><div>Recognition progress</div><span>7</span></div><div class="tb"><div>Potential new clubs</div><span>8</span></div><div class="tb"><div>Thank you</div><span>9</span></div></div></div>
+<div class="pbar"><button class="ib" data-tip="Previous (←)"><i class="ti ti-chevron-left"></i></button><span class="cnt">3 / 9</span><button class="ib" data-tip="Next (→ or space)"><i class="ti ti-chevron-right"></i></button><span class="sep"></span><button class="ib" style="background:#22385a" data-tip="All slides (G)"><i class="ti ti-layout-grid"></i></button><button class="ib" data-tip="Full screen (F)"><i class="ti ti-arrows-maximize"></i></button><button class="ib" data-tip="Close (Esc)"><i class="ti ti-x"></i></button></div>
+</div></div>
+<div id="mk"><b>MOCKUP</b><a href="#division">Division Director</a><a href="#area">Area Director</a><a href="#player">Presenting</a><a href="#phone">Phone</a></div>
+<div id="tip"></div>
+<script>
+if(/clean/.test(location.search))document.body.classList.add('clean');
+function show(){const v=(location.hash||'#division').slice(1);document.body.classList.toggle('full',v==='player');document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#mk a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));}
+addEventListener('hashchange',show);show();
+const tip=document.getElementById('tip');let tm;
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');clearTimeout(tm);tip.style.opacity=0;if(!el)return;tm=setTimeout(()=>{tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left+r.width/2-tip.offsetWidth/2,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;},250);});
+</script>
+</body></html>
