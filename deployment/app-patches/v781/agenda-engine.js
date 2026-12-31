@@ -1602,11 +1602,10 @@ function agendaClassicA4HTML(record,flavor){
   const meta=agendaV370Meta(record),isUbud=flavor==='ubudClassic';
   const next=agendaPrintValue(record.nextMeetingDate)?agendaPrettyDateLong(record.nextMeetingDate):'';
   const w=record.wordOfDay||{};
-  const officerHTML=agendaV370OfficerHTML(record,'classic');
   return `<article class="agenda-a4-page classic-agenda-page ${isUbud?'ubud-classic-agenda':'btc-classic-agenda'}" data-a4-template="${flavor}">
     <div class="classic-sheet">
       <header class="classic-header">
-        <img src="${meta.logo}" onerror="if(!this.dataset.officialGlobeSvgFallback){this.dataset.officialGlobeSvgFallback='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Official Toastmasters globe logo">
+        ${agendaGlobeImg(meta.logo,'Official Toastmasters globe logo')}
         <div><strong>${esc(record.clubName||'Toastmasters Club')}</strong><small>Club #${esc(agendaClubNumberDisplay(record.clubNumber))} · ${esc(meta.area?`Area ${meta.area} · `:'')}District 87</small></div>
         <span>MEETING AGENDA</span>
       </header>
@@ -1614,7 +1613,7 @@ function agendaClassicA4HTML(record,flavor){
       ${agendaPrintValue(w.word)?agendaV370Word(record):''}</div>
       <div class="classic-columns"><aside class="classic-sidebar">
         <div class="classic-sidebar-title">EXECUTIVE COMMITTEE<small>${esc(meta.term)}</small></div>
-        <div class="classic-officers">${officerHTML}</div>
+        <div class="classic-officers">${agendaV370OfficerHTML(record,'classic')}</div>
         ${meta.location?`<div class="classic-side-note"><b>MEETING VENUE / ONLINE</b>${agendaVenueLinesHTMLV417(record,meta.location)}</div>`:''}
         ${meta.schedule?`<div class="classic-side-note"><b>REGULAR MEETINGS</b>${esc(agendaPrintZoneFreeV417(meta.schedule))}</div>`:''}
         ${next?`<div class="classic-side-note agenda-next-meeting-v417"><b>NEXT MEETING</b>${esc(next)}</div>`:''}
