@@ -4,7 +4,8 @@ From Claude Opus, 31 Dec 2026. The owner said: "777 codex, just update the UI an
 
 ## Read first
 - AGENTS.md, START_HERE.md, project/DISTRICT_PLAN.md (the owner's binding rules), project/HANDOFF.md, project/DESIGN_LANGUAGE.md.
-- Design reference (there is no separate Presentations mockup): the approved Meetings mockup, `project/mockups/meetings-mockup.html`, view `#slides`. It has a slide list, a big preview, Present, and "In this deck" switches. Make Presentations feel like the same family. The v773 build of that view (Tools → Meetings → Slides) is the live example.
+- **Design target: `project/mockups/presentations-mockup.html`** (views `#division`, `#area`, `#player`, `#phone`). Owner approval is pending: don't start until the owner approves it. Build any proposal (dashed yellow outline) only if the owner approves it too.
+- It shares its family with the approved Meetings mockup, `project/mockups/meetings-mockup.html`, view `#slides`.
 
 ## What it covers
 The Presentations screen (sidebar Tools → Presentations, `#presentation-tab`) and everything it opens:
@@ -13,7 +14,7 @@ The Presentations screen (sidebar Tools → Presentations, `#presentation-tab`) 
 - **The export buttons for these decks.** PowerPoint: `exportAreaDirectorPptx`, `exportCanvaPptx`, `pptxPages`, `pptxExecSummaryV477`. Also the App promo opener (`hdgOpenPromo`) and `hdgStartDeck`.
 
 ## What "UI and engine, not content" means
-- **Rebuild the screen and the player.**
+- **Rebuild the screen and the player, to the mockup.**
   - Launcher: the Slides-view layout. That's a deck list or cards on the left, a big preview of the chosen deck on the right, then Present and Export. Add a slide list (thumbnails) for the chosen deck.
   - Player: new controls (prev / next, slide counter, slide list, fullscreen, close) in the v751+ design language: icons first with hover labels, pill buttons. Delete the old markup, CSS and JS you replace. Don't add another layer on top.
 - **Clean up the engine.** Rewrite how decks are put together, shown, moved through and exported, as clean code. That means: one list of decks (as v749 already does), one way to build a deck's slides, one player, and the error handling.
