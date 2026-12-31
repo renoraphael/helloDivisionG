@@ -1298,19 +1298,19 @@ function agendaBscSpeakerList(record){
   const speakers=(record.speakers||[]).filter(s=>agendaPrintValue(s.name));
   if(!speakers.length)return '<div class="bsc-role-lines"><span>Prepared speaker lineup pending</span></div>';
   return `<div class="bsc-speech-list">${speakers.map((s,i)=>{
-    const speaker=agendaMeetingPersonName(s.name,record,{memberKey:s.memberKey})||agendaPrintValue(s.name);
+    const speaker=agendaStcPerson(s.name,record,{memberKey:s.memberKey});
     // BSC PDF intentionally also shows each evaluator beside the prepared speaker.
     // This is a BSC-only editorial exception; the evaluations remain in their own section.
     const project=[agendaPrintValue(s.projectName),agendaPrintValue(s.projectNum)?`(${agendaPrintValue(s.projectNum)})`:'' ].filter(Boolean).join(' ');
-    const evaluator=agendaMeetingPersonName(s.evaluator,record)||agendaPrintValue(s.evaluator)||'';
+    const evaluator=agendaStcPerson(s.evaluator,record);
     return `<div class="bsc-speech-item"><div class="bsc-speech-main"><strong>${i+1}. ${esc(speaker)}</strong>${s.title?` <span>– ${esc(s.title)}</span>`:''}${project||s.time?`<small>${esc([agendaTimeRangeDisplayV415(s.time),project].filter(Boolean).join(' · '))}</small>`:''}</div><div class="bsc-speech-eval">${evaluator?`evaluator ${esc(evaluator)}`:''}</div></div>`;
   }).join('')}</div>`;
 }
 function agendaBscEvaluationList(record){
   const speakers=(record.speakers||[]).filter(s=>agendaPrintValue(s.name));
   return `<div class="bsc-eval-list">${speakers.map(s=>{
-    const evaluator=agendaMeetingPersonName(s.evaluator,record)||agendaPrintValue(s.evaluator)||'—';
-    const speaker=agendaMeetingPersonName(s.name,record,{memberKey:s.memberKey})||agendaPrintValue(s.name)||'—';
+    const evaluator=agendaStcPerson(s.evaluator,record)||'—';
+    const speaker=agendaStcPerson(s.name,record,{memberKey:s.memberKey})||'—';
     return `<div class="bsc-eval-line"><strong>${esc(evaluator)}</strong><span>evaluating ${esc(speaker)}</span></div>`;
   }).join('')}</div>`;
 }
@@ -1398,7 +1398,7 @@ function agendaBscA4HTML(record){
       <section class="bsc-timeline">${agendaBscProgram(record)}</section>
       </div>
       <div class="bsc-v426-right">
-        <div class="bsc-head-right"><img src="${agendaToastmastersLogoUrl()}" onerror="if(!this.dataset.officialGlobeSvgFallback){this.dataset.officialGlobeSvgFallback='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Toastmasters International"><div class="bsc-meeting-type">regular meeting</div><div class="bsc-meeting-date">${esc(record.meetingDate?agendaPrettyDateLong(record.meetingDate):'')}</div><div class="bsc-wod">word of the day<strong>${esc(word||'—')}</strong>${agendaPrintValue(record.wordOfDay?.pronunciation)?`<span>${esc(agendaPrintValue(record.wordOfDay?.pronunciation))}</span>`:''}${agendaPrintValue(record.wordOfDay?.definition)?`<p>${esc(agendaPrintValue(record.wordOfDay?.definition))}</p>`:''}</div></div>
+        <div class="bsc-head-right">${agendaGlobeImg(agendaToastmastersLogoUrl(),'Toastmasters International')}<div class="bsc-meeting-type">regular meeting</div><div class="bsc-meeting-date">${esc(record.meetingDate?agendaPrettyDateLong(record.meetingDate):'')}</div><div class="bsc-wod">word of the day<strong>${esc(word||'—')}</strong>${agendaPrintValue(record.wordOfDay?.pronunciation)?`<span>${esc(agendaPrintValue(record.wordOfDay?.pronunciation))}</span>`:''}${agendaPrintValue(record.wordOfDay?.definition)?`<p>${esc(agendaPrintValue(record.wordOfDay?.definition))}</p>`:''}</div></div>
         <aside class="bsc-side">
           <div class="bsc-side-title">EXECUTIVE COMMITTEE<small>${esc(agendaTermLabel(record))}</small></div>
           <div class="bsc-side-card"><div class="bsc-side-officers">${exco.map(([l,v])=>`<div class="bsc-side-officer"><span>${esc(l)}</span><strong>${esc(v)}</strong></div>`).join('')}</div></div>
@@ -1423,8 +1423,8 @@ function agendaStcAt(minutes){
   const n=((Math.round(minutes)%1440)+1440)%1440;
   return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 }
-function agendaStcPerson(value,record){
-  return agendaMeetingPersonName(value,record)||agendaPrintValue(value)||'';
+function agendaStcPerson(value,record,options){
+  return agendaMeetingPersonName(value,record,options)||agendaPrintValue(value)||'';
 }
 function agendaStcRow(t,activity,person='',options={}){
   const classes=['stc-line'];
