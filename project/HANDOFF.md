@@ -3,6 +3,24 @@
 Updated 31 December 2026 (Asia/Makassar).
 
 
+
+## Database stage 7, database side (31 Dec 2026), test project only, branch `claude/db-stage7-server`
+
+Owner's choices: delete the 7 old G3 meetings, add both team roles, move everything. Owner: "ok server side first"; the switch comes after v777 and v778 are released.
+- `deployment/schema/040_division_sections_team_roles.sql`, with its undo file. Every shared-record section that has no table yet (33 in production today: sources, import history, aliases, education catalogue, meeting tools, prospects, special meetings, contest results, app settings and flags ...) goes into two tables. `hdg_division_sections` holds one row per section and its shape. `hdg_division_section_items` holds one row per item: an object key, a list element with a unique id (kept in order), or the whole value. Left out are the 14 sections that already have tables (`stage7_excluded`).
+- Read and write: the maintainer and the division's approved leaders (active `hdg_officer_access`), the same people who read and save the shared record today. Members and signed-out visitors: none.
+- Saves go through `hdg_save_division_section(division, section, items, remove, loaded_at, shape)`. Each item is saved on its own; a late edit is set aside in superseded_edits and named in the answer; history keeps every change. `hdg_changes_since` includes both tables.
+- Copy and compare (server side only): `copy_stage7_sections(division, db)` makes the tables equal to the record (it adds, changes and removes items); `compare_stage7_sections(division, db)` rebuilds each section and compares it.
+- Roles: `area_team` (for example Area Secretary) and `division_team` (for example Immediate Past Division N Director). Neither gives access to anything. They show in the leadership directory with their title, and the Division Director gives them. `copy_leader_roles` now copies these and matches one-name members stored as "Name -" (`role_name_key`). Rows it adds carry the marker 2027-01-01 00:00 UTC.
+- Test project: applied, then undone, then applied again. `deployment/tests/stage7_sections_check.sql` (made-up data, keeps nothing) passes: first copy, repeat copy changes nothing, a changed record, who can read, leader saves, a late edit, a removal, a new section, refusals for bad items, excluded sections and member saves, changes since, history, team roles.
+- Production, read only: all 33 sections rebuild exactly (211 items, the largest 4.7 KB). Nothing in production was changed.
+- The 7 May–June 2026 meetings of the G3 club with no 2025–26 Area are not copied (`compare_stage5` keeps listing them as skipped). At the switch they drop out of the app. The read-only shared record keeps them.
+
+**For the switch (later, needs the owner's yes):**
+1. Apply 040 in production.
+2. Copy everything again on one record revision: copy_stage3 (with the club-owned list), copy_stage4, copy_stage5, copy_leader_roles, copy_nicknames, copy_stage7_sections. Then run every compare.
+3. The app reads and writes the new tables and stops saving the shared record.
+4. Two things still read the shared record: `hdg_access_mode` (member mode by email in its memberships) and the member community projection (special meetings, TLI, contests). Both must move to the tables before the record can be retired.
 ## G2 Area Director added (31 Dec 2026), production, owner named the person
 
 - The 038 copy had skipped the G2 Area Director: the shared record gives only a first name, and the person is saved in hdg_people with "-" as surname (she has no surname, owner confirmed). The owner named her and her club (STC); exactly one active STC member matched.
