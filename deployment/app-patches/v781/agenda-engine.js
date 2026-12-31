@@ -1634,7 +1634,7 @@ function agendaClassicA4HTML(record,flavor){
 }
 function agendaV372A4HTML(record,flavor){
   const meta=agendaV370Meta(record), isMakassar=flavor==='makassarGrid', isMbtc25=flavor==='mbtc2025',
-        isMbtc26=flavor==='mbtc2026', isTnc=flavor==='baliTnc';
+        isTnc=flavor==='baliTnc';
   const exco=agendaV370Officers(record), w=record.wordOfDay||{},
         theme=agendaPrintValue(record.theme)||'Regular Meeting',
         word=agendaPrintValue(w.word), pron=agendaPrintValue(w.pronunciation), definition=agendaPrintValue(w.definition),
@@ -1646,7 +1646,7 @@ function agendaV372A4HTML(record,flavor){
         social=agendaPrintValue(meta.social),
         socialLine=social||'Toastmasters International',
         term=agendaTermLabel(record);
-  const officerList=exco.map(([role,name],i)=>`<div class="v372-officer ${isMbtc25?(i%2?'alternate':''):''}"><b>${esc(role)}</b><strong>${esc(name)}</strong></div>`).join('');
+  const officerList=exco.map(([role,name],i)=>`<div class="v372-officer ${isMbtc25&&i%2?'alternate':''}"><b>${esc(role)}</b><strong>${esc(name)}</strong></div>`).join('');
   const themeParts=agendaThemePartsV424(theme);
   const mission='Integrity · Respect · Service · Excellence';
   const wordBlock=word?`<div class="v372-word"><b>WORD OF THE DAY</b><strong>${esc(word)}</strong>${pron?`<em>${esc(pron)}</em>`:''}${definition?`<p>${esc(definition)}</p>`:''}</div>`:'';
@@ -1654,12 +1654,11 @@ function agendaV372A4HTML(record,flavor){
   const schedule=meta.schedule?`<div class="v372-sidebar-note"><b>REGULAR MEETINGS</b><span>${esc(agendaPrintZoneFreeV417(meta.schedule))}</span></div>`:'';
   const nextBlock=next?`<div class="v372-sidebar-note agenda-next-meeting-v417"><b>NEXT MEETING</b><span>${esc(next)}</span></div>`:'';
   const programme=agendaV370Programme(record,flavor);
-  const topRight=isMbtc25||isMbtc26?`${esc(clubNo)} · District 87`:isMakassar?esc(agendaDistrictLineV646(meta)):`Club #${esc(clubNo)}`;
-  const officerTitle='EXECUTIVE COMMITTEE';
+  const topRight=isMbtc25?`${esc(clubNo)} · District 87`:isMakassar?esc(agendaDistrictLineV646(meta)):`Club #${esc(clubNo)}`;
   return `<article class="agenda-a4-page v372-agenda-page v372-${flavor}" data-a4-template="${flavor}" aria-label="${esc(flavor)} A4 meeting agenda">
     <div class="v372-sheet">
       <header class="v372-header">
-        <div class="v372-brand"><img src="${meta.logo}" onerror="if(!this.dataset.officialGlobeSvgFallback){this.dataset.officialGlobeSvgFallback='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Official Toastmasters globe logo"></div>
+        <div class="v372-brand">${agendaGlobeImg(meta.logo,'Official Toastmasters globe logo')}</div>
         <div class="v372-header-copy"><strong>${esc(clubName)}</strong><small>${topRight}${meta.area?` · Area ${esc(meta.area)}`:''}</small></div>
         ${isMakassar?`<div class="v372-header-spacer" aria-hidden="true"></div>`:''}
       </header>
@@ -1671,13 +1670,13 @@ function agendaV372A4HTML(record,flavor){
       </div>
       <div class="v372-content">
         <aside class="v372-sidebar">
-          ${(isMbtc25||isMbtc26)?wordBlock:''}
+          ${isMbtc25?wordBlock:''}
           ${isTnc?`<div class="v372-format-banner">${esc(format||'CLUB MEETING')}</div>`:''}
           <div class="v372-info"><b>${isMakassar?'CLUB OFFICERS':'MEETING INFORMATION'}</b>
             ${isMakassar?'':`<div class="v418-meeting-date"><strong>${esc(date)}</strong></div>`}
             ${isMakassar?'':eventDetails}
           </div>
-          <div class="v372-exco-label"><strong>${officerTitle}</strong><small>${esc(term)}</small></div>
+          <div class="v372-exco-label"><strong>EXECUTIVE COMMITTEE</strong><small>${esc(term)}</small></div>
           <div class="v372-officer-list">${officerList}</div>
           ${isMakassar?eventDetails:''}
           ${schedule}${nextBlock}
