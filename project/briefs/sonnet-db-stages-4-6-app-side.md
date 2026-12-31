@@ -1,6 +1,18 @@
-# Sonnet brief: app side of database stages 3–6 (not sent yet)
+# Brief for Sonnet: v774, the app side of database stages 3–6
 
-Send after the owner has approved migrations 033–039 in production (v773 is live). Until then, build against the TEST project only. Read AGENTS.md, START_HERE.md, project/DISTRICT_PLAN.md and deployment/schema/README.md first.
+From Claude Opus, 31 Dec 2026. The owner said "Yes, send it". Migrations 033–039 are live in production since 31 Dec 2026, with every copy compared equal (project/HANDOFF.md). v774 makes the leader app read and save through the new tables. Opus reviews and releases. Nothing goes live without the owner's yes. The roadmap's My Area screen moves to v775.
+
+## Read first
+AGENTS.md, START_HERE.md, project/DISTRICT_PLAN.md (the owner's binding rules), project/HANDOFF.md, deployment/schema/README.md (sections 033–039), and `deployment/tests/access_matrix.py` blocks 034–039 for how each call answers.
+
+## Base and branch
+- Branch `claude/v774-db-app-side` from `origin/main`, which holds v773.
+- Patch-folder pattern: `deployment/app-patches/v774/` plus `make_v774.py <input> <out>`, as `make_v773.py`. Each `swap()` asserts exactly one match. Title `v773` → `v774`, and `v773-community` → `v774-community` when `__HDG_APP_RELEASE__=` is present.
+- Build inputs, both read only (they embed real member records):
+  - offline: `/private/tmp/claude-501/s/137749795439/scratchpad/rel773/HelloDivisionG_v773.html`
+  - website: `/private/tmp/claude-501/s/137749795439/scratchpad/rel773/base/v773-community.html`
+- Build and test against the TEST project (`oenawxeckerazwhvlpse`) only, rule 28. Reset it first with `python3 deployment/tests/setup_test_project.py`. Don't open the passwords in `local-data/test-project.json` yourself; the scripts read them. Screenshots only after `__prep()` with made-up data and `__leak().visible` = 0.
+- Commit patch files only. Never commit generated HTML, member data, photos or secrets. Don't touch `docs/`, Supabase schema, releases or production.
 
 Scope: only the reads and writes listed here. Keep each screen's current look (memory: rebuilds keep the colourful look). Don't touch the known-good engines in `deployment/known-good/`. Test only the screens you change. No WhatsApp parser test.
 
