@@ -1,0 +1,101 @@
+<div id="onboardingOverlay" class="ob776" aria-hidden="true">
+  <div class="p776" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <header class="h776">
+      <i class="grab776" aria-hidden="true"></i>
+      <p class="eye776" id="ob776Eye">Guided import</p>
+      <h2 id="onboardingTitle">Which Division is this?</h2>
+      <p class="sub776" id="ob776Sub"></p>
+      <div class="hacts776"><button type="button" class="ds-btn ds-m ds-quiet ds-ico" onclick="dismissOnboarding()" aria-label="Close" title="Close" data-ic="close"></button></div>
+      <nav class="rail776" id="ob776Rail" aria-label="Steps"></nav>
+      <p class="stepname776" id="ob776StepName"></p>
+      <span id="onboardingProgressBar" hidden></span>
+    </header>
+    <div class="b776">
+
+      <section class="onboarding-step active" data-onboard-step="1">
+        <h3 class="sec776" data-ic="pin">Scope</h3>
+        <div class="f2776">
+          <div><label class="l776" for="onboardDistrict">District</label><input id="onboardDistrict" class="in776" placeholder="e.g. 87" inputmode="numeric" autocomplete="off"></div>
+          <div><label class="l776" for="onboardDivision">Division</label><input id="onboardDivision" class="in776" placeholder="e.g. G" maxlength="3" autocomplete="off"></div>
+        </div>
+        <p class="help776">Club numbers and member IDs keep each record together <span class="info776" tabindex="0" role="img" aria-label="Names, Areas, aliases, officers and schedules can change without making a second copy of a club or member." title="Names, Areas, aliases, officers and schedules can change without making a second copy of a club or member.">i</span></p>
+      </section>
+
+      <section class="onboarding-step" data-onboard-step="2">
+        <button type="button" class="drop776" id="ob776Drop" data-ic="upload"><span><b>Drop the TI files here</b><small>Membership List and Club Officer List (.csv). A workbook or backup goes to the data pack.</small></span></button>
+        <input id="ob776DropFile" type="file" multiple accept=".csv,text/csv,.xlsx,.xls,.json,application/json,image/*" hidden>
+        <h3 class="sec776" data-ic="report">Required</h3>
+        <div class="src776">
+          <span class="ic776" data-ic="people"></span>
+          <div id="onboardMembershipStatus" class="onboarding-source-result"><span>Membership List</span><strong>Not imported in this session</strong></div>
+          <span class="acts776"><span class="pill776">Read</span><label class="ds-btn ds-s" title="Choose the Membership List (.csv)"><span>Choose</span><input id="onboardMembershipCsv" type="file" accept=".csv,text/csv" hidden></label></span>
+        </div>
+        <div class="src776">
+          <span class="ic776" data-ic="role"></span>
+          <div id="onboardOfficerStatus" class="onboarding-source-result"><span>Club Officer List</span><strong>Not imported in this session</strong></div>
+          <span class="acts776"><span class="pill776">Read</span><label class="ds-btn ds-s" title="Choose the Club Officer List (.csv)"><span>Choose</span><input id="onboardOfficerCsv" type="file" accept=".csv,text/csv" hidden></label></span>
+        </div>
+        <h3 class="sec776" data-ic="chart">Optional</h3>
+        <div class="src776">
+          <span class="ic776" data-ic="chart"></span>
+          <div id="onboardDashboardStatus" class="onboarding-source-result"><span>TI dashboard</span><strong>Payments, club goals, CSP and visits</strong></div>
+          <span class="acts776"><button type="button" class="ds-btn ds-s ds-quiet ds-ico" onclick="openOnboardingPaste()" aria-label="Paste the dashboard table" title="Paste the dashboard table" data-ic="paste"></button><label class="ds-btn ds-s ds-quiet ds-ico" aria-label="Read a dashboard screenshot" title="Read a dashboard screenshot" data-ic="image"><input id="onboardScreenshotFile" type="file" accept="image/*" hidden></label></span>
+        </div>
+        <div id="onboardPastePanel" class="paste776">
+          <label class="l776" for="onboardDashboardText">Copied dashboard table</label>
+          <textarea id="onboardDashboardText" class="in776" placeholder="Paste the Division or Area rows here…"></textarea>
+          <span><button class="ds-btn ds-m" type="button" onclick="parseOnboardingDashboardText()"><span>Review</span></button></span>
+        </div>
+        <div id="onboardImportStatus" class="onboarding-status">You can continue without new files if the Membership and Officer lists are already up to date.</div>
+        <div id="onboardImportPreview" class="onboarding-preview"></div>
+      </section>
+
+      <section class="onboarding-step" data-onboard-step="3">
+        <h3 class="sec776" data-ic="sheet">Division data pack</h3>
+        <div class="src776">
+          <span class="ic776" data-ic="sheet"></span>
+          <div><b>Division Data Workbook</b><small>Areas, clubs, leaders, TLI, contests, calendar, visits and member profiles</small></div>
+          <span class="acts776"><button type="button" class="ds-btn ds-s ds-quiet ds-ico" onclick="downloadDivisionDataWorkbook(true)" aria-label="Download a blank template" title="Download a blank template" data-ic="blank"></button><button type="button" class="ds-btn ds-s ds-quiet ds-ico" onclick="downloadDivisionDataWorkbook(false)" aria-label="Export the current data" title="Export the current data" data-ic="down"></button><label class="ds-btn ds-s ds-pri" title="Choose a workbook or JSON pack"><span>Choose</span><input id="onboardDataPackFile" type="file" accept=".xlsx,.xls,.json,application/json" hidden></label></span>
+        </div>
+        <div class="src776">
+          <span class="ic776" data-ic="archive"></span>
+          <div><b>Full backup</b><small>An exact copy, with agendas, ballots, tasks, reports and preferences</small></div>
+          <span class="acts776"><button type="button" class="ds-btn ds-s ds-quiet ds-ico" onclick="exportPortableData()" aria-label="Export a full backup" title="Export a full backup" data-ic="down"></button><label class="ds-btn ds-s" title="Choose a full backup to restore"><span>Restore</span><input id="onboardFullBackupFile" type="file" accept=".json,application/json" hidden></label></span>
+        </div>
+        <div id="onboardDataPackStatus" class="onboarding-pack-status">No data pack chosen yet.</div>
+        <div id="onboardDataPackPreview" class="onboarding-preview"></div>
+        <p class="help776">A workbook or JSON pack merges: records with the same club number or member ID are updated and the rest is kept. Only restoring a full backup replaces everything.</p>
+      </section>
+
+      <section class="onboarding-step" data-onboard-step="4">
+        <h3 class="sec776" data-ic="role">Areas <button type="button" class="ds-btn ds-s ds-quiet ds-ico" data-ob="add" aria-label="Add an Area" title="Add an Area" data-ic="plus"></button></h3>
+        <div id="onboardAreaDirectors" class="onboarding-directors"></div>
+        <p class="help776">The support team is managed in Community → Leaders.</p>
+      </section>
+
+      <section class="onboarding-step" data-onboard-step="5">
+        <h3 class="sec776" data-ic="chart">Coverage</h3>
+        <div id="onboardCoverageGrid" class="onboard-coverage-grid"></div>
+        <p id="onboardCoverageWarnings" class="help776"></p>
+      </section>
+
+      <section class="onboarding-step" data-onboard-step="6">
+        <div class="ready776">
+          <span class="big776" data-ic="check"></span>
+          <h3 id="ob776Ready">All set</h3>
+          <div id="onboardSummary" class="onboarding-summary"></div>
+          <p class="help776">Come back here when new TI files arrive or the workbook changes. A new leader, alias, TLI date or club profile needs no new app version.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="f776">
+      <button type="button" class="ds-btn ds-m ds-quiet ds-ico" id="ob776Reset" aria-label="Undo changes to these fields" title="Undo changes to these fields" data-ic="clear"></button>
+      <button id="onboardBack" class="ds-btn ds-m ds-quiet" type="button" onclick="onboardingBack()">Back</button>
+      <span class="grow776"></span>
+      <button type="button" class="ds-btn ds-m ds-quiet" id="ob776Skip" hidden>Skip</button>
+      <button type="button" class="ds-btn ds-m" id="ob776Jump" hidden>Jump to what's missing</button>
+      <button type="button" class="ds-btn ds-m ds-pri" id="ob776Do" hidden></button>
+      <button id="onboardNext" class="ds-btn ds-m ds-pri" type="button" onclick="onboardingNext()">Continue</button>
+    </footer>
+  </div>
+</div>

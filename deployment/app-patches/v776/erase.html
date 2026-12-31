@@ -1,0 +1,25 @@
+<div id="resetConfirmOverlay" class="er776" aria-hidden="true">
+  <div class="p776" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle" aria-describedby="er776What">
+    <header class="h776">
+      <i class="grab776" aria-hidden="true"></i>
+      <p class="eye776 bad776">Settings · This device</p>
+      <h2 id="resetConfirmTitle">Erase all data?</h2>
+      <p class="sub776">Everything saved in this browser is removed.</p>
+      <div class="hacts776"><button type="button" class="ds-btn ds-m ds-quiet ds-ico" onclick="closeResetConfirmation()" aria-label="Close" title="Close" data-ic="close"></button></div>
+    </header>
+    <div class="b776">
+      <div class="warnbox776" id="er776What">
+        <span class="ic776" data-ic="trash"></span>
+        <div><b>This removes</b><div class="chips776" id="er776Counts"></div><small>and the import history. It can't be undone without a full backup.</small></div>
+      </div>
+      <button type="button" class="ds-btn ds-m ds-quiet wide776" onclick="exportPortableData()" data-ic="down"><span>Download a full backup first</span></button>
+      <label class="l776" for="resetConfirmText">Type ERASE to confirm</label>
+      <input id="resetConfirmText" class="in776" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ERASE" oninput="updateResetConfirmState()" onkeydown="if(event.key==='Enter')confirmResetAllData()">
+    </div>
+    <footer class="f776">
+      <span class="grow776"></span>
+      <button class="ds-btn ds-m ds-quiet" type="button" onclick="closeResetConfirmation()">Cancel</button>
+      <button id="resetConfirmButton" class="ds-btn ds-m ds-danger" type="button" onclick="confirmResetAllData()" disabled data-ic="trash"><span>Erase all data</span></button>
+    </footer>
+  </div>
+</div>
