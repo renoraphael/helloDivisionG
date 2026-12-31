@@ -1,4 +1,5 @@
-"""v778: final sweep. Removes unused style rules and functions, and restyles two leftovers.
+"""v778: final sweep. Removes unused style rules and functions, restyles two leftovers and replaces
+the browser's own pop-ups with in-app ones (v778/popups.py lists them).
 
 Usage: make_v778.py <v776-or-v777.html> <out.html>
 The names to remove are in v778/dead-names.txt and v778/dead-functions.txt. Each is checked
@@ -11,6 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 here = Path(__file__).parent / 'v778'
 sys.path.insert(0, str(here))
+import popups  # noqa: E402
 import prune  # noqa: E402
 
 source, output = map(Path, sys.argv[1:])
@@ -35,7 +37,13 @@ size = len(html.encode())
 html, css_stats = prune.prune_css(html, (here / 'dead-names.txt').read_text().split())
 html, fn_stats = prune.prune_functions(html, (here / 'dead-functions.txt').read_text().split())
 
-css = (here / 'sweep.css').read_text(encoding='utf-8')
+html = popups.apply(html)
+helper = (here / 'popups.js').read_text(encoding='utf-8')
+assert '</script' not in helper.lower()
+first = next(start for kind, _, start, *_ in prune.blocks(html) if kind == 'script')
+html = html[:first] + f'<script id="v778-popups">\n{helper}</script>\n' + html[first:]
+
+css = (here / 'sweep.css').read_text(encoding='utf-8') + (here / 'popups.css').read_text(encoding='utf-8')
 assert '</style' not in css.lower()
 closing, = re.findall(r'</body>\s*</html>\s*\Z', html)
 swap(closing, f'<style id="v778">\n{css}</style>\n{closing}')
