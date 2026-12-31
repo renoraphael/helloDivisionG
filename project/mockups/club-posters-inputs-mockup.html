@@ -51,7 +51,7 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
 .more{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);padding:6px 0 12px;border-bottom:1px solid var(--line)}
 /* tabs */
 .tabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin:16px 0 4px;position:sticky;top:0;z-index:2}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;position:relative}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;position:relative;white-space:nowrap}
 .tab .ic{color:inherit}
 .tab.on{background:var(--panel2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
 .tab .need{position:absolute;top:6px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--yellow)}
@@ -174,7 +174,7 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
     <!-- the new part: five tabs instead of nine fold-out sections -->
     <div class="tabs" role="tablist">
       <button class="tab on" data-p="words"><span class="ic"><svg><use href="#i-text"/></svg></span>Words</button>
-      <button class="tab" data-p="when"><span class="ic"><svg><use href="#i-cal"/></svg></span>When &amp; where<span class="need" title="End time not set"></span></button>
+      <button class="tab" data-p="when"><span class="ic"><svg><use href="#i-cal"/></svg></span>Details<span class="need" title="End time not set"></span></button>
       <button class="tab" data-p="people"><span class="ic"><svg><use href="#i-people"/></svg></span>People</button>
       <button class="tab" data-p="contact"><span class="ic"><svg><use href="#i-link"/></svg></span>Sign-up</button>
       <button class="tab" data-p="look"><span class="ic"><svg><use href="#i-palette"/></svg></span>Look</button>
@@ -285,7 +285,7 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
 <div class="card notes">
   <h4>What changes (no fields added, none removed)</h4>
   <ul>
-    <li><b>Nine fold-out sections become five tabs</b>: Words · When &amp; where · People · Sign-up · Look. One tab open at a time, so the panel no longer runs off the bottom.</li>
+    <li><b>Nine fold-out sections become five tabs</b>: Words · Details · People · Sign-up · Look. One tab open at a time, so the panel no longer runs off the bottom.</li>
     <li><b>Every tab uses the approved sheet style</b> (v769): grey outline icon + 16 px section title with a hairline, 14 px labels, 44 px fields, at most 2 columns, 2–4 choices as a segmented bar, yes/no as switches.</li>
     <li><b>Featured person shows once</b> (today it is both a button and a fold-out), under People with Prepared speakers.</li>
     <li><b>"Colours and logos" moves into Look</b>, with the colour choices as swatches instead of a row of word buttons.</li>
@@ -296,7 +296,7 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
   <h4 style="margin-top:14px">Proposals</h4>
   <ol>
     <li><b>Plain-words meeting link</b> instead of the "MERGED" pill: "Filled from the 11 Nov meeting · 2 edits · Review".<span class="tag">proposal</span></li>
-    <li><b>Yellow dot on a tab</b> when that tab has something the chosen design shows but is empty (here: End time).<span class="tag">proposal</span></li>
+    <li><b>Yellow dot on a tab</b> when that tab has something the chosen design shows but is empty (here: End time on Details).<span class="tag">proposal</span></li>
     <li><b>Per-speaker switch</b> to leave one prepared speaker off this poster only, without changing the meeting.<span class="tag">proposal</span></li>
   </ol>
 </div>
