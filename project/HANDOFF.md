@@ -3,6 +3,12 @@
 Updated 31 December 2026 (Asia/Makassar).
 
 
+
+## v780 (31 Dec 2026), built by Opus on top of v778, not released yet
+- Owner: "do v780 now". `deployment/app-patches/make_v780.py`.
+- Website-only questions (sign out, officer access, give a club seat away, undo a member import, remove a speech): every script in both v778 builds that waits for an in-app question was parsed in the browser (217 website, 210 offline): 0 errors, so each question waits for the answer. No change needed.
+- Manual tasks on the website: the website build has never had `saveManualTask`, `toggleManualTask`, `canDeleteManualTask` or `deleteManualTask` (also missing in v776). That is on purpose: personal tasks must not go into the shared record every leader receives, and on the website tasks come from the private workspace. v780 guards the four calls so a manual task can't cause an error. Tested with a made-up manual task: the screen shows it with no error and no delete button. The offline build is unchanged.
+- A cancelled full data-pack restore now says "Restore cancelled. Nothing was changed." It never changed data (tested: same clubs before and after, returns false).
 ## v778 live (31 Dec 2026), leaders only, owner approved ("v777 done, just wait v778 from sonnet and release all together", then "release it"): v777 + v778
 - One leader file built in order on top of v776: make_v777.py (Codex, Presentations: deck list, preview, slide strip, player, presenter view, data age warning, skip a slide for this showing; slide content unchanged) → make_v778.py (Sonnet, final sweep: 1565 unused style rules and 66 unused functions removed; browser pop-ups replaced by in-app dialogs and toasts outside the protected engines). Both apply cleanly on the stacked input.
 - Opus review on the stacked offline build with made-up data (leak 0): Presentations shows 3 decks, the Situation report has 12 slides with its strip, Present, PowerPoint, Canva and presenter view buttons, and the data age line; an in-app question shows Cancel / OK and answers. No sideways scroll, no errors.
