@@ -134,7 +134,11 @@ function agendaRefreshMeetingFlowCardsV448(){
 }
 function agendaBtcEducationRows(record){
   window.agendaAnnotateEducationV582?.(record);
-  return agendaBtcEducationTable.apply(this,arguments);
+  const e=record.education||{},raw=String(e.speaker||'').trim(),description=agendaPrintValue(e.description);
+  let speaker=agendaMeetingPersonName(e.speaker,record);
+  if(/\bDTM\b/i.test(raw))speaker='DTM '+String(speaker||raw).replace(/\b(?:DTM|TM)\b[.,]?/gi,'').replace(/\s+/g,' ').trim();
+  const rows=agendaBtcRow(`${Math.max(10,agendaUpperTimeMinutes(e.time,15))}'`,`<div class="btc-speech"><strong>${esc(agendaPrintValue(e.title)||'Education Session')}</strong><span>${esc(agendaTimeRangeDisplayV415(agendaPrintValue(e.time)||'15 mins'))}</span></div>`,speaker,{className:'btc-education-row'});
+  return description?rows+agendaBtcRow('',`<span class="btc-subline">${esc(description)}</span>`,''):rows;
 }
 
 /* ---- the BSC design's "club support" line comes from data, never from code ---- */
@@ -1184,25 +1188,13 @@ function agendaBtcRow(length,program,person='',opts={}){
 }
 function agendaTimeRangeDisplayV415(v){return String(v||'').replace(/\bminutes\b/gi,'mins');}
 function agendaBtcSpeechRows(sp,i,totalSlots,record){
-  const title=agendaPrintValue(sp.title);
   const speaker=agendaMeetingPersonName(sp.name,record,{memberKey:sp.memberKey});
   const pathway=agendaPrintValue(pathwayDisplayName(sp.pathway));
-  const proj=[sp.projectNum,sp.projectName].filter(v=>agendaPrintValue(v));
-  const project=proj.length?proj.map(v=>esc(agendaPrintValue(v))).join(' · '):'';
+  const project=[sp.projectNum,sp.projectName].map(agendaPrintValue).filter(Boolean).map(v=>esc(v)).join(' · ');
   const time=agendaTimeRangeDisplayV415(agendaPrintValue(sp.time)||'5 - 7 mins');
-  const mainTitle=title||'Prepared Speech';
-  let rows=agendaBtcRow(i===1?`${agendaPreparedMinutes(record,agendaTemplateSpeakers(record,totalSlots))}'`:'',`<div class="btc-speech"><strong>${esc(mainTitle)}</strong><span>${esc(time)}</span></div>`,speaker,{className:'btc-speech-row'});
+  let rows=agendaBtcRow(i===1?`${agendaPreparedMinutes(record,agendaTemplateSpeakers(record,totalSlots))}'`:'',`<div class="btc-speech"><strong>${esc(agendaPrintValue(sp.title)||'Prepared Speech')}</strong><span>${esc(time)}</span></div>`,speaker,{className:'btc-speech-row'});
   if(pathway||project)rows+=agendaBtcRow('',`<div class="btc-speech-meta"><span>${esc(pathway)}</span><b>${project}</b></div>`,'',{className:'btc-speech-meta-row'});
   return rows;
-}
-function agendaBtcEducationTable(record){
-  const e=record.education||{};
-  const rawSpeaker=String(e.speaker||'').trim();
-  let displaySpeaker=agendaMeetingPersonName(e.speaker,record);
-  if(/\bDTM\b/i.test(rawSpeaker)){
-    displaySpeaker='DTM '+String(displaySpeaker||rawSpeaker).replace(/\b(?:DTM|TM)\b[.,]?/gi,'').replace(/\s+/g,' ').trim();
-  }
-  return `${agendaBtcRow(`${Math.max(10,agendaUpperTimeMinutes(e.time,15))}'`,`<div class="btc-speech"><strong>${esc(agendaPrintValue(e.title)||'Education Session')}</strong><span>${esc(agendaTimeRangeDisplayV415(agendaPrintValue(e.time)||'15 mins'))}</span></div>`,displaySpeaker,{className:'btc-education-row'})}${agendaPrintValue(e.description)?agendaBtcRow('',`<span class="btc-subline">${esc(agendaPrintValue(e.description))}</span>`,''):''}`;
 }
 function agendaBtcProgram(record){
   const r=agendaMeetingRenderRoles(record),cfg=agendaTemplateConfig(record),speakers=agendaTemplateSpeakers(record,cfg.speakerSlots);
