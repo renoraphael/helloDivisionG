@@ -1840,7 +1840,7 @@ function agendaMbtc2026A4HTML(record){
 }
 function agendaA4HTML(record){
   const design=agendaVisualStyle(record);
-  const html=design==='mbtc2026'?agendaMbtc2026A4HTML(record):['mbtc2025','baliTnc','makassarGrid'].includes(design)?agendaV372A4HTML(record,design):design==='stc'?agendaStcA4HTML(record):design==='stcFlipped'?agendaStcFlippedA4HTML(record):design==='bsc'?agendaBscA4HTML(record):design==='bintulu'?agendaBintuluA4HTML(record):design==='btcClassic'?agendaClassicA4HTML(record,'btcClassic'):design==='ubudClassic'?agendaClassicA4HTML(record,'ubudClassic'):agendaBtcA4HTML(record);
+  const html=design==='mbtc2026'?agendaMbtc2026A4HTML(record):['mbtc2025','baliTnc','makassarGrid'].includes(design)?agendaV372A4HTML(record,design):design==='stc'||design==='stcFlipped'?agendaStcA4HTML(record,design==='stcFlipped'):design==='bsc'?agendaBscA4HTML(record):design==='bintulu'?agendaBintuluA4HTML(record):design==='btcClassic'?agendaClassicA4HTML(record,'btcClassic'):design==='ubudClassic'?agendaClassicA4HTML(record,'ubudClassic'):agendaBtcA4HTML(record);
   return html.replace(/(\b\d{1,2}[:.]\d{2})\s*PM\b/gi,'$1');
 }
 function agendaGenerate(){
@@ -3677,7 +3677,7 @@ function agendaPartStc(){
   if(cfg.education&&record.education){const e=record.education;sec('Education Session');open();
    line(at(cursor),B(agendaPrintValue(e.title)||'Education Session'),P(e.speaker));
    if(agendaPrintValue(e.time)||agendaPrintValue(e.club))line('',agendaPrintValue(e.time)?E(`Length: ${agendaTimeRangeDisplayV415(agendaPrintValue(e.time)).replace(/\bmins\b/i,'minutes')}`):'',E(agendaPrintValue(e.club)||''));
-   cursor+=Math.max(10,agendaUpperTimeMinutes(e.time,15));}
+   cursor+=agendaEducationMinutes(record);}
   const prepared=()=>{sec(cfg.marathon?'Speech Marathon':'Prepared Speech Session');
    if(!speakers.length){open();line(at(cursor),B('Prepared Speech Session'));line('',E('Speaker lineup to be confirmed'));cursor+=15;return;}
    speakers.forEach((sp,i)=>{open();
@@ -3690,22 +3690,24 @@ function agendaPartStc(){
     line('',E(`Length: ${len}`));
     cursor+=agendaUpperTimeMinutes(sp.time,7)+2;});
    if(pn(r.timer)){open();line('-',E('Timer’s Report for Prepared Speakers'),P(r.timer));cursor+=agendaTimerReportMinutes(record);}};
-  let lastStage='';
-  const stages=agendaMeetingFlowStages(record);let stIdx=-1;
-  const evals=()=>{sec(stages[stIdx+1]==='ge'?'Evaluation Session':'Speech Evaluation Session');open();
-   if(speakers.length)speakers.forEach((sp,i)=>{line(i===0?at(cursor):'',E(`• Evaluator ${i+1}`),P(sp.evaluator));cursor+=AGENDA_EVALUATION_SLOT_MINUTES;});
-   else{line(at(cursor),E('Evaluation lineup follows confirmed speakers'));}
-   cursor=Math.ceil(cursor);if(pn(r.timer)){line('',E('• Timer’s Report for Evaluators'),P(r.timer));cursor+=agendaTimerReportMinutes(record);}};
-  const br=()=>{open('break');line(at(cursor),B('Photo Session & Break'),P(r.saa));cursor+=agendaBreakMinutes(record);};
-  const topics=()=>{if(cfg.marathon)return;sec('Table Topics Session');open();line(at(cursor),B('Table Topics Session'),P(r.ttm));cursor+=agendaTableTopicsMinutes(record);
-   if(pn(r.timer)){line('-',E('Timer’s Report for Table Topics'),P(r.timer));cursor+=agendaTimerReportMinutes(record);}};
-  const ge=()=>{if(lastStage!=='speechEval'){sec('General Evaluation Session');open();}let first=lastStage!=='speechEval';const T=()=>{const t=first?at(cursor):'';first=false;return t;};
-   if(agendaHasTteV407(record)){line(T(),E('• Table Topic Evaluation'),P(r.tableTopicsEvaluator));cursor+=5;}
-   if(agendaGeRoleReportMinutes(record,'grammarian')){line(T(),E('• Grammarian Report'),P(r.grammarian));cursor+=AGENDA_GRAMMARIAN_REPORT_MINUTES;}
-   if(agendaGeRoleReportMinutes(record,'ahCounter')){line(T(),E('• Ah Counter'),P(r.ahCounter));cursor+=AGENDA_AH_COUNTER_REPORT_MINUTES;}
-   if(pn(r.timer)){line(T(),E('• Timer’s Report · GE Team'),P(r.timer));cursor+=agendaTimerReportMinutes(record);}
-   cursor+=AGENDA_GE_TEAM_BUFFER_MINUTES;line(first?at(cursor):at(cursor),B('General Evaluation'),P(r.ge));cursor+=AGENDA_GE_REPORT_MINUTES;};
-  stages.forEach((st,ix)=>{stIdx=ix;if(st==='prepared')prepared();else if(st==='speechEval')evals();else if(st==='break'&&!cfg.marathon)br();else if(st==='topics')topics();else if(st==='ge')ge();lastStage=st;});
+  const report=(t,label)=>{if(pn(r.timer)){line(t,E(label),P(r.timer));cursor+=agendaTimerReportMinutes(record);}};
+  agendaEachStage(record,{
+   prepared,
+   speechEval(previous,next){sec(next==='ge'?'Evaluation Session':'Speech Evaluation Session');open();
+    speakers.forEach((sp,i)=>{line(i===0?at(cursor):'',E(`• Evaluator ${i+1}`),P(sp.evaluator));cursor+=AGENDA_EVALUATION_SLOT_MINUTES;});
+    if(!speakers.length)line(at(cursor),E('Evaluation lineup follows confirmed speakers'));
+    cursor=Math.ceil(cursor);report('','• Timer’s Report for Evaluators');},
+   break(){open('break');line(at(cursor),B('Photo Session & Break'),P(r.saa));cursor+=agendaBreakMinutes(record);},
+   topics(){sec('Table Topics Session');open();line(at(cursor),B('Table Topics Session'),P(r.ttm));cursor+=agendaTableTopicsMinutes(record);report('-','Timer’s Report for Table Topics');},
+   ge(previous){
+    /* straight after the speech evaluations the GE rows stay in that section, with no clock of their own */
+    let first=previous!=='speechEval';if(first){sec('General Evaluation Session');open();}
+    const T=()=>{const t=first?at(cursor):'';first=false;return t;};
+    const titles={tableTopicsEvaluator:'• Table Topic Evaluation',grammarian:'• Grammarian Report',ahCounter:'• Ah Counter'};
+    agendaGeReports(record,r).forEach(([role,mins,who])=>{line(T(),E(titles[role]),P(who));cursor+=mins;});
+    if(pn(r.timer))report(T(),'• Timer’s Report · GE Team');
+    cursor+=AGENDA_GE_TEAM_BUFFER_MINUTES;line(at(cursor),B('General Evaluation'),P(r.ge));cursor+=AGENDA_GE_REPORT_MINUTES;}
+  },cfg.marathon);
   open();
   if(pn(r.ballotCounter)){line(at(cursor),B('Award Session'),P(r.ballotCounter));cursor+=5;}
   line(at(cursor),B(record.roles?.actingPresident?'Acting President':'President'),P(r.president));['Announcements','Comment by Guests','Closing Remarks'].forEach(x=>line('',E(x)));cursor+=4;
@@ -3713,10 +3715,10 @@ function agendaPartStc(){
   return {html:out,rows,heads,blocks};
  }
 
- window.agendaStcA4HTML=function(record){
+ window.agendaStcA4HTML=function(record,flipped){
   const club=(db.clubs||[]).find(c=>normalized(c.number)===normalized(record.clubNumber));
   const profile=club?publicClubProfile(club):{};
-  const ex=record.exco||{},word=record.wordOfDay||{};
+  const word=record.wordOfDay||{};
   const cc=clubContacts(record.clubNumber)||{};
   const d=new Date(`${record.meetingDate||''}T12:00:00`);const okD=!isNaN(d);
   const weekday=okD?d.toLocaleDateString('en-GB',{weekday:'long'}):'Date';const dd=okD?d.getDate():'';
@@ -3731,7 +3733,7 @@ function agendaPartStc(){
   if(vlines.length===1&&profile.locationAddress&&nk(vlines[0])===nk(profile.locationTitle))vlines.push(...String(profile.locationAddress).split(/\s*,\s*(?=[A-Z])/).filter(Boolean));
   const zoom=[cc.zoomId?`Meeting ID: ${cc.zoomId}`:'',cc.zoomPass?`Passcode: ${cc.zoomPass}`:''].filter(Boolean);
   const modeLabel=hybrid?'HYBRID MEETING':online&&!onsite?'ONLINE MEETING':mode?`${mode.toUpperCase()} MEETING`.replace(/MEETING MEETING/,'MEETING'):'CLUB MEETING';
-  const roles=[['PRESIDENT',ex.president],['VP of EDUCATION',ex.vpEducation],['VP of MEMBERSHIP',ex.vpMembership],['VP of PUBLIC RELATIONS',ex.vpPr],['SECRETARY',ex.secretary],['TREASURER',ex.treasurer],['SERGEANT AT ARMS',ex.saa],['IMMEDIATE PAST PRESIDENT',ex.immediatePastPresident]].filter(([,n])=>agendaPrintValue(n));
+  const roles=agendaOffices(record,'PRESIDENT|VP of EDUCATION|VP of MEMBERSHIP|VP of PUBLIC RELATIONS|SECRETARY|TREASURER|SERGEANT AT ARMS|IMMEDIATE PAST PRESIDENT',n=>agendaPrintValue(n)?n:'');
   let xl=0;const excoHtml=roles.map(([role,n])=>{const c=personContacts(record.clubNumber,n)||{};const extra=[c.wa?`WA ${c.wa}`:'',c.ig?`IG ${c.ig.startsWith('@')?c.ig:'@'+c.ig}`:'',c.email||tiEmail(record.clubNumber,n)].filter(Boolean);xl+=2+extra.length;
    return `<div><i>${esc(role)}</i><b>${esc(stcName(n,record))}</b>${extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;}).join('');
   const xfs=Math.max(5.6,Math.min(7.6,330/Math.max(1,xl+roles.length*1.6)));
@@ -3747,11 +3749,10 @@ function agendaPartStc(){
   const net=(cc.networks&&cc.networks.length?cc.networks:['instagram']).filter(k=>SVG[k]);
   const social=agendaPrintValue(cc.social||profile.instagram||'');
   const wodP=agendaPrintValue(word.pronunciation),wodD=agendaPrintValue(word.definition),wodX=agendaPrintValue(word.example);
-  const flipped='';
-  return `<article class="agenda-a4-page stc-agenda-page stc2-page" data-a4-template="stc" style="--stc2-fs:${fs.toFixed(2)}pt;--stc2-xfs:${xfs.toFixed(2)}pt;--stc2-tfs:${tfs}pt">
+  return `<article class="agenda-a4-page stc-agenda-page stc2-page${flipped?' stc-flipped':''}" data-a4-template="${flipped?'stcFlipped':'stc'}" style="--stc2-fs:${fs.toFixed(2)}pt;--stc2-xfs:${xfs.toFixed(2)}pt;--stc2-tfs:${tfs}pt">
   <div class="stc2-sheet">
    <header class="stc-masthead stc2-head">
-    <div class="stc2-globe stc-logo"><img src="${agendaToastmastersLogoUrl()}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Official Toastmasters globe logo"></div>
+    <div class="stc2-globe stc-logo">${agendaGlobeImg(agendaToastmastersLogoUrl(),'Official Toastmasters globe logo','f')}</div>
     <div class="stc-masthead-center stc2-head-copy"><strong>${esc(record.clubName||'Toastmasters Club')}</strong><span>${meta}</span>${sched?`<span>${sched}</span>`:''}</div>
     <div class="stc2-club-logo">${logo?`<img class="${bb.logo&&bb.tint?'tint':''}" src="${logo}" alt="Club logo">`:`<b>${esc((record.clubName||'').replace(/\s*Toastmasters\s*Club$/i,''))}<br>Toastmasters</b>`}</div>
    </header>
@@ -3775,7 +3776,6 @@ function agendaPartStc(){
    <footer class="stc2-foot"><strong>FOLLOW US ON SOCIAL MEDIA</strong>${social?`<span>${esc(social)} ${net.map(k=>SVG[k]).join('')}</span>`:''}</footer>
   </div></article>`;
  };
- window.agendaStcFlippedA4HTML=function(record){return window.agendaStcA4HTML(record).replace('data-a4-template="stc"','data-a4-template="stcFlipped"').replace('class="agenda-a4-page stc-agenda-page stc2-page"','class="agenda-a4-page stc-agenda-page stc2-page stc-flipped"');};
 
  /* ---------- editor: Exco contacts for the STC agendas ---------- */
  function refreshPreview(){try{const rec=communityAgendaCurrentRecord();if(rec&&generatedMeetingsV725.has(rec.id)){const v=$('agendaGeneratedView');if(v)v.innerHTML=agendaA4HTML(rec);}}catch(_){}}
@@ -3786,7 +3786,7 @@ function agendaPartStc(){
   let rec=null;try{rec=communityAgendaCurrentRecord();}catch(_){}
   const style=rec?agendaVisualStyle(rec):'';
   if(!rec||!['stc','stcFlipped','mbtc2026'].includes(style)){if(box)box.remove();return;}/* v608: Magical-Bali's design shows the officers' WhatsApp numbers too */
-  const ex=rec.exco||{};const roles=[['President',ex.president],['VP of Education',ex.vpEducation],['VP of Membership',ex.vpMembership],['VP of Public Relations',ex.vpPr],['Secretary',ex.secretary],['Treasurer',ex.treasurer],['Sergeant at Arms',ex.saa],['Immediate Past President',ex.immediatePastPresident]].filter(([,n])=>agendaPrintValue(n));
+  const roles=agendaOffices(rec,'President|VP of Education|VP of Membership|VP of Public Relations|Secretary|Treasurer|Sergeant at Arms|Immediate Past President',n=>agendaPrintValue(n)?n:'');
   const sig=rec.clubNumber+'|'+roles.map(r=>r[1]).join('|');
   if(box&&box.dataset.sig===sig)return;
   const open=box?box.open:false;if(box)box.remove();
