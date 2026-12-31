@@ -1,4 +1,4 @@
-# Brief: v782 WhatsApp roster parser rebuild
+# Brief for Codex: v782 WhatsApp roster parser rebuild
 
 Written by Opus, 31 Dec 2026. Owner: "Brief it now". Engine order (see `engine-review.md`):
 1. posters (v779, Codex)
@@ -9,7 +9,7 @@ Written by Opus, 31 Dec 2026. Owner: "Brief it now". Engine order (see `engine-r
 
 Builder: not chosen yet. It is Codex once posters are done, or Sonnet once the agenda is done; the owner decides. Opus reviews and releases.
 
-## What the parser is today (measured on v778)
+## What the parser is today (measured on v778; v779 and v780 did not change it)
 
 - **Size:** about 85 KB in all. Two thirds of it is from before v500.
 - **Main block:** 12 functions, about 28 KB:
@@ -67,23 +67,63 @@ Builder: not chosen yet. It is Codex once posters are done, or Sonnet once the a
 | 3 | Not a roster | `agendaLooksLikeWhatsApp` gives the **same yes/no** as v781 on all cases, plus at least 30 non-roster texts (a chat, an email, a poster caption, empty) | `parser_golden.js` |
 | 4 | Old blocks gone | **0** of the listed wrapper blocks left; the parser parts of `v356`, `v500` and `v593` removed, and the rest of those blocks unchanged | `make_v782.py` asserts each removal; lint grep |
 | 5 | No wrapping | parser functions defined **once**, never wrapped | `parser_engine_lint.py` |
-| 6 | Smaller | parser code about 85 KB → **≤ 35 KB** | lint |
+| 6 | Smaller (soft goal) | parser code about 85 KB → about 35 KB. Owner: "i'm fine with slightly larger engine size" / "performance is what matters": report the real figure; never hold the build or risk identical results for bytes | lint |
 | 7 | All callers work | paste a roster in the agenda; roster to poster; the example; the meeting tools roster input. Each fills the same fields as v781 | `parser_checks.js` |
 | 8 | Nothing else changed | agenda, poster, slides, timer and ballot functions keep **identical source text** | source hash compare v781 vs v782 |
-| 9 | Not slower | parse time for the 25 rosters: v782 median **no slower** than v781 | `performance.now()` |
+| 9 | Faster (hard) | parse time over all golden cases (20 runs): v782 median **no slower** than v781, faster where possible; also the redraw after pasting a roster into the agenda | `performance.now()`, reported per case group |
 | 10 | No errors | **0** console errors in all checks | checks log |
 | 11 | Privacy | made-up names only, in every case and variant; no real roster text in the repo; `__leak().visible` = 0 | as for every build |
 
+## Boundaries (read before you start)
+
+**When to start and on what**
+- You may start now on the live v780 builds:
+  - offline: `~/Downloads/HelloDivisionG_v780.html`, read only (it embeds real member records);
+  - website input: ask Opus for the path.
+- The v781 agenda rebuild keeps every parser function byte-identical. So your golden results recorded on v780 must equal v781's.
+- Branch `codex/v782-whatsapp-parser` from `origin/main`.
+- When Opus says v781 is live:
+  - merge `origin/main`;
+  - point `make_v782.py` at the v781 inputs;
+  - run the golden cases on v781 (they must equal v780);
+  - only then finish the removals in `v500` and `v593`, which v781 also edits.
+
+**You may change**
+- `deployment/app-patches/v782/` (new: `whatsapp-parser.js`)
+- `deployment/app-patches/make_v782.py` (new)
+- new test files in `deployment/tests/` (`parser_golden.js`, `parser_checks.js`, `parser_engine_lint.py`, `parser-golden-v780.json`, made-up roster variants)
+- `deployment/tests/whatsapp/cases.json` and `rosters/`: add only. Never edit or delete an existing case or roster.
+- `project/briefs/v782-report.md` (new)
+- a short entry at the top of `project/HANDOFF.md`
+
+**You must not change**
+- Any other file in the repository: no `docs/`, no other `make_v*.py`, no `deployment/known-good/`, no SQL or migrations.
+- Any function outside the parser. In particular:
+  - the agenda engine (v781, Sonnet's `v781/agenda-engine.js`);
+  - the poster engine (v779);
+  - slides, timer and ballot;
+  - the newer screens (`v690`, `v755`, `v765`, `v767`, `v773`).
+- The shape of the parser's result. No new, renamed or removed fields, and no change to a value's type or format, even where it looks better. The agenda, posters and meeting tools read it.
+- The roster screen's look and wording. This is an engine rebuild, not a UI change.
+
+**You must not do**
+- Release, upload, push to `main`, merge a PR, or touch Supabase (production or TEST). Opus does all of that, only after the owner's yes.
+- Put real names, phone numbers, emails, meeting links, member records or real roster text in any committed file, test or commit message. Rosters and variants use made-up names only (project/DISTRICT_PLAN.md rule 8).
+- Commit generated HTML or any file built from a release input.
+- Add a wrapper, a compressed loader or a second parser beside the old one.
+- Test or recheck other engines or screens. The owner's rule is to test only what is being rebuilt. Here that is the parser and its four callers.
+
+**Stop and ask Opus (do not decide alone) when**
+- A golden case can't stay identical. Never re-record a case to make it pass.
+- You find an old fault. Write it down with a made-up roster that shows it, and fix it only after Opus says yes, in its own commit.
+- Anything outside the "may change" list seems to need a change.
+- You want to keep a block or a function that this brief says to remove (as with `v321` in v779). Ask first instead of reporting it afterwards.
+
 ## Rules for the builder
 
-- Start only after v781 (agenda) is live. Base: the v781 builds.
-- Branch: `<builder>/v782-whatsapp-parser` from `origin/main`.
-- Files:
-  - `deployment/app-patches/v782/whatsapp-parser.js`
-  - `deployment/app-patches/make_v782.py`, with `swap()` / `remove()` that assert exactly one match
-  - tests in `deployment/tests/`
-  - report in `project/briefs/v782-report.md`
-- Record the golden results on v781 **before** changing anything. Delete the old blocks in the same release. No wrapper on top of old code.
+- Record the golden results on v780 **before** changing anything.
+- Delete the old blocks in the same release.
+- Use `swap()` / `remove()` in `make_v782.py`, each asserting exactly one match. Change the title to `v782`, and the release name to `v782-community` on the website input.
 - Write the parser as clear steps:
   1. clean the text;
   2. find the club and date;
@@ -92,6 +132,11 @@ Builder: not chosen yet. It is Codex once posters are done, or Sonnet once the a
   5. read the education session.
 
   Each format rule gets a short comment naming the roster file in `deployment/tests/whatsapp/rosters` that needs it.
-- An old fault found on the way goes in its own commit, with a new made-up roster and the expected result added to `cases.json`. It is never mixed into the rebuild.
-- This rebuild is the parser, so testing the parser is allowed and expected (the owner's rule: test only what is being rebuilt). Do not recheck the other known-good engines.
-- Release HTML files embed real member records: read them only, and never commit generated HTML.
+- Speed comes first after identical results; size is a soft goal.
+- Report in `project/briefs/v782-report.md`:
+  - the KPI table with measured figures;
+  - the removed and kept blocks;
+  - the parse-time medians;
+  - the faults found (not fixed unless Opus said yes);
+  - what was not tested;
+  - how to re-run.
