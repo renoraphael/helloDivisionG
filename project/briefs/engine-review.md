@@ -5,8 +5,8 @@ The owner asked for a review of the five known-good engines (`deployment/known-g
 | Engine | Size | From before v500 | Script blocks | Deepest patch chain | Verdict |
 |---|---|---|---|---|---|
 | Club poster generator | 253 KB | 243 KB (96%) | 14 | `renderPosterGenerator` defined 8 times, each wrapping the last (v346 → v483); two blocks are named "runtime repair" and "lifecycle fix" | **Rebuild first** |
-| WhatsApp roster parser | 85 KB | 56 KB (66%) | 0 (inside the agenda tools) | `agendaMeetingFromWhatsApp` wrapped 10 times (v356 → v593) | **Rebuild**, safest: 25 saved rosters prove the output stays the same |
-| Agenda builder | 221 KB | 130 KB (59%) | 10 | `renderCommunityAgendaRecord` wrapped 4 times; club A4 designs redefined twice | **Rebuild**, after the parser |
+| WhatsApp roster parser | 85 KB | 56 KB (66%) | 0 (inside the agenda tools) | `agendaMeetingFromWhatsApp` wrapped 10 times (v356 → v593) | **Rebuild** third, after the agenda builder; 25 saved rosters prove the output stays the same |
+| Agenda builder | 221 KB | 130 KB (59%) | 10 | `renderCommunityAgendaRecord` wrapped 4 times; club A4 designs redefined twice | **Rebuild** second, after the posters; it keeps taking the old parser's output unchanged |
 | Meeting timer | 47 KB | 31 KB (66%) | 3 | `renderMeetingTimerLog` defined 3 times; one club-specific layer (v691) | **Rebuild with the ballot** (they share the v320 block) |
 | Ballot | 39 KB | 18 KB (46%) | 3 | the public voting page defined 4 times (v333 → hosted ballot) | **Rebuild with the timer**; the database side (015, 016, 026) is already new and stays |
 
@@ -29,4 +29,4 @@ The owner asked for a review of the five known-good engines (`deployment/known-g
 3. The old blocks are deleted in the same release, and the new code replaces the file in `deployment/known-good/`.
 4. One engine per release. Only that engine is tested (owner rule), but each test is thorough because it compares against the old output.
 
-Owner chose posters first (31 Dec 2026); brief: `project/briefs/v779-poster-engine.md`. Suggested order: posters, then the parser, then the agenda builder, then the timer and ballot together (with the ballot screen and its database extras). Starting after v777 and v778 are released keeps the builds from overlapping. Engines that read settings are easiest after the stage 7 switch; the posters and the parser read the least and can go first.
+Owner chose posters first (31 Dec 2026); brief: `project/briefs/v779-poster-engine.md`. Order (owner, 31 Dec 2026: posters first, then "swap the order of agenda builder and parser"): posters, then the agenda builder, then the parser, then the timer and ballot together (with the ballot screen and its database extras). Starting after v777 and v778 are released keeps the builds from overlapping. Engines that read settings are easiest after the stage 7 switch; the posters read the least and go first. The new agenda builder must accept the parser's output exactly as it is today, so the later parser rebuild only has to keep that output the same.
