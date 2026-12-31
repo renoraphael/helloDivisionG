@@ -1713,56 +1713,47 @@ function agendaMbtc2026Programme(record){
   row(5,'<b>General Evaluator (GE), explains all roles</b>',name(r.ge));cur+=5;
   [['Grammarian',r.grammarian],['Ah Counter',r.ahCounter],['Timer',r.timer],['Ballot Counter',r.ballotCounter]].forEach(([role,v])=>{if(name(v))row('',`<b>• ${role}</b>`,name(v));});
   if(cfg.installation){row(10,'<b>Club Executive Committee Installation</b>',name(r.president));cur+=10;}
-  if(cfg.education&&record.education){bar('Education Session','Speaker');const m=Math.max(10,agendaUpperTimeMinutes(record.education.time,15));row(m,`<b>${esc(record.education.title||'Educational Session')}</b>`,name(record.education.speaker));cur+=m;}
-  const prepared=()=>{
+  if(cfg.education&&record.education){bar('Education Session','Speaker');const m=agendaEducationMinutes(record);row(m,`<b>${esc(record.education.title||'Educational Session')}</b>`,name(record.education.speaker));cur+=m;}
+  agendaEachStage(record,{
+   prepared(){
     bar(cfg.marathon?'Speech Marathon':'Prepared Speech Session','Speakers');
     if(!speakers.length){row(15,'<b>Prepared Speech Session</b>','');cur+=15;return;}
     let total=0;
-    const items=speakers.map((sp,i)=>{total+=agendaUpperTimeMinutes(sp.time,7)+2;
-      return {time:agendaPrintValue(sp.time)?agendaTimeRangeDisplayV415(agendaPrintValue(sp.time)):'',title:agendaPrintValue(sp.title)||`Prepared Speech ${i+1}`,pathway:agendaPrintValue(pathwayDisplayName(sp.pathway)),code:agendaPrintValue(sp.projectNum),project:agendaPrintValue(sp.projectName),person:name(sp.name)};});
+    const items=speakers.map((sp,i)=>{const s=agendaSpeech(sp,i);total+=s.minutes;return {...s,time:s.time?agendaTimeRangeDisplayV415(s.time):'',person:name(sp.name)};});
     row(2,'TOM introduces Speakers and Speeches',name(r.tom),'intro');cur+=2;
     const blockMin=Math.max(1,total-2);
     out+=`<div class="m26-speech"><div class="m26-min" style="grid-row:1 / span ${items.length}">${esc(String(blockMin))}'</div>${items.map((it,i)=>`<div class="m26-act m26-sp-act" style="grid-row:${i+1}"><span class="m26-sp-head"><i class="m26-sp-title">${esc(it.title)}</i>${it.time?`<span class="m26-sp-time">${esc(it.time)}</span>`:''}</span><span class="m26-sp-meta"><span>${esc(it.pathway)}</span><span>${esc(it.code)}</span><span>${esc(it.project)}</span></span></div><div class="m26-who" style="grid-row:${i+1}">${esc(it.person)}</div>`).join('')}</div>`;
     weight+=items.length*2.2;cur+=blockMin;timerReport();
-  };
-  const evals=()=>{
+   },
+   speechEval(){
     bar('Evaluation Session');
-    if(speakers.length)row('','GE calls upon Speech Evaluators',name(r.ge),'intro');
     if(speakers.length){
+      row('','GE calls upon Speech Evaluators',name(r.ge),'intro');
       const total=Math.ceil(AGENDA_EVALUATION_SLOT_MINUTES*speakers.length);
       out+=`<div class="m26-speech m26-evalblock"><div class="m26-min" style="grid-row:1 / span ${speakers.length}">${total}'</div>${speakers.map((sp,i)=>`<div class="m26-act m26-eval-act" style="grid-row:${i+1}">Speech Evaluation for ${esc(name(sp.name)||'Prepared Speech')}</div><div class="m26-who" style="grid-row:${i+1}">${esc(name(sp.evaluator))}</div>`).join('')}</div>`;
       weight+=speakers.length;cur+=AGENDA_EVALUATION_SLOT_MINUTES*speakers.length;
     }
     cur=Math.ceil(cur);timerReport();
-  };
-  const br=()=>{bar('Break + Group Photo','SAA');const m=agendaBreakMinutes(record);row(m,'<b>Short break followed by a group photo led by the SAA.</b>','');cur+=m;};
-  const topics=()=>{
-    if(cfg.marathon)return;
+   },
+   break(){bar('Break + Group Photo','SAA');const m=agendaBreakMinutes(record);row(m,'<b>Short break followed by a group photo led by the SAA.</b>','');cur+=m;},
+   topics(){
     bar('Table Topic Session');
     const total=Math.max(3,agendaTableTopicsMinutes(record));
     row(2,'Table Topics Introduction',name(r.ttm),'intro');cur+=2;
     row(total-2,'<b>Table Topics Speakers &amp; Eval (2-4 min each)</b>','Audiences');cur+=total-2;
     timerReport();
-  };
-  const geReports=(merged)=>{
+   },
+   ge(previous){
+    const merged=previous==='speechEval';
     if(!merged)bar('General Evaluation Session');
-    if(agendaHasTteV407(record)){row(5,'<b>Table Topics Evaluator’s Report</b>',name(r.tableTopicsEvaluator));cur+=5;}
-    if(agendaGeRoleReportMinutes(record,'grammarian')){row(AGENDA_GRAMMARIAN_REPORT_MINUTES,'<b>Grammarian’s Report</b>',name(r.grammarian));cur+=AGENDA_GRAMMARIAN_REPORT_MINUTES;}
-    if(agendaGeRoleReportMinutes(record,'ahCounter')){row(AGENDA_AH_COUNTER_REPORT_MINUTES,'<b>Ah Counter’s Report</b>',name(r.ahCounter));cur+=AGENDA_AH_COUNTER_REPORT_MINUTES;}
+    const titles={tableTopicsEvaluator:'Table Topics Evaluator’s Report',grammarian:'Grammarian’s Report',ahCounter:'Ah Counter’s Report'};
+    agendaGeReports(record,r).forEach(([role,mins,who])=>{row(mins,`<b>${titles[role]}</b>`,name(who));cur+=mins;});
     timerReport(merged); // one timer's report already covers the evaluation session
     cur+=AGENDA_GE_TEAM_BUFFER_MINUTES;
     row(AGENDA_GE_REPORT_MINUTES,'<b>GE’s Report</b>',name(r.ge));cur+=AGENDA_GE_REPORT_MINUTES;
     row(5,'<b>Ballot Counter announces Best Speakers</b>',name(r.ballotCounter));cur+=5;
-  };
-  let previous='';
-  agendaMeetingFlowStages(record).forEach(stage=>{
-    if(stage==='prepared')prepared();
-    else if(stage==='speechEval')evals();
-    else if(stage==='break'&&!cfg.marathon)br();
-    else if(stage==='topics')topics();
-    else if(stage==='ge')geReports(previous==='speechEval');
-    previous=stage;
-  });
+   }
+  },cfg.marathon);
   bar('Final Session');
   row(10,'<b>TOM calls Club President to close meeting</b>',name(r.president));cur+=10;
   row('','Guest Comments, Announcements, and Closing Remarks','','intro');
@@ -1800,7 +1791,7 @@ function agendaMbtc2026A4HTML(record){
   const rowH=Math.max(3.1,Math.min(5.0,5.0-(rowsWeight-38)*0.05)).toFixed(2),fs=Math.max(6.2,Math.min(7.6,7.6-(rowsWeight-38)*0.03)).toFixed(2),gap=Math.max(1.8,Math.min(3.4,3.4-(rowsWeight-38)*0.06)).toFixed(2);
   return `<article class="agenda-a4-page m26-page v372-mbtc2026" data-a4-template="mbtc2026" style="--m26-r:${rowH}mm;--m26-fs:${fs}pt;--m26-gap:${gap}mm" aria-label="A4 meeting agenda">
     <div class="m26-sheet">
-      <div class="m26-logo"><img src="${meta.logo}" onerror="if(!this.dataset.officialGlobeSvgFallback){this.dataset.officialGlobeSvgFallback='1';this.src=window.AGENDA_OFFICIAL_GLOBE_SVG_V372;}" alt="Official Toastmasters globe logo"></div>
+      <div class="m26-logo">${agendaGlobeImg(meta.logo,'Official Toastmasters globe logo')}</div>
       <div class="m26-title">${esc(title)}</div>
       <div class="m26-wodh">Word of The Day</div>
       <div class="m26-theme"><span class="m26-theme-label">Theme:</span><div class="m26-theme-box">${agendaThemeCopyV462(record.theme)}</div><time class="m26-date">${esc(date)}</time></div>
