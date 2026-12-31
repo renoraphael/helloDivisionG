@@ -4,6 +4,10 @@ Updated 31 December 2026 (Asia/Makassar).
 
 
 
+## v779 Club poster engine · review hold
+
+See [the v779 KPI report](briefs/v779-report.md) on `codex/v779-poster-engine`. The script exceeds the 120 KB cap. Please review the size decision and the retained IG lifecycle before merging. The offline and website v779 builds both accepted the v780 patch locally. No release, shared records or production services changed.
+
 ## v780 (31 Dec 2026), small fixes by Opus, not released yet
 - Owner: "do v780 now", then "codex still work on poster, just wait". So v779 (Codex posters) goes first; v780 is then built on top of v779 (tested on v778). `deployment/app-patches/make_v780.py`.
 - Website-only questions (sign out, officer access, give a club seat away, undo a member import, remove a speech): every script in both v778 builds that waits for an in-app question was parsed in the browser (217 website, 210 offline): 0 errors, so each question waits for the answer. No change needed.
