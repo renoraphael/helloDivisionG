@@ -2,6 +2,10 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## v775 review · My Area and Club posters
+
+The owner requested both changes in v775. Review branch `codex/v775-my-area` based on `5997cba`. The patch builds against both private v773 inputs. Reapply after v774 and verify the connected role and data flows before release. No database or production changes. See [the v775 report](briefs/v775-report.md) for checks and local screenshot paths.
+
 ## Database stages 3–6 live in production (31 Dec 2026), owner approved ("Yes, apply them")
 
 - Applied in order: 033, 034, 035, 036, 037, 039 (038 earlier the same day). Nothing newer was in production first; v773 stays the current release and members stay on v746.

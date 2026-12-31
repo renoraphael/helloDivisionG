@@ -1,0 +1,90 @@
+/* My Area, using the Overview palette. */
+#homeTools775{margin-left:auto;display:flex;gap:8px;align-items:center}
+#homeTools775[hidden],#ad-home[hidden]{display:none!important}
+#homeTools775 select{height:36px;border-radius:var(--ds-radius-inner);border:1px solid var(--ds-border);color:var(--ds-text);background:var(--ds-panel-2);padding:0 8px;font:600 15px var(--ds-font-body)}
+#homeTools775 svg,#ad-home .ma svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body #ad-home.active:not([hidden]){display:block!important;max-width:1280px;margin:auto;container-type:inline-size}
+#ad-home .ma{color:var(--ds-text);font:400 15px/1.35 var(--ds-font-body);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ad-home .ma *{box-sizing:border-box;min-width:0;letter-spacing:normal}
+#ad-home .ma :is(h2,h3,h4,p){margin:0;text-transform:none}
+#ad-home .ma :is(article,.maGoals,.maHero,dialog){background:var(--ds-panel);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);overflow:hidden;margin:0 0 14px}
+#ad-home .ma .maHero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px;
+ background:radial-gradient(ellipse at top left,var(--ds-maroon),transparent 72%),radial-gradient(ellipse at top right,var(--ds-primary),transparent 68%),var(--ds-panel)}
+#ad-home .ma .maBadge{font-size:13px;color:var(--ds-highlight);text-transform:uppercase;letter-spacing:.06em}
+#ad-home .maBadge span{display:inline-block;border:1px solid var(--edge);border-radius:8px;color:var(--edge);padding:3px 7px;margin-right:5px}
+#ad-home .ma h2{font:700 27px/1.3 var(--ds-font-display);margin:8px 0 3px;color:var(--ds-text)}
+#ad-home .maStats{display:flex;gap:28px;margin-top:16px}
+#ad-home .ma strong{font:700 25px var(--ds-font-display)}
+#ad-home .ma small{display:block;font:400 14px/1.3 var(--ds-font-body);color:var(--ds-text-2);margin-top:2px}
+html body #ad-home .ma button.maDial:not(#_):not(#_){position:relative;isolation:isolate;width:136px!important;height:136px!important;flex:none;display:grid;align-content:center;justify-items:center;gap:2px;
+ background:conic-gradient(var(--ds-accent-2) var(--percent),var(--ds-neutral-mark) 0)!important;color:var(--ds-text)!important;
+ border:none!important;border-radius:50%!important;box-shadow:none!important;font:600 14px var(--ds-font-body)!important;cursor:pointer}
+#ad-home .maDial::before{content:'';position:absolute;inset:11px;border-radius:50%;background:var(--ds-panel);z-index:-1}
+#ad-home .ma dialog{margin:auto;color:var(--ds-text);padding:6px;width:min(430px,94vw);max-height:85dvh;overflow:auto;box-shadow:var(--ds-shadow-pop)}
+#ad-home .ma dialog::backdrop{background:color-mix(in srgb,var(--ds-canvas) 70%,transparent)}
+#ad-home .maGoals{display:grid;grid-template-columns:repeat(4,1fr)}
+#ad-home .maGoals>div{padding:14px 16px;border-left:1px solid var(--ds-border)}
+#ad-home .maGoals>div:first-child{border:none}
+#ad-home .maGoals b{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+#ad-home .maTile{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--ink);background:color-mix(in srgb,var(--ink) 17%,transparent)}
+#ad-home .maBlocks{display:flex;gap:4px;margin:6px 0}
+#ad-home .maBlocks i{height:8px;border-radius:3px;flex:1;border:1px solid var(--ds-text-2)}
+#ad-home .maBlocks .done{background:var(--ds-good);border-color:var(--ds-good)}
+#ad-home .maBlocks .close{background:var(--ds-accent);border-color:var(--ds-accent)}
+#ad-home .maDcp{max-width:160px}
+#ad-home .maDcp i{height:auto;aspect-ratio:1}
+#ad-home .maTag{display:inline-block;border-radius:var(--ds-radius-pill);font:600 13px/1.25 var(--ds-font-body);background:color-mix(in srgb,currentColor 12%,transparent);padding:3px 9px;max-width:100%}
+#ad-home .ma .maGood{color:var(--ds-good)}
+#ad-home .ma .maWarn{color:var(--ds-warn)}
+#ad-home .ma .maBad{color:var(--ds-bad)}
+#ad-home .maColumns{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+#ad-home .ma :is(header,.maRow){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ds-hairline)}
+#ad-home .ma header,#ad-home .ma p{font-size:14px;color:var(--ds-text-2)}
+#ad-home .ma p{padding:14px}
+#ad-home .ma header{border:none}
+#ad-home .ma h3{font:700 17px var(--ds-font-display);color:var(--ds-text)}
+#ad-home .ma h4:not(.maBad){color:var(--ds-text-2)}
+#ad-home .ma h4{font:600 13px var(--ds-font-display);padding:9px 16px;text-transform:uppercase;letter-spacing:.06em}
+#ad-home .maRow:last-child{border-bottom:none}
+#ad-home .ma .maEdge{border-left:3px solid var(--edge)}
+#ad-home .ma .maLate{border-left:3px solid var(--ds-bad)}
+#ad-home .maCopy{flex:1}
+#ad-home .maCopy b{font-weight:600;font-size:16px}
+#ad-home .maCopy .maTag{float:right}
+#ad-home .maRenew{width:68px;text-align:right;font-size:14px}
+#ad-home .maRenew i{display:block;height:6px;border-radius:6px;background:var(--ds-neutral-mark);margin-top:5px}
+#ad-home .maRenew i i{background:var(--ds-good)}
+@container(max-width:800px){
+ #ad-home .maColumns{grid-template-columns:1fr;gap:0}
+ #ad-home .maGoals{grid-template-columns:1fr 1fr}
+ #ad-home .maGoals>div{padding:12px;border-bottom:1px solid var(--ds-border)}
+ #ad-home .ma .maHero{display:block;position:relative;padding:16px}
+ #ad-home .ma h2{font-size:21px;padding-right:90px;min-height:58px}
+ html body #ad-home .ma button.maDial:not(#_):not(#_){position:absolute;top:10px;right:10px;width:88px!important;height:88px!important;font-size:13px!important}
+ #ad-home .maDial::before{inset:6px}
+ #ad-home .ma strong{font-size:19px}
+ #ad-home .maStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ #ad-home .maBadge{display:block;padding-right:80px}
+ #ad-home .ma :is(header,.maRow){padding:10px;gap:7px}
+ #ad-home .ma header{font-size:13px}
+ #ad-home .maRow>.maTag{max-width:72px;text-align:center}
+ #ad-home .maTile{width:29px;height:29px}
+}
+@media(max-width:960px){
+ body.myArea775 #hdgTop{display:flex;flex-wrap:wrap;gap:4px;padding-inline:8px}
+ body.myArea775 #hdgTop .hs-crumb>:is(i,span){display:none}
+ body.myArea775 #hdgTop .hs-crumb{min-width:0;flex:1}
+ #homeTools775{gap:4px}
+ html body :is(#homeTools775,#ad-home .ma) .ds-btn.ds-ico:not(#_):not(#_){width:44px!important;height:44px!important;--b-h:44px}
+ #homeTools775 select{height:44px}
+}
+/* Keep the shared search entry point clear of row actions on small screens. */
+@media(min-width:821px){
+ #hdgTop #homeTools775 [data-home=find],#hdgTop #posterTools768 #find768{display:none!important}
+}
+@media(max-width:820px){
+ html body:is(.myArea775,.posters768) #hdgFindFab:not(#_):not(#_){display:none!important}
+ body.myArea775 #hdgTop:has(#homeTools775 select) .hs-crumb{display:none}
+ body.myArea775 #homeTools775 select{min-width:46px}
+ body.myArea775 #hdgTop .hs-bell summary{min-width:44px;min-height:44px}
+}
