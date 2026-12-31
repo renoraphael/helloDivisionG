@@ -1192,14 +1192,7 @@
   .bsc-agenda-page .bsc-theme>span{color:#171717}
   .bsc-agenda-page .bsc-theme>strong{color:#D94E35!important}
 }
-.poster-agenda-link-v360{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:12px 13px;border-radius:16px;background:rgba(8,58,122,.48);border:1px solid rgba(121,166,226,.16)}
-.poster-agenda-link-v360>div{min-width:0;display:grid;gap:3px}
-.poster-agenda-link-v360 span{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fbee3}
-.poster-agenda-link-v360 strong{font-size:13px;line-height:1.35;color:#edf5ff}
-.poster-agenda-link-v360 .btn{flex:0 0 auto;min-height:34px!important;padding:7px 11px!important}
-.poster-agenda-link-v360 .btn:disabled{opacity:.48}
 :is(#communityPanelAgenda,#communityPanelSlides,#communityPanelTtm) .agenda-source-badge.is-shared-meeting-v360,#communityPanelPoster .agenda-source-badge.is-shared-meeting-v360{border-color:rgba(109,222,170,.34);color:#c7f4da}
-@media(max-width:680px){.poster-agenda-link-v360{align-items:flex-start;flex-direction:column}.poster-agenda-link-v360 .btn{width:100%}}
 /* STC-inspired third A4 template — one-page print fidelity, no modification of the older designs. */
 .agenda-a4-page.stc-agenda-page{padding:0;background:#fff;color:#1e2833;font-family:Montserrat,Arial,sans-serif}
 .stc-masthead{background:#8f1f3b;display:grid;grid-template-columns:39mm minmax(0,1fr) 35mm;gap:3mm;align-items:center;padding:2.5mm 5mm;color:#fff;min-width:0}
@@ -3359,3 +3352,17 @@ html:not(.theme-ti):not(.theme-maroon):not(#c1):not(#c2):not(#c3):not(#c4) body 
 :is(#communityPanelAgenda,#v724) .v724-new{grid-template-columns:1fr}
 :is(#communityPanelAgenda,#v724) .v724-new .btn{width:100%}
 }
+/* v500 meeting series */
+#v500Series{grid-column:1/-1;margin:10px 0 4px;padding:12px;border:1px solid rgba(242,201,76,.35);border-radius:14px;background:rgba(242,201,76,.06)}
+#v500Series .v500-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+#v500Series .v500-head strong{font-size:13.5px}
+#v500Series small{font-size:11.5px;opacity:.72}
+#v500Series .v500-seg{display:flex;flex-wrap:wrap;gap:6px}
+#v500Series .v500-seg button{border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+#v500Series .v500-seg button.on{background:#F2C94C;color:#14213D;border-color:transparent}
+#v500Series .v500-meta{margin-top:8px;font-size:12px;opacity:.85;line-height:1.45}
+#v500Series .v502-varies{margin:6px 0 4px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.07);font-size:12px;line-height:1.4}
+#v500Series .v502-varies.missing{background:rgba(242,201,76,.18);border:1px solid rgba(242,201,76,.55)}
+#v500Series label.v500-name{display:block;margin-top:8px;font-size:12px;font-weight:700}
+#v500Series label.v500-name input{width:100%;margin-top:4px}
+.v500-agenda-series select{width:100%}

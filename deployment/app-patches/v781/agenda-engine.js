@@ -7,7 +7,7 @@ const AE={};
 /* ================= public functions ================= */
 function renderCommunityAgendaRecord(){
   const result=agendaRecordView.apply(this,arguments);
-  AE.topicsAfterRecord?.();AE.autoStyleLabel?.();AE.galleryAfterRecord?.();AE.formatRecord?.();AE.shortAfterRecord?.();
+  AE.topicsAfterRecord?.();AE.autoStyleLabel?.();AE.galleryAfterRecord?.();AE.formatRecord?.();AE.seriesAfterRecord?.();AE.shortAfterRecord?.();
   AE.stcContacts?.();AE.partsAfterRecord?.();window.hdgV725?.refreshBar?.();AE.rolesSoon?.();AE.importerSync?.();
   return result;
 }
@@ -18,7 +18,7 @@ function renderCommunityAgendaPrototype(){
 }
 function selectCommunityAgendaMeeting(){
   const result=agendaMeetingOpen.apply(this,arguments);
-  AE.rolesSoon?.();AE.importerSync?.();
+  AE.rolesSoon?.();AE.importerSync?.();AE.shareContext?.(result);
   return result;
 }
 function agendaClubChanged(){
@@ -65,7 +65,7 @@ function renderAgendaTableTopicsTool(record){
   AE.topicsNumbers?.(record);AE.topicsLabels?.(record);
 }
 function v489Tidy(){
-  AE.tidyShorten?.();AE.tidyBase?.();AE.tidyFormat?.();AE.tidyDuration?.();AE.tidyParts?.();AE.educationPicker?.();
+  AE.tidyShorten?.();AE.tidyBase?.();AE.tidyFormat?.();AE.tidySeries?.();AE.tidyDuration?.();AE.tidyParts?.();AE.educationPicker?.();
 }
 
 /* ---- speaker rows ---- */
@@ -4064,6 +4064,108 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 /* in the order the patches used to load */
+/* ================= shared with the poster tool: set up at once, the poster engine reads both as it loads ================= */
+/* the meeting the agenda and the poster tool both work on */
+(function(){
+  let syncing=false;
+  function ctx(){
+    db.ui=db.ui||{};
+    db.ui.sharedMeetingContext=db.ui.sharedMeetingContext||{clubNumber:'',agendaRecordId:'',posterMeetingId:'',meetingDate:'',source:'',updatedAt:0};
+    return db.ui.sharedMeetingContext;
+  }
+  const refreshLinkUI=()=>window.hdgPosterHooks?.refreshLink?.();
+  function setContext(data,source){
+    if(syncing)return ctx();
+    const c=ctx();
+    Object.assign(c,{...data,source:source||c.source||'',updatedAt:Date.now()});
+    try{if(typeof persistLocalState==='function')persistLocalState();}catch(_){}
+    refreshLinkUI();
+    return c;
+  }
+  const agendaRecord=id=>{try{return (typeof agendaStore==='function'?agendaStore():[]).find(r=>String(r?.id)===String(id))||null;}catch(_){return null;}};
+  const agendaCurrentExact=()=>communityAgendaCurrentRecord();
+  window.hdgMeetingContext={ctx,setContext,agendaRecord,agendaCurrentExact,
+    busy:()=>syncing,setBusy:value=>{syncing=value;}};
+  AE.shareContext=opened=>{
+    const record=!syncing&&opened&&agendaCurrentExact();
+    if(record)setContext({clubNumber:record.clubNumber||'',agendaRecordId:record.id||'',posterMeetingId:record.id||'',meetingDate:record.meetingDate||''},'agenda');
+    refreshLinkUI();
+  };
+})();
+
+/* meeting series: sister branches and extra meeting series, from the club profile's "Additional meeting series". A meeting in a
+   series has its own venue, time and poster name. Settings are in db.ui.posterSeriesV500[clubId], the choice in record.meetingSeriesV500.
+   The WhatsApp roster's choice of a series is a parser step and stays with the parser. */
+(function(){
+  const $=id=>document.getElementById(id);
+  const slug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const prof=c=>{try{return publicClubProfile(c)||{};}catch(_){return (c&&c.publicProfile)||{};}};
+  const clubById=id=>(db.clubs||[]).find(c=>c.id===id||('c'+c.number)===id)||null;
+  const clubByNo=n=>(db.clubs||[]).find(c=>String(c.number).replace(/^0+/,'')===String(n||'').replace(/^0+/,''))||null;
+  const SV=()=>{db.ui=db.ui||{};return db.ui.posterSeriesV500=db.ui.posterSeriesV500||{};};
+  function splitLoc(l){
+    const [venue,...note]=String(l||'').trim().split(/\s*·\s*/);
+    return {venue:/varies|tbc|tba/i.test(venue)?'':venue,note:note.join(' · ')};
+  }
+/*@@lift:seriesDefaults@@*/
+  function seriesOf(c){
+    if(!c)return [];
+    const p=prof(c),extra=Array.isArray(p.extraSchedules)?p.extraSchedules:[];
+    if(!extra.length)return [];
+    const main={key:'',title:c.name,short:'Main',location:p.publicLocation||'',schedule:p.meetingSchedule||'',mode:p.meetingMode||''};
+    return [main].concat(extra.map(x=>({key:slug(x.title),title:x.title||'Additional meeting',short:x.calendarShortName||x.calendarBrand?.shortName||x.title,
+        location:x.location||'',schedule:x.schedule||'',mode:x.meetingMode||'',notes:x.notes||''})))
+      .map(x=>Object.assign(x,{varies:/varies|changes|tbc|tba/i.test(x.location)},SERIES_DEFAULTS(c,x)));
+  }
+  const dname=(c,x)=>{
+    if(!x)return '';
+    if(!x.key)return x.title;
+    const names=(SV()[c.id]||{}).names;
+    return (names&&String(names[x.key]||'').trim())||x.defName||x.title;
+  };
+  window.seriesDisplayNameV502=(c,k)=>{const x=seriesOf(c).find(y=>y.key===k);return x?dname(c,x):'';};
+  window.meetingSeriesOfClubV500=seriesOf;
+  window.hdgMeetingSeries={seriesOf,dname,SV,splitLoc,prof,clubById,clubByNo};
+
+  /* the "Meeting series" choice in the agenda editor, above the venue */
+  function seriesPicked(event){
+    const record=communityAgendaCurrentRecord();
+    const club=record&&clubByNo(record.clubNumber);
+    const list=seriesOf(club),key=event.target.value;
+    const before=list.find(x=>x.key===(record.meetingSeriesV500||''))||list[0],next=list.find(x=>x.key===key);
+    record.meetingSeriesV500=key;
+    const venue=$('agendaEditVenue'),mainVenue=String(prof(club).locationTitle||'');
+    const nextVenue=key?splitLoc(next.location).venue:(mainVenue||splitLoc(next.location).venue||'');
+    if(venue){
+      const typed=venue.value.trim();
+      if(!typed||typed===splitLoc(before.location).venue||list.some(x=>splitLoc(x.location).venue===typed)||typed===mainVenue)venue.value=nextVenue;
+    }
+    try{saveAgendaRecordEditor();}catch(e){console.warn(e);}
+    try{saveData();}catch(_){}
+  }
+  function agendaUi(){
+    const venue=$('agendaEditVenue');
+    if(!venue)return;
+    const record=(()=>{try{return communityAgendaCurrentRecord();}catch(_){return null;}})();
+    const club=record&&clubByNo(record.clubNumber),list=seriesOf(club);
+    let cell=document.querySelector('.v500-agenda-series');
+    if(!list.length){cell?.remove();return;}
+    if(!cell){
+      cell=document.createElement('div');cell.className='field v500-agenda-series';
+      cell.innerHTML='<label>Meeting series</label><select id="v500AgendaSeries" class="app-standard-select"></select>';
+      const field=venue.closest('.field');field.parentNode.insertBefore(cell,field);
+      cell.querySelector('select').addEventListener('change',seriesPicked);
+    }
+    const select=cell.querySelector('select');
+    if(document.activeElement===select)return;
+    const key=record.meetingSeriesV500||'',current=list.find(x=>x.key===key);
+    venue.placeholder=current&&current.key&&current.varies?"This month's venue (changes every month)":'';
+    select.innerHTML=list.map(x=>`<option value="${esc(x.key)}"${x.key===key?' selected':''}>${esc(x.key?dname(club,x):x.title+' (main)')}</option>`).join('');
+  }
+  AE.tidySeries=()=>{try{agendaUi();}catch(e){console.warn('v500 agenda',e);}};
+  AE.seriesAfterRecord=()=>setTimeout(()=>{try{agendaUi();}catch(_){}},70);
+})();
+
 function agendaEngineStart(){
   agendaPartPickers();
   agendaPartSpeakerNote();

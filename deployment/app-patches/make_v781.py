@@ -251,6 +251,12 @@ def main():
     old_rule = re.search(r'function (v306\w+Record)\(\)', page.body('function v306MeetingClubNumber('))
     if not old_rule:
         sys.exit('evaluator rule: not found in the input')
+    # meeting series: its built-in contacts and its WhatsApp parser step come from the input, unchanged
+    series = page.body('v500-meeting-series-js')
+    i, j = span(series, ' /* v502: built-in defaults', ' const dname=', 'series defaults')
+    module = once(module, '/*@@lift:seriesDefaults@@*/\n', series[i:j], 'series defaults place')
+    i, j = span(series, ' /* ---------- WhatsApp parser:', None, 'series parser step')
+    series_parser = series[i:j]
     # "Clear" on the website must not delete imported records: the reset part always comes from the input
     rs = page.body('v319-agenda-badge-reset-fix')
     a, b = span(rs, '  function resetAgendaWorkspaceFromImport(', None, 'reset part')
@@ -296,6 +302,12 @@ def main():
     for marker in WHOLE_BY_NAME + WHOLE:
         page.replace_element(marker, '')
     page.replace_element(START, '<script id="agenda-engine-start">agendaEngineStart();</script>')
+    # the parser step keeps its place among the other parser steps; what it calls is read from the module when it runs
+    page.replace_element('v500-meeting-series-js', '<script id="agenda-series-parser">\n(function(){\n'
+        " const lazy=name=>(...a)=>window.hdgMeetingSeries[name](...a);\n"
+        " const seriesOf=lazy('seriesOf'),clubByNo=lazy('clubByNo'),SV=lazy('SV'),splitLoc=lazy('splitLoc'),prof=lazy('prof');\n"
+        + series_parser + '})();\n</script>')
+    page.replace_element('v360-shared-agenda-poster-context-script', '')
 
     # 4. the data field behind the "Club support" line, next to the other exco fields
     anchor = 'id="agendaEditSaa" list="agendaMemberNames" autocomplete="off" placeholder="Unassigned"></div>'
