@@ -5,8 +5,9 @@
 -- migration prepares the tables; it does not by itself make them confidential.
 --
 -- Visit reports: one row each in hdg_leader_records (022), kind 'visit_report'. Only the maintainer,
--- the Division Director and that Area's Area Director can read or write them. Division council
--- members and district roles, who read other leader records, do not see visit reports.
+-- the district trio (District Director, PQD, CGD), the Division Director and that Area's Area Director
+-- can read or write them (owner, 31 Dec 2026). Division council members and the other district roles,
+-- who read other leader records, do not see visit reports.
 -- Agenda templates: one row each in hdg_agenda_templates. Division templates: approved leaders of that
 -- division. Club templates (rule 22, the owner names them): that club's officers, its approved Division
 -- Director and the maintainer. Writes only through hdg_save_agenda_template.
@@ -33,7 +34,8 @@ as $$
  select auth.uid() is not null and p_area is not null and left(p_area,1)=p_division and (
   hdg_sync_private.is_maintainer()
   or exists(select 1 from hdg_sync_private.my_roles() r where
-   (r.role='division_director' and r.scope_code=p_division)
+   r.role in ('district_director','pqd','cgd')
+   or (r.role='division_director' and r.scope_code=p_division)
    or (r.role='area_director' and r.scope_code=p_area)))
 $$;
 revoke all on function hdg_sync_private.visit_report_scope(text,text) from public,anon;

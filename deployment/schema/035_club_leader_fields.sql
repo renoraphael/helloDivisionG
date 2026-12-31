@@ -1,4 +1,5 @@
--- 035: database plan stage 4 (database side). Leader-only club fields get their own records.
+-- 035: database plan stage 4 (database side). Club fields from the shared record get their own records.
+-- 13 of them members may read too (see club_field_readable); the rest only leaders of the club's division.
 -- The shared record keeps, per club, about 33 fields that only leaders use (visit status, renewal
 -- status, suspension risk, DCP counts, notes, aliases ...). hdg_clubs is readable by every district
 -- user, so these go to a separate table that only leaders of the club's division read.
@@ -32,8 +33,20 @@ $$;
 revoke all on function hdg_sync_private.club_leader_scope(text,int,boolean) from public, anon;
 grant execute on function hdg_sync_private.club_leader_scope(text,int,boolean) to authenticated;
 
+-- Fields members may also read (owner's pick, 31 Dec 2026). Every other field stays with the leaders
+-- of the club's division. Number, name, city and area live in hdg_clubs, which every district user reads.
+create function hdg_sync_private.club_field_readable(p_club text, p_year int, p_field text)
+returns boolean language sql stable security definer set search_path to '' as $$
+ select hdg_sync_private.club_leader_scope(p_club, p_year, false)
+  or (p_field = any(array['mode','island','clubType','publicProfile','alias','aliases','members','baseMembers',
+                          'newMembers','dcpGoals','educationAwards','meetings','status'])
+      and hdg_sync_private.is_district_user())
+$$;
+revoke all on function hdg_sync_private.club_field_readable(text,int,text) from public, anon;
+grant execute on function hdg_sync_private.club_field_readable(text,int,text) to authenticated;
+
 create policy hdg_club_leader_fields_read on public.hdg_club_leader_fields for select to authenticated
- using (hdg_sync_private.club_leader_scope(club_number, year_start, false));
+ using (hdg_sync_private.club_field_readable(club_number, year_start, field));
 create trigger hdg_club_leader_fields_history after insert or update or delete on public.hdg_club_leader_fields
  for each row execute function hdg_sync_private.log_edit();
 

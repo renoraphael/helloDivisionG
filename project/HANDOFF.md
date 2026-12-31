@@ -2,6 +2,14 @@
 
 Updated 31 December 2026 (Asia/Makassar).
 
+## Database review follow-ups (31 Dec 2026): owner's answers applied; one production change (leader roles)
+
+- Owner answered the review list (project/briefs/db-review-2027-01-01.md, "Owner's decisions"), then "Start them".
+- 034: the district trio (DD, PQD, CGD) also read and write visit reports. 035/037: members read 13 club fields the owner picked; the rest stay with leaders. 023–025 dropped; 023 removed from TEST. New: 038 (leader roles copy), 039 (nicknames copy). All on TEST; access tests 671/671 after a reset.
+- **Production, owner approved ("yes" to copying the leader roles):** 038 applied and run once. Added 3 Area Directors (G1, G3, G4) and 5 titled division council roles for 2026–27, source `legacy`. Not copied: the G2 Area Director (no matching person), the Area Secretary and the Immediate Past Division N Director (no matching role). None of the 8 has an app account linked yet. Undo: 038 rollback.
+- Still TEST only, each needs the owner's yes in production: 033–037 and 039 (23 nicknames to fill in, none overwritten).
+- Club details source: the shared record's District 87 profiles matched Find a Club better than `hdg_clubs.details.directory` in a 3-club check; the app-side brief says so.
+
 ## Database stages 3 to 6, database side (31 Dec 2026): TEST only, nothing in production
 
 - Owner: "now do database improvement stage 3 till 6", then "continue database stage 4 - 6, if there is a problem skip first and i'll review tomorrow".

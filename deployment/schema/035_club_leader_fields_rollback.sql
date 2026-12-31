@@ -13,6 +13,7 @@ drop function if exists hdg_sync_private.copy_stage4(text,int,jsonb);
 drop function if exists hdg_sync_private.stage4_expected(text,int,jsonb);
 drop function if exists public.hdg_save_club_leader_fields(text,int,jsonb,timestamptz);
 drop table if exists public.hdg_club_leader_fields;
+drop function if exists hdg_sync_private.club_field_readable(text,int,text);
 drop function if exists hdg_sync_private.club_leader_scope(text,int,boolean);
 notify pgrst, 'reload schema';
 commit;

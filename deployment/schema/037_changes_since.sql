@@ -19,7 +19,7 @@ returns table(table_name text, row_key text) language sql stable security define
            then hdg_sync_private.visit_report_scope(h.before->>'division_code', h.before->>'area_code')
            else hdg_sync_private.leader_scope(h.before->>'division_code', h.before->>'area_code', false) end
     when 'hdg_club_leader_fields' then
-      hdg_sync_private.club_leader_scope(h.before->>'club_number', (h.before->>'year_start')::int, false)
+      hdg_sync_private.club_field_readable(h.before->>'club_number', (h.before->>'year_start')::int, h.before->>'field')
     when 'hdg_meetings' then hdg_sync_private.can_read_meeting(h.before->>'club_number')
     else false end
  union all

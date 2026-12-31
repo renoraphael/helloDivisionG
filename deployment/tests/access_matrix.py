@@ -168,7 +168,7 @@ expect_people = {
     'officer': ALPHA,                               # club officer: own club
     'ad_g1': ALPHA,                                 # Area Director G1: clubs in G1
     'dd_g': ALPHA | BETA,                           # Division Director G: all of G, not K
-    'am': ALPHA | BETA | KAPPA | KAPPA2,            # Administration Manager: everyone
+    'am': ALPHA | BETA | KAPPA | KAPPA2 | {P['pqd']},  # Administration Manager: everyone (the PQD has no club)
     'prm': {P['prm']},                              # PRM: roll-ups only, so own record only
     'cross': {P['cross']} | KAPPA,                  # member in G (own record) + Area Director in K1, not K2
     'dd_k': KAPPA | KAPPA2,                         # Division Director K: every area in K, not G
@@ -1254,7 +1254,7 @@ def seen(role, q):
     return rows if s == 200 and isinstance(rows, list) else []
 reads = {'admin': {'9000001', '9000004'}, 'dd_g': {'9000001'}, 'ad_g1': {'9000001'}, 'officer': set(), 'member': set(),
          'past_ad': set(), 'cross': set(), 'am': set(), 'prm': set(), 'chair': set(), 'council_k': set(),
-         'dd_k': {'9000004'}, 'outsider': set(), 'signed_out': set()}
+         'dd_k': {'9000004'}, 'pqd': {'9000001', '9000004'}, 'outsider': set(), 'signed_out': set()}
 for role, want in reads.items():
     got = {x['club_number'] for x in seen(role, 'hdg_leader_records?kind=eq.visit_report&select=club_number')}
     check(f'034 visit reports {role} reads {sorted(want) or "none"}', got == want, str(sorted(got)))
@@ -1269,6 +1269,8 @@ s, _ = save('ad_g1', '9000002', 'G2')
 check('034 the G1 Area Director cannot save a G2 visit report', s != 200, str(s))
 s, res = save('dd_k', '9000004', 'K2')
 check('034 the Division K Director saves a K2 visit report', s == 200 and res.get('applied') is True, str(res)[:120])
+s, res = save('pqd', '9000001', 'G1')
+check('034 a district trio member (PQD) saves a G1 visit report', s == 200 and res.get('applied') is True, str(res)[:120])
 for role, club, area in (('cross', '9000004', 'K2'), ('officer', '9000001', 'G1'), ('council_k', '9000004', 'K2'),
                          ('am', '9000001', 'G1'), ('prm', '9000001', 'G1'), ('chair', '9000001', 'G1')):
     s, _ = save(role, club, area)
@@ -1394,9 +1396,11 @@ priv4 = sql("select bool_or(has_function_privilege(r.rolname, p.oid, 'execute'))
 check('035 no app role can run the copy or compare', priv4 and not priv4[0]['x'], str(priv4))
 sql("insert into public.hdg_club_leader_fields(club_number, year_start, field, value) values ('9000004', 2026, 'notes', '\"K2 note\"')")
 f4 = lambda role: {(x['club_number'], x['field']) for x in seen(role, 'hdg_club_leader_fields?select=club_number,field')}
-for role, want in {'admin': 5, 'dd_g': 4, 'ad_g1': 4, 'dd_k': 1, 'council_k': 1, 'cross': 0, 'officer': 0, 'member': 0,
-                   'past_ad': 0, 'outsider': 0, 'signed_out': 0}.items():
-    check(f'035 {role} reads {want} leader club fields', len(f4(role)) == want, str(sorted(f4(role))))
+# Members also read the owner's 13 member fields (here dcpGoals and aliases of 9000001); notes and renewal stay with leaders.
+for role, want in {'admin': 5, 'pqd': 5, 'dd_g': 4, 'ad_g1': 4, 'dd_k': 3, 'council_k': 3, 'cross': 2, 'officer': 2, 'member': 2,
+                   'past_ad': 2, 'outsider': 0, 'signed_out': 0}.items():
+    check(f'035 {role} reads {want} club fields', len(f4(role)) == want, str(sorted(f4(role))))
+check('035 a member reads only the member fields', f4('member') == {('9000001', 'dcpGoals'), ('9000001', 'aliases')}, str(sorted(f4('member'))))
 csave = lambda role, club, fields, loaded=None: rpc('hdg_save_club_leader_fields', T[role],
     {'p_club': club, 'p_year': 2026, 'p_fields': fields, 'p_loaded_at': loaded})
 s, r1 = csave('ad_g1', '9000001', {'renewalStatus': 'Renewed'}, '2999-01-01T00:00:00Z')
@@ -1469,6 +1473,10 @@ check('037 another division gets its own change and not the removal', s == 200 a
 for role in ('officer', 'member', 'outsider'):
     s, rows, removed = changes(role)
     check(f'037 {role} gets no leader club fields and no removals', s == 200 and not rows and not removed, f'{s} {rows} {removed}')
+sql("insert into public.hdg_club_leader_fields(club_number, year_start, field, value) values ('9000001', 2026, 'island', '\"Test Island\"')")
+s, rows, removed = changes('member')
+check('037 a member gets a change to a member field', s == 200 and rows == {('9000001', 'island')}, f'{s} {rows}')
+sql("delete from public.hdg_club_leader_fields where field = 'island'")
 s, _ = rpc('hdg_changes_since', T['signed_out'], {'p_since': since})
 check('037 signed out gets nothing', s != 200, str(s))
 s, r = rpc('hdg_changes_since', T['dd_g'], {'p_since': '2020-01-01T00:00:00Z'})
@@ -1479,6 +1487,52 @@ check('037 a changed meeting is listed by code for those who may open it',
       'agenda-09000001-2026-12-29' in mcodes('admin') and not mcodes('outsider'), f"{mcodes('admin')} {mcodes('outsider')}")
 sql("delete from public.hdg_meetings where meeting_id = 'agenda-09000001-2026-12-29'")
 sql("delete from public.hdg_club_leader_fields where field = 't37'")
+
+# 038. Copy the leader roles the shared record lists (Area Directors, division team) into hdg_roles.
+sql("insert into public.hdg_leader_records(kind,year_start,division_code,area_code,club_number,title,occurred_on) "
+    "values('club_performance',2026,'G','G1','9000001','Stage 38 check','2026-09-05')")
+g_rec = lambda role: any(x['title'] == 'Stage 38 check' for x in seen(role, 'hdg_leader_records?kind=eq.club_performance&select=title'))
+check('038 before the copy a member reads no Division G leader records', not g_rec('member'))
+DB38 = {'areas': [{'code': 'G2', 'director': ' test officer '}, {'code': 'G3', 'director': 'Nobody Synthetic'}],
+        'leadershipTeams': [{'name': 'Test Member', 'role': 'Public Relations', 'scope': 'G', 'scopeType': 'division'},
+                            {'name': 'Test Member K', 'role': 'Immediate Past Division N Director', 'scope': 'N', 'scopeType': 'past-division'},
+                            {'name': 'Test Chair', 'role': 'Area Secretary', 'scope': 'G4', 'scopeType': 'area'}]}
+c38 = js(sql(f"select hdg_sync_private.copy_leader_roles('G', 2026, {lit(DB38)}) c")[0]['c'])
+again38 = js(sql(f"select hdg_sync_private.copy_leader_roles('G', 2026, {lit(DB38)}) c")[0]['c'])
+check('038 the copy adds each matched role once', c38.get('added') == 2 and again38.get('added') == 0 and again38.get('already_there') == 2, f'{c38} {again38}')
+nc = c38.get('not_copied', [])
+check('038 entries that match no person or no role are listed, not guessed',
+      len(nc) == 3 and {x['why'] for x in nc} == {'no matching person', 'no matching role'} and 'Nobody' not in str(nc), str(nc))
+r38 = sql("select role, scope_code, title from public.hdg_roles where source = 'legacy' and source_at = '2026-12-31 00:00:00+00' order by role")
+check('038 an Area Director and a titled council member are added', [(x['role'], x['scope_code'], x['title']) for x in r38]
+      == [('area_director', 'G2', None), ('division_council', 'G', 'Public Relations')], str(r38))
+check('038 the council member now reads Division G leader records', g_rec('member'))
+s, got = rpc('hdg_access_mode', T['member'])
+check('038 access mode is unchanged by the new roles', s == 200 and got == 'member', f'{s} {got}')
+priv38 = sql("select bool_or(has_function_privilege(r.rolname, 'hdg_sync_private.copy_leader_roles(text,int,jsonb)', 'execute')) x "
+             "from pg_roles r where r.rolname in ('anon','authenticated','service_role')")
+check('038 no app role can run the copy', priv38 and not priv38[0]['x'], str(priv38))
+sql("delete from public.hdg_roles where source = 'legacy' and source_at = '2026-12-31 00:00:00+00'; "
+    "delete from public.hdg_leader_records where title = 'Stage 38 check'")
+
+# 039. Copy nicknames from the shared record into hdg_people (the shared record wins).
+DB39 = {'memberships': [{'memberId': 'T0000003', 'nickname': ' Tess '}, {'memberId': 'T0000003', 'nickname': 'Tess'},
+                        {'memberId': 'T0000002', 'nickname': 'Oz'}, {'memberId': 'T0000002', 'nickname': 'Ozzy'},
+                        {'memberId': 'T9999999', 'nickname': 'Ghost'}, {'memberId': 'T0000001', 'nickname': ''}]}
+c39 = js(sql(f"select hdg_sync_private.copy_nicknames({lit(DB39)}) c")[0]['c'])
+again39 = js(sql(f"select hdg_sync_private.copy_nicknames({lit(DB39)}) c")[0]['c'])
+check('039 the copy sets each nickname once', c39.get('changed') == 1 and again39.get('changed') == 0 and again39.get('already_same') == 1, f'{c39} {again39}')
+check('039 two different nicknames or an unknown member are counted, not copied',
+      c39.get('two_nicknames_not_copied') == 1 and c39.get('no_matching_person') == 1, str(c39))
+nk = {x['ti_member_id']: x['nickname'] for x in sql("select ti_member_id, nickname from public.hdg_people where ti_member_id in ('T0000002','T0000003')")}
+check('039 the nickname is copied trimmed, the mixed one is left alone', nk.get('T0000003') == 'Tess' and nk.get('T0000002') is None, str(nk))
+h39 = sql("select count(*) n from hdg_sync_private.edit_history where table_name = 'hdg_people' and at > now() - interval '5 minutes'")
+check('039 the change is in the edit history', h39 and int(h39[0]['n']) >= 1, str(h39))
+priv39 = sql("select bool_or(has_function_privilege(r.rolname, 'hdg_sync_private.copy_nicknames(jsonb)', 'execute')) x "
+             "from pg_roles r where r.rolname in ('anon','authenticated','service_role')")
+check('039 no app role can run the copy', priv39 and not priv39[0]['x'], str(priv39))
+sql("update public.hdg_people p set nickname = b.nickname from hdg_sync_private.nicknames_before_039 b "
+    "where p.id = b.person_id and p.nickname is not distinct from b.copied; delete from hdg_sync_private.nicknames_before_039")
 
 failed =[r for r in results if not r[0]]
 for ok, name, detail in results:
