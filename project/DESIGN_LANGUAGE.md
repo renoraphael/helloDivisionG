@@ -313,6 +313,15 @@ Every add and edit form is this one sheet. A screen rebuild includes its forms.
 | **Leaving** | With unsaved changes, any way of closing asks "Discard your unsaved changes?". |
 | **Help while typing** | A person's name suggests matching members. A new record that looks like an existing one says so in one amber card with the action that links them. |
 
+### Meeting tool tabs and Community top bar (v773)
+
+| Component | Spec |
+|---|---|
+| **Screen tabs in the top bar** | One segmented control centred in the top bar, the screen's picker or filters on the right; the page has no second title. Meetings: Overview, Agenda, Table Topics, Slides, Timer & Ballot, then a meeting picker ("● Club · day"). Community: Calendar, Map, Find a club, Recognition, Leaders, then the Area switch and WIB / WITA. Phone: tabs on their own full-width row, scrolling sideways if needed. Roles that had no section tabs (members, Area Director home) still have none. |
+| **Three-column tool** | Choices on the left, the live result in the middle, output and checks on the right; one column under 820px with the output first. Outputs are icon circles. |
+| **Checks list** | "Before you print · N": one line per missing item with a Fix or Assign button that lands on the field. |
+| **Vote tally** | One row per candidate with − count +; counts are dots until shown; a candidate outside time is struck through, says why and cannot gain votes. |
+
 ---
 
 ## 5. Words
@@ -405,6 +414,7 @@ Already newer, no rebuild needed: the meeting workspace and stage buttons (v725+
 | Data | v750 | 29 Dec 2026 | First rebuild, to the owner-approved mockup: summary pill line, three stat tiles (Members, Officers, Visit reports), History rows, a closed Advanced row. Import opens under the tiles; Export & backup sits top right. New screens use `class="tab ds-screen"` so old text-restyling layers skip them. The page title replaces the shell header title. | Advanced and the import options rebuilt the same day. Still old: the Guided import wizard and the Erase confirmation.
 | Directory | v753 | 30 Dec 2026 | Built to the Directory and edit-sheet mockups: Clubs, Officers and Members on one screen, list and panel, and one edit sheet for every add and edit form. The member edit sheet waits for its own mockup. Released. |
 | Website sign-in | v756 | 30 Dec 2026 | Sign-in page in the app's dark colours, a "Welcome back" screen until the dashboard is ready, faster opening (stages 1 and 2 of the approved speed plan). Released. |
+| Meetings tool tabs and Community top bar | v773 | 31 Dec 2026 | Built to the meetings and community mockups, not released. A restyle and re-house: the old panel markup stays and the parts not shown are hidden, because the parser, agenda, slides, timer and ballot engines read it. Not built: drag to move an agenda block, prompts from the theme, presenter view, Word of the Day and Club logo switches (no engine setting). |
 
 ---
 
