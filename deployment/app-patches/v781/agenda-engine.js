@@ -237,7 +237,6 @@ function agendaPathwayApply(input){
   const row=input.closest?.('.agenda-speaker-edit-row'),projectInput=row?.querySelector('.agenda-sp-project-num');
   if(projectInput){refreshStandardProjectDatalist(input.value);if(projectInput.value)agendaStandardProjectChanged(projectInput);}
 }
-function agendaProjectInputFocused(input){const row=input?.closest?.('.agenda-speaker-edit-row');refreshStandardProjectDatalist(row?.querySelector('.agenda-sp-pathway')?.value||'');}
 function agendaProjectApply(input){
   const row=input?.closest?.('.agenda-speaker-edit-row');if(!row)return;
   const pathway=canonicalPathwayName(row.querySelector('.agenda-sp-pathway')?.value||'');
@@ -383,14 +382,6 @@ function agendaStore(){
   if(!Array.isArray(db.database.meetingAgendaRecords))db.database.meetingAgendaRecords=[];
   return db.database.meetingAgendaRecords;
 }
-function agendaNormalizeLabel(value){
-  return String(value||'')
-    .toLowerCase()
-    .replace(/[–—]/g,'-')
-    .replace(/^-+\s*/,'')
-    .replace(/\s+/g,' ')
-    .trim();
-}
 function agendaIsPlaceholder(value){
   const s=String(value||'').trim().toLowerCase();
   return !s || s==='-' || s==='--' || s==='tba' || /^[.·•…:_\-–—\s]+$/.test(s) || s.includes('choose speaker') || s.includes('path...') || s.includes('project...') || s.includes('time...');
@@ -430,13 +421,6 @@ function agendaParseDate(value){
   }
   const d=new Date(raw);
   return isNaN(d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-function agendaFirstParsedDateInRange(grid,startRow,endRow,col){
-  for(let r=Math.max(0,startRow||0);r<=Math.min(grid.length-1,endRow==null?Math.min(4,grid.length-1):endRow);r++){
-    const parsed=agendaParseDate(grid?.[r]?.[col]);
-    if(parsed)return parsed;
-  }
-  return '';
 }
 function agendaPrettyDate(iso){
   if(!iso)return 'Date not set';
@@ -911,11 +895,6 @@ function agendaExampleLoad(){
     $('agendaImportStatus').textContent='WhatsApp example loaded · importing…';
   }
 }
-function agendaDurationMinutes(value,fallback=0){
-  const nums=(String(value||'').match(/\d+/g)||[]).map(Number);
-  if(!nums.length)return fallback;
-  return nums.length>1?nums[0]:nums[0];
-}
 function agendaStartMinutes(record){
   const n=parseClockMinutes(record.startTime);
   return n===null?19*60:n;
@@ -1041,22 +1020,6 @@ function agendaMeetingRenderRoles(record){
     president:agendaPrintValue(original.actingPresident)||original.president||'',
     saa:agendaPrintValue(original.actingSaa)||original.saa||''};
 }
-function agendaSectionModel(record){
-  let cursor=agendaStartMinutes(record);
-  const out=[];
-  const add=(title,duration,detail,kind='section')=>{out.push({time:agendaTimeLabel(cursor),title,detail,kind,duration});cursor+=duration;};
-  const r=agendaMeetingRenderRoles(record),speakers=agendaTemplateSpeakers(record,agendaTemplateConfig(record).speakerSlots);
-  add('Opening',15,[r.saa&&`SAA: ${r.saa}`,r.president&&`President: ${r.president}`,r.tom&&`TOM: ${r.tom}`,r.ge&&`GE: ${r.ge}`].filter(Boolean).join(' · '));
-  if(record.education)add('Education Session',Math.max(10,agendaUpperTimeMinutes(record.education.time,15)),[record.education.speaker,record.education.title].filter(Boolean).join(' · '),'education');
-  const prepared=()=>add('Prepared Speeches',agendaPreparedMinutes(record,speakers)+agendaTimerReportMinutes(record),`${speakers.length} prepared speaker${speakers.length===1?'':'s'}`,'speeches');
-  const evals=()=>add('Speech Evaluations',agendaSpeechEvaluationMinutes(record,speakers)+agendaTimerReportMinutes(record),speakers.map(sp=>`${sp.name||'Speaker'} → ${sp.evaluator||'TBA'}`).join(' · '),'evaluation');
-  const topics=()=>add('Table Topics',agendaTableTopicsMinutes(record)+agendaTimerReportMinutes(record),`${agendaPlannedTopicsCount(record)} planned speakers`,'topics');
-  const breakTime=()=>add(`BREAK · ${agendaBreakMinutes(record)} mins`,agendaBreakMinutes(record),r.saa?`SAA: ${r.saa}`:'','break');
-  const ge=()=>add('General Evaluation (GE) Session',agendaGeSessionMinutes(record),[r.ge&&`GE: ${r.ge}`,agendaHasTteV407(record)&&`TTE: ${r.tableTopicsEvaluator} (5 min)`,r.grammarian&&`Grammarian: ${r.grammarian}`,r.ahCounter&&`Ah Counter: ${r.ahCounter}`,r.timer&&`Timer: ${r.timer}`].filter(Boolean).join(' · '),'ge');
-  agendaMeetingFlowStages(record).forEach(stage=>{if(stage==='prepared')prepared();else if(stage==='speechEval')evals();else if(stage==='break')breakTime();else if(stage==='topics')topics();else if(stage==='ge')ge();});
-  add('Final Session',5,[r.ballotCounter&&`Ballot Counter: ${r.ballotCounter}`,r.president&&`Closing: ${r.president}`].filter(Boolean).join(' · '));
-  return out;
-}
 function communityAgendaCurrentRecord() {
   if (activeMeetingIdV725 === undefined) activeMeetingIdV725 = savedMeetingV725()?.id ?? null;
   const legacy = db.ui?.sharedMeetingContext;
@@ -1122,9 +1085,6 @@ function agendaWorkspaceView(keepClubFilter = false) {
   populateAgendaMeetingOptionsV725(record?.id || '');
   renderCommunityAgendaRecord();
   renderMeetingToolsMeetingSelector();
-}
-function agendaSafeValue(value,fallback='TBA'){
-  return agendaIsPlaceholder(value)?fallback:String(value).trim();
 }
 function agendaPrintValue(value){
   return agendaIsPlaceholder(value)?'':String(value).trim();
@@ -1209,9 +1169,6 @@ function agendaBtcSection(time,title,rightLabel='Toastmasters In-Charge',kind='b
 }
 function agendaBtcRow(length,program,person='',opts={}){
   return `<div class="btc-program-row btc-detail ${opts.className||''}"><div class="btc-length">${esc(length||'')}${opts.reportMinutes?`<small class="btc-ge-report-duration-v423">${esc(String(opts.reportMinutes))} mins</small>`:''}</div><div class="btc-program">${program}</div><div class="btc-person">${person?esc(person):''}</div></div>`;
-}
-function agendaBtcTimer(name){
-  return agendaBtcRow('',`<div class="btc-timer-line"><span>Timer's Report</span></div>`,agendaSafeValue(name,''),{className:'btc-timer-row'});
 }
 function agendaTimeRangeDisplayV415(v){return String(v||'').replace(/\bminutes\b/gi,'mins');}
 function agendaBtcSpeechRows(sp,i,totalSlots,record){
@@ -1454,17 +1411,6 @@ function agendaBscA4HTML(record){
     </div>
   </article>`;
 }
-function agendaStcDate(record){
-  const raw=String(record?.meetingDate||'').trim();
-  if(!raw)return {weekday:'DATE',day:'—',monthYear:'To be confirmed'};
-  const date=new Date(`${raw}T12:00:00`);
-  if(Number.isNaN(date.valueOf()))return {weekday:'DATE',day:'—',monthYear:raw};
-  return {
-    weekday:date.toLocaleDateString('en-GB',{weekday:'long'}),
-    day:date.toLocaleDateString('en-GB',{day:'2-digit'}),
-    monthYear:date.toLocaleDateString('en-GB',{month:'long',year:'numeric'})
-  };
-}
 function agendaStcDisplayTime(time){
   const n=parseClockMinutes(String(time||''));
   if(n===null)return agendaPrintValue(time)||'Time to be confirmed';
@@ -1534,10 +1480,6 @@ function agendaStcBody(record){
   add(bold(`${record.roles?.actingPresident?'Acting President':'Club President'} · Closing`),pname(r.president),4,'focus');sub('Announcements · Guest Comments · Closing remarks');
   html+=agendaStcRow(agendaStcAt(cursor),'<strong>Meeting Adjourned</strong>',pname(r.president)||pname(r.tom),{kind:'adjourn'});
   return html;
-}
-function agendaStcThemeHTMLV459(raw){
-  const theme=agendaThemePartsV424(agendaPrintValue(raw));
-  return `<div class="stc-theme${theme.hasSubtitle?' stc-theme-with-subtitle-v459':''}"><span class="stc-theme-title-v459">${esc(theme.title||'Meeting Agenda')}</span>${theme.hasSubtitle?`<span class="stc-theme-subtitle-v459">${esc(theme.subtitle)}</span>`:''}</div>`;
 }
 function agendaV370Officers(record){
   const ex=record?.exco||{};
@@ -2238,13 +2180,6 @@ function agendaPartPickers(){
   window.openCompactProjectPicker=function(input){if(!input)return;const row=input.closest('.agenda-speaker-edit-row'),path=canonicalPathwayName(row?.querySelector('.agenda-sp-pathway')?.value||'');activePicker={type:'project',input,pathway:path,anchor:input.closest('.compact-input-picker')||input,render:renderProjectPicker};setHeader('Select Project',path||'Choose a Pathway first');pickerEl().classList.add('open');renderProjectPicker();};
 
   function enhancePathwayInputs(root=document){root.querySelectorAll('.pathway-input-shell').forEach(shell=>{const input=shell.querySelector('input');if(!input)return;input.readOnly=true;input.removeAttribute('list');input.classList.add('compact-picker-input');shell.classList.add('compact-input-picker');if(!shell.querySelector('.compact-picker-trigger')){const b=document.createElement('button');b.type='button';b.className='compact-picker-trigger';b.textContent='⌄';b.onclick=()=>openCompactPathwayPicker(input);shell.appendChild(b);}if(!input.dataset.compactPicker){input.dataset.compactPicker='1';input.onclick=()=>openCompactPathwayPicker(input);input.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCompactPathwayPicker(input);}};}refreshPathwayInputBadge(input);});}
-
-  window.renderAgendaSpeakerEditorRows=function(record){
-    const speakers=Array.isArray(record?.speakers)?record.speakers:[];if(!speakers.length)return '<div class="agenda-empty-state">No prepared speakers yet. Use “+ Speaker” to add one.</div>';
-    return speakers.map((s,i)=>{const hit=resolveMemberIdentity(s.name,record?.clubNumber||''),saved=hit?.member?memberPathway(hit.member):'',path=canonicalPathwayName(s.pathway||saved||''),project=standardizeAgendaProjectFields(s.projectNum||'',s.projectName||'',s.time||'',path),entry=projectCatalogEntry(path,project.projectNum,project.projectName),standardTime=!!(entry&&entry.timeVerified!==false&&entry.time),profileNote=hit?`✓ ${hit.canonicalName||s.name}${saved?` · ${pathwayDisplayName(saved)}`:''}`:'Not linked';
-      return `<div class="agenda-speaker-edit-row" data-speaker-index="${i}" data-member-key="${esc(hit?.key||s.memberKey||'')}"><div class="agenda-speaker-index">${i+1}</div><div class="field"><label>Speaker</label><input class="agenda-sp-name" list="agendaMemberNames" value="${esc(s.name||'')}" onchange="agendaSpeakerMemberChanged(this)"></div><div class="field"><label>Speech title</label><input class="agenda-sp-title" value="${esc(s.title||'')}"></div><div class="field"><label>Evaluator</label><input class="agenda-sp-evaluator" list="agendaMemberNames" value="${esc(s.evaluator||'')}"></div><button class="btn ghost agenda-speaker-remove" type="button" onclick="removeAgendaSpeakerRow(${i})">×</button><div class="agenda-speaker-details"><div class="field"><label>Pathway</label><div class="agenda-sp-pathway-wrap compact-input-picker">${pathwayBadgeHTML(path)}<input class="agenda-sp-pathway compact-picker-input" value="${esc(path)}" readonly onclick="openCompactPathwayPicker(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCompactPathwayPicker(this)}"><button type="button" class="compact-picker-trigger" onclick="openCompactPathwayPicker(this.parentElement.querySelector('.agenda-sp-pathway'))">⌄</button></div><div class="small pathway-category-note">${esc(pathwayCategoryLabel(path))}</div></div><div class="field agenda-project-field"><label>Project</label><div class="agenda-project-shell"><div class="compact-input-picker"><input class="agenda-sp-project-num compact-picker-input" value="${esc(project.projectNum)}" readonly onclick="openCompactProjectPicker(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCompactProjectPicker(this)}"><button type="button" class="compact-picker-trigger" onclick="openCompactProjectPicker(this.parentElement.querySelector('.agenda-sp-project-num'))">⌄</button></div><div class="agenda-project-summary">${projectSummaryHTML(entry,project.time||s.time||'')}</div></div><input type="hidden" class="agenda-sp-project-name" value="${esc(project.projectName)}"><div class="agenda-manual-time-wrap" ${standardTime?'hidden':''}><label>Timer</label><input class="agenda-sp-time${standardTime?' is-hidden-standard':''}" value="${esc(project.time||s.time||'')}" ${standardTime?'readonly':''} placeholder="Enter timer manually"></div></div></div><div class="agenda-speaker-profile-note ${hit?'is-linked':'is-unlinked'}">${esc(profileNote)}</div></div>`;
-    }).join('');
-  };
 
   AE.pickerEditor=()=>{enhancePathwayInputs(document);document.querySelectorAll('#agendaSpeakerEditor .agenda-speaker-edit-row').forEach(updateAgendaProjectSummary);};
   AE.pickerProject=input=>{const row=input?.closest?.('.agenda-speaker-edit-row');if(row)updateAgendaProjectSummary(row);};
@@ -3141,7 +3076,6 @@ function agendaPartAutoStyle(){
 /* live design previews */
 function agendaPartPreviews(){
 (function(){
-  const escV409=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sample={id:'v409-sample',clubNumber:'',clubName:'Sample Club',area:'',meetingDate:'2026-11-06',startTime:'19:00',endTime:'21:00',timezone:'WITA',venue:'Meeting Venue',theme:'Meeting Theme',wordOfDay:'Discovery',wordOfDayDefinition:'Learning something new',template:'regular2',roles:{president:'President',saa:'SAA',tom:'Toastmaster',ttm:'Topics Master',ge:'General Evaluator',grammarian:'Grammarian',timer:'Timer',ahCounter:'Ah Counter',ballotCounter:'Ballot Counter'},speakers:[{name:'Speaker 1',title:'A New Beginning',pathway:'Presentation Mastery',projectNum:'L1P1',evaluator:'Evaluator 1',time:'4 - 6 minutes'},{name:'Speaker 2',title:'Finding Your Voice',pathway:'Persuasive Influence',projectNum:'L1P2',evaluator:'Evaluator 2',time:'5 - 7 minutes'}]};
   const previewCache=new Map();
   let previewSignature='';
@@ -3500,7 +3434,7 @@ function agendaPartRoles(){
   box.querySelectorAll('.v483-act-on,.v483-act-off').forEach(b=>b.onclick=e=>{e.preventDefault();const cb=document.getElementById(b.dataset.cb);if(!cb)return;cb.checked=b.classList.contains('v483-act-on');cb.dispatchEvent(new Event('change',{bubbles:true}));cb.dispatchEvent(new Event('input',{bubbles:true}));if(!cb.checked){const t=document.getElementById(cb.id==='agendaActingPresidentEnabled'?'agendaEditActingPresident':'agendaEditActingSaa');if(t){t.value='';t.dispatchEvent(new Event('input',{bubbles:true}));}}dirty=true;setTimeout(()=>{build();setTimeout(()=>document.querySelector('#v483Glance .v483-acting input')?.focus(),50);},40);});
   box.querySelector('.v483-save').onclick=()=>{try{saveAgendaRecordEditor();dirty=false;}catch(e){hdgAlert('Could not save: '+(e.message||e));}setTimeout(build,60);};
  }
- window.v483BuildRolesGlance=build;
+ 
  function init(){AE.rolesSoon=()=>setTimeout(build,30);
   const parse=window.parseAndSaveAgendaRoster;if(typeof parse==='function')window.parseAndSaveAgendaRoster=function(){const r=parse.apply(this,arguments);setTimeout(build,30);return r;};
   document.addEventListener('input',e=>{const t=e.target;if(!t||t.closest('#v483Glance'))return;if((t.id&&/^agendaEdit/.test(t.id))||t.closest?.('.agenda-speaker-edit-row')){const box=document.getElementById('v483Glance');if(!box)return;const m=t.id?box.querySelector(`[data-target="${t.id}"]`):null;if(m){m.value=t.value;m.closest('.v483-role')?.classList.toggle('is-empty',!t.value.trim());}}},true);
@@ -3686,7 +3620,7 @@ function agendaPartStc(){
  function tiEmail(num,name){try{const k=nk(name);if(!k)return '';const o=(db.officerRecords||[]).find(x=>normalized(x.clubNumber)===normalized(num)&&nk(x.name)===k&&/@/.test(String(x.contact||'')));return o?String(o.contact).trim():'';}catch(_){return '';}}
  function personContacts(num,name){const c=clubContacts(num);if(!c||!c.people)return null;const k=nk(name);if(!k)return null;if(c.people[k])return c.people[k];
   const t=k.split(' ');let best=null,score=0;Object.entries(c.people).forEach(([pk,v])=>{const pt=pk.split(' ');const common=pt.filter(x=>t.includes(x)).length;const need=Math.min(2,pt.length,t.length);if(common>=need&&common>score){score=common;best=v;}});return best;}
- window.agendaExcoContactsV524=personContacts;window.agendaClubContactsV524=clubContacts;
+ window.agendaExcoContactsV524=personContacts;
 
  const ORD=d=>{const n=+d,s=(n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');return s;};
  const SVG={
@@ -3709,7 +3643,6 @@ function agendaPartStc(){
   let hit=null;try{hit=resolveMemberIdentity(raw,rec.clubNumber||'');}catch(_){}
   if(!hit){let ext='',ext_c=pre;try{ext=agendaMeetingPersonName(raw,rec)||'';}catch(_){}ext=String(ext||raw).replace(/^(DTM|TM)\s+/,(m0,c)=>{ext_c=c;return '';});return agendaAddCredentialV606(title(ext),ext_c&&(ext_c==='DTM'||rec.useTmPrefix)?ext_c:'');}
   const dtm=pre==='DTM'||memberIsDTM(hit.member);const cred=dtm?'DTM':(rec.useTmPrefix?'TM':'');return `${title(String(hit.canonicalName||raw).replace(/[\s\-–]+$/,''))}${cred?`, ${cred}`:''}`;}
- window.agendaStcNameV524=stcName;
  /* v525: programme rows use the member's everyday name (nickname), full official names stay in the exco list */
  function stcShort(v,rec){const raw=agendaPrintValue(v);if(!raw)return '';let s='';try{s=agendaMeetingPersonName(raw,Object.assign({},rec,{useTmPrefix:false}))||'';}catch(_){}if(!s)return stcName(v,rec);
   const pre=agendaSplitCredentialV606(raw).credential;let hit=null;try{hit=resolveMemberIdentity(raw,rec.clubNumber||'');}catch(_){}const fz=!hit&&window.agendaFuzzyMemberV525?window.agendaFuzzyMemberV525(agendaCleanInformalName(raw),rec.clubNumber||''):null;const mem=hit?hit.member:fz;
@@ -3865,7 +3798,6 @@ function agendaPartStc(){
    clearTimeout(tmr);tmr=setTimeout(()=>{try{saveData();}catch(_){}refreshPreview();},350);});
   note.insertAdjacentElement('afterend',box);
  }
- window.renderStcContactsEditorV524=renderEditor;
  AE.stcContacts=()=>{try{renderEditor();}catch(_){}};
  document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{try{renderEditor();}catch(_){}},800));
 })();
@@ -3986,7 +3918,6 @@ function agendaPartSpeechParts(){
   /* parts of different lengths and none chosen: budget the longest part (the form lets you pick the one delivered) */
   const longest=segs.slice().sort((a,b)=>range(b.time)[1]-range(a.time)[1])[0];
   return {...e,time:longest.time.replace(/\s*\(.*$/,''),partsV536:segs,part:''};};
- window.projectPartsV536=e=>parts(e);
  /* speaker form: part buttons under the project */
  function decorate(row){if(!row)return;const host=row.querySelector('.agenda-mini-project');if(!host)return;
   const path=canonicalPathwayName(row.querySelector('.agenda-sp-pathway')?.value||'');const code=row.querySelector('.agenda-sp-project-num')?.value||'';
@@ -4005,7 +3936,6 @@ function agendaPartSpeechParts(){
    if(nameEl)nameEl.value=off?baseName:`${baseName} (${label})`;if(timeEl)timeEl.value=off?'':t;
    try{window.updateAgendaProjectSummary&&updateAgendaProjectSummary(row);}catch(_){}decorate(row);
    try{nameEl&&nameEl.dispatchEvent(new Event('change',{bubbles:true}));}catch(_){}};}
- window.decorateProjectPartsV536=decorate;
  AE.partButtons=row=>{try{decorate(row);}catch(_){}};
  const sweep=()=>document.querySelectorAll('.agenda-speaker-edit-row').forEach(r=>{try{decorate(r);}catch(_){}});
  AE.partsAfterRecord=()=>setTimeout(sweep,0);
