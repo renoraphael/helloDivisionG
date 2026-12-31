@@ -4,7 +4,10 @@ From Claude Opus, 31 Dec 2026. The owner said: "777 codex, just update the UI an
 
 ## Read first
 - AGENTS.md, START_HERE.md, project/DISTRICT_PLAN.md (the owner's binding rules), project/HANDOFF.md, project/DESIGN_LANGUAGE.md.
-- **Design target: `project/mockups/presentations-mockup.html`** (views `#division`, `#area`, `#player`, `#phone`). Owner approval is pending: don't start until the owner approves it. Build any proposal (dashed yellow outline) only if the owner approves it too.
+- **Design target: `project/mockups/presentations-mockup.html`** (views `#division`, `#area`, `#player`, `#phone`). Approved by the owner on 31 Dec 2026, "approve with proposal", so build all three proposals (dashed yellow outline) too:
+  1. **Data age warning:** when the newest membership list is more than 3 days old, show the yellow note in the right panel with a link to Data. It's information only and never blocks Present.
+  2. **Skip a slide for this showing:** switches in "In this showing", all on by default. Skipped slides are left out of Present and dimmed in the strip. Nothing is saved: the deck resets on the next visit, and exports always contain the whole deck. The slides themselves don't change.
+  3. **Presenter view:** a button that opens a second browser window for the projector, showing only the slide. The laptop shows the current slide, the next one and a clock, and the two stay in step. If the browser blocks the second window, say so and present normally.
 - It shares its family with the approved Meetings mockup, `project/mockups/meetings-mockup.html`, view `#slides`.
 
 ## What it covers
