@@ -38,8 +38,14 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
 .pill{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
 .pill.y{border-color:rgba(242,201,76,.5);color:var(--yellow)}
 /* design strip */
-.designs{display:flex;gap:10px;overflow:hidden;margin-bottom:6px}
-.th{flex:0 0 92px;height:115px;border-radius:10px;border:1px solid var(--line2);position:relative;overflow:hidden;cursor:pointer}
+.dwrap{position:relative;margin:0 -22px 6px}
+.designs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:4px 22px 12px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;scroll-behavior:smooth}
+.designs::-webkit-scrollbar{height:6px}.designs::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.th{flex:0 0 92px;height:115px;border-radius:10px;border:1px solid var(--line2);position:relative;overflow:hidden;cursor:pointer;scroll-snap-align:start}
+.arr{position:absolute;top:44px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:rgba(16,26,44,.92);color:var(--txt);display:grid;place-items:center;cursor:pointer;z-index:1}
+.arr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.arr.l{left:8px}.arr.r{right:8px}.arr[hidden]{display:none}
+.dcount{font-size:12px;color:var(--faint);float:right;font-weight:400}
 .th.on{outline:2px solid var(--blue2);outline-offset:2px}
 .th span{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:rgba(0,0,0,.55)}
 .more{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);padding:6px 0 12px;border-bottom:1px solid var(--line)}
@@ -149,13 +155,19 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
       <span class="sp"></span><a href="#" title="See what differs from the saved meeting">Review</a>
     </div>
 
-    <label class="l">Design</label>
-    <div class="designs">
-      <div class="th" style="background:linear-gradient(90deg,#f4f1ec 55%,#9b2335 55%)"><span>Split editorial</span></div>
-      <div class="th" style="background:linear-gradient(160deg,#a02a3e,#6d1527)"><span>Bold colour field</span></div>
-      <div class="th on" style="background:linear-gradient(160deg,#8a2238,#2a0b14)"><span>Full-bleed photo</span></div>
-      <div class="th" style="background:linear-gradient(90deg,#a02a3e 45%,#f4f1ec 45%)"><span>Date first</span></div>
-      <div class="th" style="background:linear-gradient(160deg,#2b3f60,#13203a)"><span>+ 10 more</span></div>
+    <label class="l">Design <span class="dcount" id="dcount">3 of 7</span></label>
+    <div class="dwrap">
+      <button class="arr l" id="arrL" title="Previous designs" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="designs" id="designs">
+        <div class="th" style="background:linear-gradient(90deg,#f4f1ec 55%,#9b2335 55%)"><span>Split editorial</span></div>
+        <div class="th" style="background:linear-gradient(160deg,#a02a3e,#6d1527)"><span>Bold colour field</span></div>
+        <div class="th on" style="background:linear-gradient(160deg,#8a2238,#2a0b14)"><span>Full-bleed photo</span></div>
+        <div class="th" style="background:linear-gradient(90deg,#a02a3e 45%,#f4f1ec 45%)"><span>Date first</span></div>
+        <div class="th" style="background:linear-gradient(90deg,#3a4f73 50%,#9b2335 50%)"><span>Half &amp; half</span></div>
+        <div class="th" style="background:linear-gradient(180deg,#9b2335 70%,#f2c94c 70%)"><span>Headline banner</span></div>
+        <div class="th" style="background:linear-gradient(180deg,#9b2335 55%,#e9e9e9 55%)"><span>Photo + info panel</span></div>
+      </div>
+      <button class="arr r" id="arrR" title="More designs"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
     <div class="more"><span>Show only this club's templates</span><svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.8"><use href="#i-chev"/></svg></div>
 
@@ -278,7 +290,8 @@ select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,
     <li><b>Featured person shows once</b> (today it is both a button and a fold-out), under People with Prepared speakers.</li>
     <li><b>"Colours and logos" moves into Look</b>, with the colour choices as swatches instead of a row of word buttons.</li>
     <li><b>Start over and Delete stay as icons</b>, pinned at the bottom of the panel so they are always reachable.</li>
-    <li>Club, Meeting, Poster purpose, the Design pictures and the Live preview stay as they are (your choice of 31 Dec).</li>
+    <li><b>Design pictures scroll sideways</b> in one row (swipe, trackpad, or the arrow buttons), with "3 of 7" showing which one is picked. Arrows hide at either end.</li>
+    <li>Club, Meeting, Poster purpose, the Design pictures themselves and the Live preview stay as they are (your choice of 31 Dec).</li>
   </ul>
   <h4 style="margin-top:14px">Proposals</h4>
   <ol>
@@ -293,6 +306,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
 });
+const ds=document.getElementById('designs'),L=document.getElementById('arrL'),R=document.getElementById('arrR');
+const upd=()=>{L.hidden=ds.scrollLeft<4;R.hidden=ds.scrollLeft+ds.clientWidth>=ds.scrollWidth-4;};
+ds.addEventListener('scroll',upd);L.onclick=()=>ds.scrollBy({left:-204});R.onclick=()=>ds.scrollBy({left:204});upd();
+const ths=[...ds.querySelectorAll('.th')];
+ths.forEach((t,i)=>t.onclick=()=>{ths.forEach(x=>x.classList.toggle('on',x===t));document.getElementById('dcount').textContent=(i+1)+' of '+ths.length;});
 const h=location.hash.slice(1); if(h){const t=document.querySelector('.tab[data-p="'+h+'"]'); if(t) t.click();}
 </script>
 </body>
