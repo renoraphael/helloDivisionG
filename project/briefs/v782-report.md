@@ -1,32 +1,54 @@
-# v782 WhatsApp parser · integration hold, 1 January 2027
+# v782 WhatsApp roster parser review · 2 January 2027
 
-**Stopped for Opus under the golden result rule.** The updated brief on main at `5e99fcb` resolves the previous mixed-block question. The v780 preview has 10 differences in full parser results. No expected case or baseline was changed.
+Branch `codex/v782-whatsapp-parser` incorporates main at `418fc49`. The owner confirmed v781 was live and supplied both read-only inputs. The offline input matches the v781 release handoff. The supplied website **base** has SHA-256 `778aca6703f7f3e472afbffa22a900511860a00cd9bc857cd95eba607681e0fc`. The handoff lists a different packaged website hash starting `502c3dac`. These results apply to the supplied base. Opus should verify the packaging step before release.
 
-| Check | Result |
+## The ten differences from the v780 preview
+
+Before editing the four remaining blocks, the unmodified v781 offline parser matched all 225 v780 full-result hashes and all 257 detection flags. The baseline file still has SHA-256 `738300e9bb3d82266716e29bfd879bb7b88f6689fc4c65b17244dbe5e2e59b7c`. No expected values changed.
+
+| Previously different | Cause in the partial v780 integration | Final v782 |
+| --- | --- | --- |
+| 11, original, Windows, marks, emoji, spacing, missing role, missing date | v500 saw the unprocessed Workshop Session heading. A fixture series matched “Workshop”, changing `meetingSeriesV500` and venue. Series selection now sees the normalized education heading. | 7/7 identical |
+| 02, 09 and 10, Windows | v593 captured CRLF in `source.rawText` before the original line-ending cleanup. The Surabaya step now gets normalized text. | 3/3 identical |
+
+The owner authorized parser-only removal in mixed scripts and completion on v781. No pre-existing parser fault was changed.
+
+## Results
+
+| KPI | Measurement |
 | --- | --- |
-| Full sorted JSON, offline preview vs v780 | 215 of 225 identical |
-| Roster detection, including 32 non-rosters | 257 of 257 identical |
-| Synthetic preview comparison | 0 console errors and 0 visible leaks |
-| v584 non-parser source | Identical on both builds |
-| v500, v582, v593, v634 | Entire blocks identical on both builds |
+| 1. Saved formats | 25 passed, 0 failed, 0 gaps on the offline build in the original localhost test page. |
+| 2. Full results | 225/225 identical on each output, including IDs and timestamps with the test clock fixed. |
+| 3. Detection | 257/257 identical on each output, including 32 non-rosters. |
+| 4. Removals | All five pure blocks gone. All six mixed blocks accounted for below. |
+| 5. Definitions | One module, 13 original named entry points and helpers each defined once. No parser wrappers. |
+| 6. Size | 58,068 bytes removed from v781 including script tags. Module JS 55,443 bytes. Both HTML files shrink by 2,581 bytes. Above the soft 35 KB goal. |
+| 7. Callers | 4/4 offline hashes match for the agenda paste, linked poster draft, built-in example with synthetic identities and Meeting Tools roster text. v767 exposes a text formatter through hdg767Roster. |
+| 8. Other code | Both outputs passed the complete remaining-source byte and SHA-256 comparison, including the agenda, posters, slides, timer and ballot. |
+| 9. Speed | 225 parses in 1,016.5 ms vs 1,111.5 ms, 8.5% faster. Paste through layout median 1278 ms on v781 and 1263 ms on v782. Pass in the controlled run. |
+| 10. Console | 0 console errors or warnings in final isolated runs, including the saved roster page, golden checks and four callers. |
+| 11. Privacy | Synthetic fixtures, no screenshots or release HTML committed. Visible leak count 0. |
 
-## Why the preview cannot be signed off
+## Source boundaries
 
-- Fixture 11 (original, Windows, marks, emoji, spacing, missing role and missing date) differs only in meetingSeriesV500 and venue. The synthetic club has a Fixture Workshop series. The old v670 preprocessing turns the Workshop Session heading into education lines before v500 sees it. In the staged build the untouched outer v500 sees the original heading.
-- Fixtures 02, 09 and 10 with Windows line endings differ only in source.rawText. The original v670 normalizes CRLF before v593 captures the text. In the staged build the untouched outer v593 captures the original CRLF.
+Removed v491, v531, v532, v578 and v670. Replaced v356's parser-only slot with the module. In v781 only parser code remained in v500 (renamed `agenda-series-parser`), v593 and v634. Removed those scripts. Kept the non-parser portions of v582 and v584 byte-identical, including the presentation hook, education annotation and duration defaults. The module calls the existing shared helpers. The code already moved into the v781 agenda engine is unchanged.
 
-No workarounds, new wrappers or field exclusions. The preview consolidates the five pure parser blocks and v356 into the module and extracts the v584 parser portion. The four gated blocks remain intact. No v781 release confirmation was present in main. Please confirm when v781 is live and provide the two inputs. Compare v781 to the unchanged v780 baseline before moving the gated code into its original processing order.
+## Median times in milliseconds
 
-## Baseline only
+WebKit, 20 runs on offline builds. Each column covers 25 cases. The total is the median of complete 225-case runs.
 
-Recorded on the released offline v780 before application changes. The 25 existing synthetic rosters and eight variants each produced 225 sorted full-result hashes. Detection was recorded on those and 32 non-rosters. There were zero visible leaks and zero console errors. No fields were omitted. The clock was fixed for IDs and import times.
+| Build | Original | Windows | Android | iPhone | Marks | Emoji | Spacing | Missing role | Missing date | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v781 | 116.5 | 117.5 | 117.5 | 119.5 | 119.5 | 117.5 | 122.5 | 117.5 | 118 | 1111.5 |
+| v782 | 108 | 108 | 109 | 108.5 | 110.5 | 108 | 112.5 | 107.5 | 106.5 | 1016.5 |
 
-WebKit median in milliseconds over 20 runs, per 25-input group
+Redraw covers the actual import, save, agenda render and forced editor layout, alternating two synthetic themes 20 times. It excludes the paste debounce and asynchronous network time. The first test with storage falling back to localStorage measured 1,696 ms on v781 and 1,711.5 ms on v782. With an in-memory IndexedDB fixture and reversed order it measured 1,272 vs 1,283 ms. Both diagnostics had blocked Word of the Day requests. Legacy WebKit also logged an IndexedDB startup error and a storage warning before the fallback checks. Before the final parser optimization, the controlled run measured 1,267 vs 1,272.5 ms. The final parser skips redundant line formatting, avoids extra club lookups on explicit headers and stops searching on a perfect match with distinct input tokens. The final isolated runs use an in-memory IndexedDB fixture and a fixed dictionary response in the caller test. No application storage or dictionary behavior was changed. Small redraw differences vary with the harness, so there is no demonstrated general redraw speedup.
 
-| Original | Windows | Android | iPhone | Marks | Emoji | Spacing | Missing role | Missing date | All 225 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 115.5 | 116.5 | 119 | 120.5 | 118 | 118 | 124 | 115.5 | 118.5 | 1111 |
+## Reproduction
 
-For comparison, use a disposable offline page with synthetic __prep and __leak helpers, load deployment/tests/parser_golden.js and call parserGolden782(rosters, expected, 20) with the unchanged roster filename-to-text map and parsed parser-golden-v780.json. Do not overwrite the baseline.
+1. For each private input, run `python3 deployment/app-patches/make_v782.py BASE781.html NEW782.html` with a fresh output path. Run `python3 deployment/tests/parser_engine_lint.py BASE781.html NEW782.html`.
+2. Run `python3 deployment/tests/whatsapp_parser.py NEW782.html` for offline and open the printed localhost page. Keep the original club identities for cases.json. Use a disposable browser with external requests blocked and member data anonymized. The test page disables enrichment and member matching.
+3. Use a fresh network-isolated page per run with the private synthetic `__prep` and `__leak` helpers. Load `deployment/tests/parser_golden.js`, then call `await parserGolden782(rosters, expected, 20)`. Pass a filename-to-text map for the 25 saved rosters and the parsed `parser-golden-v780.json`. Never regenerate that file. Pass 0 for the untimed parity check.
+4. For each caller run load `deployment/tests/parser_checks.js` on a fresh synthetic 16-club dashboard with the division role and Palm Grove Toastmasters Club as the first fixture. Run `await parserChecks782(20)`. Compare the four digests and median. Keep storage disposable. The test changes only local fixture state.
 
-The two v780 inputs built locally. Only the offline preview was run. The final v781 comparison, automated lint, saved roster runner, caller checks, speed and redraw tests remain pending. No upload, release or Supabase access.
+No live account, production network, Supabase, native iPhone, release packaging or unrelated engine tests. Android and iPhone cases simulate pasted text. No upload or release.

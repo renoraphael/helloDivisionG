@@ -5,6 +5,10 @@ Updated 31 December 2026 (Asia/Makassar).
 
 
 
+## v782 parser · 2 January 2027 · ready for Opus review
+
+Branch `codex/v782-whatsapp-parser` on v781. All 10 preview differences resolved. Both builds match 225/225 hashes and 257/257 detection flags. Offline saved formats 25/25 and callers 4/4. Parse median 1,111.5 → 1,016.5 ms, controlled redraw 1278 → 1263 ms. See [v782 report](briefs/v782-report.md) for earlier timing runs, website base hash and reproduction. No release or Supabase access.
+
 ## v781 live (1 Jan 2027, owner: "Review v781 now", then "release it")
 - Leaders get v781: the agenda builder engine rebuilt by Sonnet (`make_v781.py`, branch `claude/v781-agenda-engine`; 249 of 249 golden agendas identical, redraw 331 → 213 ms, 86 style blocks → 2; module 290 KB, over the soft size target, which the owner accepts: speed matters more). Members stay on v746.
 - Opus release fixes (`claude/v781-release`): the club's "Club support" value can end on a date (`clubSupportUntil`, YYYY-MM-DD; meetings after it show no line, a meeting's own value still wins); no console error when the page draws once before `agendaEngineStart()` registers the speaker rows (the one unguarded `AE.` call).

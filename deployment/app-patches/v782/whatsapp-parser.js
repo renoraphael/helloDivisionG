@@ -119,6 +119,61 @@ function agendaWhatsAppFormatSignature(raw){
   return classify(agendaCleanSmartText(raw).split('\n').map(plainLine).join('\n'));
 }
 
+// 02-surabaya-two-part-roster.txt, 09-stc-roster-with-split-details.txt and
+// 10-stc-roster-only.txt: collect multiline labels before splitting speaker details.
+function readSurabaya(original){
+  const clean=s=>agendaStripWhatsAppFormatting(s).trim();
+  const lines=original.split(/\r?\n/).map(clean);
+  const next=i=>{while(++i<lines.length){if(lines[i])return i;}return -1;};
+  let definition='',example='',online='';
+  for(let i=0;i<lines.length;i++){
+   let m=lines[i].match(/^(theme|wod|word of the day|meaning|example)\s*:\s*(.*)$/i);
+   if(m){let value=m[2],j=i;if(!value){j=next(i);if(j>=0&&!/^[\w -]+\s*:/.test(lines[j])){value=lines[j];lines[j]='';}}
+    const key=m[1].toLowerCase();
+    if(key==='theme'){
+     const k=next(j);if(k>=0&&!/^(?:wod|word of the day|meaning|example|role[ -]takers)\s*:/i.test(lines[k])&&!/^[\w -]+\s*:/.test(lines[k])){value+=': '+lines[k];lines[k]='';}
+     lines[i]='Theme: '+value;
+    }else if(key==='wod'||key==='word of the day'){lines[i]='WoD: '+value.replace(/^["“](.*?)["”](\s*\([^)]+\))?$/, '$1$2');}
+    else {if(key==='meaning')definition=value;else example=value.replace(/^["“]|["”]$/g,'');lines[i]='';}
+   }
+   const venue=lines[i].match(/^onsite\s+at\s*[:：]?\s*(.+)$/i);if(venue)lines[i]='Venue: '+venue[1].replace(/`/g,'').trim();
+   if(/^online\s+on\s+/i.test(lines[i])){online=lines[i].replace(/^online\s+on\s+/i,'');lines[i]='';}
+  }
+  return {text:lines.join('\n'),definition,example,online,original};
+}
+function finishSurabaya(record,{definition,example,online,original}){
+   record.wordOfDay=record.wordOfDay||{};
+   if(definition||example)record.wordOfDay.definition=[definition,example?'Example: '+example:''].filter(Boolean).join('\n\n');
+   if(example)record.wordOfDay.example=example;
+   if(online){record.onlinePlatform=online;record.meetingMode='hybrid';}
+   if(/GMT\s*\+\s*7/i.test(original))record.timezone='WIB';
+   record.source=Object.assign({},record.source,{rawText:original,parserVersion:10,formatStyle:'stc-roster'});
+  }
+
+// 11-btc-workshop-session.txt: match series only after workshop headings are normalized.
+function selectSeries(record,input){
+  try{
+    const {clubByNo,seriesOf,SV,splitLoc,prof}=window.hdgMeetingSeries;
+    const club=clubByNo(record.clubNumber),list=seriesOf(club);
+    if(list.length<2)return;
+    const names=SV()[club.id]?.names||{}, text=String(input||'').toLowerCase();
+    const skip=new Set(String(club.name).toLowerCase().split(/\s+/));
+    const hit=list.slice(1).find(item=>{
+      const words=[item.short,splitLoc(item.location).venue,names[item.key],item.defName,item.title];
+      return words.join(' ').toLowerCase().split(/[^a-z0-9]+/).some(word=>
+        word.length>=5&&!/^(meeting|meetings|toastmasters|club|venue|varies)$/.test(word)&&
+        !skip.has(word)&&text.includes(word));
+    });
+    if(!hit)return;
+    record.meetingSeriesV500=hit.key;
+    const profile=prof(club),venue=String(record.venue||'').trim().toLowerCase();
+    const main=[profile.locationTitle,splitLoc(list[0].location).venue,profile.publicLocation];
+    if(!venue||main.some(value=>String(value||'').trim().toLowerCase()===venue)){
+      record.venue=hit.varies?'':(splitLoc(hit.location).venue||record.venue);
+    }
+  }catch(error){console.warn('v500 parse',error);}
+}
+
 // 2. Club and date. Reject a match based solely on generic words.
 // 95-gap-unknown-club-matched.txt: Unrecognized club headings must not inherit a different club.
 const GENERIC=new Set(['toastmaster','club','speaker','tmc','tm','meeting','roster','the','of','in','and','official','online','person','hybrid','family','members','member']);
@@ -129,15 +184,20 @@ function agendaFindClubFromText(name){
   const input=agendaClubTokens(name);
   if(!input.length)return null;
   const normInput=input.join(' ');
+  // With distinct input tokens the overlap score cannot exceed one.
+  // A first perfect match wins ties. Repeated tokens still need the full scan.
+  const unique=new Set(input).size===input.length;
+  const key=normalized(name);
   let best=null,bestScore=0;
   for(const c of (db.clubs||[])){
+    if(unique&&bestScore===1)break;
     for(const identityName of clubIdentityNames(c)){
       const tokens=agendaClubTokens(identityName);
       if(!tokens.length)continue;
       const inter=input.filter(t=>tokens.includes(t)).length;
       const score=(2*inter)/(input.length+tokens.length);
       const normClub=tokens.join(' ');
-      const exact=normalized(name)===normalized(identityName);
+      const exact=key===normalized(identityName);
       const boosted=exact?1:(normInput===normClub?1:(normClub.includes(normInput)||normInput.includes(normClub)?Math.max(score,.86):score));
       if(boosted>bestScore){bestScore=boosted;best=c;}
     }
@@ -170,9 +230,11 @@ function agendaDetectWhatsAppClubName(lines){
     // Role values like "General Evaluator: Sam (BSC)" and speaker titles
     // are never a club heading. Do not use other-club affiliations as evidence.
     if(/[:：]/.test(clean))continue;
-    const exactlyNamedClub=(db.clubs||[]).some(c=>clubIdentityNames(c).some(alias=>normalized(alias)===normalized(clean)));
     const explicitlyClubHeader=/\btoastmasters?\b|\bspeakers?\s+club\b|\bmeeting\s+roster\b|\bclub\s+meeting\b/i.test(clean);
-    if(!explicitlyClubHeader && !exactlyNamedClub)continue;
+    if(!explicitlyClubHeader){
+      const key=normalized(clean);
+      if(!(db.clubs||[]).some(c=>clubIdentityNames(c).some(alias=>normalized(alias)===key)))continue;
+    }
     const hit=agendaFindClubFromText(clean);
     if(hit)return hit.name||clean;
     if(/toastmasters?/i.test(clean) && !/:/.test(clean))return clean;
@@ -252,7 +314,8 @@ function readRoster(raw){
   const formatStyle=classify(normalizedLines.join('\n'));
   const headerClubName=agendaDetectWhatsAppClubName(lines);
   const matchedClub=agendaFindClubFromText(headerClubName);
-  const selectedClub=(db.clubs||[]).find(c=>normalized(c.number)===normalized($('agendaImportClub')?.value));
+  const selectedNumber=normalized($('agendaImportClub')?.value);
+  const selectedClub=matchedClub?null:(db.clubs||[]).find(c=>normalized(c.number)===selectedNumber);
   const club=matchedClub||selectedClub||null; // Never guess the first club merely because the message has no heading.
   if(matchedClub && $('agendaImportClub'))$('agendaImportClub').value=matchedClub.number;
 
@@ -290,11 +353,8 @@ function readRoster(raw){
   };
 
   for(let li=0;li<rawLines.length;li++){
-    const rawLine=agendaStripWhatsAppFormatting(rawLines[li]).trim();
     const line=normalizedLines[li];
     if(!line)continue;
-    // WhatsApp's emoji prefix is stripped for matching, but the original line remains available for location.
-
 
     if(/^(?:meeting\s+)?roles?\s*:?[!\s]*$/i.test(line)||/^role[\s-]+takers(?:\s+needed)?\s*:?[!\s]*$/i.test(line)){flushSpeaker();section='roles';continue;}
     if(/^(?:prepared\s+speakers?|prepared\s+speech(?:es)?|speakers?|speakers?\s*(?:&|and)\s*evaluators?)\s*:?[!\s]*$/i.test(line)){flushSpeaker();section='speakers';continue;}
@@ -608,6 +668,20 @@ function agendaParseWhatsAppLevelProject(value){
   if(!hit)return;
   sp.projectNum=hit.code;sp.projectName=hit.name;sp.projectNote=hit.note||'';if(hit.type)sp.projectType=hit.type;if(!String(sp.time||'').trim()&&hit.time&&/\d/.test(hit.time))sp.time=hit.time;}
 
+// 13-magical-bali-l3-elective-dash.txt: an elective may have a level but no number.
+ const ELECTIVE=/^\s*L(?:evel)?\s*(\d)\s*[\/\-·,:\s]*\s*Elective(?:\s+Project)?\s*[-–·:|]?\s*(.*)$/i;
+ function resolveElective(sp){
+  if(!sp||String(sp.projectNum||'').trim())return;
+  const m=String(sp.projectName||'').trim().match(ELECTIVE);if(!m)return;
+  const name=m[2].replace(/\(\s*\d+\s*[-–—]\s*\d+\s*(?:mins?|minutes?)?\s*\)\s*$/i,'').replace(/^[\s\-–·:|\/,()]+|[\s\-–·:|\/,()]+$/g,'').trim();
+  let hit=null;if(name){try{hit=projectCatalogEntry(sp.pathway||'','',name);}catch(_){}}
+  if(hit&&!(hit.type==='elective'||/E\d/i.test(hit.code||'')))hit=null;
+  sp.projectNum='L'+m[1]+'E';
+  sp.projectName=hit?hit.name:name;
+  sp.projectType='elective';
+  if(hit&&hit.time&&/\d/.test(hit.time)&&!String(sp.time||'').trim())sp.time=hit.time;
+ }
+
 function assignProjects(speakers){
   for(const sp of speakers||[]){
     if(!sp)continue;
@@ -621,6 +695,7 @@ function assignProjects(speakers){
       }
     }
     resolve(sp);
+    resolveElective(sp);
   }
 }
 
@@ -755,20 +830,25 @@ function post(rec,text){
 // 02-surabaya-two-part-roster.txt: Combined registration and ballot-counter assignments.
 function agendaMeetingFromWhatsApp(raw){
   const prepared=prepareText(raw);
-  const lines=prepared.split('\n');
+  const stc=/Surabaya\s+Toastmasters\s+Club/i.test(prepared)?readSurabaya(prepared):null;
+  const text=stc?stc.text:prepared;
+  const lines=text.split('\n');
   const labels=lines.map(line=>line.replace(/^[^A-Za-z0-9]+/,'').trim());
   const isExplanation=line=>/^theme\s+(?:explanation|description|subtitle)\s*:/i.test(line);
   const explanation=labels.find(isExplanation);
-  const input=explanation?lines.filter((_,i)=>!isExplanation(labels[i])).join('\n'):prepared;
+  const input=explanation?lines.filter((_,i)=>!isExplanation(labels[i])).join('\n'):text;
   const record=readRoster(input);
   invitationDetails(record,input);
   readEducation(record,input);
+  selectSeries(record,input);
   assignProjects(record.speakers);
   if(explanation){const titleLine=labels.find(l=>/^theme\s*:/i.test(l));const title=titleLine?titleLine.replace(/^theme\s*:\s*/i,''):record.theme;const sub=explanation.replace(/^theme\s+(?:explanation|description|subtitle)\s*:\s*/i,'');if(title&&sub)record.theme=title+': '+sub;}
   const combined=labels.find(l=>/^registration\s*(?:&|and|\/)\s*ballot\s*counter\s*:/i.test(l));
   if(combined){const name=combined.slice(combined.indexOf(':')+1).trim();record.roles=record.roles||{};record.roles.ballotCounter=name;record.roles.registration=name;}
 
+  window.agendaAnnotateEducationV582(record);
   readDuration(record,lines);
+  if(stc)finishSurabaya(record,stc);
   return post(record,prepared);
 }
 
