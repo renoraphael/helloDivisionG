@@ -5,6 +5,13 @@ Updated 31 December 2026 (Asia/Makassar).
 
 
 
+## v782 live (2 Jan 2027, owner: "Release v782")
+- Leaders get v782: the WhatsApp roster parser rebuilt by Codex (`make_v782.py`, `v782/whatsapp-parser.js`, branch `codex/v782-whatsapp-parser` b5307f6) on top of v781. Members stay on v746.
+- Opus review, made-up data, offline and website builds: 225/225 full parse results and 257/257 detection flags identical to the v780 golden file; paste roster → read → make agenda works; console clean; lint: one module, 13 definitions, no wrappers, all other source byte-identical. Privacy clean. Codex's "different base hash" note is expected: 778aca… is the file before `speed_build.py`, 502c3dac… after.
+- Files: v782-community.html sha256 6ca2cd1463dcb51bd13f13b7d3eb58dea4ac82d7ca7400e6e3b549c645b82500, .gz dab182fc3d81fae049c687267d38a07814ce8a45b82ace13f32abdd627c1f4e3, manifest c67363e5c11d719a95b1b3390b2adcbaa47123294fda0e8b6e53e5816a5b7713 (52 pieces, 9 new). Extras unchanged (729e36e11faa91b2). Offline HelloDivisionG_v782.html 03ed0bf325c49acac1f0f141e532f6891f621423f77ae0cb8de4245baf8dc83e.
+- `deployment/storage-policy-v782.sql` applied. Access check: leader app 2, manifest 1, pieces 162; member 0 (v746 member files 2); signed out 0.
+- Owner told Codex to start v783 (Club posters input panel) on v781 without waiting for this release; Opus applies it on v782 at review.
+
 ## v782 parser · 2 January 2027 · ready for Opus review
 
 Branch `codex/v782-whatsapp-parser` on v781. All 10 preview differences resolved. Both builds match 225/225 hashes and 257/257 detection flags. Offline saved formats 25/25 and callers 4/4. Parse median 1,111.5 → 1,016.5 ms, controlled redraw 1278 → 1263 ms. See [v782 report](briefs/v782-report.md) for earlier timing runs, website base hash and reproduction. No release or Supabase access.
