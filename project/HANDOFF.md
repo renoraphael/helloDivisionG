@@ -5,6 +5,16 @@ Updated 31 December 2026 (Asia/Makassar).
 
 
 
+## v781 live (1 Jan 2027, owner: "Review v781 now", then "release it")
+- Leaders get v781: the agenda builder engine rebuilt by Sonnet (`make_v781.py`, branch `claude/v781-agenda-engine`; 249 of 249 golden agendas identical, redraw 331 → 213 ms, 86 style blocks → 2; module 290 KB, over the soft size target, which the owner accepts: speed matters more). Members stay on v746.
+- Opus release fixes (`claude/v781-release`): the club's "Club support" value can end on a date (`clubSupportUntil`, YYYY-MM-DD; meetings after it show no line, a meeting's own value still wins); no console error when the page draws once before `agendaEngineStart()` registers the speaker rows (the one unguarded `AE.` call).
+- Privacy: review found real member names in three code comments and in the built-in WhatsApp example roster. The comments now use made-up names, the roster is copied from the input at build time, and Sonnet rewrote its unpushed history. Some of the same names are still on main in older files (`deployment/known-good/` v766 copies, v663/v664 `editors.js`); owner to decide.
+- Data: Bali Speakers Club (28680376) only gets a "Club support" value and `clubSupportUntil` 2027-06-30, as two rows in `hdg_club_leader_fields` (year 2026, saved under the administrator account; the value is not in the repo). The owner says the role ends after this term. No other club has the field.
+- Files: v781-community.html sha256 502c3dac6eced87d7ba9ca74128e338156ca43130e838bdad2e049b2642d0e2d, .gz c66fdcd58fb4dbd88833a941f4bf0e3e578b417f41d7140be6cd3e17081f62c8, manifest b63bc8d97a368d894963b7b65fcc8d7f757c609f4b15c6a53f5974b7569e6bfb (51 pieces, 30 new). Extras unchanged (729e36e11faa91b2). Offline HelloDivisionG_v781.html 73420f3f05fc7fd9baaa415b41e97f900c7b150b8f267582e6a242767c6b843c.
+- `deployment/storage-policy-v781.sql` applied. Access check: leader app 2, manifest 1, pieces 153; member 0 (v746 member files 2); signed out 0.
+- Opus review: offline and website builds with made-up data: 10 designs, 4 structures, meeting order, TM/DTM, BSC agenda, paste roster → make agenda → Hybrid → save → PDF (download blocked) → clear; the PDF button goes through the website's download-marking wrapper; 375 px no sideways scroll; console clean. Not tried: a real sign-in (the download mark itself), Safari, a phone.
+- Next: Codex finishes v782 (WhatsApp parser) on v781, then v783 (poster inputs).
+
 ## v780 live (31 Dec 2026, owner: "Release both")
 - Leaders get v780: v779 club poster engine rebuild by Codex (`make_v779.py`, 307 of 307 golden posters identical, redraw 59 → 37 ms, 35 old blocks removed; engine 208 KB, owner: "i'm fine with slightly larger engine size", "performance is what matters") plus v780 small fixes by Opus (`make_v780.py`). Members stay on v746.
 - Files: v780-community.html sha256 fcbc7aa33262a01532429bf3d0e7406b503d5da9cc65940333c4e09af99fa732, .gz 00f66c9f87369f914ca3fc526ed5fee812db343eef8d3f73f2d99f4ea352f8ad, manifest fb6d95d41093f8e2548f807cbb40dffc50a4389b606a81b84ced09b684a8bb40 (54 pieces, 17 new). Extras unchanged (729e36e11faa91b2). Offline HelloDivisionG_v780.html 37105f6329671a03eb11bbf3a9e8785b51bf5d705a48beee5e1a6623418180cc.
