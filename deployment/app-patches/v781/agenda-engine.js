@@ -84,7 +84,7 @@ function v489Tidy(){
 /* ---- speaker rows ---- */
 function agendaSpeakerEditorHTML(record){
   const rows=r=>{
-    let html=AE.speakerRows(r);
+    let html=AE.speakerRows?AE.speakerRows(r):''; /* the page can draw once before agendaEngineStart() registers the rows */
     if(AE.evaluatorNames)html=AE.evaluatorNames(html,r);
     if(AE.evaluatorLinks)html=AE.evaluatorLinks(html,r);
     return html;
@@ -158,13 +158,19 @@ function agendaBtcEducationRows(record){
 function agendaClubRecordFor(record){
   return (db.clubs||[]).find(c=>normalized(c.number)===normalized(record?.clubNumber));
 }
+/* The club's value can end on a date (clubSupportUntil, YYYY-MM-DD): meetings after it show no line. */
+function agendaClubSupportDefault(record){
+  const club=agendaClubRecordFor(record);if(!club?.clubSupport)return '';
+  const until=String(club.clubSupportUntil||'').slice(0,10),day=String(record?.meetingDate||'').slice(0,10);
+  return until&&day&&day>until?'':club.clubSupport;
+}
 function agendaClubSupportName(record){
-  return record?.exco?.clubSupport||agendaClubRecordFor(record)?.clubSupport||'';
+  return record?.exco?.clubSupport||agendaClubSupportDefault(record);
 }
 function agendaShowClubSupport(record){
   const input=$('agendaEditClubSupport');if(!input)return;
   input.value=record.exco?.clubSupport||'';
-  input.placeholder=agendaClubRecordFor(record)?.clubSupport||'Unassigned';
+  input.placeholder=agendaClubSupportDefault(record)||'Unassigned';
 }
 function agendaKeepClubSupport(record){
   const input=$('agendaEditClubSupport');if(!input)return;
