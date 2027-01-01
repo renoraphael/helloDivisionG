@@ -107,12 +107,16 @@ data.
 
 ## Before pushing
 
-- The module holds builder code from the app's main script that was not in the public repository before. Scans for
-  names, emails, phone numbers, addresses and meeting links found nothing personal (club numbers and two pathway names
-  matched). Please have a look.
-- The name in the v306 rule had appeared in a function anchor in one earlier unpushed commit. I rewrote my own unpushed
-  commits to take it out. The local ref `refs/original/refs/heads/claude/v781-agenda-engine` still holds the old
-  commits; delete it once you are satisfied.
+- The module holds builder code from the app's main script that was not in the public repository before.
+- **My earlier scans missed real member names**, found in review: in three code comments, and in the built-in WhatsApp
+  example roster. The comments now use made-up names. The example roster is copied from the input at build time, so the
+  built app differs from before only in those comment lines. Every commit was rewritten; none holds those names.
+- The new scan checks every commit against the words of the names in both builds. What still matches is a street name
+  in a club's venue address and a common name word inside a made-up comment example. A name that is not in the member
+  data would not be caught by it, so please still look.
+- The name in the v306 rule had also appeared in one earlier unpushed commit, removed the same way.
+- Some of the same names are already on `main`, in files this branch does not touch (`deployment/known-good/` and the
+  v663 and v664 patch folders).
 
 ## Not tested
 
