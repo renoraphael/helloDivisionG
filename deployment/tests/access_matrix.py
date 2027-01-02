@@ -86,6 +86,21 @@ for role, expected in [('cross', 'member'), ('member_k', 'none')]:
     status, mode = rpc('hdg_access_mode', token(role))
     check(f'041 {role} access follows approved G membership', status == 200 and mode == expected)
 
+# 043. An approved login by itself is not a division editing assignment.
+for role in ('officer', 'ad_g1', 'member', 'council_k', 'signed_out', 'dd_k'):
+    bearer = T.get(role) or (token(role) if role != 'signed_out' else None)
+    status, _ = rpc('hdg_save_division_section', bearer, {
+        'p_division': 'G', 'p_section': 'syntheticProbe', 'p_items': {'': True}, 'p_shape': 'value'})
+    check(f'043 {role} cannot edit G-wide settings', status in (401, 403))
+for role in ('admin', 'dd_g'):
+    bearer = T[role]
+    status, saved = rpc('hdg_save_division_section', bearer, {
+        'p_division': 'G', 'p_section': 'syntheticProbe', 'p_items': {'': True}, 'p_shape': 'value'})
+    check(f'043 {role} has scoped G section access', status == 200 and saved.get('value') is True)
+for role in ('officer', 'member', 'ad_g1', 'dd_k'):
+    status, rows = request('GET', '/rest/v1/hdg_division_section_items?section=eq.syntheticProbe', KEY, T[role])
+    check(f'043 {role} cannot read the G probe', status == 200 and rows == [])
+
 # 5. Saving the shared record: active officers only; private tables are not reachable
 for r in ('member', 'beta', 'outsider', 'inactive_officer', 'past_member'):
     s, body = rpc('hdg_save_web_state', T[r], {'p_expected_revision': 1, 'p_payload': {}, 'p_request_id': str(uuid.uuid4())})
