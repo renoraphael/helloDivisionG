@@ -81,6 +81,8 @@ Scale Hello Division G (the owner's DTM project) to Hello Division K first, then
 36. A handover pack and a yearly May–June handover checklist are maintained. The repository needs an explicit licence decision.
 37. The tool is presented as an **unofficial District 87 tool**, follows TI brand rules, and needs District Executive Committee approval before district-wide rollout.
 
+38. **Release shared website tools together.** Build, test and publish shared changes for both members and leaders in the same release. Hold both if either fails. Document why any single-audience change affects only that audience. See [member and leader guidelines](MEMBER_VIEW.md).
+
 ## Audience now
 District leaders plus members the owner approves: under 50 people, or under 100 including all district leaders. Opening to all members, and funding, are the district's decision.
 
