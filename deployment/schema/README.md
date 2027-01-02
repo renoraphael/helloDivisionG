@@ -7,6 +7,12 @@
   - **Singapore synthetic test** `oenawxeckerazwhvlpse` (`ap-southeast-1`) is **Hello Division G Synthetic Test**.
   - **Paused Seoul fallback** `bhbgusdxqbjwsdlzhurb` (`ap-northeast-2`) is **Hello Division G (Seoul, retired)** and is never a deployment target.
 
+## Stage 7 member rehearsal (040 and 041, synthetic only)
+
+041 replaces the two shared-record readers for account mode and member Community. Its rollback restores the previous functions while the shared record is still current. Undo 041 before undoing 040. This does not reverse client writes.
+
+On a pre-040 schema, generate the SQL with `python3 deployment/tests/stage7_parity.py` from the repository root. Review it before running in a single administrator session with stop-on-error. It rehearses 040, the section copy including sharedSettings, 041 and role/nickname copies, compares confirmed accounts and event IDs, and ends with ROLLBACK. Keep only aggregate results. On a database already at 040 use `deployment/tests/stage7_rehearsal.sql` for sections alone. A successful SQL execution with differences still blocks deployment. See project/HANDOFF.md for open issues.
+
 ## Running the access tests
 
 ```bash

@@ -1,6 +1,16 @@
 # Current handoff
 
-Updated 31 December 2026 (Asia/Makassar).
+Updated 2 January 2027 (Asia/Makassar).
+
+## Stage 7 rehearsal and protected website cleanup (2 Jan 2027)
+
+**Production website cleanup complete.** The owner requested current and immediate rollback only. Community v782 / v781 and member v746 / v745 were verified by download and SHA-256, including compressed variants, both manifests, 60 distinct chunks rebuilt into their files and the shared extras pair. Removed 144 old catalogue entries and 457 obsolete objects in hdg-private-app. Verified again after removal. 529 objects / 3,189,088,072 bytes became 72 / 87,806,096 bytes. This is Storage, separate from PostgreSQL. Older release instructions below are historical. Do not roll back beyond the retained pairs.
+
+**No database switch.** 040 and proposed 041 are on synthetic only. Production shared record and history remain authoritative and untouched. Revision 163 rehearsal matched 34 sections / 222 items including all 11 top-level settings. Repeating the copy changed nothing. Earlier dedicated comparisons covered 16 reports, 10 templates, 504 club fields and 22 eligible meetings. The seven previously excluded meetings stay in history.
+- Verified 041 apply, undo and reapply on synthetic. Section checks passed. Full access matrix passed 681/681. After preserving eight-digit club numbers, reran the first 57 checks on reset fixtures, 57 passed. The full suite mutates fixtures so always reset before reruns. Combined rollback rehearsal passed on synthetic. No browser or iPhone switch or end-to-end rollback test.
+- Rolled-back Singapore comparison, account claims simulated in SQL. All 17 confirmed accounts retain their mode. All 16 club summaries match after padding. For all nine eligible views, events, leaders, agendaMembers and clubAgendaDefaults still differ, even after role and nickname recopy. Investigate officer contact overrides without exposing private emails. Do not grant extra roles just to match a display name.
+- Original 022 IDs show 5 of 6 training sessions, one date and one title changed, two with stale details. All three contests exist, two with detail differences. Reconcile one session attendance payload against zero G session attendance rows. Round flags cannot substitute for session records.
+- Before production, reconcile those differences and prove every dedicated collection on one revision. Restrict 040 section access before use. Five approved logins include two with edit roles, a read-only council login and two unused unassigned logins. Do not grant blanket edits. Replace shared reads, subscriptions and queued saves in all clients, replay late edits and prove rollback with post-switch writes. Recheck permissions and run the full suite. Obtain owner approval after parity before switching. Keep the old snapshot and history read-only after the switch.
 
 
 

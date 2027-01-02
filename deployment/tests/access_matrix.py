@@ -71,6 +71,21 @@ if s == 200:
     text = str(body)
     check('Community projection carries no member emails', '@example.com' not in text.replace(cfg['accounts']['officer']['email'], ''), '')
 
+# 041. Test Cross exists only in the individual G membership table, with a role in K.
+# The inactive approval fixture is still a G member. Neither receives leader access.
+if s == 200:
+    clubs = {c['number'] for c in body['clubs']}
+    check('041 only approved G clubs appear in Community', clubs == {'09000001', '09000002'})
+    roster = {m['name'] for m in body['agendaMembers']}
+    check('041 table-only active member appears in the agenda', 'Test Cross' in roster)
+    check('041 past and other-division members are excluded',
+          not roster.intersection({'Test Past Member', 'Test Member K'}))
+    check('041 no raw member records in Community',
+          all(set(m) == {'name', 'clubNumber', 'nicknames'} for m in body['agendaMembers']))
+for role, expected in [('cross', 'member'), ('member_k', 'none')]:
+    status, mode = rpc('hdg_access_mode', token(role))
+    check(f'041 {role} access follows approved G membership', status == 200 and mode == expected)
+
 # 5. Saving the shared record: active officers only; private tables are not reachable
 for r in ('member', 'beta', 'outsider', 'inactive_officer', 'past_member'):
     s, body = rpc('hdg_save_web_state', T[r], {'p_expected_revision': 1, 'p_payload': {}, 'p_request_id': str(uuid.uuid4())})
@@ -160,7 +175,7 @@ def seen_people(r):
 
 
 ALPHA = {P[k] for k in ('admin', 'officer', 'member', 'ad_g1', 'cross')}
-BETA = {P[k] for k in ('past_member', 'dd_g', 'prm', 'past_ad')}
+BETA = {P[k] for k in ('inactive_officer', 'past_member', 'dd_g', 'prm', 'past_ad')}
 KAPPA = {P[k] for k in ('am', 'member_k', 'chair', 'kappa_no_account')}      # area K1
 KAPPA2 = {P[k] for k in ('dd_k', 'kappa2_no_account', 'council_k')}          # area K2
 expect_people = {
@@ -1496,23 +1511,27 @@ check('038 before the copy a member reads no Division G leader records', not g_r
 DB38 = {'areas': [{'code': 'G2', 'director': ' test officer '}, {'code': 'G3', 'director': 'Nobody Synthetic'}],
         'leadershipTeams': [{'name': 'Test Member', 'role': 'Public Relations', 'scope': 'G', 'scopeType': 'division'},
                             {'name': 'Test Member K', 'role': 'Immediate Past Division N Director', 'scope': 'N', 'scopeType': 'past-division'},
-                            {'name': 'Test Chair', 'role': 'Area Secretary', 'scope': 'G4', 'scopeType': 'area'}]}
+                            {'name': 'Test Chair', 'role': 'Area Secretary', 'scope': 'G1', 'scopeType': 'area'},
+                            {'name': 'Test Chair', 'role': 'Unsupported', 'scope': 'G', 'scopeType': 'unknown'}]}
 c38 = js(sql(f"select hdg_sync_private.copy_leader_roles('G', 2026, {lit(DB38)}) c")[0]['c'])
 again38 = js(sql(f"select hdg_sync_private.copy_leader_roles('G', 2026, {lit(DB38)}) c")[0]['c'])
-check('038 the copy adds each matched role once', c38.get('added') == 2 and again38.get('added') == 0 and again38.get('already_there') == 2, f'{c38} {again38}')
+check('038 the copy adds each matched role once', c38.get('added') == 4 and again38.get('added') == 0 and again38.get('already_there') == 4, f'{c38} {again38}')
 nc = c38.get('not_copied', [])
 check('038 entries that match no person or no role are listed, not guessed',
-      len(nc) == 3 and {x['why'] for x in nc} == {'no matching person', 'no matching role'} and 'Nobody' not in str(nc), str(nc))
-r38 = sql("select role, scope_code, title from public.hdg_roles where source = 'legacy' and source_at = '2026-12-31 00:00:00+00' order by role")
-check('038 an Area Director and a titled council member are added', [(x['role'], x['scope_code'], x['title']) for x in r38]
-      == [('area_director', 'G2', None), ('division_council', 'G', 'Public Relations')], str(r38))
+      len(nc) == 2 and {x['why'] for x in nc} == {'no matching person', 'no matching role'} and 'Nobody' not in str(nc), str(nc))
+r38 = sql("select role, scope_code, title from public.hdg_roles where source = 'legacy' and source_at = '2027-01-01 00:00:00+00' order by role")
+check('040 copied roles have the intended scopes and titles', [(x['role'], x['scope_code'], x['title']) for x in r38]
+      == [('area_director', 'G2', None), ('area_team', 'G1', 'Area Secretary'),
+          ('division_council', 'G', 'Public Relations'), ('division_team', 'G', 'Immediate Past Division N Director')], str(r38))
 check('038 the council member now reads Division G leader records', g_rec('member'))
+for account in ('chair', 'member_k'):
+    check(f'040 team title alone gives {account} no leader records', not g_rec(account))
 s, got = rpc('hdg_access_mode', T['member'])
 check('038 access mode is unchanged by the new roles', s == 200 and got == 'member', f'{s} {got}')
 priv38 = sql("select bool_or(has_function_privilege(r.rolname, 'hdg_sync_private.copy_leader_roles(text,int,jsonb)', 'execute')) x "
              "from pg_roles r where r.rolname in ('anon','authenticated','service_role')")
 check('038 no app role can run the copy', priv38 and not priv38[0]['x'], str(priv38))
-sql("delete from public.hdg_roles where source = 'legacy' and source_at = '2026-12-31 00:00:00+00'; "
+sql("delete from public.hdg_roles where source = 'legacy' and source_at = '2027-01-01 00:00:00+00'; "
     "delete from public.hdg_leader_records where title = 'Stage 38 check'")
 
 # 039. Copy nicknames from the shared record into hdg_people (the shared record wins).

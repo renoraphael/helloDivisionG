@@ -33,6 +33,7 @@ ACCOUNTS = {   # role in the test -> synthetic email
 
 # Fixed IDs for synthetic people, so tests can refer to them.
 PEOPLE = {
+    'inactive_officer': '00000000-0000-4000-8000-000000000018',
     'admin': '00000000-0000-4000-8000-000000000001', 'officer': '00000000-0000-4000-8000-000000000002',
     'member': '00000000-0000-4000-8000-000000000003', 'past_member': '00000000-0000-4000-8000-000000000004',
     'dd_g': '00000000-0000-4000-8000-000000000005', 'ad_g1': '00000000-0000-4000-8000-000000000006',
@@ -44,7 +45,8 @@ PEOPLE = {
     'council_k': '00000000-0000-4000-8000-000000000016', 'pqd': '00000000-0000-4000-8000-000000000017',
 }
 # (person, club, status)
-MEMBERSHIPS = [('admin', '9000001', 'active'), ('officer', '9000001', 'active'), ('member', '9000001', 'active'),
+MEMBERSHIPS = [('inactive_officer', '9000002', 'active'),
+               ('admin', '9000001', 'active'), ('officer', '9000001', 'active'), ('member', '9000001', 'active'),
     ('past_member', '9000002', 'past'), ('dd_g', '9000002', 'active'), ('ad_g1', '9000001', 'active'),
     ('am', '9000003', 'active'), ('prm', '9000002', 'active'), ('cross', '9000001', 'active'),
     ('member_k', '9000003', 'active'), ('chair', '9000003', 'active'), ('past_ad', '9000002', 'active'),
