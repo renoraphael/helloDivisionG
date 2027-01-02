@@ -36,7 +36,7 @@ begin
 end $before$;
 
 """, body('schema/040_division_sections_team_roles.sql'), sections,
-          body('schema/041_member_records.sql'), """
+          body('schema/041_member_records.sql'), body('schema/042_stage7_refresh.sql'), """
 do $recopy$
 declare db jsonb;
 begin
@@ -44,6 +44,13 @@ begin
  perform hdg_sync_private.copy_leader_roles('G',2026,db);
  perform hdg_sync_private.copy_nicknames(db);
 end $recopy$;
+do $x$ declare rev bigint; r jsonb; begin
+ select revision into strict rev from public.hdg_sync_state where division_code='G';
+ r:=hdg_sync_private.stage7_refresh(rev);
+ if (hdg_sync_private.stage7_refresh(rev)->>'changed')::int<>0 then raise exception 'Not idempotent'; end if;
+ perform set_config('hdg.refresh',r::text,true);
+end $x$;
+select current_setting('hdg.refresh') as event_refresh;
 do $after$
 declare old_row record; mode text; result jsonb; differences jsonb:='{}'; k text;
 begin

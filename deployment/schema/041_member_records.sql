@@ -78,7 +78,7 @@ begin
        cross join unnest(array['Club President','Club VP Education','Club VP Membership',
          'Club VP PR','Club Secretary','Club Treasurer','Club Sergeant at Arms']) label
        where hdg_sync_private.legacy_role(label)=s.role),
-    'areas', (select jsonb_agg(jsonb_build_object('director',name,'code',scope_code))
+    'areas', (select jsonb_agg(jsonb_build_object('director',regexp_replace(name,' -$',''),'code',scope_code))
         from seats where role='area_director' and left(scope_code,1)='G'),
     'meetingAgendaRecords', (select jsonb_agg(agenda) from meetings),
     'tlis', (select jsonb_agg(details || jsonb_build_object('name',title,'date',occurred_on))
@@ -87,7 +87,8 @@ begin
         from events where kind='contest'),
     'specialMeetings', hdg_sync_private.section_value('G','specialMeetings'),
     'memberIdentityAliases', hdg_sync_private.section_value('G','memberIdentityAliases')
- ), (select name from seats where role='division_director' and scope_code='G' order by entered_at desc limit 1),
+ ), coalesce((select name from seats where role='division_director' and scope_code='G' order by entered_at desc limit 1),
+    hdg_sync_private.section_value('G','sharedSettings')->>'divisionDirector'),
  (select name from roster where id in (select hdg_sync_private.my_people()) order by changed desc,id limit 1),
  greatest((select max(changed) from roster),(select max(updated_at) from clubs),
    (select max(updated_at) from events),(select max(updated_at) from meetings),
@@ -110,23 +111,15 @@ begin
        'zoomPass', a.settings->>'zoomPass',
        'people', coalesce((
          select jsonb_object_agg(name, jsonb_build_object('ig', profile->>'ig',
-           'email', coalesce(exco.email, profile->>'email')))
+           'email', case when nullif(btrim(profile->>'email'),'') is null
+             and profile#>>'{agendaContact,role}'=profile->>'excoRole'
+             and profile#>>'{agendaContact,through}' >= today_local::text
+             and exists(select from jsonb_array_elements(snapshot->'exco') seat
+               where seat->>'clubNumber'=a.club_number and seat->>'role'=profile->>'excoRole'
+                 and hdg_sync_private.role_name_key(seat->>'name')=hdg_sync_private.role_name_key(people.name))
+             then profile#>>'{agendaContact,email}' else profile->>'email' end))
          from jsonb_each(case when jsonb_typeof(a.settings->'people') = 'object'
                               then a.settings->'people' else '{}'::jsonb end) people(name, profile)
-         left join lateral (
-           select btrim(o->>'contact') as email
-           from jsonb_array_elements(snapshot->'exco') with ordinality as records(o, roster_position)
-           where profile->>'excoRole' = o->>'role'
-             and ltrim(btrim(o->>'clubNumber'), '0') = a.club_number
-             and regexp_replace(lower(o->>'name'), '[^a-z0-9]', '', 'g') =
-                 regexp_replace(lower(people.name), '[^a-z0-9]', '', 'g')
-             and coalesce(o->>'past','false') <> 'true'
-             and coalesce(substring(o->>'term' from '.*([0-9]{4}-[0-9]{2}-[0-9]{2})'),
-               '9999-12-31') >= (now() at time zone 'Asia/Makassar')::date::text
-             and btrim(o->>'contact') ~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$'
-           order by roster_position
-           limit 1
-         ) exco on true
          where jsonb_typeof(profile) = 'object'
        ), '{}'::jsonb)
      ))
@@ -193,8 +186,8 @@ begin
            from (
              select btrim(value) as alias, min(position) as first_seen
              from jsonb_array_elements_text(
-               case when jsonb_typeof(m->'nicknames') = 'array' then m->'nicknames' else '[]'::jsonb end ||
                jsonb_build_array(m->>'nickname') ||
+               case when jsonb_typeof(m->'nicknames') = 'array' then m->'nicknames' else '[]'::jsonb end ||
                case when jsonb_typeof(saved.profile->'nicknames') = 'array' then saved.profile->'nicknames' else '[]'::jsonb end
              ) with ordinality as aliases(value, position)
              where nullif(btrim(value), '') is not null and length(value) <= 80
