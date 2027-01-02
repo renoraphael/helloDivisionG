@@ -32,6 +32,10 @@ begin
  if hdg_sync_private.section_access('G') or hdg_sync_private.leader_scope('G','G2',true)
     or not hdg_sync_private.leader_scope('G','G1',true)
  then raise exception 'Area scope'; end if;
+ begin
+  perform public.hdg_stage7_apply(gen_random_uuid(),'[{"type":"newEvent","kind":"tli_session","key":"outside","before":null,"value":{"round":"tli2","name":"Demo","id":"outside","date":"2026-12-03","areas":"G2"}}]');
+  raise exception 'Cross-area creation';
+ exception when insufficient_privilege then null; end;
  perform set_config('request.jwt.claim.sub',director::text,true);
  if not hdg_sync_private.section_access('G') or hdg_sync_private.section_access('K') then raise exception 'Director scope'; end if;
  perform public.hdg_save_division_section('G','testFlag','{"":true}','{}',null,'value');

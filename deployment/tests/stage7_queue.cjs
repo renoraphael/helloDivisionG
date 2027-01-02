@@ -12,6 +12,12 @@ const diff=require('../app-patches/stage7-records.js');
  const changes=diff(start,changed,shapes);
  assert.deepEqual(changes.map(x=>x.type),['section','attendance','club']);
  assert.equal(changes[2].key,'9000001');
+ const added=structuredClone(start);
+ added.database.tlis.push({id:'s2',name:'Demo',areas:'G1',date:'2026-12-03',round:'tli2',officerAttendance:{'9000001|t0000003|tli2':true}});
+ const create=diff(start,added,shapes);
+ assert.deepEqual(create.map(x=>x.type),['newEvent','attendance']);
+ assert.equal(create[0].value.officerAttendance,undefined);
+ assert.equal(create[1].key,'s2');
  let tried=0, saved, count=0;
  const ids=[], q=new SyncQueue({requestId:()=>String(++count),persist:async pending=>{
    saved=structuredClone({pending,inflight:q.inflight});

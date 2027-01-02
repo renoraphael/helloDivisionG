@@ -1,6 +1,17 @@
 # Current handoff
 
-Updated 2 January 2027 (Asia/Makassar).
+Updated 3 January 2027 (Asia/Makassar).
+
+## Stage 7 progress, 3 January 2027
+
+Follow [draft #171](https://github.com/renoraphael/helloDivisionG/pull/171) on `codex/stage7-retirement` and [issue #172](https://github.com/renoraphael/helloDivisionG/issues/172). Production still uses the shared record. No release, production migration, deletion or switch. The entries below this checkpoint are historical.
+
+- **A. Reconciliation.** The rollback-only rehearsal on revision 163 matched counts for 277 memberships, 16 clubs, 4 areas, 130 district clubs, 6 training sessions, 3 contests, 16 reports and 10 templates. Copied 7 session marks and added 49 round marks separately. The second refresh made no event changes. 17 agendas remain visible of 24 including 7 previously excluded. Investigate 5 of 7 team entries visible (one area, one past division entry have no matching person) and 110 of 111 club seats (one unrecognized office with no matching club membership). Preserve the original entries in protected history pending private verification. Never grant by guess. Counts alone cannot establish parity. Check agenda names, defaults, event metadata and officer fields against one final revision.
+- **B. Access.** 17 confirmed accounts checked with simulated claims. Two unassigned leader logins change from leader to none. Community data matched for all 7 remaining eligible accounts excluding the update timestamp. The earlier comparison predates the stricter gate. Confirm assignments privately before release. The archive cannot qualify someone as active, but historical erasure still needs review. Recheck grants before any switch.
+- **C. Clients.** Test-only preview generators in deployment/app-patches. Node queue and mock WebKit at widths 390 and 1280 passed. Separate unsigned iPhone simulator build compiled. No phone runtime test or installed update. Finish and test paired protected website builds per [#173](https://github.com/renoraphael/helloDivisionG/issues/173), existing outbox migration, unsupported edits (including deletion, reordering and role changes), member tools, phone sign-in and offline reconnect. No live assets changed.
+- **D. Recovery.** Synthetic scope, refresh, private task recovery, new events with attendance, retry and archive checks passed. Authenticated HTTP checks passed across records, recovery and return. The full synthetic access run passed 703/703 before the latest event and private edit additions. Recovery uses a compatible adapter reading the same tables. Unmodified old clients cannot resume writing. Prove the actual fallback build and all pending edits before sign-off.
+
+Stop before production. Refresh all copies under a save pause only after a new owner decision. Keep the old snapshot and history read-only. Never use a stale archive as the writable rollback target.
 
 ## Stage 7 rehearsal and protected website cleanup (2 Jan 2027)
 

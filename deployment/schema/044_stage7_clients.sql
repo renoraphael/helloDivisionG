@@ -54,9 +54,8 @@ begin
    and hdg_sync_private.leader_scope('G',a.area_code,false)),
  events as (select * from public.hdg_leader_records where division_code='G'
    and details->>'removed' is distinct from 'true'),
- seats as (select r.role,r.scope_code,r.title,p.name from public.hdg_roles r
-   join public.hdg_people p on p.id=r.person_id where r.year_start=y and r.starts_on<=hdg_sync_private.today()
-   and (r.ends_on is null or r.ends_on>=hdg_sync_private.today()) and not r.former_member
+ seats as (select r.role,r.scope_code,r.title,regexp_replace(r.name,' -$','') as name
+   from public.hdg_leadership_directory() r where r.year_start=y
    and r.scope_code in (select area_code from clubs union select 'G')),
  agendas as (select v from jsonb_array_elements(public.hdg_meetings_list(null,'2020-01-01',null)) v
    where v->>'clubNumber' in (select club_number from clubs))

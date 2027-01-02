@@ -43,7 +43,14 @@ function stage7Changes(before,after,shapes){
    if(!item)stop();
    if(name==='reports'){ops.push({type:'report',key,before:old,value:item});return;}
    if(name==='meetingAgendaRecords'){ops.push({type:'meeting',key,field:'agenda',before:old,value:item});return;}
-   if(!old)stop();
+   if(!old){
+    if(name==='clubs')stop();
+    const {officerAttendance,...value}=item;
+    if(name==='contests'&&officerAttendance)stop();
+    ops.push({type:'newEvent',kind:name==='tlis'?'tli_session':'contest',key,before:null,value});
+    fields({},officerAttendance,(field,before,value)=>ops.push({type:'attendance',key,field,before,value}));
+    return;
+   }
    fields(old,item,(field,before,value)=>{
     if(name==='clubs'){
      if(['name','city','number','area','id'].includes(field))stop();

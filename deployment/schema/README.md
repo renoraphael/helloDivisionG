@@ -7,11 +7,19 @@
   - **Singapore synthetic test** `oenawxeckerazwhvlpse` (`ap-southeast-1`) is **Hello Division G Synthetic Test**.
   - **Paused Seoul fallback** `bhbgusdxqbjwsdlzhurb` (`ap-northeast-2`) is **Hello Division G (Seoul, retired)** and is never a deployment target.
 
-## Stage 7 member rehearsal (040 and 041, synthetic only)
+## Stage 7 rehearsal (040 through 045, synthetic only)
+
+See [#171](https://github.com/renoraphael/helloDivisionG/pull/171) and [#172](https://github.com/renoraphael/helloDivisionG/issues/172). No approval to switch production.
+
+- 040 handles sections and team roles. 041 reads member views. 042 refreshes events, training and membership fields. The refresh requires the expected revision and stops on disputed data.
+- 043 restricts access and freezes the archive outside legacy mode. 044 constructs scoped dashboard views. 045 applies batches with retry IDs, private task recovery and separate records and recovery routes. Only the database administrator can change mode.
+- On the synthetic project reset invented fixtures with setup_test_project.py before each suite. Run stage7_scope.sql, stage7_refresh_check.sql and stage7_recovery.sql individually with stop-on-error. Each rolls back. Run stage7_http.py separately with exclusive use of synthetic mode. Reset fixtures and run access_matrix.py. Never overlap these tests.
+- Generate a disposable preview with `python3 deployment/app-patches/stage7_preview.py --output /tmp/stage7.cjs` using a new filename. Test it with `node deployment/tests/stage7_queue.cjs /tmp/stage7.cjs` and `swift deployment/tests/stage7_webkit.swift /tmp/stage7.cjs`. These use invented data.
+- In a synthetic rehearsal, change the singleton hdg_sync_private.stage7_gate from records to recovery to use the compatibility route. Verify reads, retries, a new write and the unchanged archive before returning to records. After a real edit never go back to legacy or remove tables or receipts. This is a routing fallback only. Production requires verified fallback clients, permission comparison, complete parity and fresh owner approval.
 
 041 replaces the two shared-record readers for account mode and member Community. Its rollback restores the previous functions while the shared record is still current. Undo 041 before undoing 040. This does not reverse client writes.
 
-On a pre-040 schema, generate the SQL with `python3 deployment/tests/stage7_parity.py` from the repository root. Review it before running in a single administrator session with stop-on-error. It rehearses 040, the section copy including sharedSettings, 041 and role/nickname copies, compares confirmed accounts and event IDs, and ends with ROLLBACK. Keep only aggregate results. On a database already at 040 use `deployment/tests/stage7_rehearsal.sql` for sections alone. A successful SQL execution with differences still blocks deployment. See project/HANDOFF.md for open issues.
+On a pre-040 schema, generate the SQL with `python3 deployment/tests/stage7_parity.py` from the repository root. Review it before running in a single administrator session with stop-on-error. It rehearses 040, the section copy including sharedSettings, 041 and role/nickname copies, refreshes 042, compares confirmed accounts and event IDs, rehearses 043 and 044 with simulated claims, reports mode changes and scoped counts, and ends with ROLLBACK. Keep only aggregate results. On a database already at 040 use `deployment/tests/stage7_rehearsal.sql` for sections alone. A successful SQL execution with differences still blocks deployment. See project/HANDOFF.md for open issues.
 
 ## Running the access tests
 

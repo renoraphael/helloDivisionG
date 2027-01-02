@@ -41,6 +41,10 @@ begin
  exception when insufficient_privilege then null; end;
  out1:=public.hdg_stage7_apply(gen_random_uuid(),'[{"type":"section","section":"sharedSettings","key":"sample","before":0,"value":3}]');
  if out1->>'setAside'<>'1' then raise exception 'Late change lost'; end if;
+ out1:=public.hdg_stage7_apply(gen_random_uuid(),jsonb_build_array(
+  jsonb_build_object('type','task','key',task_id,'field','title','before','Earlier','value','Local')));
+ if out1->>'setAside'<>'1' or not (public.hdg_export_my_data()->'pendingTaskEdits') @> '[{"value":"Local"}]'::jsonb
+  or not exists(select from public.hdg_personal_tasks where id=task_id and title='Demo') then raise exception 'Private recovery'; end if;
  live:=public.hdg_stage7_state();
  if live#>>'{payload,settings,sample}' is distinct from '1'
   or live#>>'{payload,database,tlis,0,officerAttendance,9000001|t0000003|tli2}' is distinct from 'false'
@@ -55,6 +59,7 @@ begin
  begin
   perform public.hdg_stage7_state(); raise exception 'Member read leader state';
  exception when insufficient_privilege then null; end;
+ if public.hdg_export_my_data()->'pendingTaskEdits' is distinct from '[]'::jsonb then raise exception 'Private recovery leak'; end if;
  if exists(select from public.hdg_personal_tasks where id=task_id) then raise exception 'Task leak'; end if;
  reset role;
  update hdg_sync_private.stage7_gate set mode='recovery';
@@ -75,6 +80,13 @@ begin
  update hdg_sync_private.stage7_gate set mode='records';
  set local role authenticated;
  if public.hdg_stage7_state()#>>'{payload,settings,sample}' is distinct from '4' then raise exception 'Return lost recovery edit'; end if;
+ perform public.hdg_stage7_apply(gen_random_uuid(),'[
+ {"type":"newEvent","kind":"tli_session","key":"added","before":null,"value":{"round":"tli2","name":"Demo","id":"added","date":"2026-12-03","areas":"G1, G2"}},
+ {"type":"attendance","key":"added","field":"9000001|t0000003|tli2","before":null,"value":true},
+ {"type":"newEvent","kind":"contest","key":"added2","before":null,"value":{"title":"Demo","id":"added2","date":"2026-12-04","level":"Division"}}]');
+ live:=public.hdg_stage7_state();
+ if not (live#>'{payload,database,tlis}') @> '[{"id":"added","officerAttendance":{"9000001|t0000003|tli2":true}}]'::jsonb
+  or not (live#>'{payload,database,contests}') @> '[{"id":"added2"}]'::jsonb then raise exception 'Event creation'; end if;
  reset role;
  if not exists(select from public.hdg_sync_state where division_code='G' and revision=archive_revision and payload=original)
  then raise exception 'Recovery wrote archive'; end if;

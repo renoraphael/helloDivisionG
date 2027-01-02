@@ -6,6 +6,30 @@ create table if not exists hdg_sync_private.stage7_receipts(
 alter table hdg_sync_private.stage7_receipts enable row level security;
 revoke all on hdg_sync_private.stage7_receipts from public,anon,authenticated,service_role;
 
+-- Late private edits follow task deletion and stay out of shared recovery tools.
+create table if not exists hdg_sync_private.stage7_task_edits(
+ task_id uuid not null references public.hdg_personal_tasks on delete cascade,
+ at timestamptz not null default clock_timestamp(), field text not null, value jsonb not null);
+alter table hdg_sync_private.stage7_task_edits enable row level security;
+revoke all on hdg_sync_private.stage7_task_edits from public,anon,authenticated,service_role;
+
+create or replace function public.hdg_export_my_data() returns jsonb
+language sql stable security definer set search_path to ''
+as $$
+ select hdg_sync_private.hdg_export_my_data() || jsonb_build_object(
+  'membershipFields',coalesce((select jsonb_agg(jsonb_build_object('club',m.club_number,'fields',f.details))
+    from hdg_sync_private.stage7_membership_fields f join public.hdg_memberships m on m.id=f.membership_id
+    where m.person_id in (select hdg_sync_private.my_people())),'[]'),
+  'pendingTaskEdits',coalesce((select jsonb_agg(to_jsonb(e)) from hdg_sync_private.stage7_task_edits e
+   join public.hdg_personal_tasks t on t.id=e.task_id where t.owner_id=auth.uid()),'[]'),
+  'personalTasks', coalesce((select jsonb_agg(to_jsonb(t)-'owner_id') from public.hdg_personal_tasks t
+    where t.owner_id=auth.uid()),'[]'),
+  'tliAttendance', coalesce((select jsonb_agg(to_jsonb(a)-'session_kind') from public.hdg_tli_attendance a
+    join public.hdg_memberships m on m.id=a.membership_id where m.person_id in (select hdg_sync_private.my_people())), '[]'),
+  'tliRoundAttendance', coalesce((select jsonb_agg(to_jsonb(a)) from public.hdg_tli_round_attendance a
+    join public.hdg_memberships m on m.id=a.membership_id where m.person_id in (select hdg_sync_private.my_people())), '[]'))
+$$;
+
 create or replace function hdg_sync_private.stage7_batch(p_request_id uuid,p_changes jsonb,p_route text)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
@@ -13,7 +37,7 @@ declare
  mt public.hdg_meetings; r public.hdg_leader_records; attendance public.hdg_tli_attendance; task public.hdg_personal_tasks;
  y int:=hdg_sync_private.year_of(hdg_sync_private.today()); area text; club text; mid uuid;
  answer jsonb; receipt hdg_sync_private.stage7_receipts; late int:=0; done int:=0;
- digest bytea:=sha256(convert_to(p_changes::text,'UTF8')); d date; sh text; section text;
+ digest bytea:=sha256(convert_to(p_changes::text,'UTF8')); d date; sh text; section text; scopes text[]; scope_list text; event_kind text;
 begin
  if me is null or public.hdg_access_mode()<>'leader' or not hdg_sync_private.leader_scope('G',null,false)
  then raise insufficient_privilege; end if;
@@ -51,6 +75,25 @@ begin
      or field is null or field not in ('agenda','timer_log','topics','ballots') then raise insufficient_privilege; end if;
     select * into mt from public.hdg_meetings where meeting_id=k for update;
     actual:=to_jsonb(mt)->field;
+   when 'newEvent' then
+    event_kind:=op->>'kind';
+    if event_kind is null or event_kind not in ('tli_session','contest') or old<>'null' or v->>'id' is distinct from k
+      or length(k)>128 or v ?| array['officerAttendance','clubNumber','removed','area_codes','source_id']
+      or (event_kind='tli_session' and coalesce(v->>'round','') not in ('tli1','tli2'))
+      then raise invalid_parameter_value; end if;
+    d:=(v->>'date')::date;
+    scope_list:=case when event_kind='tli_session' then v->>'areas'
+      when v->>'level'='Division' then '' else v->>'area' end;
+    if d is null or hdg_sync_private.year_of(d)<>y or scope_list is null
+     or (scope_list !~ '^G[0-9]{1,2}(, *G[0-9]{1,2})*$' and
+        not (event_kind='contest' and coalesce(v->>'level','')='Division'))
+     then raise invalid_parameter_value; end if;
+    scopes:=case when scope_list='' then '{}'::text[] else regexp_split_to_array(scope_list,', *') end;
+    area:=case when cardinality(scopes)=1 then scopes[1] end;
+    if not hdg_sync_private.leader_scope('G',area,true) then raise insufficient_privilege; end if;
+    if exists(select from public.hdg_leader_records where division_code='G' and kind=event_kind and coalesce(source_id,id::text)=k)
+      then raise unique_violation; end if;
+    actual:=null;
    when 'event' then
     select * into strict r from public.hdg_leader_records where division_code='G' and kind=op->>'kind'
       and kind in ('contest','tli_session') and coalesce(source_id,id::text)=k for update;
@@ -88,11 +131,11 @@ begin
   if coalesce(actual,'null')=v then continue; end if;
   if coalesce(actual,'null')<>old then
    if typ='task' then
-    -- The task belongs only to its owner. Keep the pending value in their local outbox.
-    raise exception 'Recover private task locally' using errcode='40001';
+    insert into hdg_sync_private.stage7_task_edits(task_id,field,value) values(task.id,field,v);
+   else
+    insert into hdg_sync_private.superseded_edits(actor,table_name,row_key,patch)
+     values(me,'stage7_'||typ,k,op-'before');
    end if;
-   insert into hdg_sync_private.superseded_edits(actor,table_name,row_key,patch)
-    values(me,'stage7_'||typ,k,op-'before');
    late:=late+1;
    continue;
   end if;
@@ -106,6 +149,13 @@ begin
    when 'meeting' then
     answer:=public.hdg_save_meeting(k,case when field='agenda' then (v->>'meetingDate')::date else mt.meeting_date end,
       jsonb_build_object(field,v),mt.updated_at);
+   when 'newEvent' then
+    insert into public.hdg_leader_records(kind,year_start,division_code,area_code,area_codes,title,
+      occurred_on,details,source_id,updated_by)
+    values(event_kind,y,'G',area,case when cardinality(scopes)>1 then scopes else '{}' end,
+      case when event_kind='tli_session' then v->>'name' else v->>'title' end,d,
+      v-array['id','date','areas','area',case when event_kind='tli_session' then 'name' else 'title' end],k,me);
+    answer:='{}';
    when 'event' then
     if field='date' and hdg_sync_private.year_of((v#>>'{}')::date) is distinct from r.year_start
      then raise exception 'Program year change requires review'; end if;

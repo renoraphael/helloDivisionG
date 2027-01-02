@@ -41,7 +41,7 @@ do $recopy$
 declare db jsonb;
 begin
  select payload->'database' into strict db from public.hdg_sync_state where division_code='G';
- perform hdg_sync_private.copy_leader_roles('G',2026,db);
+ perform set_config('hdg.unmatched',jsonb_array_length(hdg_sync_private.copy_leader_roles('G',2026,db)->'not_copied')::text,true);
  perform hdg_sync_private.copy_nicknames(db);
 end $recopy$;
 do $x$ declare rev bigint; r jsonb; begin
@@ -82,5 +82,32 @@ select coalesce(k,kind) as event_type, count(x) as source_rows, count(dest.id) a
  count(*) filter(where not x @> details) as stale_details,
  count(*) filter(where x?'officerAttendance') as attendance_payloads
 from src full join dest using(id) group by 1;
+""", body('schema/043_stage7_scope.sql'), body('schema/044_stage7_clients.sql'), """
+update hdg_sync_private.stage7_gate set mode='records';
+do $ac$
+declare b record; n int:=0; modes int:=0; transitions jsonb:='{}'; route text; body jsonb; amt jsonb; prev jsonb; delta int:=0; adm uuid; admins int:=0;
+begin
+ for b in select * from before_modes loop
+  perform set_config('request.jwt.claim.sub',b.account::text,true);
+  if b.access_mode is distinct from public.hdg_access_mode() then modes:=modes+1;
+    route:=coalesce(b.access_mode,'none')||' to '||coalesce(public.hdg_access_mode(),'none');
+    transitions:=transitions||jsonb_build_object(route,coalesce((transitions->>route)::int,0)+1); end if;
+  if public.hdg_access_mode() in ('member','leader') then
+    if (public.hdg_member_community()-'updated') is distinct from (b.projection-'updated') then delta:=delta+1; end if;
+    n:=n+1;
+  end if;
+  if public.hdg_access_mode()='leader' and hdg_sync_private.is_maintainer() then adm:=b.account;admins:=admins+1; end if;
+ end loop;
+ if admins<>1 then raise exception 'Check maintainer assignment'; end if;
+ perform set_config('request.jwt.claim.sub',adm::text,true);
+ set local role authenticated;
+ body:=public.hdg_stage7_state()#>'{payload,database}';
+ set local role postgres;
+ select payload->'database' into strict prev from public.hdg_sync_state where division_code='G';
+ select jsonb_object_agg(k,jsonb_build_array(jsonb_array_length(prev->k),jsonb_array_length(body->k))) into amt
+ from unnest(array['tlis','contests','clubs','areas','memberships','reports','agendaTemplateLibrary','exco','meetingAgendaRecords','leadershipTeams','district87Clubs']) k;
+ perform set_config('hdg.outcome',jsonb_build_object('unmatched_roles',current_setting('hdg.unmatched')::int,'transitions',transitions,'rows',amt,'mode_changes',modes,'remaining_views',n,'different',delta)::text,true);
+end $ac$;
+select current_setting('hdg.outcome');
 rollback;
 """, sep='\n')
