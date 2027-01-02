@@ -49,6 +49,9 @@ begin
   or live->'revision'=baseline->'revision'
  then raise exception 'Read after save'; end if;
  perform set_config('request.jwt.claim.sub',member_id::text,true);
+ if jsonb_array_length(public.hdg_export_my_data()->'membershipFields')<>1 or
+    public.hdg_export_my_data()#>>'{membershipFields,0,club}' is distinct from '9000001'
+ then raise exception 'Membership export'; end if;
  begin
   perform public.hdg_stage7_state(); raise exception 'Member read leader state';
  exception when insufficient_privilege then null; end;
@@ -65,5 +68,15 @@ begin
  begin
   perform public.hdg_stage7_apply(gen_random_uuid(),ops); raise exception 'Recovery allowed changes';
  exception when insufficient_privilege then null; end;
+ if public.hdg_stage7_resume(req,ops) is distinct from '{"applied":5,"setAside":0}'::jsonb then raise exception 'Recovery retry failed'; end if;
+ perform public.hdg_stage7_resume(gen_random_uuid(),'[{"type":"section","section":"sharedSettings","key":"sample","before":1,"value":4}]');
+ if public.hdg_stage7_state()#>>'{payload,settings,sample}' is distinct from '4' then raise exception 'Recovery save'; end if;
+ reset role;
+ update hdg_sync_private.stage7_gate set mode='records';
+ set local role authenticated;
+ if public.hdg_stage7_state()#>>'{payload,settings,sample}' is distinct from '4' then raise exception 'Return lost recovery edit'; end if;
+ reset role;
+ if not exists(select from public.hdg_sync_state where division_code='G' and revision=archive_revision and payload=original)
+ then raise exception 'Recovery wrote archive'; end if;
 end $$;
 rollback;

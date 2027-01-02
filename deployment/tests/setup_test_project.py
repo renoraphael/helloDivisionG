@@ -112,9 +112,9 @@ def payload():
         ('Test Member', 'member', '9000001', True, False),
         ('Test Past Member', 'past_member', '9000002', False, True),
     ]
-    memberships = [{'key': f'T{i}', 'memberId': f'T{i:07d}', 'name': n, 'email': ACCOUNTS[r], 'clubNumber': c,
+    memberships = [{'key': f'T{i}', 'memberId': 'T' + PEOPLE[r][-7:], 'name': n, 'email': ACCOUNTS[r], 'clubNumber': c,
                     'active': a, 'pastMember': p} for i, (n, r, c, a, p) in enumerate(people, 1)]
-    exco = [{'clubNumber': '9000001', 'role': 'Club President', 'name': 'Test Officer', 'contact': ACCOUNTS['officer']}]
+    exco = [{'clubNumber': '9000001', 'memberId': 'T0000002', 'tli1': True, 'role': 'Club President', 'name': 'Test Officer', 'contact': ACCOUNTS['officer']}]
     collections = ['reports', 'tlis', 'contests', 'prospects', 'membershipImports', 'officerImports', 'tasks',
                    'taskDismissals', 'specialMeetings', 'meetingAgendaRecords', 'leadershipTeams']
     db = {'schemaVersion': 4, 'areas': [{'code': 'G1', 'director': 'Test Area Director'}, {'code': 'G2', 'director': ''}],

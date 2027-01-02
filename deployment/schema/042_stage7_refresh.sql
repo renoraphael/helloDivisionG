@@ -1,17 +1,75 @@
 -- Administrator-only, pre-switch. Never replace a table edit from an older snapshot.
 begin;
+-- Supplemental fields belong to a single membership and disappear with it. No copy of contact lists.
+create table if not exists hdg_sync_private.stage7_membership_fields (
+ membership_id uuid primary key references public.hdg_memberships on delete cascade,
+ details jsonb not null check(jsonb_typeof(details)='object'));
+alter table hdg_sync_private.stage7_membership_fields enable row level security;
+revoke all on hdg_sync_private.stage7_membership_fields from public,anon,authenticated,service_role;
+create table if not exists hdg_sync_private.stage7_club_keys(
+ club_number text primary key references public.hdg_clubs on delete cascade, source_id text not null unique);
+alter table hdg_sync_private.stage7_club_keys enable row level security;
+revoke all on hdg_sync_private.stage7_club_keys from public,anon,authenticated,service_role;
+create or replace function hdg_sync_private.stage7_club_key(p_club text) returns text
+language sql stable security definer set search_path='' as $$
+ select source_id from hdg_sync_private.stage7_club_keys where club_number=p_club
+  and hdg_sync_private.club_leader_scope(p_club,hdg_sync_private.year_of(hdg_sync_private.today()),false)
+$$;
+revoke all on function hdg_sync_private.stage7_club_key(text) from public,anon,service_role;
+grant execute on function hdg_sync_private.stage7_club_key(text) to authenticated;
+
 create or replace function hdg_sync_private.stage7_refresh(p_revision bigint)
 returns jsonb language plpgsql set search_path='' as $$
 declare
  db jsonb; x jsonb; k text; eid uuid; day date; yr int; areas text[]; vals jsonb;
  a record; mid uuid; member_area text; matches int; prior public.hdg_leader_records;
- sessions int:=0; contests int:=0; marks int:=0; changes int:=0; n int;
+ rounds int:=0; unmatched int:=0; extras int:=0; sessions int:=0; contests int:=0; marks int:=0; changes int:=0; n int;
 begin
  select payload->'database' into strict db from public.hdg_sync_state
  where division_code='G' and revision=p_revision for share;
  if jsonb_typeof(db->'tlis') is distinct from 'array' or jsonb_typeof(db->'contests') is distinct from 'array' then
   raise exception 'Missing event collections';
  end if;
+ insert into hdg_sync_private.stage7_club_keys as ck(club_number,source_id)
+ select hdg_sync_private.club_no(t->>'number'),t->>'id' from jsonb_array_elements(db->'clubs') t
+ where nullif(t->>'id','') is not null and left(hdg_sync_private.club_area(hdg_sync_private.club_no(t->>'number'),2026),1)='G'
+ on conflict(club_number) do nothing;
+ if exists(select from jsonb_array_elements(db->'clubs') t left join hdg_sync_private.stage7_club_keys ck
+    on ck.club_number=hdg_sync_private.club_no(t->>'number') where ck.source_id is distinct from nullif(t->>'id',''))
+ then raise exception 'Review club links'; end if;
+
+ for x in select value from jsonb_array_elements(db->'memberships') loop
+  select m.id into strict mid from public.hdg_people p join public.hdg_memberships m on m.person_id=p.id
+   where ltrim(p.ti_member_id,'0')=ltrim(x->>'memberId','0') and m.club_number=hdg_sync_private.club_no(x->>'clubNumber')
+    and left(hdg_sync_private.club_area(m.club_number,2026),1)='G';
+  select coalesce(jsonb_object_agg(f,v),'{}') into vals from jsonb_each(x) q(f,v)
+    where f in ('key','designation','clubJoinDate','originalJoinDate','membershipBegin','lastSeen',
+        'renewalCycle','lapsedAfterSep2026','leftOn','pathway','renewThrough','status');
+  insert into hdg_sync_private.stage7_membership_fields(membership_id,details) values(mid,vals)
+   on conflict(membership_id) do nothing;
+  if not exists(select from hdg_sync_private.stage7_membership_fields where membership_id=mid and details=vals)
+   then raise exception 'Review conflicting supplemental membership'; end if;
+  extras:=extras+1;
+ end loop;
+
+ -- A round flag is distinct from a session. Only recognized seats with one member ID + club match.
+ for x in select value from jsonb_array_elements(db->'exco') loop
+  select count(*),min(m.id::text)::uuid into matches,mid from public.hdg_people p join public.hdg_memberships m on m.person_id=p.id
+   where ltrim(p.ti_member_id,'0')=ltrim(x->>'memberId','0') and m.club_number=hdg_sync_private.club_no(x->>'clubNumber')
+    and left(hdg_sync_private.club_area(m.club_number,2026),1)='G'
+    and exists(select from public.hdg_roles rr where rr.person_id=p.id and rr.scope_code=m.club_number
+       and rr.year_start=2026 and rr.role=hdg_sync_private.legacy_role(x->>'role'));
+  if matches<>1 then unmatched:=unmatched+1; continue; end if;
+  for rn in 1..2 loop
+   if jsonb_typeof(x->('tli'||rn))='boolean' then
+    insert into public.hdg_tli_round_attendance(membership_id,year_start,round_no,present)
+     values(mid,2026,rn,(x->('tli'||rn))::boolean) on conflict do nothing;
+    get diagnostics n=row_count; rounds:=rounds+n;
+    if not exists(select from public.hdg_tli_round_attendance where membership_id=mid and year_start=2026
+      and round_no=rn and present=(x->('tli'||rn))::boolean) then raise exception 'Review disputed round'; end if;
+   end if;
+  end loop;
+ end loop;
  for k,x in select 'tli_session',v from jsonb_array_elements(db->'tlis') v
     union all select 'contest',v from jsonb_array_elements(db->'contests') v loop
   if nullif(x->>'id','') is null then raise exception 'Missing event ID'; end if;
@@ -82,7 +140,21 @@ begin
     jsonb_build_object('email',a.email,'through',a.through,'role',a.label)) where club_number=a.club_number;
   changes:=changes+1;
  end loop;
- return jsonb_build_object('sessions',sessions,'contests',contests,'attendance',marks,'changed',changes);
+ return jsonb_build_object('sessions',sessions,'contests',contests,'attendance',marks,'changed',changes,'rounds_added',rounds,'unmatched_seats',unmatched,'memberships',extras);
 end $$;
 revoke all on function hdg_sync_private.stage7_refresh(bigint) from public,anon,authenticated,service_role;
+create or replace function public.hdg_export_my_data() returns jsonb
+language sql stable security definer set search_path to ''
+as $$
+ select hdg_sync_private.hdg_export_my_data() || jsonb_build_object(
+  'membershipFields',coalesce((select jsonb_agg(jsonb_build_object('club',m.club_number,'fields',f.details))
+    from hdg_sync_private.stage7_membership_fields f join public.hdg_memberships m on m.id=f.membership_id
+    where m.person_id in (select hdg_sync_private.my_people())),'[]'),
+  'personalTasks', coalesce((select jsonb_agg(to_jsonb(t)-'owner_id') from public.hdg_personal_tasks t
+    where t.owner_id=auth.uid()),'[]'),
+  'tliAttendance', coalesce((select jsonb_agg(to_jsonb(a)-'session_kind') from public.hdg_tli_attendance a
+    join public.hdg_memberships m on m.id=a.membership_id where m.person_id in (select hdg_sync_private.my_people())), '[]'),
+  'tliRoundAttendance', coalesce((select jsonb_agg(to_jsonb(a)) from public.hdg_tli_round_attendance a
+    join public.hdg_memberships m on m.id=a.membership_id where m.person_id in (select hdg_sync_private.my_people())), '[]'))
+$$;
 commit;

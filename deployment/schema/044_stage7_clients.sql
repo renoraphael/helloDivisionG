@@ -18,10 +18,12 @@ begin
  end if;
  return query
  select m.id,m.club_number,p.id,p.ti_member_id,
-  jsonb_build_object('id',m.id,'name',p.name,'memberId',p.ti_member_id,'clubNumber',m.club_number,
+  coalesce(f.details,'{}')||jsonb_build_object('id',m.id,'area',a.area_code,'clubName',c.name,'name',p.name,'memberId',p.ti_member_id,'clubNumber',m.club_number,
    'nickname',p.nickname,'nicknames',p.aliases,'city',p.city,'email',p.email,'active',m.status='active',
    'pastMember',m.status='past','paidUntil',m.paid_until,'joinDate',m.joined_on)
  from public.hdg_memberships m join public.hdg_people p on p.id=m.person_id
+ left join hdg_sync_private.stage7_membership_fields f on f.membership_id=m.id
+ join public.hdg_clubs c on c.club_number=m.club_number
  join public.hdg_club_alignment a on a.club_number=m.club_number and a.year_start=y and a.status='approved'
  where left(a.area_code,1)='G' and hdg_sync_private.leader_scope('G',a.area_code,false);
 end $$;
@@ -60,13 +62,13 @@ begin
    where v->>'clubNumber' in (select club_number from clubs))
  select db||jsonb_build_object(
   'schemaVersion',4,'tasks','[]'::jsonb,
-  'clubs',coalesce((select jsonb_agg(jsonb_build_object('id',c.club_number,'number',lpad(c.club_number,greatest(8,length(c.club_number)),'0'),
+  'clubs',coalesce((select jsonb_agg(jsonb_build_object('id',coalesce(hdg_sync_private.stage7_club_key(c.club_number),c.club_number),'number',lpad(c.club_number,greatest(8,length(c.club_number)),'0'),
     'area',c.area_code,'name',c.name,'city',c.city)||coalesce((select jsonb_object_agg(field,value)
     from public.hdg_club_leader_fields f where f.club_number=c.club_number and year_start=y
     and field not in ('id','number','name','area','city')),'{}') order by c.club_number) from clubs c),'[]'),
   'district87Profiles',coalesce((select jsonb_object_agg(lpad(club_number,greatest(8,length(club_number)),'0'),details->'directory')
     from public.hdg_clubs where details?'directory'),'{}'),
-  'district87Clubs',coalesce((select jsonb_agg(jsonb_build_object('number',c.club_number,'name',c.name,'area',a.area_code,'city',c.city)
+  'district87Clubs',coalesce((select jsonb_agg(jsonb_build_object('number',c.club_number,'name',c.name,'area',a.area_code,'division',left(a.area_code,1),'city',c.city)
     order by c.club_number) from public.hdg_clubs c join public.hdg_club_alignment a using(club_number)
     where a.status='approved' and a.year_start=y),'[]'),
   'memberships',coalesce((select jsonb_agg(profile order by mid) from roster),'[]'),

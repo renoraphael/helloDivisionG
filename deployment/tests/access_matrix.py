@@ -101,6 +101,18 @@ for role in ('officer', 'member', 'ad_g1', 'dd_k'):
     status, rows = request('GET', '/rest/v1/hdg_division_section_items?section=eq.syntheticProbe', KEY, T[role])
     check(f'043 {role} cannot read the G probe', status == 200 and rows == [])
 
+# Stage 7 private routines stay unavailable to every app role.
+from test_env import sql
+private7 = sql("""select count(*) n from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+ cross join (values ('anon'),('authenticated'),('service_role')) r(role)
+ where n.nspname='hdg_sync_private' and p.proname in ('stage7_refresh','stage7_batch','guard_frozen')
+ and has_function_privilege(r.role,p.oid,'execute')""")
+check('Stage 7 copy and internal writers are administrator only', private7 and int(private7[0]['n']) == 0)
+for name in ('hdg_stage7_apply', 'hdg_stage7_resume', 'hdg_stage7_state'):
+    args = {} if name.endswith('state') else {'p_request_id':str(uuid.uuid4()),'p_changes':[]}
+    for r in ('signed_out','member','admin'):
+        status, _ = rpc(name, T[r], args)
+        check(f'{name} is closed to {r} before switch',status in (401,403))
 # 5. Saving the shared record: active officers only; private tables are not reachable
 for r in ('member', 'beta', 'outsider', 'inactive_officer', 'past_member'):
     s, body = rpc('hdg_save_web_state', T[r], {'p_expected_revision': 1, 'p_payload': {}, 'p_request_id': str(uuid.uuid4())})

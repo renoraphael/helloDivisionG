@@ -24,6 +24,29 @@ end $$;
 revoke all on function hdg_sync_private.guard_frozen() from public,anon,authenticated,service_role;
 create trigger stage7_frozen before update or delete on public.hdg_sync_state for each row execute function hdg_sync_private.guard_frozen();
 
+create or replace function public.hdg_access_mode()
+ returns text language sql stable security definer set search_path to ''
+as $function$
+ select coalesce((
+   select case
+     when exists (select 1 from public.hdg_officer_access a
+       where a.user_id = u.id and a.division_code = 'G' and a.active)
+      and (not hdg_sync_private.records_only() or hdg_sync_private.leader_scope('G',null,false)) then 'leader'
+     when exists (select 1 from hdg_community_private.beta_members b where b.user_id = u.id) then 'member'
+     when exists (
+       select 1 from public.hdg_memberships m
+       where m.person_id in (select hdg_sync_private.my_people()) and m.status='active'
+         and left(hdg_sync_private.club_area(m.club_number,
+           hdg_sync_private.year_of(hdg_sync_private.today())),1)='G'
+     ) then 'member'
+     when exists (select 1 from hdg_sync_private.my_roles()) then 'setup'
+     else 'none'
+   end
+   from auth.users u
+   where u.id = auth.uid() and u.email_confirmed_at is not null and btrim(u.email) <> ''
+ ), 'none');
+$function$;
+
 create or replace function hdg_sync_private.section_access(p_division text)
 returns boolean language sql stable security definer set search_path to '' as $$
  select hdg_sync_private.leader_scope(p_division,null,true)

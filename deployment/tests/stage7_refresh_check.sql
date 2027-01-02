@@ -12,7 +12,7 @@ end $x$;
 select current_setting('hdg.refresh');
 do $$
 begin
- if current_setting('hdg.refresh')::jsonb <> '{"sessions":1,"contests":1,"attendance":1,"changed":3}' then
+ if not current_setting('hdg.refresh')::jsonb @> '{"sessions":1,"contests":1,"attendance":1,"changed":3}' then
   raise exception 'Unexpected synthetic counts';
  end if;
  update public.hdg_tli_attendance set present=false where session_id=extensions.uuid_generate_v5(

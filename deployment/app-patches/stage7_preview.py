@@ -18,11 +18,16 @@ def web():
     if n != 1:
         raise ValueError('Unexpected backend')
     s = replace(s, 'class SyncQueue {', (HERE/'stage7-records.js').read_text()+"""
-let stage7Shapes={};
+let stage7Shapes={},stage7Route=null;
+function setMode(row){
+ if(!row?.payload?.database||!['records','recovery'].includes(row.mode))throw new Error('Records are not available');
+ stage7Route=row.mode==='records'?'hdg_stage7_apply':'hdg_stage7_resume';
+ stage7Shapes=row.shapes;
+}
 async function sendRecords(job){
  if(!ready)throw Object.assign(new Error('Sign in required'),{status:401});
  if(!job.changes)throw Object.assign(new Error('Review the legacy draft first.'),{status:409});
- if(job.changes.length)await request('/rest/v1/rpc/hdg_stage7_apply',{p_request_id:job.id,p_changes:job.changes});
+ if(job.changes.length)await request('/rest/v1/rpc/'+stage7Route,{p_request_id:job.id,p_changes:job.changes});
  // A negative revision forces a fresh, scoped read after all outstanding jobs complete.
  return {revision:-1};
 }
@@ -37,8 +42,7 @@ class SyncQueue {""")
     b=s.index('async function persistPending',a)
     s=s[:a]+"""async function readState(){
  const row=await request('/rest/v1/rpc/hdg_stage7_state',{});
- if(!row?.payload?.database||!['records','recovery'].includes(row.mode))throw new Error('Records are not available');
- stage7Shapes=row.shapes;
+ setMode(row);
  return row;
 }
 """+s[b:]
@@ -47,15 +51,22 @@ class SyncQueue {""")
     s=s[:a]+" send:sendRecords,\n"+s[b:]
     s=replace(s, "const saved=recoveredDrafts[0];", """const saved=recoveredDrafts[0];
  if(saved?.request?.changes){
-  if(row.mode!=='records')throw new Error('Recovery mode. Your pending changes are retained.');
-  await request('/rest/v1/rpc/hdg_stage7_apply',{p_request_id:saved.request.id,p_changes:saved.request.changes});
+  if(saved.request.changes.length)await request('/rest/v1/rpc/'+stage7Route,{p_request_id:saved.request.id,p_changes:saved.request.changes});
   if(!saved.payload){
    await markDraftsRecovered(saved);
    const fresh=await readState();Object.assign(row,fresh);
    recoveredDrafts=[];
+  }else{
+   // Keep the second edit if the device closed with two consecutive pending changes.
+   const fresh=await readState();
+   const ops=stage7Changes(saved.request.payload,saved.payload,fresh.shapes);
+   if(ops.length)await request('/rest/v1/rpc/'+stage7Route,{p_request_id:saved.followId,p_changes:ops});
+   await markDraftsRecovered(saved);
+   Object.assign(row,await readState());
   }
  }""")
     s=replace(s,'let draft=saved?.owner===session.user.id?', 'let draft=recoveredDrafts.length&&saved?.owner===session.user.id?')
+    s=replace(s, 'id:pendingId,payload,baseRevision:', 'id:pendingId,payload,followId:crypto.randomUUID(),baseRevision:')
     s=replace(s, 'module.exports={SyncQueue,', 'module.exports={setShapes:s=>{stage7Shapes=s;},SyncQueue,')
     if 'hdg_save_web_state' in s or 'hdg_sync_state' in s:
         raise ValueError('Unexpected legacy endpoint')

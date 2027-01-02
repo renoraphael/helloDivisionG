@@ -15,7 +15,7 @@ begin
     or not hdg_sync_private.privacy_legacy_pending(array[active_person],officer)
  then raise exception 'Active roster or historical review broken'; end if;
  perform set_config('request.jwt.claim.sub',officer::text,true);
- if hdg_sync_private.section_access('G') or hdg_sync_private.leads_club('9000002')
+ if public.hdg_access_mode() <> 'member' or hdg_sync_private.section_access('G') or hdg_sync_private.leads_club('9000002')
    or hdg_sync_private.can_edit_meeting('9000002') or not hdg_sync_private.can_edit_meeting('9000001')
  then raise exception 'Officer scope'; end if;
  set local role authenticated;

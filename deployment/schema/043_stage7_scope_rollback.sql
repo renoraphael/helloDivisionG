@@ -4,6 +4,28 @@ do $$ begin if hdg_sync_private.records_only() then raise exception 'Restore rou
 drop policy stage7_frozen on public.hdg_sync_state;
 drop trigger stage7_frozen on public.hdg_sync_state;
 drop function hdg_sync_private.guard_frozen();
+create or replace function public.hdg_access_mode()
+ returns text language sql stable security definer set search_path to ''
+as $function$
+ select coalesce((
+   select case
+     when exists (select 1 from public.hdg_officer_access a
+       where a.user_id = u.id and a.division_code = 'G' and a.active) then 'leader'
+     when exists (select 1 from hdg_community_private.beta_members b where b.user_id = u.id) then 'member'
+     when exists (
+       select 1 from public.hdg_memberships m
+       where m.person_id in (select hdg_sync_private.my_people()) and m.status='active'
+         and left(hdg_sync_private.club_area(m.club_number,
+           hdg_sync_private.year_of(hdg_sync_private.today())),1)='G'
+     ) then 'member'
+     when exists (select 1 from hdg_sync_private.my_roles()) then 'setup'
+     else 'none'
+   end
+   from auth.users u
+   where u.id = auth.uid() and u.email_confirmed_at is not null and btrim(u.email) <> ''
+ ), 'none');
+$function$;
+
 create or replace function hdg_sync_private.section_access(p_division text)
 returns boolean language sql stable security definer set search_path to '' as $$
  select auth.uid() is not null and (hdg_sync_private.is_maintainer()

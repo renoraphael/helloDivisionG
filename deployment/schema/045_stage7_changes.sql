@@ -6,7 +6,7 @@ create table if not exists hdg_sync_private.stage7_receipts(
 alter table hdg_sync_private.stage7_receipts enable row level security;
 revoke all on hdg_sync_private.stage7_receipts from public,anon,authenticated,service_role;
 
-create or replace function public.hdg_stage7_apply(p_request_id uuid,p_changes jsonb)
+create or replace function hdg_sync_private.stage7_batch(p_request_id uuid,p_changes jsonb,p_route text)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
  me uuid:=auth.uid(); op jsonb; k text; typ text; field text; v jsonb; old jsonb; actual jsonb;
@@ -17,7 +17,7 @@ declare
 begin
  if me is null or public.hdg_access_mode()<>'leader' or not hdg_sync_private.leader_scope('G',null,false)
  then raise insufficient_privilege; end if;
- perform 1 from hdg_sync_private.stage7_gate where mode='records' for share;
+ perform 1 from hdg_sync_private.stage7_gate where mode=p_route and p_route in ('records','recovery') for share;
  if not found then raise insufficient_privilege; end if;
  if p_request_id is null or jsonb_typeof(p_changes) is distinct from 'array' or jsonb_array_length(p_changes) not between 1 and 500
    or octet_length(p_changes::text)>2000000 then raise exception 'Invalid change set' using errcode='22023'; end if;
@@ -132,6 +132,19 @@ begin
  insert into hdg_sync_private.stage7_receipts(actor,request_id,fingerprint,result) values(me,p_request_id,digest,answer);
  return answer;
 end $$;
+revoke all on function hdg_sync_private.stage7_batch(uuid,jsonb,text) from public,anon,authenticated,service_role;
+create or replace function public.hdg_stage7_apply(p_request_id uuid,p_changes jsonb) returns jsonb
+language sql security definer set search_path='' as $$
+ select hdg_sync_private.stage7_batch(p_request_id,p_changes,'records')
+$$;
+-- An earlier client with the compatibility adapter writes through this route only in recovery.
+-- The original archive stays immutable. Both routes share receipts for replay after rollback.
+create or replace function public.hdg_stage7_resume(p_request_id uuid,p_changes jsonb) returns jsonb
+language sql security definer set search_path='' as $$
+ select hdg_sync_private.stage7_batch(p_request_id,p_changes,'recovery')
+$$;
+revoke all on function public.hdg_stage7_resume(uuid,jsonb) from public,anon,service_role;
+grant execute on function public.hdg_stage7_resume(uuid,jsonb) to authenticated;
 revoke all on function public.hdg_stage7_apply(uuid,jsonb) from public,anon,service_role;
 grant execute on function public.hdg_stage7_apply(uuid,jsonb) to authenticated;
 notify pgrst,'reload schema';
