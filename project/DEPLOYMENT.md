@@ -1,5 +1,9 @@
 # Deployment and rollback
 
+## Shared website changes
+
+Follow [rule 38 and the paired release checklist](MEMBER_VIEW.md). Current releases use separate protected leader (community) and member files. The v632 example below is historical.
+
 ## Public launcher
 GitHub Pages publishes main / docs automatically. Work on task branches and review the public files before merging. Verify the Pages workflow and hosted URL after publication. A change outside docs normally does not alter the served launcher, though GitHub may still run a Pages build.
 

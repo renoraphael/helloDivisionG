@@ -1,6 +1,13 @@
 ## Change
 What user-visible problem does this solve?
 
+## Website audience
+- [ ] Shared change — include both leader and member builds, checks and rollback versions before release.
+- [ ] One audience only — explain why the other is unaffected.
+- [ ] No website change.
+
+See [the paired release checklist](https://github.com/renoraphael/helloDivisionG/blob/main/project/MEMBER_VIEW.md).
+
 ## Validation
 List checks actually run and their results. State unverified behavior.
 
