@@ -5,6 +5,10 @@ Website: https://renoraphael.github.io/helloDivisionG/
 
 Use this project with any coding assistant. GitHub stores tracked code, instructions, history, branches, and PRs. It does not share chat memory or grant access to another tool. Each assistant needs its own authorized GitHub connection or a checkout on the owner's Mac.
 
+## Website releases
+
+Read [the paired release rule and member design guidance](project/MEMBER_VIEW.md) before changing shared tools. Opus handoff after v784 is tracked in [#173](https://github.com/renoraphael/helloDivisionG/issues/173).
+
 ## Supabase environments
 
 - **Production · Singapore** is `ovmdhkrkogivlvjnbqpj` (`ap-southeast-1`). The dashboard name is **Hello Division G**.

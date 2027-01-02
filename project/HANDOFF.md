@@ -15,6 +15,10 @@ Updated 2 January 2027 (Asia/Makassar).
 
 
 
+## Opus handoff — member refresh immediately after v784
+
+Owner approved [#173](https://github.com/renoraphael/helloDivisionG/issues/173). Use [the member and leader guidelines](MEMBER_VIEW.md) for the next brief. Carry the rebuilt meeting tools into the member build while preserving role boundaries. Rule 38 applies now to every shared change. Record both builds and rollback versions. This is planning only. Stage 7 remains separately gated by [#172](https://github.com/renoraphael/helloDivisionG/issues/172).
+
 ## v782 live (2 Jan 2027, owner: "Release v782")
 - Leaders get v782: the WhatsApp roster parser rebuilt by Codex (`make_v782.py`, `v782/whatsapp-parser.js`, branch `codex/v782-whatsapp-parser` b5307f6) on top of v781. Members stay on v746.
 - Opus review, made-up data, offline and website builds: 225/225 full parse results and 257/257 detection flags identical to the v780 golden file; paste roster → read → make agenda works; console clean; lint: one module, 13 definitions, no wrappers, all other source byte-identical. Privacy clean. Codex's "different base hash" note is expected: 778aca… is the file before `speed_build.py`, 502c3dac… after.
