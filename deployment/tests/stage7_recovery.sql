@@ -17,10 +17,14 @@ begin
  select id into strict member_id from auth.users where email='hdg-member@example.com';
  select payload,revision into strict original,archive_revision from public.hdg_sync_state where division_code='G';
  perform hdg_sync_private.copy_stage7_sections('G','{"sharedSettings":{"sample":0},"contestResults":{"club":{}}}');
+ insert into public.hdg_agenda_templates(source_id,division_code,name,preview)
+ values ('synthetic-preview','G','Demo','data:image/png;base64,AA==');
  update hdg_sync_private.stage7_gate set mode='records';
  perform set_config('request.jwt.claim.sub',actor::text,true);
  set local role authenticated;
  baseline:=public.hdg_stage7_state();
+ if not (baseline#>'{payload,database,agendaTemplateLibrary}') @> '[{"id":"synthetic-preview","preview":"data:image/png;base64,AA=="}]'::jsonb
+ then raise exception 'Template preview missing'; end if;
  if jsonb_array_length(baseline#>'{payload,database,clubs}')<>2 then raise exception 'Club count'; end if;
  task_id:=(public.hdg_save_personal_task(null,'G',2026,'G1','Demo','',null,false,null)#>>'{record,id}')::uuid;
  ops:=jsonb_build_array(

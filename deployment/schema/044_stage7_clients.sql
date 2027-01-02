@@ -95,7 +95,7 @@ begin
      'date',e.occurred_on,'title',e.title,'area',coalesce(e.area_code,array_to_string(e.area_codes,', '))) order by e.id)
     from events e where kind='contest'),'[]'),
   'reports',coalesce((select jsonb_agg(details order by id) from events where kind='visit_report'),'[]'),
-  'agendaTemplateLibrary',coalesce((select jsonb_agg(details||jsonb_build_object('name',name,'id',coalesce(source_id,id::text)) order by id)
+  'agendaTemplateLibrary',coalesce((select jsonb_agg(details||jsonb_build_object('name',name,'preview',coalesce(preview,''),'id',coalesce(source_id,id::text)) order by id)
     from public.hdg_agenda_templates where deleted_at is null and division_code='G'),'[]'),
   'meetingAgendaRecords',coalesce((select jsonb_agg(v->'agenda' order by v->>'meetingId') from agendas where v->'agenda'<>'{}'),'[]'),
   'meetingTools',coalesce((select jsonb_object_agg(v->>'meetingId',coalesce(db->'meetingTools'->(v->>'meetingId'),'{}')

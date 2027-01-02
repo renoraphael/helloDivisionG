@@ -1,7 +1,26 @@
 const assert=require('node:assert/strict');
-const {SyncQueue,setShapes}=require(require('node:path').resolve(process.argv[2]));
+const {SyncQueue,setShapes,useCurrentBackend,checkPreviousQueue}=require(require('node:path').resolve(process.argv[2]));
 const diff=require('../app-patches/stage7-records.js');
 (async()=>{
+ const tag='<script id="hdg-cloud-adapter">';
+ const wrapped=useCurrentBackend(tag+'archived_writer</script><footer>fixture</footer>');
+ assert(!wrapped.includes('archived_writer')&&wrapped.includes('hdg_stage7_apply'));
+ assert.equal(wrapped.split('</script>').length,2);
+ new (require('node:vm').Script)(wrapped.slice(tag.length,wrapped.indexOf('</script>')));
+ assert.throws(()=>useCurrentBackend(wrapped+wrapped));
+ const old=globalThis.caches;
+ try{
+  let pending=[{}];
+  globalThis.caches={match:async(url,options)=>{
+   assert.equal(url,'https://hdg.invalid/data/fixture');
+   assert.equal(options.cacheName,'hdg-data-v1');
+   return {json:async()=>({uid:'fixture',outbox:pending})};
+  }};
+  await assert.rejects(checkPreviousQueue('fixture'),/still saved/);
+  assert.equal(pending.length,1);
+  pending=[];
+  await checkPreviousQueue('fixture');
+ }finally{globalThis.caches=old;}
  const shapes={sharedSettings:'object',sources:'list'};
  setShapes(shapes);
  const start={database:{tlis:[{id:'s1',officerAttendance:{}}],clubs:[{number:'09000001',flag:false}]},settings:{theme:'a'}};

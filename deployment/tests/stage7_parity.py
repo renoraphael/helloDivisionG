@@ -106,7 +106,20 @@ begin
  select payload->'database' into strict prev from public.hdg_sync_state where division_code='G';
  select jsonb_object_agg(k,jsonb_build_array(jsonb_array_length(prev->k),jsonb_array_length(body->k))) into amt
  from unnest(array['tlis','contests','clubs','areas','memberships','reports','agendaTemplateLibrary','exco','meetingAgendaRecords','leadershipTeams','district87Clubs']) k;
- perform set_config('hdg.outcome',jsonb_build_object('unmatched_roles',current_setting('hdg.unmatched')::int,'transitions',transitions,'rows',amt,'mode_changes',modes,'remaining_views',n,'different',delta)::text,true);
+ perform set_config('hdg.outcome',jsonb_build_object('unmatched_roles',current_setting('hdg.unmatched')::int,'transitions',transitions,
+ -- Explicit comparison boundaries. Report excluded differences separately.
+ 'comparisons',(select jsonb_object_agg(name,jsonb_build_object('matched',matched,'raw_changed',raw_changed,'changed',changed,'missing',missing)) from (
+ select name,count(dst) matched, count(*) filter(where dst is not null and src is distinct from dst) raw_changed,
+ count(*) filter(where dst is not null and (src-fields) is distinct from (dst-fields)) changed,
+ count(*) filter(where dst is null) missing
+ from (values ('tlis','id',array['lead','notes','officerAttendance']),('contests','id',array['chair','owner','notes','chiefJudge','chairLink','chiefJudgeLink','coverage','area']),('reports','id','{}'),('agendaTemplateLibrary','id','{}'),('meetingAgendaRecords','id',array['warnings']),('clubs','number','{}')) as c(name,idfield,fields)
+ cross join lateral jsonb_array_elements(prev->name) src
+ left join lateral jsonb_array_elements(body->name) dst on src->>idfield=dst->>idfield
+ group by name) z),
+ 'attendance_differences',(select count(*) from jsonb_array_elements(prev->'tlis') src
+ join jsonb_array_elements(body->'tlis') dst on src->>'id'=dst->>'id'
+ where coalesce(src->'officerAttendance','{}') is distinct from dst->'officerAttendance'),
+ 'rows',amt,'mode_changes',modes,'remaining_views',n,'different',delta)::text,true);
 end $ac$;
 select current_setting('hdg.outcome');
 rollback;

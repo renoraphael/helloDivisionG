@@ -14,15 +14,16 @@ let adapter = try String(contentsOfFile: CommandLine.arguments[1], encoding: .ut
 guard adapter.contains("oenawxeckerazwhvlpse.supabase.co"), !adapter.contains("ovmdhkrkogivlvjnbqpj.supabase.co") else {exit(2)}
 let code = """
 const rows = {database:{clubs:[{number:'09000001',demo:0}]}, settings:{}};
-let saved=false, applied=false, offline=true, ids=[];
+let saved=false, applied=false, offline=true, ids=[], mode="records";
 const response = v=>new Response(JSON.stringify(v), {status:200,headers:{'content-type':'application/json'}});
 window.fetch = async (url,opt)=>{
- if(url.includes('hdg_stage7_state'))return response({revision:7,mode:'records',shapes:{},payload:rows});
+ if(url.includes('hdg_stage7_state'))return response({revision:7,mode,shapes:{},payload:rows});
  if(url.includes('hdg_officer_access'))return response([]);
- if(url.includes('hdg_stage7_apply')){
+ if(url.includes('hdg_stage7_apply')||url.includes('hdg_stage7_resume')){
   let job=JSON.parse(opt.body);
   ids.push(job.p_request_id);
   if(offline)throw Error('offline');
+  if(mode==='recovery'&&!url.includes('hdg_stage7_resume'))return new Response('{}',{status:403});
   let change=job.p_changes[0];
   applied=change.type==='club'&&change.key==='9000001'&&change.before===0&&change.value===1;
   return response({applied:1,setAside:0});
@@ -48,9 +49,9 @@ window.HDG_TEST_KEY='test';
  await durableCommitRaw('',db,{});
  await HDGCloud.queue.flush();
  if(!saved||!HDGCloud.queue.snapshot())throw Error('offline');
- offline=false;
+ offline=false;mode='recovery';
  await HDGCloud.queue.flush();
- if(!applied||ids.length!==2||ids[0]!==ids[1]||HDGCloud.queue.snapshot())throw Error('replay');
+ if(!applied||ids.length!==3||new Set(ids).size!==1||HDGCloud.queue.snapshot())throw Error('replay');
  window.webkit.messageHandlers.check.postMessage('pass');
 })().catch(e=>window.webkit.messageHandlers.check.postMessage(e.message));
 """
