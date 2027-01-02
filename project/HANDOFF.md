@@ -1,6 +1,27 @@
 # Current handoff
 
-Updated 31 December 2026 (Asia/Makassar).
+Updated 3 January 2027 (Asia/Makassar).
+
+## Stage 7 progress, 3 January 2027
+
+Follow [draft #171](https://github.com/renoraphael/helloDivisionG/pull/171) on `codex/stage7-retirement` and [issue #172](https://github.com/renoraphael/helloDivisionG/issues/172). Production still uses the shared record. No release, production migration, deletion or switch. The entries below this checkpoint are historical.
+
+- **A. Reconciliation.** The rollback-only rehearsal on revision 163 matched counts for 277 memberships, 16 clubs, 4 areas, 130 district clubs, 6 training sessions, 3 contests, 16 reports and 10 templates. Copied 7 session marks and added 49 round marks separately. The second refresh made no event changes. 17 agendas remain visible of 24 including 7 previously excluded. Investigate 5 of 7 team entries visible (one area, one past division entry have no matching person) and 110 of 111 club seats (one unrecognized office with no matching club membership). Preserve the original entries in protected history pending private verification. Never grant by guess. Counts alone cannot establish parity. Check agenda names, defaults, event metadata and officer fields against one final revision.
+- **B. Access.** 17 confirmed accounts checked with simulated claims. Two unassigned leader logins change from leader to none. Community data matched for all 7 remaining eligible accounts excluding the update timestamp. The earlier comparison predates the stricter gate. Confirm assignments privately before release. The archive cannot qualify someone as active, but historical erasure still needs review. Recheck grants before any switch.
+- **C. Clients.** Test-only preview generators in deployment/app-patches. Node queue and mock WebKit at widths 390 and 1280 passed. Separate unsigned iPhone simulator build compiled. No phone runtime test or installed update. Finish and test paired protected website builds per [#173](https://github.com/renoraphael/helloDivisionG/issues/173), existing outbox migration, unsupported edits (including deletion, reordering and role changes), member tools, phone sign-in and offline reconnect. No live assets changed.
+- **D. Recovery.** Synthetic scope, refresh, private task recovery, new events with attendance, retry and archive checks passed. Authenticated HTTP checks passed across records, recovery and return. The full synthetic access run passed 703/703 before the latest event and private edit additions. Recovery uses a compatible adapter reading the same tables. Unmodified old clients cannot resume writing. Prove the actual fallback build and all pending edits before sign-off.
+
+Stop before production. Refresh all copies under a save pause only after a new owner decision. Keep the old snapshot and history read-only. Never use a stale archive as the writable rollback target.
+
+## Stage 7 rehearsal and protected website cleanup (2 Jan 2027)
+
+**Production website cleanup complete.** The owner requested current and immediate rollback only. Community v782 / v781 and member v746 / v745 were verified by download and SHA-256, including compressed variants, both manifests, 60 distinct chunks rebuilt into their files and the shared extras pair. Removed 144 old catalogue entries and 457 obsolete objects in hdg-private-app. Verified again after removal. 529 objects / 3,189,088,072 bytes became 72 / 87,806,096 bytes. This is Storage, separate from PostgreSQL. Older release instructions below are historical. Do not roll back beyond the retained pairs.
+
+**No database switch.** 040 and proposed 041 are on synthetic only. Production shared record and history remain authoritative and untouched. Revision 163 rehearsal matched 34 sections / 222 items including all 11 top-level settings. Repeating the copy changed nothing. Earlier dedicated comparisons covered 16 reports, 10 templates, 504 club fields and 22 eligible meetings. The seven previously excluded meetings stay in history.
+- Verified 041 apply, undo and reapply on synthetic. Section checks passed. Full access matrix passed 681/681. After preserving eight-digit club numbers, reran the first 57 checks on reset fixtures, 57 passed. The full suite mutates fixtures so always reset before reruns. Combined rollback rehearsal passed on synthetic. No browser or iPhone switch or end-to-end rollback test.
+- Rolled-back Singapore comparison, account claims simulated in SQL. All 17 confirmed accounts retain their mode. All 16 club summaries match after padding. For all nine eligible views, events, leaders, agendaMembers and clubAgendaDefaults still differ, even after role and nickname recopy. Investigate officer contact overrides without exposing private emails. Do not grant extra roles just to match a display name.
+- Original 022 IDs show 5 of 6 training sessions, one date and one title changed, two with stale details. All three contests exist, two with detail differences. Reconcile one session attendance payload against zero G session attendance rows. Round flags cannot substitute for session records.
+- Before production, reconcile those differences and prove every dedicated collection on one revision. Restrict 040 section access before use. Five approved logins include two with edit roles, a read-only council login and two unused unassigned logins. Do not grant blanket edits. Replace shared reads, subscriptions and queued saves in all clients, replay late edits and prove rollback with post-switch writes. Recheck permissions and run the full suite. Obtain owner approval after parity before switching. Keep the old snapshot and history read-only after the switch.
 
 
 

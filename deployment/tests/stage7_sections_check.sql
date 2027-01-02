@@ -35,7 +35,7 @@ begin
  out := out || jsonb_build_object('second_copy', r);
 
  -- 4. Who reads: an approved leader yes, a member and a signed-out visitor no
- select user_id into leader from public.hdg_officer_access where division_code='G' and active limit 1;
+ select user_id into strict leader from public.hdg_officer_access where division_code='G' and active and app_role='administrator';
  select user_id into member from hdg_community_private.beta_members
   where user_id not in (select user_id from public.hdg_officer_access where active) limit 1;
  perform set_config('request.jwt.claims', json_build_object('sub', leader, 'role', 'authenticated')::text, true);

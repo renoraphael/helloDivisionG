@@ -33,6 +33,7 @@ ACCOUNTS = {   # role in the test -> synthetic email
 
 # Fixed IDs for synthetic people, so tests can refer to them.
 PEOPLE = {
+    'inactive_officer': '00000000-0000-4000-8000-000000000018',
     'admin': '00000000-0000-4000-8000-000000000001', 'officer': '00000000-0000-4000-8000-000000000002',
     'member': '00000000-0000-4000-8000-000000000003', 'past_member': '00000000-0000-4000-8000-000000000004',
     'dd_g': '00000000-0000-4000-8000-000000000005', 'ad_g1': '00000000-0000-4000-8000-000000000006',
@@ -44,7 +45,8 @@ PEOPLE = {
     'council_k': '00000000-0000-4000-8000-000000000016', 'pqd': '00000000-0000-4000-8000-000000000017',
 }
 # (person, club, status)
-MEMBERSHIPS = [('admin', '9000001', 'active'), ('officer', '9000001', 'active'), ('member', '9000001', 'active'),
+MEMBERSHIPS = [('inactive_officer', '9000002', 'active'),
+               ('admin', '9000001', 'active'), ('officer', '9000001', 'active'), ('member', '9000001', 'active'),
     ('past_member', '9000002', 'past'), ('dd_g', '9000002', 'active'), ('ad_g1', '9000001', 'active'),
     ('am', '9000003', 'active'), ('prm', '9000002', 'active'), ('cross', '9000001', 'active'),
     ('member_k', '9000003', 'active'), ('chair', '9000003', 'active'), ('past_ad', '9000002', 'active'),
@@ -110,9 +112,9 @@ def payload():
         ('Test Member', 'member', '9000001', True, False),
         ('Test Past Member', 'past_member', '9000002', False, True),
     ]
-    memberships = [{'key': f'T{i}', 'memberId': f'T{i:07d}', 'name': n, 'email': ACCOUNTS[r], 'clubNumber': c,
+    memberships = [{'key': f'T{i}', 'memberId': 'T' + PEOPLE[r][-7:], 'name': n, 'email': ACCOUNTS[r], 'clubNumber': c,
                     'active': a, 'pastMember': p} for i, (n, r, c, a, p) in enumerate(people, 1)]
-    exco = [{'clubNumber': '9000001', 'role': 'Club President', 'name': 'Test Officer', 'contact': ACCOUNTS['officer']}]
+    exco = [{'clubNumber': '9000001', 'memberId': 'T0000002', 'tli1': True, 'role': 'Club President', 'name': 'Test Officer', 'contact': ACCOUNTS['officer']}]
     collections = ['reports', 'tlis', 'contests', 'prospects', 'membershipImports', 'officerImports', 'tasks',
                    'taskDismissals', 'specialMeetings', 'meetingAgendaRecords', 'leadershipTeams']
     db = {'schemaVersion': 4, 'areas': [{'code': 'G1', 'director': 'Test Area Director'}, {'code': 'G2', 'director': ''}],
